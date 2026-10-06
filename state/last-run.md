@@ -1,0 +1,207 @@
+# docs sync 2026-10-06
+
+## gnosis-mcp
+- added: 1
+  - readme
+- pages rebuilt: 1
+
+## bifrost
+- added: 299
+  - architecture/core/concurrency
+  - architecture/core/mcp
+  - architecture/core/plugins
+  - architecture/core/request-flow
+  - architecture/framework/config-store
+  - architecture/framework/log-store
+  - architecture/framework/model-catalog
+  - architecture/framework/streaming
+  - architecture/framework/vector-store
+  - architecture/framework/what-is-framework
+  - benchmarking/getting-started
+  - benchmarking/run-your-own-benchmarks
+  - benchmarking/t3.medium
+  - benchmarking/t3.xl
+  - cli-agents/claude-code
+  - cli-agents/claude-desktop
+  - cli-agents/claude-for-office
+  - cli-agents/codex-cli
+  - cli-agents/cursor
+  - cli-agents/gemini-cli
+  - cli-agents/github-copilot
+  - cli-agents/librechat
+  - cli-agents/open-webui
+  - cli-agents/opencode
+  - cli-agents/overview
+  - cli-agents/qwen-code
+  - cli-agents/roo-code
+  - cli-agents/zed-editor
+  - contributing/adding-a-configstore
+  - contributing/adding-a-logstore
+  - ... +269 more
+- error: https://docs.getbifrost.ai/openapi/openapi.json: 404
+- pages rebuilt: 299
+
+## archify
+- added: 17
+  - README
+  - docs/article-archify
+  - docs/artifact-install-v2-measurement
+  - docs/authoring-cookbook
+  - docs/authoring-cookbook.zh-CN
+  - docs/cursor-acceptance-2026-07
+  - docs/deployment-ownership-profile-acceptance-2026-07-23
+  - docs/evidence/node-icons/README
+  - docs/issue-52-visual-evidence/README
+  - docs/reading-evidence/README
+  - docs/reading-evidence/merge-2026-09-11
+  - docs/research/skill-plugin-update-reminder-market-design
+  - docs/reviews/dev-stability-repair-20260922
+  - docs/reviews/issue-199/README
+  - docs/skill-embedded-optional-update-notifier-design
+  - docs/specs/readability-layered-reading
+  - docs/specs/workflow-routing-clarity-validation
+- pages rebuilt: 17
+
+## headroom
+- added: 65
+  - README
+  - docs/README
+  - docs/claude-code-bedrock-headroom
+  - docs/content/docs/agent-hooks
+  - docs/content/docs/agent-orchestration
+  - docs/content/docs/agno
+  - docs/content/docs/anthropic-sdk
+  - docs/content/docs/api-reference
+  - docs/content/docs/architecture
+  - docs/content/docs/autogen
+  - docs/content/docs/benchmarks
+  - docs/content/docs/cache-optimization
+  - docs/content/docs/ccr
+  - docs/content/docs/ci-cd-flows
+  - docs/content/docs/claude-code-azure-foundry
+  - docs/content/docs/claude-code-vertex
+  - docs/content/docs/code-compression
+  - docs/content/docs/codex-recovery
+  - docs/content/docs/configuration
+  - docs/content/docs/context-management
+  - docs/content/docs/corporate-networks
+  - docs/content/docs/crewai
+  - docs/content/docs/docker-install
+  - docs/content/docs/errors
+  - docs/content/docs/failure-learning
+  - docs/content/docs/filesystem-contract
+  - docs/content/docs/grok-build
+  - docs/content/docs/hermes
+  - docs/content/docs/how-compression-works
+  - docs/content/docs/image-compression
+  - ... +35 more
+- pages rebuilt: 65
+
+## headroom-docs
+- error: https://docs.headroomlabs.ai/docs: 404
+- error: https://docs.headroomlabs.ai/docs/quickstart: 404
+- error: https://docs.headroomlabs.ai/docs/installation: 404
+- error: https://docs.headroomlabs.ai/docs/docker-install: 404
+- error: https://docs.headroomlabs.ai/docs/persistent-installs: 404
+- error: https://docs.headroomlabs.ai/docs/how-compression-works: 404
+- error: https://docs.headroomlabs.ai/docs/smart-crusher: 404
+- error: https://docs.headroomlabs.ai/docs/code-compression: 404
+- error: https://docs.headroomlabs.ai/docs/image-compression: 404
+- error: https://docs.headroomlabs.ai/docs/text-and-logs: 404
+- error: https://docs.headroomlabs.ai/docs/ccr: 404
+- error: https://docs.headroomlabs.ai/docs/cache-optimization: 404
+- error: https://docs.headroomlabs.ai/docs/agent-orchestration: 404
+- error: https://docs.headroomlabs.ai/docs/context-management: 404
+- error: https://docs.headroomlabs.ai/docs/memory: 404
+- error: https://docs.headroomlabs.ai/docs/shared-context: 404
+- error: https://docs.headroomlabs.ai/docs/failure-learning: 404
+- error: https://docs.headroomlabs.ai/docs/proxy: 404
+- error: https://docs.headroomlabs.ai/docs/corporate-networks: 404
+- error: https://docs.headroomlabs.ai/docs/local-llm-prefill: 404
+- pages rebuilt: 0
+
+## atlassian-mcp
+- added: 27
+  - docs
+  - docs/advanced/docker-production
+  - docs/advanced/sla-metrics
+  - docs/authentication
+  - docs/compatibility
+  - docs/configuration
+  - docs/guides/common-workflows
+  - docs/guides/cql-guide
+  - docs/guides/jql-guide
+  - docs/http-transport
+  - docs/installation
+  - docs/tools-reference
+  - docs/tools/confluence-attachments
+  - docs/tools/confluence-comments
+  - docs/tools/confluence-pages
+  - docs/tools/confluence-permissions
+  - docs/tools/confluence-search
+  - docs/tools/confluence-templates
+  - docs/tools/jira-agile
+  - docs/tools/jira-attachments
+  - docs/tools/jira-comments-worklogs
+  - docs/tools/jira-forms-metrics
+  - docs/tools/jira-issues
+  - docs/tools/jira-links-versions
+  - docs/tools/jira-search-fields
+  - docs/tools/jira-service-desk
+  - docs/troubleshooting
+- pages rebuilt: 27
+
+## gitlab
+- added: 205
+  - ci
+  - ci/chatops
+  - ci/ci_cd_for_external_repos
+  - ci/components
+  - ci/debugging
+  - ci/environments
+  - ci/environments/deployments
+  - ci/environments/incremental_rollouts
+  - ci/gitlab_google_cloud_integration
+  - ci/inputs
+  - ci/jobs
+  - ci/migration/plan_a_migration
+  - ci/mobile_devops
+  - ci/pipeline_security
+  - ci/pipelines
+  - ci/runners
+  - ci/runners/configure_runners
+  - ci/runners/runners_scope
+  - ci/secrets
+  - ci/secrets/secrets_manager
+  - ci/sustainability
+  - ci/testing
+  - ci/variables
+  - ci/yaml
+  - releases/19
+  - user
+  - user/ai-governance
+  - user/analytics
+  - user/analytics/analytics_dashboards
+  - user/analytics/ci_cd_analytics
+  - ... +175 more
+- pages rebuilt: 205
+
+## agentmemory
+- added: 9
+  - README
+  - docs/benchmarks/2026-05-20-coding-agent-life-v1
+  - docs/benchmarks/TEMPLATE
+  - docs/plugins/antigravity
+  - docs/plugins/codex-local
+  - docs/plugins/codex-submission
+  - docs/plugins/copilot
+  - docs/recipes/pairings
+  - docs/reliability/source-and-vector-recovery
+- pages rebuilt: 9
+
+## airflow
+- added: 2
+  - apache-airflow/stable
+  - apache-airflow/stable/best-practices
+- pages rebuilt: 2
+

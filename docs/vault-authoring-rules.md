@@ -27,7 +27,7 @@ Confirmed-agent: no frontmatter → title from first H1, category from first pat
 Confirmed-project: file split at H2. One H2 section = one chunk.
 Confirmed-project: files under 50 chars skipped.
 Confirmed-PyPI: long section falls back to H3/H4 split. Single code block or table is never split.
-Confirmed-old: ingest uses content hashing (unchanged files skipped).
+Confirmed-source (gnosis-mcp 0.17.5 ingest.py): ingest hashes the whole file text, frontmatter included, and skips files whose hash matches the DB. Ingest adds and updates only. It never deletes unless --prune or --wipe is given. --force ignores the hash.
 Confirmed-PyPI: accepted file types:
 
 ```

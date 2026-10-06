@@ -7,7 +7,7 @@ usage: sync.py {plan|sync|build|all} [--source NAME]
   build  split changed raw pages into vault/ files, regenerate indexes
   all    sync then build
 """
-import datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
+import datetime, hashlib, html.parser, json, os, re, shutil, subprocess, sys, tempfile, time
 import urllib.error, urllib.parse, urllib.request
 
 ROOT = os.environ.get("DVS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -60,7 +60,21 @@ def clean(text):
     text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
     if meta.get("title") and not re.match(r"#\s", text):
         text = f"# {meta['title']}\n\n{text}"
-    return text
+    return one_h1(text)
+
+
+def one_h1(text):
+    """Keep the first H1 outside fences, demote later ones to H2 (validate and build need exactly one)."""
+    out, fence, seen = [], False, False
+    for l in text.split("\n"):
+        if l.strip().startswith("```"):
+            fence = not fence
+        elif not fence and l.startswith("# "):
+            if seen:
+                l = "#" + l
+            seen = True
+        out.append(l)
+    return "\n".join(out)
 
 
 def looks_html(t):
@@ -73,7 +87,7 @@ def sha(s):
 
 def url_key(url):
     p = urllib.parse.urlparse(url).path
-    return re.sub(r"(/index)?\.?(mdx?)?$", "", p).strip("/") or "index"
+    return re.sub(r"(/index)?\.?(mdx?|html)?$", "", p).strip("/") or "index"
 
 
 def slugify(s):
@@ -91,7 +105,9 @@ def outname(name, key):
 # errors: [(key|None, message)]; a failed key is never treated as removed.
 def fetch_llms(src, so):
     host = urllib.parse.urlparse(src["index"]).netloc
-    links = lambda t: [u.split("#")[0] for u in re.findall(r"\]\((https?://[^)\s]+)\)", t)]
+    # relative links (headroom llms.txt uses /docs/x) resolve against the index URL
+    links = lambda t: [urllib.parse.urljoin(src["index"], u).split("#")[0]
+                       for u in re.findall(r"\]\(((?:https?://|/)[^)\s]+)\)", t)]
     idx = get(src["index"])
     if not idx:
         raise RuntimeError("index fetch failed or empty")
@@ -180,7 +196,96 @@ def fetch_pypi(src, so):
             {"readme": (f"https://pypi.org/project/{pkg}/", clean(info.get("description") or ""))}, [])
 
 
-ADAPTERS = {"llms": fetch_llms, "github_docs": fetch_git, "pypi_readme": fetch_pypi}
+class Sphinx(html.parser.HTMLParser):
+    """Sphinx body HTML -> markdown. Inline code stays plain text (vault: no inline backticks)."""
+    SKIP = {"script", "style", "svg", "button", "nav"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip, self.pre, self.href, self.lists, self.h1 = [], 0, False, [], [], 0
+
+    def handle_starttag(self, tag, a):
+        a, c = dict(a), (dict(a).get("class") or "")
+        if tag in self.SKIP or "headerlink" in c or "toctree-wrapper" in c:
+            self.skip += 1
+        elif self.skip:
+            self.skip += 1
+        elif tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.h1 += tag == "h1"
+            # sphinx emits h1 for nested sections too: keep the first, demote the rest
+            self.out.append(f"\n\n{'#' * (2 if tag == 'h1' and self.h1 > 1 else int(tag[1]))} ")
+        elif tag == "pre":
+            self.pre = True
+            self.out.append("\n\n```\n")
+        elif tag in ("ul", "ol"):
+            self.lists.append(tag)
+        elif tag == "li":
+            self.out.append("\n" + "  " * (len(self.lists) - 1) + ("- " if self.lists[-1:] == ["ul"] else "1. "))
+        elif tag in ("p", "div", "table", "blockquote"):
+            self.out.append("\n\n")
+        elif tag == "br":
+            self.out.append("\n")
+        elif tag == "tr":
+            self.out.append("\n| ")
+        elif tag == "a" and a.get("href"):
+            self.href.append(a["href"])
+            self.out.append("[")
+        elif tag == "a":
+            self.href.append(None)
+
+    def handle_endtag(self, tag):
+        if self.skip:
+            self.skip -= 1
+            return
+        if tag == "pre":
+            self.pre = False
+            self.out.append("\n```\n\n")
+        elif tag in ("ul", "ol") and self.lists:
+            self.lists.pop()
+        elif tag in ("td", "th"):
+            self.out.append(" | ")
+        elif tag == "a" and self.href:
+            h = self.href.pop()
+            if h:
+                self.out.append(f"]({h})")
+
+    def handle_data(self, d):
+        if self.skip:
+            return
+        self.out.append(d if self.pre else re.sub(r"\s+", " ", d))
+
+    def text(self):
+        t = "".join(self.out)
+        t = re.sub(r"\[\s*\]\([^)]*\)", "", t)
+        return re.sub(r"(?m)^(\s*(?:- |1\. ))\n+", r"\1", t)
+
+
+def fetch_sphinx(src, so):
+    """Explicit page list only. Body = first section after div.body up to div.pager."""
+    pages, errs, ver = {}, [], None
+    for u in src["pages"]:
+        try:
+            h = get(u)
+        except Exception as e:
+            h = None
+            errs.append((url_key(u), f"{u}: {e}"))
+            continue
+        m = re.search(r'<div class="body"[^>]*>(.*?)<div class="pager"', h or "", re.S)
+        if not m:
+            errs.append((url_key(u), f"{u}: no div.body/div.pager found"))
+            continue
+        t = re.search(r"<title>(.*?)</title>", h, re.S)
+        v = re.search(r"([\d.]+) Documentation", t.group(1)) if t else None
+        ver = ver or (v.group(1) if v else None)
+        sp = Sphinx()
+        sp.feed(re.sub(r'<div id="search-modal".*?</div>\s*</div>\s*</div>\s*</div>', "", m.group(1), flags=re.S))
+        pages[url_key(u).removeprefix("docs/")] = (u, clean(sp.text()))
+        time.sleep(DELAY)
+    label = f"{src['version_label']} {ver}" if ver else f"{src['version_label']} Needs verification"
+    return {"version": f"{label} {TODAY}"}, pages, errs
+
+
+ADAPTERS = {"llms": fetch_llms, "github_docs": fetch_git, "pypi_readme": fetch_pypi, "sphinx_html": fetch_sphinx}
 
 
 # ---------- state ----------
@@ -295,12 +400,14 @@ def split_lines(p):
     """One paragraph over MAX (usually a table): cut at line boundaries, repeat table header."""
     lines = p.split("\n")
     head = lines[:2] if lines[0].lstrip().startswith("|") else []
-    out, buf = [], list(head)
+    out, buf, fence = [], list(head), False
     for l in lines[len(head):]:
-        if len(buf) > len(head) and len("\n".join(buf + [l])) > CHUNK:
+        if not fence and len(buf) > len(head) and len("\n".join(buf + [l])) > CHUNK:
             out.append("\n".join(buf))
             buf = list(head)
         buf.append(l)
+        if l.strip().startswith("```"):
+            fence = not fence  # never cut inside a fence
     return out + ["\n".join(buf)]
 
 
@@ -319,7 +426,7 @@ def shatter(h, b, title=""):
     paras.append("\n".join(cur).strip("\n"))
     flat = []
     for q in paras:
-        if q and len(q) > CHUNK and not q.lstrip().startswith("```"):
+        if q and len(q) > CHUNK:
             flat += split_lines(q)
         elif q:
             flat.append(q)
@@ -372,7 +479,7 @@ def write_page(name, key, p, text):
         body = "\n".join(btext(h, b) for h, b in ch).strip() + "\n"
         if len(body) + len(title) < 48:  # gnosis skip-rule (50 chars), stub pages produce no file
             continue
-        content = (fm(t, cat, [name], p["url"], p["version"], task, [n for n in names if n != names[i]])
+        content = (fm(t, cat, [name], p["url"], p["version"], task, [names[j] for j in sorted({0, i - 1, i + 1}) if 0 <= j < len(names) and j != i])
                    + f"# {title}\n\n{meta}\n\n" + body)
         rel = f"{name}/{cat}/{names[i]}.md"
         write(f"{VAULT}/{rel}", content)

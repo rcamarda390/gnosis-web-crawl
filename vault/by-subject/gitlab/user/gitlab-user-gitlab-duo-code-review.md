@@ -1,0 +1,70 @@
+---
+title: "GitLab Duo Code Review (non-agentic)"
+category: user
+audience: agent
+tags: ["gitlab"]
+source_url: https://docs.gitlab.com/user/gitlab_duo/code_review
+last_reviewed: 2026-10-06
+verified_against: "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
+task: "Use GitLab Duo Code Review (non-agentic)."
+relates_to: ["gitlab-user-gitlab-duo-code-review-2"]
+---
+
+# GitLab Duo Code Review (non-agentic)
+
+> Source: https://docs.gitlab.com/user/gitlab_duo/code_review · Verified against: docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06 · Last reviewed: 2026-10-06 · Task: Use GitLab Duo Code Review (non-agentic).
+
+{{< details >}}
+
+- Tier: Premium, Ultimate
+- Add-on: GitLab Duo Enterprise
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+
+{{< /details >}}
+
+{{< collapsible title="Model information" >}}
+
+- [Default LLM](model_selection.md#default-models)
+- [Select a different model](model_selection.md#select-a-model-for-a-feature) using the **Non-Agentic Code Review** setting.
+- Available on [GitLab Duo with self-hosted models](../../administration/gitlab_duo_self_hosted/_index.md)
+
+{{< /collapsible >}}
+
+{{< history >}}
+
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/epics/14825) in GitLab 17.5 as an [experiment](../../policy/development_stages_support.md#experiment) behind two feature flags named [`ai_review_merge_request`](https://gitlab.com/gitlab-org/gitlab/-/issues/456106) and [`duo_code_review_chat`](https://gitlab.com/gitlab-org/gitlab/-/issues/508632), both disabled by default.
+- Feature flags [`ai_review_merge_request`](https://gitlab.com/gitlab-org/gitlab/-/issues/456106) and [`duo_code_review_chat`](https://gitlab.com/gitlab-org/gitlab/-/issues/508632) enabled by default on GitLab.com, GitLab Self-Managed, and GitLab Dedicated in 17.10.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/issues/516234) to beta in GitLab 17.10.
+- Changed to include Premium in GitLab 18.0.
+- Feature flag `ai_review_merge_request` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/190639) in GitLab 18.1.
+- Feature flag `duo_code_review_chat` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/190640) in GitLab 18.1.
+- Generally available in GitLab 18.1.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/issues/524929) to be available on GitLab Duo with self-hosted models in beta in GitLab 18.3.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/issues/548975) to be generally available on GitLab Duo with self-hosted models in GitLab 18.4.
+
+{{< /history >}}
+
+## GitLab Duo Code Review (non-agentic) (continued 1)
+
+> [!note]
+> Depending on your add-on and group settings, GitLab runs one of two code review features:
+>
+> - Code Review Flow: the agentic version, part of GitLab Duo Agent Platform.
+> - GitLab Duo Code Review: the non-agentic version, available only for users with the GitLab Duo Enterprise add-on.
+>
+> This page describes the non-agentic version.
+> Learn how [the two features compare](../project/merge_requests/duo_in_merge_requests.md#use-gitlab-duo-to-review-your-code).
+
+GitLab Duo Code Review helps you streamline code reviews in your projects.
+
+## Use GitLab Duo Code Review
+
+When your merge request is ready to be reviewed, use GitLab Duo Code Review to perform an initial review:
+
+1. In the top bar, select **Search or go to** and find your project.
+1. In the left sidebar, select **Code** > **Merge requests** and find your merge request.
+1. In a comment box, enter the quick action `/assign_reviewer @GitLabDuo`, or assign GitLab Duo as reviewer.
+
+<i class="fa-youtube-play" aria-hidden="true"></i> [Watch an overview](https://www.youtube.com/watch?v=SG3bhD1YjeY&list=PLFGfElNsQthZGazU1ZdfDpegu0HflunXW&index=2)
+
+Provide feedback on this feature in [issue 517386](https://gitlab.com/gitlab-org/gitlab/-/issues/517386).
