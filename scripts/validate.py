@@ -12,7 +12,8 @@ FIELDS = ["title", "category", "audience", "tags", "source_url", "last_reviewed"
 MAX_FILE, HARD_FILE, CHUNK = 6500, 8192, 2000  # project soft cap warns, runaway cap errors; gnosis default chunk size
 
 files = sorted(glob.glob(f"{VAULT}/**/*.md", recursive=True))
-content = [p for p in files if os.path.basename(p) != "index.md"]
+INDEX = re.compile(r"index(-\d+)?\.md")  # index.md and its shards index-2.md ...
+content = [p for p in files if not INDEX.fullmatch(os.path.basename(p))]
 names = [os.path.basename(p)[:-3] for p in content]
 slugs = set(names)
 errors, warns = [], []
@@ -28,7 +29,7 @@ for n in sorted({n for n in names if names.count(n) > 1}):
 for p in files:
     text = open(p, encoding="utf-8").read()
     rel = os.path.relpath(p, VAULT)
-    is_index = os.path.basename(p) == "index.md"
+    is_index = bool(INDEX.fullmatch(os.path.basename(p)))
     if len(text) < 50:
         errors.append(f"{rel}: under 50 chars (gnosis skip-rule)")
     end = text.find("\n---\n", 4) if text.startswith("---\n") else -1
@@ -45,10 +46,16 @@ for p in files:
     for wl in re.findall(r"(?<!\$)\[\[([^\]]+)\]\]", prose):
         if wl.split("|")[0].strip() not in slugs:
             errors.append(f"{rel}: wikilink [[{wl}]] does not resolve")
-    m = re.search(r"^relates_to:\s*\[(.*)\]\s*$", fm, re.M)
-    for r in re.findall(r'"([^"]+)"', m.group(1) if m else ""):
-        if r not in slugs:
+    m = re.search(r"^relates_to:[^\n]*((?:\n[ \t]+-[^\n]*)*)", fm, re.M)  # gnosis format: YAML list of vault-root paths
+    for r in re.findall(r"^[ \t]+-[ \t]+(\S+)", m.group(1) if m else "", re.M):
+        if not os.path.isfile(f"{VAULT}/{r}"):
             errors.append(f"{rel}: relates_to '{r}' does not resolve")
+    if re.search(r"^relates_to:[ \t]*\S", fm, re.M):
+        errors.append(f"{rel}: relates_to must be a YAML list (gnosis splits inline values on commas)")
+    for href in re.findall(r"(?<!!)\[[^\]\n]*\]\(([^)\s]+)\)", outside_fences(body)):
+        t = href.split("#")[0]
+        if t.endswith(".md") and not t.startswith(("http://", "https://")) and not os.path.isfile(f"{VAULT}/{t}"):
+            errors.append(f"{rel}: link to non-existent vault file {t}")
     if len(re.findall(r"^# ", outside_fences(body), re.M)) != 1:
         errors.append(f"{rel}: needs exactly one H1")
     if not is_index:

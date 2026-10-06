@@ -14,7 +14,8 @@
       ],
       "exclude": [
         "^/api-reference/",
-        "^/changelogs?/"
+        "^/changelogs?/",
+        "^/openapi/"
       ],
       "version_label": "docs.getbifrost.ai snapshot"
     },
@@ -77,6 +78,28 @@
         "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
       ],
       "version_label": "airflow.apache.org stable"
+    },
+    {
+      "name": "claude-code-hooks",
+      "type": "llms",
+      "index": "https://code.claude.com/docs/llms.txt",
+      "include": [
+        "^/docs/en/hooks(-guide)?\\.md$"
+      ],
+      "version_label": "code.claude.com snapshot"
+    },
+    {
+      "name": "cline",
+      "type": "llms",
+      "index": "https://docs.cline.bot/llms.txt",
+      "include": [
+        "^/tools-reference/all-cline-tools\\.md$",
+        "^/customization/(cline-rules|skills|plugins|hooks|clineignore)\\.md$",
+        "^/mcp/mcp-overview\\.md$",
+        "^/cli/(scheduling|connectors)\\.md$",
+        "^/sdk/plugins\\.md$"
+      ],
+      "version_label": "docs.cline.bot snapshot"
     }
   ]
 }

@@ -472,7 +472,7 @@ def fm(title, category, tags, url, version, task, rel):
     j = lambda x: json.dumps(x, ensure_ascii=False)
     return (f"---\ntitle: {j(title)}\ncategory: {category}\naudience: agent\ntags: {j(tags)}\n"
             f"source_url: {url}\nlast_reviewed: {TODAY}\nverified_against: {j(version)}\n"
-            f"task: {j(task)}\nrelates_to: {j(rel)}\n---\n\n")
+            f"task: {j(task)}\nrelates_to:{''.join(chr(10) + '  - ' + x for x in rel)}\n---\n\n")  # gnosis: YAML list of root-relative paths, no JSON array
 
 
 def plain(text):
@@ -515,7 +515,7 @@ def write_page(name, key, p, text):
         body = "\n".join(btext(h, b) for h, b in ch).strip() + "\n"
         if len(body) + len(title) < 48:  # gnosis skip-rule (50 chars), stub pages produce no file
             continue
-        content = (fm(t, cat, [name], p["url"], p["version"], task, [names[j] for j in sorted({0, i - 1, i + 1}) if 0 <= j < len(names) and j != i])
+        content = (fm(t, cat, [name], p["url"], p["version"], task, [f"by-subject/{name}/{cat}/{names[j]}.md" for j in sorted({0, i - 1, i + 1}) if 0 <= j < len(names) and j != i])
                    + f"# {title}\n\n{meta}\n\n" + body)
         rel = f"{name}/{cat}/{names[i]}.md"
         write(f"{VAULT}/{rel}", content)
@@ -524,8 +524,40 @@ def write_page(name, key, p, text):
 
 
 # ---------- build ----------
+LINK = re.compile(r"(?<!!)\[([^\]\n]*)\]\(([^)\s]+)\)")
+
+
+def norm(url):
+    u = urllib.parse.urlparse(url)
+    return u.netloc.lower() + re.sub(r"(/_?index)?(\.mdx?|\.html)?/?$", "", u.path)
+
+
+def link_map(st):
+    """normalized source URL -> vault-root path of the page's first chunk"""
+    return {norm(p["url"]): "by-subject/" + p["outputs"][0]["path"]
+            for so in st["sources"].values() for p in so["pages"].values() if p.get("outputs")}
+
+
+def rewrite_links(text, base, lm):
+    """Crawled link to a page in the vault -> root-relative .md path (gnosis keys links on the stored path).
+    Not in the vault -> absolute source URL (gnosis skips http targets). In-page anchors -> plain text.
+    ponytail: links land on the page's first chunk, not the anchored section; sections are not mapped."""
+    def one(m):
+        label, href = m.groups()
+        if href.startswith("#"):
+            return label
+        if re.match(r"[a-z][a-z0-9+.-]*:", href, re.I) and not href.lower().startswith(("http://", "https://")):
+            return m.group(0)
+        for b in (base, base.rstrip("/") + "/"):  # source-relative links assume a trailing-slash index page
+            hit = lm.get(norm(urllib.parse.urljoin(b, href)))
+            if hit:
+                return f"[{label}]({hit})"
+        return f"[{label}]({urllib.parse.urljoin(base, href)})"
+    return "\n".join(l if inside else LINK.sub(one, l) for l, inside, _ in fenced(text.split("\n")))
+
+
 def build(only=None):
-    st, built = load_state(), {}
+    st, built, todo = load_state(), {}, []
     for src in sources(only):
         name = src["name"]
         so = st["sources"].get(name, {"pages": {}})
@@ -540,19 +572,42 @@ def build(only=None):
                     rm(f"{VAULT}/{o['path']}")
             p["outputs"], p["built"] = outs, p["sha256"]
             built[name] = built.get(name, 0) + 1
+            todo.append(p)
+    lm = link_map(st)  # after the loop: every page's outputs are known
+    for p in todo:
+        for o in p["outputs"]:
+            f = f"{VAULT}/{o['path']}"
+            with open(f, encoding="utf-8") as fh:
+                t = fh.read()
+            head, sep, body = t.partition("\n---\n\n")
+            write(f, head + sep + rewrite_links(body, p["url"], lm))
     save_state(st)
     write_indexes(st, only)
     return built
 
 
-def index_doc(title, cat, tags, url, version, task, lines, group=25):
-    body = f"# {title}\n\n"
-    if len(lines) <= group:
-        body += "\n".join(lines) + "\n"
-    else:  # ponytail: H2 groups keep each index chunk small; shard into files past ~2000 entries
-        for i in range(0, len(lines), group):
-            body += f"## Entries {i + 1}-{min(i + group, len(lines))}\n\n" + "\n".join(lines[i:i + group]) + "\n\n"
-    return fm(title, cat, tags, url, version, task, []) + body
+INDEX_MAX = 4096  # chars per index file; authoring rules cap index files at 4 KB
+
+
+def write_index(path, title, cat, tags, url, ver, task, lines):
+    """One line per target. Shards into index.md, index-2.md, ... so each file stays under INDEX_MAX."""
+    d, shards, cur, n = os.path.dirname(path), [], [], 0
+    for l in lines:
+        if cur and n + len(l) + 1 > INDEX_MAX - 1000:  # 1000 = frontmatter, title, next-shard link
+            shards.append(cur)
+            cur, n = [], 0
+        cur.append(l)
+        n += len(l) + 1
+    shards.append(cur)
+    for f in os.listdir(d) if os.path.isdir(d) else []:  # stale shards from an earlier, longer run
+        if re.fullmatch(r"index-\d+\.md", f):
+            rm(f"{d}/{f}")
+    for k, sh in enumerate(shards):
+        fn = "index.md" if k == 0 else f"index-{k + 1}.md"
+        t = title if k == 0 else f"{title} (part {k + 1})"
+        nav = [f"- [{title} part {k + 2}](by-subject/{os.path.relpath(d, VAULT)}/index-{k + 2}.md)"] if k + 1 < len(shards) else []  # chain: next shard only, so no file outgrows the cap
+        body = f"# {t}\n\n" + "\n".join(sh + nav) + "\n"
+        write(f"{d}/{fn}", fm(t, cat, tags, url, ver, task, []) + body)
 
 
 def write_indexes(st, only=None):
@@ -566,23 +621,23 @@ def write_indexes(st, only=None):
             for o in p["outputs"]:
                 cats.setdefault(o["path"].split("/")[1], []).append(o)
         for cat, outs in cats.items():
-            lines = [f"- [[{os.path.basename(o['path'])[:-3]}]]: {o['title']}" for o in sorted(outs, key=lambda o: o["path"])]
-            write(f"{VAULT}/{name}/{cat}/index.md", index_doc(
-                f"{name} / {cat} index", cat, [name, "index"], url, ver, f"Find the right {name} {cat} page.", lines))
+            lines = [f"- [{o['title']}](by-subject/{o['path']})" for o in sorted(outs, key=lambda o: o["path"])]
+            write_index(f"{VAULT}/{name}/{cat}/index.md", f"{name} / {cat} index", cat, [name, "index"], url, ver,
+                        f"Find the right {name} {cat} page.", lines)
         d = f"{VAULT}/{name}"
         if os.path.isdir(d):  # drop index files of categories that no longer exist
             for c in os.listdir(d):
                 if os.path.isdir(f"{d}/{c}") and c not in cats:
                     rm(f"{d}/{c}/index.md")
         if cats:
-            lines = [f"- [{c}]({c}/index.md): {len(o)} files" for c, o in sorted(cats.items())]
-            write(f"{VAULT}/{name}/index.md", index_doc(
-                f"{name} index", name, [name, "index"], url, ver, f"Find the right {name} topic.", lines))
+            lines = [f"- [{c}](by-subject/{name}/{c}/index.md): {len(o)} files" for c, o in sorted(cats.items())]
+            write_index(f"{VAULT}/{name}/index.md", f"{name} index", name, [name, "index"], url, ver,
+                        f"Find the right {name} topic.", lines)
             subjects.append((name, sum(len(o) for o in cats.values()), ver))
     if subjects:
         lines = [f"- [{n}](by-subject/{n}/index.md): {c} files, {v}" for n, c, v in subjects]
-        write(f"{VROOT}/index.md", index_doc(
-            "Documentation vault index", "root", ["index"], "n/a", TODAY, "Pick the subject folder for a question.", lines))
+        write_index(f"{VROOT}/index.md", "Documentation vault index", "root", ["index"], "n/a", TODAY,
+                    "Pick the subject folder for a question.", lines)
 
 
 # ---------- report ----------

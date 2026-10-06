@@ -7,7 +7,7 @@ description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp mark
 
 Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
 
-## Sources (all 8 subjects, 9 entries)
+## Sources (10 subjects, 10 entries)
 
 ```
 gnosis-mcp      pypi_readme  pypi.org/project/gnosis-mcp
@@ -18,6 +18,8 @@ atlassian-mcp   llms         mcp-atlassian.soomiles.com/llms.txt
 gitlab          llms         docs.gitlab.com latest: /user, /ci, /releases/19
 airflow         sphinx_html  stable index.html, best-practices.html
 agentmemory     github_docs  rohitg00/agentmemory  README.md, docs/
+claude-code-hooks llms       code.claude.com/docs/llms.txt: hooks.md, hooks-guide.md only
+cline           llms         docs.cline.bot/llms.txt: Configurations pages (tools, rules, skills, plugins, MCP, hooks, scheduling, connectors, clineignore) plus /sdk/plugins
 ```
 
 ## Loading into gnosis (verified in gnosis-mcp 0.17.5 source)
@@ -58,6 +60,8 @@ GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting
 3. Run validate. Must print "All checks passed." Errors: structure, fences, wikilinks, bold, file over 8192 chars (unless it holds one unsplittable block over 2000 chars). Warnings: file over 6500, H2 or code block over 2000, leftover inline backticks.
 4. Weekly GitHub Action runs sync all --full, validate, uploads vault/ as artifact "vault" (90 days), and opens a PR only if state/ changed. The PR holds state/manifest.json and state/last-run.md: its diff is the change report.
 5. Download the artifact, carry it to the gnosis host, ingest with --prune.
+
+Links between crawled pages are rewritten at build to vault-root-relative paths (gnosis keys links on the stored path); links to pages not in the vault become absolute URLs. Index files shard into index.md, index-2.md, ... under 4 KB. relates_to is a YAML list of vault-root paths.
 
 vault/ and raw/ are never committed. Formatting (no bold, no inline backticks outside code blocks) is applied at build by plain() in sync.py.
 
