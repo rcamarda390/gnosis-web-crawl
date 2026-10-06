@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Offline self-check: fake docs site, run sync/build, assert change detection. Run: python3 tests/selfcheck.py"""
+import http.server, json, os, subprocess, sys, tempfile, threading
+
+tmp = tempfile.mkdtemp()
+os.environ.update(DVS_ROOT=tmp, DVS_CONFIG=f"{tmp}/sources.json", DVS_DELAY="0", DVS_RETRY="0")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+import sync  # noqa: E402
+
+SITE = {}
+FAIL = set()
+
+
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path in FAIL:
+            self.send_response(500); self.end_headers(); return
+        body = SITE.get(self.path)
+        if body is None:
+            self.send_response(404); self.end_headers(); return
+        self.send_response(200); self.end_headers(); self.wfile.write(body.encode())
+
+    def log_message(self, *a):
+        pass
+
+
+srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{srv.server_port}"
+
+big = "# Big\n\nintro\n\n" + "".join(f"## Sec {i}\n\n" + "text " * 150 + "\n\n```py\nprint(1)\n```\n\n" for i in range(8))
+SITE.update({
+    "/a.md": "---\ntitle: Page A\n---\nAlpha body text that is long enough to keep.\n",
+    "/guide/b.md": "> Documentation Index\n> see /llms.txt\n\n# Page B\n\nBeta body text that is long enough to keep.\n",
+    "/guide/c.md": big,
+})
+
+
+def index():
+    return "# Site\n" + "\n".join(f"- [{p}]({base}{p})" for p in SITE if p != "/llms.txt")
+
+
+SITE["/llms.txt"] = ""
+json.dump({"sources": [{"name": "fake", "type": "llms", "index": f"{base}/llms.txt", "version_label": "fake snapshot"}]},
+          open(f"{tmp}/sources.json", "w"))
+
+
+def cycle():
+    SITE["/llms.txt"] = index()
+    rep = sync.sync(False)["fake"]
+    return rep, sync.build()
+
+
+def vault_files():
+    return {os.path.relpath(os.path.join(d, f), tmp): open(os.path.join(d, f)).read()
+            for d, _, fs in os.walk(f"{tmp}/vault") for f in fs}
+
+
+def validate():
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(sync.__file__), "validate.py")], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+# 1. first run adds everything, chunks the big page, validates
+rep, built = cycle()
+assert sorted(rep["added"]) == ["a", "guide/b", "guide/c"], rep
+assert not rep["changed"] and not rep["removed"] and not rep["errors"], rep
+v1 = vault_files()
+assert sum(1 for k in v1 if "fake-guide-c" in k) > 1, "big page should split"
+assert "Documentation Index" not in v1["vault/by-subject/fake/guide/fake-guide-b.md"], "index noise stripped"
+assert "# Page A" in v1["vault/by-subject/fake/general/fake-a.md"], "title from frontmatter becomes H1"
+validate()
+
+# 2. no change -> nothing detected, nothing rewritten
+rep, built = cycle()
+assert not (rep["added"] or rep["changed"] or rep["removed"]) and not built, (rep, built)
+assert vault_files() == v1
+
+# 3. edit one page -> only it changes
+SITE["/guide/b.md"] += "\nNew paragraph added to the page.\n"
+rep, built = cycle()
+assert rep["changed"] == ["guide/b"] and built == {"fake": 1}, (rep, built)
+v3 = vault_files()
+assert [k for k in v3 if v3[k] != v1.get(k) and "index" not in k] == ["vault/by-subject/fake/guide/fake-guide-b.md"]
+
+# 4. page fails (500): kept, error reported, NOT removed
+FAIL.add("/a.md")
+rep, _ = cycle()
+assert not rep["removed"] and rep["errors"], rep
+assert "vault/by-subject/fake/general/fake-a.md" in vault_files()
+FAIL.clear()
+
+# 5. page dropped from index -> outputs deleted
+del SITE["/guide/c.md"]
+rep, _ = cycle()
+assert rep["removed"] == ["guide/c"], rep
+assert not [k for k in vault_files() if "fake-guide-c" in k]
+validate()
+
+# 6. broken index (empty) -> error, nothing deleted
+SITE["/llms.txt"] = ""
+before = vault_files()
+rep = sync.sync(False)["fake"]
+assert "error" in rep and vault_files() == before, rep
+print("selfcheck OK")
