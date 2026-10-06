@@ -475,6 +475,66 @@ def fm(title, category, tags, url, version, task, rel):
             f"task: {j(task)}\nrelates_to:{''.join(chr(10) + '  - ' + x for x in rel)}\n---\n\n")  # gnosis: YAML list of root-relative paths, no JSON array
 
 
+LABELED = {"note": "Note", "warning": "Warning", "tip": "Tip", "info": "Info", "check": "Check", "danger": "Danger", "callout": "Note"}
+TAG_LINE = re.compile(r"^\s*<(/?)([A-Z][A-Za-z]*)\b([^>]*?)/?>\s*$")      # whole line is one JSX tag (Mintlify)
+TAG_ONE = re.compile(r"^\s*<([A-Z][A-Za-z]*)>(.+)</\1>\s*$")               # <Note>text</Note>
+SHORTCODE = re.compile(r"^\s*\{\{[<%].*[>%]\}\}\s*$")                       # hugo {{< details >}}
+RULE = re.compile(r"^\s*(\*{3,}|-{3,}|_{3,})\s*$")
+IMG_ONLY = re.compile(r"^\s*(\[?!\[[^\]]*\]\([^)]*\)\]?(\([^)]*\))?\s*)+$")  # badge and image-only lines
+FOOTER = re.compile(r"^(this documentation is built and hosted on \[mintlify\]|was this (page|article) helpful\??$|edit this page\b|suggest edits\b)", re.I)
+TOC_HEAD = re.compile(r"^#{1,6}\s*(table of contents|contents|on this page|toc)\s*$", re.I)
+TOC_ITEM = re.compile(r"^\s*([-*+]|\d+\.)\s+\[[^\]]+\]\(#[^)]+\)\s*$")
+TOC_TAG = re.compile(r"^\s*(\[\[_?TOC_?\]\]|\{:toc\}|-\s+TOC)\s*$", re.I)
+
+
+def strip_boilerplate(text):
+    """Retrieval cleanup, outside fences only: nav/footer/toc/rules/shortcodes/JSX wrappers/badges.
+    Content inside callouts, tabs, accordions and history blocks is kept; wrapper tags go, titles and Note/Warning labels stay.
+    ponytail: whole-line patterns only. Inline HTML and multi-line tags survive; validate does not check for them."""
+    rows = list(fenced(text.split("\n")))
+    out, i = [], 0
+    while i < len(rows):
+        l, inside, _ = rows[i]
+        i += 1
+        if inside:
+            out.append(l)
+            continue
+        if TOC_ITEM.match(l):  # in-page anchor list of 3+ items = table of contents
+            j = i
+            while j < len(rows) and not rows[j][1] and (TOC_ITEM.match(rows[j][0]) or not rows[j][0].strip()):
+                j += 1
+            if sum(1 for r in rows[i - 1:j] if TOC_ITEM.match(r[0])) >= 3:
+                while out and not out[-1].strip():
+                    out.pop()
+                if out and TOC_HEAD.match(out[-1]):
+                    out.pop()
+                i = j
+                continue
+        if TOC_TAG.match(l) or FOOTER.match(l.strip()) or RULE.match(l) or SHORTCODE.match(l) or IMG_ONLY.match(l):
+            continue
+        m = TAG_ONE.match(l)
+        if m:
+            lab = LABELED.get(m.group(1).lower())
+            out.append(f"{lab}: {m.group(2).strip()}" if lab else m.group(2).strip())
+            continue
+        m = TAG_LINE.match(l)
+        if m:
+            if not m.group(1):  # opening tag: keep its title or label as a plain line
+                title = re.search(r'title="([^"]*)"', m.group(3))
+                lab = title.group(1) if title else LABELED.get(m.group(2).lower())
+                if lab:
+                    out += ["", lab + ":" if not title or m.group(2) == "Tab" else lab, ""]
+            continue
+        l = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", l)  # inline image -> alt text
+        if "{{" in l:  # inline hugo shortcodes: yes/no cells become words, icons and the rest go
+            l = re.sub(r"\{\{<\s*(yes|no)\s*>\}\}", lambda m: m.group(1).capitalize(), l, flags=re.I)
+            l = re.sub(r"\{\{[<%][^}]*[>%]\}\}", "", l)
+            l = re.sub(r"\(\s*\)|\s+(?=[.,)])", "", l)
+            l = re.sub(r"(?<=\S)  +", " ", l)
+        out.append(l)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out))
+
+
 def plain(text):
     """Vault rule: no bold, no inline backticks. Fenced blocks untouched. Bold may span lines inside a paragraph.
     ponytail: regex pass, an inline span holding ** or a stray single backtick can slip through; validate.py catches it."""
@@ -495,7 +555,7 @@ def plain(text):
 
 
 def write_page(name, key, p, text):
-    text = plain(text)
+    text = plain(strip_boilerplate(text))
     m = re.match(r"#\s+(.+)", text)
     title = re.sub(r"[`*]", "", m.group(1)).strip() if m else f"{name} {key}"
     blocks = split_fence(text, re.compile(r"^## "))
