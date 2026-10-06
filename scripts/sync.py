@@ -15,7 +15,8 @@ CFG = os.environ.get("DVS_CONFIG") or f"{ROOT}/sources.json"
 STATE, RAW, VROOT = f"{ROOT}/state/manifest.json", f"{ROOT}/raw", f"{ROOT}/vault"
 VAULT = f"{VROOT}/by-subject"
 TODAY = datetime.date.today().isoformat()
-MAX = 4200  # chunk target bytes; gnosis chunks at ~2000 chars, files stay 2-4KB
+MAX = 4200    # soft target per FILE (chars)
+CHUNK = 2000  # gnosis default chunk size: every H2 section stays at or under this
 DELAY = float(os.environ.get("DVS_DELAY", "0.2"))
 RETRY = float(os.environ.get("DVS_RETRY", "1"))
 
@@ -281,7 +282,7 @@ def btext(h, b):
 
 
 def expand(h, b):
-    if len(btext(h, b)) <= MAX + 800:
+    if len(btext(h, b)) <= CHUNK:
         return [(h, b)]
     sub = split_fence(b, re.compile(r"^### "))
     if len(sub) <= 1:
@@ -296,16 +297,16 @@ def split_lines(p):
     head = lines[:2] if lines[0].lstrip().startswith("|") else []
     out, buf = [], list(head)
     for l in lines[len(head):]:
-        if len(buf) > len(head) and len("\n".join(buf + [l])) > MAX:
+        if len(buf) > len(head) and len("\n".join(buf + [l])) > CHUNK:
             out.append("\n".join(buf))
             buf = list(head)
         buf.append(l)
     return out + ["\n".join(buf)]
 
 
-def shatter(h, b):
+def shatter(h, b, title=""):
     """Fallback for blocks still over MAX after H3 promotion: split at blank lines outside fences."""
-    if len(btext(h, b)) <= MAX + 800:
+    if len(btext(h, b)) <= CHUNK:
         return [(h, b)]
     paras, cur, fence = [], [], False
     for line in b.split("\n"):
@@ -318,18 +319,18 @@ def shatter(h, b):
     paras.append("\n".join(cur).strip("\n"))
     flat = []
     for q in paras:
-        if q and len(q) > MAX and not q.lstrip().startswith("```"):
+        if q and len(q) > CHUNK and not q.lstrip().startswith("```"):
             flat += split_lines(q)
         elif q:
             flat.append(q)
     out, buf = [], []
     for q in flat:  # ponytail: a single fenced block over MAX stays whole, validate.py warns
-        if buf and len("\n\n".join(buf + [q])) > MAX:
+        if buf and len("\n\n".join(buf + [q])) > CHUNK:
             out.append("\n\n".join(buf))
             buf = []
         buf.append(q)
     out.append("\n\n".join(buf))
-    return [(h if i == 0 else (f"{h} (cont.)" if h else None), x) for i, x in enumerate(out)]
+    return [(h if i == 0 else (f"{h} (cont. {i})" if h else f"## {title} (continued {i})"), x) for i, x in enumerate(out)]
 
 
 def pack(blocks):
@@ -355,20 +356,24 @@ def write_page(name, key, p, text):
     m = re.match(r"#\s+(.+)", text)
     title = re.sub(r"[`*]", "", m.group(1)).strip() if m else f"{name} {key}"
     blocks = split_fence(text, re.compile(r"^## "))
+    blocks[0] = (blocks[0][0], re.sub(r"\A#\s+[^\n]*\n*", "", blocks[0][1]))  # H1 re-added per file below
     expanded = [x for h, b in blocks[1:] for x in expand(h, b)]
-    flat = [y for h, b in [blocks[0]] + expanded for y in shatter(h, b)]
-    chunks = pack(flat)
+    flat = [y for h, b in [blocks[0]] + expanded for y in shatter(h, b, title)]
+    chunks = pack([x for x in flat if x[0] or x[1].strip()])
     base, cat = outname(name, key)
     names = [base if i == 0 else f"{base}-{i + 1}" for i in range(len(chunks))]
     outs = []
     for i, ch in enumerate(chunks):
-        body = "\n".join(btext(h, b) for h, b in ch).strip() + "\n"
         heading = re.sub(r"^#+\s*", "", ch[0][0]) if ch[0][0] else f"part {i + 1}"
         t = title if i == 0 else f"{title}: {heading}"[:120]
-        content = fm(t, cat, [name], p["url"], p["version"], f"Use {t}.",
-                     [n for n in names if n != names[i]]) + body
-        if len(body) < 50:  # gnosis skip-rule
+        task = f"Use {t}."
+        # gnosis drops source_url/verified_against/last_reviewed/task from frontmatter, so mirror them in the body
+        meta = f"> Source: {p['url']} · Verified against: {p['version']} · Last reviewed: {TODAY} · Task: {task}"
+        body = "\n".join(btext(h, b) for h, b in ch).strip() + "\n"
+        if len(body) + len(title) < 48:  # gnosis skip-rule (50 chars), stub pages produce no file
             continue
+        content = (fm(t, cat, [name], p["url"], p["version"], task, [n for n in names if n != names[i]])
+                   + f"# {title}\n\n{meta}\n\n" + body)
         rel = f"{name}/{cat}/{names[i]}.md"
         write(f"{VAULT}/{rel}", content)
         outs.append({"path": rel, "title": t})
