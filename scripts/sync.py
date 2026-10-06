@@ -479,7 +479,7 @@ def write_page(name, key, p, text):
         body = "\n".join(btext(h, b) for h, b in ch).strip() + "\n"
         if len(body) + len(title) < 48:  # gnosis skip-rule (50 chars), stub pages produce no file
             continue
-        content = (fm(t, cat, [name], p["url"], p["version"], task, [n for n in names if n != names[i]])
+        content = (fm(t, cat, [name], p["url"], p["version"], task, [names[j] for j in sorted({0, i - 1, i + 1}) if 0 <= j < len(names) and j != i])
                    + f"# {title}\n\n{meta}\n\n" + body)
         rel = f"{name}/{cat}/{names[i]}.md"
         write(f"{VAULT}/{rel}", content)
