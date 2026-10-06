@@ -396,11 +396,11 @@
       },
       {
        "path": "archify/general/archify-readme-4.md",
-       "title": "archify README: Download it. Open it. Explore it."
+       "title": "archify README: Community and recognition"
       },
       {
        "path": "archify/general/archify-readme-5.md",
-       "title": "archify README: Stay updated"
+       "title": "archify README: Choose the right diagram"
       },
       {
        "path": "archify/general/archify-readme-6.md",
@@ -707,10 +707,6 @@
       {
        "path": "atlassian-mcp/docs/atlassian-mcp-docs-advanced-docker-production.md",
        "title": "Docker Deployment"
-      },
-      {
-       "path": "atlassian-mcp/docs/atlassian-mcp-docs-advanced-docker-production-2.md",
-       "title": "Docker Deployment: Kubernetes Notes"
       }
      ],
      "sha256": "bca6de26e4cecb7d616a98d6ef72d039c0c6b72be15820cb635ead3b5fe35962",
@@ -738,7 +734,7 @@
       },
       {
        "path": "atlassian-mcp/docs/atlassian-mcp-docs-authentication-2.md",
-       "title": "Authentication: Client Certificate (mTLS) (Server/Data Center) (cont. 1)"
+       "title": "Authentication: Setup Steps"
       }
      ],
      "sha256": "5cd4b4120ac679bee2b75c6d0d89fac563428d2e79e1ca753ca8928a831133a9",
@@ -758,7 +754,7 @@
       },
       {
        "path": "atlassian-mcp/docs/atlassian-mcp-docs-compatibility-3.md",
-       "title": "AI Platform Compatibility: Vertex AI / Google ADK"
+       "title": "AI Platform Compatibility: ChatGPT"
       }
      ],
      "sha256": "6397b8933da2cf738afd52abf8caeb3065460640a52ff1d1326cff9229848ee5",
@@ -866,11 +862,7 @@
       },
       {
        "path": "atlassian-mcp/docs/atlassian-mcp-docs-tools-reference-2.md",
-       "title": "Tools Reference: Toolset Groups (cont. 1)"
-      },
-      {
-       "path": "atlassian-mcp/docs/atlassian-mcp-docs-tools-reference-3.md",
-       "title": "Tools Reference: Enable Specific Tools"
+       "title": "Tools Reference: Toolset Groups (cont. 2)"
       }
      ],
      "sha256": "e1d174e849b92f120822e3f49c5b2e2fc9f3e06de9518321dbcb43498e83666a",
@@ -1111,10 +1103,6 @@
       {
        "path": "atlassian-mcp/docs/atlassian-mcp-docs-troubleshooting-3.md",
        "title": "Troubleshooting: Field and Data Errors"
-      },
-      {
-       "path": "atlassian-mcp/docs/atlassian-mcp-docs-troubleshooting-4.md",
-       "title": "Troubleshooting: Getting Help"
       }
      ],
      "sha256": "3714a9f7b56a9422cdd1096dcd94988d20a376b627a5170fcdc120a896975bd8",
@@ -1156,7 +1144,7 @@
       },
       {
        "path": "bifrost/architecture/bifrost-architecture-core-concurrency-7.md",
-       "title": "Concurrency: Deadlock Prevention Strategies"
+       "title": "Concurrency: Deadlock Prevention Strategies (cont. 1)"
       }
      ],
      "sha256": "dccb3d4653bda1bd2c1ebe5922fd23be35d573279201609e79f0fd5a9b31ec50",
@@ -1356,7 +1344,7 @@
       },
       {
        "path": "bifrost/architecture/bifrost-architecture-framework-vector-store-2.md",
-       "title": "Vector Store: Supported Vector Stores"
+       "title": "Vector Store: Use Cases"
       }
      ],
      "sha256": "bcf7ef2a3a8cad2983cfe7553d531268e144b9da656470321c83d6d9988c9f76",
@@ -1572,11 +1560,11 @@
       },
       {
        "path": "bifrost/cli-agents/bifrost-cli-agents-github-copilot-2.md",
-       "title": "GitHub Copilot: GitHub Copilot CLI"
+       "title": "GitHub Copilot: GitHub Copilot Chat (VS Code Extension)"
       },
       {
        "path": "bifrost/cli-agents/bifrost-cli-agents-github-copilot-3.md",
-       "title": "GitHub Copilot: Adding MCP Servers via Bifrost"
+       "title": "GitHub Copilot: GitHub Copilot Chat (VS Code Extension)"
       }
      ],
      "sha256": "7861c720b0cb41bbc1db6b5e195da6d4b2216f8321fea5604dfb9a9463b9b806",
@@ -1644,7 +1632,7 @@
       },
       {
        "path": "bifrost/cli-agents/bifrost-cli-agents-overview-2.md",
-       "title": "Overview: Monitoring Agent Traffic"
+       "title": "Overview: MCP Tools Integration"
       }
      ],
      "sha256": "a7ce052714d8c5bd0be2ec3735f9c22cebc10903c84566e386c0392a2a21a817",
@@ -1660,7 +1648,7 @@
       },
       {
        "path": "bifrost/cli-agents/bifrost-cli-agents-qwen-code-2.md",
-       "title": "Qwen Code: Using Multiple Providers"
+       "title": "Qwen Code: Observability"
       }
      ],
      "sha256": "bcf7d3217f327c99c72cd670a51f2a0481de8347bc99e04b14e7727b430b4b3e",
@@ -1717,10 +1705,6 @@
       {
        "path": "bifrost/contributing/bifrost-contributing-adding-a-logstore.md",
        "title": "Adding a log store"
-      },
-      {
-       "path": "bifrost/contributing/bifrost-contributing-adding-a-logstore-2.md",
-       "title": "Adding a log store: Getting Help"
       }
      ],
      "sha256": "bda42b3567510e1c28520d8fcb7f7f59ba66276502933c99939225084526ce9b",
@@ -1849,10 +1833,6 @@
       {
        "path": "bifrost/contributing/bifrost-contributing-code-conventions-2.md",
        "title": "Code Conventions: Testing Conventions"
-      },
-      {
-       "path": "bifrost/contributing/bifrost-contributing-code-conventions-3.md",
-       "title": "Code Conventions: Getting Help"
       }
      ],
      "sha256": "e965f4024373a5e48200de80729bab0d1044844ecb10def16c7576cd86be1edb",
@@ -1924,11 +1904,7 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-config-json-4.md",
-       "title": "Quick Start: Example Configs (cont. 2)"
-      },
-      {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-config-json-5.md",
-       "title": "Quick Start: Configuration Guides"
+       "title": "Quick Start: Example Configs (cont. 3)"
       }
      ],
      "sha256": "11e680d1c3c89cbd0cb7ebbffd369a74199a94d391d294726911d206ca934a0a",
@@ -2056,7 +2032,7 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-config-json-guardrails-6.md",
-       "title": "Guardrails: Provider Fields"
+       "title": "Guardrails: AWS Bedrock"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-config-json-guardrails-7.md",
@@ -2136,7 +2112,7 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-config-json-providers-8.md",
-       "title": "Provider Setup: Common Provider Fields (cont. 13)"
+       "title": "Provider Setup: Proxy Configuration"
       }
      ],
      "sha256": "9fcb91817757db242c559fd9240ddb4c2fbe3cb97a1312f2735a794335eb05da",
@@ -2192,11 +2168,11 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-config-json-secret-management-2.md",
-       "title": "Secret Management: Configuration (cont. 2)"
+       "title": "Secret Management: Configuration (cont. 1)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-config-json-secret-management-3.md",
-       "title": "Secret Management: Configuration (cont. 4)"
+       "title": "Secret Management: Configuration (cont. 3)"
       }
      ],
      "sha256": "ca9e91029b3019c97b77a8900cd930e9909d7d83e85384a26e145d7decee0570",
@@ -2212,7 +2188,7 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-config-json-source-of-truth-2.md",
-       "title": "Source of Truth & Reconciliation: Missing vs Empty Sections"
+       "title": "Source of Truth & Reconciliation: Recommended Use"
       }
      ],
      "sha256": "9043e63a11188fa598fdd086cff885ea1cb4573bdcbbe3ce3e2445b9d3bc85ae",
@@ -2284,31 +2260,31 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-3.md",
-       "title": "ECS: Deployment Methods (cont. 4)"
+       "title": "ECS: Deployment Methods (cont. 5)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-4.md",
-       "title": "ECS: Deployment Methods (cont. 6)"
-      },
-      {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-5.md",
        "title": "ECS: Deployment Methods (cont. 8)"
       },
       {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-6.md",
+       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-5.md",
        "title": "ECS: Deployment Methods (cont. 10)"
       },
       {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-7.md",
+       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-6.md",
        "title": "ECS: Deployment Methods (cont. 11)"
       },
       {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-8.md",
+       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-7.md",
        "title": "ECS: Deployment Methods (cont. 13)"
       },
       {
+       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-8.md",
+       "title": "ECS: Deployment Methods (cont. 15)"
+      },
+      {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-9.md",
-       "title": "ECS: Deployment Methods (cont. 16)"
+       "title": "ECS: Deployment Methods (cont. 17)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-10.md",
@@ -2316,7 +2292,7 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-11.md",
-       "title": "ECS: Deployment Methods (cont. 19)"
+       "title": "ECS: Deployment Methods (cont. 20)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-12.md",
@@ -2324,22 +2300,18 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-13.md",
-       "title": "ECS: Deployment Methods (cont. 22)"
+       "title": "ECS: Deployment Methods (cont. 23)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-14.md",
-       "title": "ECS: Deployment Methods (cont. 24)"
+       "title": "ECS: Deployment Methods (cont. 25)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-15.md",
-       "title": "ECS: Deployment Methods (cont. 26)"
-      },
-      {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-16.md",
        "title": "ECS: Without Load Balancer"
       },
       {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-17.md",
+       "path": "bifrost/deployment-guides/bifrost-deployment-guides-ecs-16.md",
        "title": "ECS: Cleanup"
       }
      ],
@@ -2444,7 +2416,7 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-enterprise-overview-2.md",
-       "title": "Overview: Getting Started"
+       "title": "Overview: Support"
       }
      ],
      "sha256": "be68e9295fc872953d7737f635e14c51e4469bcb35fa237135df334bce436283",
@@ -2505,10 +2477,6 @@
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-alerting-3.md",
        "title": "Alerting: Rules"
-      },
-      {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-alerting-4.md",
-       "title": "Alerting: Next steps"
       }
      ],
      "sha256": "3f42f7f7a19463e4bac60d784b977111a3bf871256d96712fc4c63cfbf3d4fb0",
@@ -2568,7 +2536,7 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-governance-2.md",
-       "title": "Governance: Virtual Keys"
+       "title": "Governance: Virtual Keys (cont. 1)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-governance-3.md",
@@ -2648,15 +2616,15 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-plugins-3.md",
-       "title": "Plugins: Plugins (continued 5)"
+       "title": "Plugins: Plugins (continued 4)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-plugins-4.md",
-       "title": "Plugins: Plugins (continued 7)"
+       "title": "Plugins: Plugins (continued 6)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-plugins-5.md",
-       "title": "Plugins: Plugins (continued 9)"
+       "title": "Plugins: Plugins (continued 8)"
       }
      ],
      "sha256": "8c41efd8fd5352b79717c0734930cff5b49652d361101077c3de14e3d862f415",
@@ -2692,7 +2660,11 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-providers-7.md",
-       "title": "Provider Setup: Provider Setup (continued 13)"
+       "title": "Provider Setup: Provider Setup (continued 12)"
+      },
+      {
+       "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-providers-8.md",
+       "title": "Provider Setup: Multi-Provider Example"
       }
      ],
      "sha256": "0a20602fa4a959dba6b53905c2d53986e9f9b5695345e6933de82b816e850aae",
@@ -2712,7 +2684,7 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-secret-management-3.md",
-       "title": "Secret Management: Common fields"
+       "title": "Secret Management: Full example"
       }
      ],
      "sha256": "817e6be134912cfaa97b9194093a69f2bc22a18a43214eace77596337141fa2b",
@@ -2749,10 +2721,6 @@
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-storage-7.md",
        "title": "Storage: Google Cloud Storage"
-      },
-      {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-helm-storage-8.md",
-       "title": "Storage: Pinecone"
       }
      ],
      "sha256": "5d139d4684570c47d26f3817500cd4881fdd0f618f40365dcf3aacb75739e427",
@@ -2928,39 +2896,39 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-k8s-7.md",
-       "title": "Terraform + k8s: Terraform + k8s (continued 11)"
+       "title": "Terraform + k8s: Terraform + k8s (continued 10)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-k8s-8.md",
-       "title": "Terraform + k8s: Terraform + k8s (continued 13)"
+       "title": "Terraform + k8s: Terraform + k8s (continued 11)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-k8s-9.md",
-       "title": "Terraform + k8s: Terraform + k8s (continued 14)"
+       "title": "Terraform + k8s: Terraform + k8s (continued 12)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-k8s-10.md",
-       "title": "Terraform + k8s: Terraform + k8s (continued 15)"
+       "title": "Terraform + k8s: Terraform + k8s (continued 13)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-k8s-11.md",
-       "title": "Terraform + k8s: Terraform + k8s (continued 17)"
+       "title": "Terraform + k8s: Terraform + k8s (continued 14)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-k8s-12.md",
-       "title": "Terraform + k8s: Terraform + k8s (continued 19)"
+       "title": "Terraform + k8s: Terraform + k8s (continued 16)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-k8s-13.md",
-       "title": "Terraform + k8s: Terraform + k8s (continued 20)"
+       "title": "Terraform + k8s: Terraform + k8s (continued 18)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-k8s-14.md",
-       "title": "Terraform + k8s: Terraform + k8s (continued 21)"
+       "title": "Terraform + k8s: Terraform + k8s (continued 19)"
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-k8s-15.md",
-       "title": "Terraform + k8s: Terraform + k8s (continued 22)"
+       "title": "Terraform + k8s: Terraform + k8s (continued 20)"
       }
      ],
      "sha256": "904abfa1fdc71521b56d28cbec47efc46015bd1bae1c43773a868a1c6bd0d0f8",
@@ -2996,11 +2964,7 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-platforms-aks-3.md",
-       "title": "Azure Kubernetes Service: Step 4: Verify and access Bifrost"
-      },
-      {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-platforms-aks-4.md",
-       "title": "Azure Kubernetes Service: Upgrade, troubleshooting, and production"
+       "title": "Azure Kubernetes Service: Step 4: Verify and access Bifrost (cont. 1)"
       }
      ],
      "sha256": "bb8779d63e679c0c1f6d5bdf5a0f9257420f64dcd76514ab43d787595a6ea4eb",
@@ -3060,11 +3024,7 @@
       },
       {
        "path": "bifrost/deployment-guides/bifrost-deployment-guides-platforms-gke-3.md",
-       "title": "Google Kubernetes Engine: Step 4: Verify and access Bifrost"
-      },
-      {
-       "path": "bifrost/deployment-guides/bifrost-deployment-guides-platforms-gke-4.md",
-       "title": "Google Kubernetes Engine: Upgrade, troubleshooting, and production"
+       "title": "Google Kubernetes Engine: Step 4: Verify and access Bifrost (cont. 1)"
       }
      ],
      "sha256": "12151d1773cceb6ae910f6a1bfe4aa5051d4e32b46cdf79f2ec071aa0087729a",
@@ -3205,10 +3165,6 @@
       {
        "path": "bifrost/edge/bifrost-edge-install-direct.md",
        "title": "Install Edge directly"
-      },
-      {
-       "path": "bifrost/edge/bifrost-edge-install-direct-2.md",
-       "title": "Install Edge directly: 4. Sign in and establish certificate trust"
       }
      ],
      "sha256": "eab70498cbd1648f551589e04b7b04a915d14cbdee0c6a4a4ef0c151d93f86fe",
@@ -3224,7 +3180,7 @@
       },
       {
        "path": "bifrost/edge/bifrost-edge-install-mdm-2.md",
-       "title": "Deploy Edge with MDM: Windows with Intune or another MDM"
+       "title": "Deploy Edge with MDM: Linux with fleet-management tooling"
       }
      ],
      "sha256": "37a27326532fd1eb8c31bc52c42ab5484a014490ea6d3016b394f1c74ead6fb4",
@@ -3252,7 +3208,7 @@
       },
       {
        "path": "bifrost/edge/bifrost-edge-overview-2.md",
-       "title": "Bifrost Edge: What you can do with Edge"
+       "title": "Bifrost Edge: How it fits with Bifrost"
       }
      ],
      "sha256": "e9cc095a19cd293f8fc5c6cb9fb8388c8d9039e7aec4506d18a0504b7930e3cd",
@@ -3265,10 +3221,6 @@
       {
        "path": "bifrost/edge/bifrost-edge-security.md",
        "title": "Security & guardrails"
-      },
-      {
-       "path": "bifrost/edge/bifrost-edge-security-2.md",
-       "title": "Security & guardrails: Guardrails that apply out of the box (cont. 1)"
       }
      ],
      "sha256": "1252033140c8477c6a78e03d9757ac769273482221fd3e36631fe695e60c7486",
@@ -3281,10 +3233,6 @@
       {
        "path": "bifrost/edge/bifrost-edge-setup.md",
        "title": "Set up Edge"
-      },
-      {
-       "path": "bifrost/edge/bifrost-edge-setup-2.md",
-       "title": "Set up Edge: Next step"
       }
      ],
      "sha256": "2be928d52e013802eb45ff4febd05f3bae410ebc07dcac2265e3333bac3afab5",
@@ -3297,10 +3245,6 @@
       {
        "path": "bifrost/edge/bifrost-edge-setup-bifrost.md",
        "title": "Prepare Bifrost"
-      },
-      {
-       "path": "bifrost/edge/bifrost-edge-setup-bifrost-2.md",
-       "title": "Prepare Bifrost: Checkpoint"
       }
      ],
      "sha256": "95b4e28424697288ae65e0ea8253997fc958afe55ccd50d9b6249911018e0484",
@@ -3341,10 +3285,6 @@
       {
        "path": "bifrost/edge/bifrost-edge-supported-applications.md",
        "title": "Supported applications"
-      },
-      {
-       "path": "bifrost/edge/bifrost-edge-supported-applications-2.md",
-       "title": "Supported applications: Providers (cont. 1)"
       }
      ],
      "sha256": "eba280891fdc7b6f2bfb1227d1ccdc95b8e248b6ba3cd4ed7d3770441f7bfa42",
@@ -3360,11 +3300,7 @@
       },
       {
        "path": "bifrost/edge/bifrost-edge-troubleshooting-2.md",
-       "title": "Troubleshoot Edge setup: Certificates and TLS"
-      },
-      {
-       "path": "bifrost/edge/bifrost-edge-troubleshooting-3.md",
-       "title": "Troubleshoot Edge setup: What to include in a support request"
+       "title": "Troubleshoot Edge setup: Traffic capture and policy"
       }
      ],
      "sha256": "aa6e2d268eaeb71cd35e468c3e795401de741d7de76e57ff77e95cf1da5cdc4e",
@@ -3392,15 +3328,15 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-access-profiles-5.md",
-       "title": "Access Profiles: Configure MCP tool access"
+       "title": "Access Profiles: Save and assign"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-access-profiles-6.md",
-       "title": "Access Profiles: Extend individual budgets for a user"
+       "title": "Access Profiles: What you can configure"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-access-profiles-7.md",
-       "title": "Access Profiles: Auto-assign Engineering profile to the Engineer role"
+       "title": "Access Profiles: Tighten MCP access only"
       }
      ],
      "sha256": "2ec6ba44b0995ddd42147454f06a13ea50c3278027fef8ebf21fcbf5a8e64e56",
@@ -3572,7 +3508,7 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-auth-proxy-cloudflare-ztna-4.md",
-       "title": "Cloudflare ZTNA (Access): Configuration reference"
+       "title": "Cloudflare ZTNA (Access): Troubleshooting"
       }
      ],
      "sha256": "7b81735840aa8c1afc88064e3d6082187ca06aefa8b628f50b2689f05d0372fa",
@@ -3664,34 +3600,30 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-clustering-11.md",
-       "title": "Clustering: Setup Examples"
+       "title": "Clustering: Troubleshooting"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-clustering-12.md",
-       "title": "Clustering: Configuration Parameters"
+       "title": "Clustering: Troubleshooting"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-clustering-13.md",
-       "title": "Clustering: Configuration Parameters"
+       "title": "Clustering: Troubleshooting"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-clustering-14.md",
-       "title": "Clustering: Docker Compose Deployment (cont. 1)"
+       "title": "Clustering: Kubernetes Production Deployment"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-clustering-15.md",
-       "title": "Clustering: Kubernetes Production Deployment (cont. 1)"
-      },
-      {
-       "path": "bifrost/enterprise/bifrost-enterprise-clustering-16.md",
        "title": "Clustering: Bare Metal / VM Deployment"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-clustering-17.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-clustering-16.md",
        "title": "Clustering: Mixed-Version Rollouts"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-clustering-18.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-clustering-17.md",
        "title": "Clustering: General Clustering Issues"
       }
      ],
@@ -3724,50 +3656,46 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-guardrails-2.md",
-       "title": "Overview: Supported Providers (cont. 1)"
-      },
-      {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-3.md",
        "title": "Overview: Key Features"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-4.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-3.md",
        "title": "Overview: Architecture"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-5.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-4.md",
        "title": "Overview: Choose Which Tool Calls to Guard"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-6.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-5.md",
        "title": "Overview: Rule Properties"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-7.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-6.md",
        "title": "Overview: Creating Rules (cont. 1)"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-8.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-7.md",
        "title": "Overview: Creating Rules (cont. 4)"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-9.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-8.md",
        "title": "Overview: Profile Properties"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-10.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-9.md",
        "title": "Overview: Creating Profiles (cont. 2)"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-11.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-10.md",
        "title": "Overview: Creating Profiles (cont. 3)"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-12.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-11.md",
        "title": "Overview: Provider Capabilities"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-13.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-guardrails-12.md",
        "title": "Overview: Attaching Guardrails to API Calls"
       }
      ],
@@ -3864,11 +3792,11 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-guardrails-secrets-detection-4.md",
-       "title": "Secrets Detection: Supported Secret Types (cont. 2)"
+       "title": "Secrets Detection: Configuration"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-guardrails-secrets-detection-5.md",
-       "title": "Secrets Detection: Configuration (cont. 2)"
+       "title": "Secrets Detection: False-Positive Allowlist"
       }
      ],
      "sha256": "67b8047130a5edbaa26060dba36e4d3d1ec6905683a385f20cc5b7d66eba1e32",
@@ -3909,10 +3837,6 @@
       {
        "path": "bifrost/enterprise/bifrost-enterprise-invpc-deployments.md",
        "title": "In-VPC Deployments"
-      },
-      {
-       "path": "bifrost/enterprise/bifrost-enterprise-invpc-deployments-2.md",
-       "title": "In-VPC Deployments: Cost Optimization"
       }
      ],
      "sha256": "2e893a6c3fa8e62e0cfb52e7348be7fab61f4555f68ee6710a2d472c0730467c",
@@ -4012,7 +3936,7 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-moving-from-oss-overview-2.md",
-       "title": "Overview: Migrating SQLite to PostgreSQL with pgloader"
+       "title": "Overview: Pre-flight checklist"
       }
      ],
      "sha256": "8de0e759afc496b297b8a751abeb41fba31945258049fc3820faf6596d775ad4",
@@ -4072,11 +3996,7 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-overview-2.md",
-       "title": "Bifrost Enterprise Gateway: 3. Safety"
-      },
-      {
-       "path": "bifrost/enterprise/bifrost-enterprise-overview-3.md",
-       "title": "Bifrost Enterprise Gateway: 7. Extend"
+       "title": "Bifrost Enterprise Gateway: 6. Deploy at scale"
       }
      ],
      "sha256": "420072ad6dbbe569afd093dee9dbfd9bfb40d56c8c8c8d2e2a308d9bfe304497",
@@ -4244,22 +4164,18 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-entra-oidc-2.md",
-       "title": "SSO using OIDC: Step 3: Create app roles (optional)"
+       "title": "SSO using OIDC: Step 4: Create a client secret"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-entra-oidc-3.md",
-       "title": "SSO using OIDC: Step 5: Configure API permissions (optional - bulk sync only)"
-      },
-      {
-       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-entra-oidc-4.md",
        "title": "SSO using OIDC: Step 7: Enable assignment requirement"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-entra-oidc-5.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-entra-oidc-4.md",
        "title": "SSO using OIDC: Step 9: Configure Bifrost (cont. 1)"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-entra-oidc-6.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-entra-oidc-5.md",
        "title": "SSO using OIDC: Troubleshooting"
       }
      ],
@@ -4284,7 +4200,7 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-generic-oidc-oidc-4.md",
-       "title": "SSO using OIDC: Step 5: Configure Bifrost (cont. 4)"
+       "title": "SSO using OIDC: Troubleshooting"
       }
      ],
      "sha256": "850ad00821b77370ec6b13e735206b50e0366bbb1c1916348d690e83abecb144",
@@ -4320,15 +4236,11 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-google-workspace-2.md",
-       "title": "SSO using OIDC: Step 3: Create a service account for Directory API access (optional)"
+       "title": "SSO using OIDC: Step 4: Enable the Admin SDK and set up domain-wide delegation (optional)"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-google-workspace-3.md",
-       "title": "SSO using OIDC: Step 5: Configure Bifrost"
-      },
-      {
-       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-google-workspace-4.md",
-       "title": "SSO using OIDC: Step 5: Configure Bifrost (cont. 2)"
+       "title": "SSO using OIDC: Step 5: Configure Bifrost (cont. 1)"
       }
      ],
      "sha256": "d2791ef42645e7b417428ec653ddd125671aaf4097d56a57187407821aed8986",
@@ -4344,23 +4256,15 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-keycloak-oidc-2.md",
-       "title": "SSO using OIDC: Step 2: Copy Your Client Secret"
+       "title": "SSO using OIDC: Step 3: Configure Claim Mappers"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-keycloak-oidc-3.md",
-       "title": "SSO using OIDC: Step 3: Configure Claim Mappers (cont. 1)"
-      },
-      {
-       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-keycloak-oidc-4.md",
        "title": "SSO using OIDC: Step 5: Configure Bifrost"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-keycloak-oidc-5.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-keycloak-oidc-4.md",
        "title": "SSO using OIDC: Step 5: Configure Bifrost (cont. 2)"
-      },
-      {
-       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-keycloak-oidc-6.md",
-       "title": "SSO using OIDC: Troubleshooting"
       }
      ],
      "sha256": "3398bde140be09db4b63cf8777dbb10384b7ebba958d14a4609307612c054ba4",
@@ -4416,11 +4320,11 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-okta-scim-5.md",
-       "title": "Setup SCIM: Step 3: Configure the SCIM App (cont. 3)"
+       "title": "Setup SCIM: Step 4: Assign Users and Push Groups"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-okta-scim-6.md",
-       "title": "Setup SCIM: Step 4: Assign Users and Push Groups (cont. 1)"
+       "title": "Setup SCIM: Troubleshooting"
       }
      ],
      "sha256": "dbdb2e7c831f57920d516df355835ca88f525d2e2ac0cc3a05cdae5a2f5ee170",
@@ -4436,19 +4340,15 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-zitadel-oidc-2.md",
-       "title": "SSO using OIDC: Step 2: Enable role claims on the project (optional)"
+       "title": "SSO using OIDC: Step 3: Create project roles (optional)"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-zitadel-oidc-3.md",
-       "title": "SSO using OIDC: Step 5: Create a service account for bulk sync (optional)"
+       "title": "SSO using OIDC: Step 6: Configure Bifrost"
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-setting-up-zitadel-oidc-4.md",
-       "title": "SSO using OIDC: Step 6: Configure Bifrost (cont. 1)"
-      },
-      {
-       "path": "bifrost/enterprise/bifrost-enterprise-setting-up-zitadel-oidc-5.md",
-       "title": "SSO using OIDC: How background sync works"
+       "title": "SSO using OIDC: Step 6: Configure Bifrost (cont. 2)"
       }
      ],
      "sha256": "305cddaddb927bf90b74447035a673ebda442f28aa433ca8397daa7370d1d826",
@@ -4464,38 +4364,34 @@
       },
       {
        "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-2.md",
-       "title": "User Provisioning (OIDC + SCIM): Supported Identity Providers"
-      },
-      {
-       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-3.md",
        "title": "User Provisioning (OIDC + SCIM): How it works (cont. 1)"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-4.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-3.md",
        "title": "User Provisioning (OIDC + SCIM): Background lifecycle reconciliation"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-5.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-4.md",
        "title": "User Provisioning (OIDC + SCIM): Okta"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-6.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-5.md",
        "title": "User Provisioning (OIDC + SCIM): Zitadel"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-7.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-6.md",
        "title": "User Provisioning (OIDC + SCIM): Configuring from the dashboard"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-8.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-7.md",
        "title": "User Provisioning (OIDC + SCIM): claimScimAttributes field"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-9.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-8.md",
        "title": "User Provisioning (OIDC + SCIM): Business unit membership"
       },
       {
-       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-10.md",
+       "path": "bifrost/enterprise/bifrost-enterprise-user-provisioning-9.md",
        "title": "User Provisioning (OIDC + SCIM): Bulk user provisioning"
       }
      ],
@@ -4836,23 +4732,23 @@
       },
       {
        "path": "bifrost/features/bifrost-features-observability-bigquery-2.md",
-       "title": "BigQuery: Configuration"
+       "title": "BigQuery: Configuration (cont. 1)"
       },
       {
        "path": "bifrost/features/bifrost-features-observability-bigquery-3.md",
-       "title": "BigQuery: Table Schema"
+       "title": "BigQuery: Table Schema (cont. 1)"
       },
       {
        "path": "bifrost/features/bifrost-features-observability-bigquery-4.md",
-       "title": "BigQuery: Table Schema (cont. 2)"
+       "title": "BigQuery: Table Schema (cont. 3)"
       },
       {
        "path": "bifrost/features/bifrost-features-observability-bigquery-5.md",
-       "title": "BigQuery: Table Schema (cont. 4)"
+       "title": "BigQuery: Example Queries"
       },
       {
        "path": "bifrost/features/bifrost-features-observability-bigquery-6.md",
-       "title": "BigQuery: Plugin Span Filtering"
+       "title": "BigQuery: Troubleshooting"
       }
      ],
      "sha256": "7a3a73fcf30199998eaa38664e931566a670f8c3a8bd8bc51574909f6796cb0c",
@@ -4952,7 +4848,7 @@
       },
       {
        "path": "bifrost/features/bifrost-features-observability-default-7.md",
-       "title": "Built-in Observability: When to Use"
+       "title": "Built-in Observability: Performance"
       }
      ],
      "sha256": "2d4325842fa384038ea71e7a78f2b9e7e3757b19f140361d28253b00b5404f36",
@@ -5016,11 +4912,7 @@
       },
       {
        "path": "bifrost/features/bifrost-features-observability-maxim-2.md",
-       "title": "Maxim AI: Trace Propagation"
-      },
-      {
-       "path": "bifrost/features/bifrost-features-observability-maxim-3.md",
-       "title": "Maxim AI: Next Steps"
+       "title": "Maxim AI: Custom Tags"
       }
      ],
      "sha256": "cc230c16332db7cc4b8c9f7c79b8c25413cbdce0e66c12e803be53be76b5d3e2",
@@ -5064,27 +4956,27 @@
       },
       {
        "path": "bifrost/features/bifrost-features-observability-otel-9.md",
-       "title": "OpenTelemetry (OTel): Controlling Exported Content"
+       "title": "OpenTelemetry (OTel): Caller-Supplied Headers"
       },
       {
        "path": "bifrost/features/bifrost-features-observability-otel-10.md",
-       "title": "OpenTelemetry (OTel): Metrics Push (Cluster Mode)"
+       "title": "OpenTelemetry (OTel): Configuration"
       },
       {
        "path": "bifrost/features/bifrost-features-observability-otel-11.md",
-       "title": "OpenTelemetry (OTel): Example Configuration (cont. 1)"
+       "title": "OpenTelemetry (OTel): Pushed Metrics"
       },
       {
        "path": "bifrost/features/bifrost-features-observability-otel-12.md",
-       "title": "OpenTelemetry (OTel): Pushed Metrics (cont. 2)"
+       "title": "OpenTelemetry (OTel): Overhead breakdown"
       },
       {
        "path": "bifrost/features/bifrost-features-observability-otel-13.md",
-       "title": "OpenTelemetry (OTel): OTEL Collector Configuration"
+       "title": "OpenTelemetry (OTel): Automatic Span Management"
       },
       {
        "path": "bifrost/features/bifrost-features-observability-otel-14.md",
-       "title": "OpenTelemetry (OTel): Filtering Plugin Spans"
+       "title": "OpenTelemetry (OTel): When to Use"
       }
      ],
      "sha256": "dd1f30dd38bd2fc612e64a1c6f7b55ed44383a8fc9ca4b84d5eebc9384618837",
@@ -5245,10 +5137,6 @@
       {
        "path": "bifrost/features/bifrost-features-plugins-mocker-4.md",
        "title": "Mocker: Faker Variables"
-      },
-      {
-       "path": "bifrost/features/bifrost-features-plugins-mocker-5.md",
-       "title": "Mocker: Common Issues"
       }
      ],
      "sha256": "584ad5be8b50a67a4e667276422f6c0243221c4aa9d5ef99876cbab4d911fa70",
@@ -5304,7 +5192,7 @@
       },
       {
        "path": "bifrost/features/bifrost-features-prompt-repository-playground-3.md",
-       "title": "Playground: Session Management"
+       "title": "Playground: Using prompts in production"
       }
      ],
      "sha256": "c5ea5949f9cc669d1d9815ad7d9a3752650d95e320d15eb66f364d28c017c320",
@@ -5376,31 +5264,27 @@
       },
       {
        "path": "bifrost/features/bifrost-features-semantic-caching-3.md",
-       "title": "Semantic Caching: Configuration"
+       "title": "Semantic Caching: Configuration (cont. 1)"
       },
       {
        "path": "bifrost/features/bifrost-features-semantic-caching-4.md",
-       "title": "Semantic Caching: Configuration (cont. 2)"
+       "title": "Semantic Caching: Configuration (cont. 3)"
       },
       {
        "path": "bifrost/features/bifrost-features-semantic-caching-5.md",
-       "title": "Semantic Caching: Field reference"
+       "title": "Semantic Caching: Direct-only setup"
       },
       {
        "path": "bifrost/features/bifrost-features-semantic-caching-6.md",
-       "title": "Semantic Caching: Recommended vector store for direct-only mode"
+       "title": "Semantic Caching: Triggering the cache (cont. 1)"
       },
       {
        "path": "bifrost/features/bifrost-features-semantic-caching-7.md",
-       "title": "Semantic Caching: Per-request overrides"
+       "title": "Semantic Caching: Cache management"
       },
       {
        "path": "bifrost/features/bifrost-features-semantic-caching-8.md",
-       "title": "Semantic Caching: Cache management (cont. 1)"
-      },
-      {
-       "path": "bifrost/features/bifrost-features-semantic-caching-9.md",
-       "title": "Semantic Caching: Troubleshooting"
+       "title": "Semantic Caching: Lifecycle & Cleanup"
       }
      ],
      "sha256": "677c071ceb590c7cde1302444b1e83277a8211189b10c7e8348bb3056d709836",
@@ -5489,10 +5373,6 @@
       {
        "path": "bifrost/features/bifrost-features-webhooks-4.md",
        "title": "Webhooks: Managing Endpoints (cont. 2)"
-      },
-      {
-       "path": "bifrost/features/bifrost-features-webhooks-5.md",
-       "title": "Webhooks: Next Steps"
       }
      ],
      "sha256": "928c5aae3488861b6b497ca6412826525e883d96c00a1cd0c274cf149fa7aac2",
@@ -5560,42 +5440,38 @@
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-2.md",
-       "title": "Files and Batch API: Cross-Provider Client Setup (cont. 1)"
+       "title": "Files and Batch API: Helper Function for Provider-Specific Clients"
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-3.md",
-       "title": "Files and Batch API: Upload a File"
+       "title": "Files and Batch API: Upload a File (cont. 1)"
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-4.md",
-       "title": "Files and Batch API: Upload a File (cont. 2)"
+       "title": "Files and Batch API: List Files"
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-5.md",
-       "title": "Files and Batch API: Delete a File"
+       "title": "Files and Batch API: Create a Batch Job"
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-6.md",
-       "title": "Files and Batch API: Create a Batch Job (cont. 1)"
+       "title": "Files and Batch API: Create a Batch Job (cont. 2)"
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-7.md",
-       "title": "Files and Batch API: Retrieve Batch Job Status"
-      },
-      {
-       "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-8.md",
        "title": "Files and Batch API: Bedrock Provider"
       },
       {
-       "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-9.md",
+       "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-8.md",
        "title": "Files and Batch API: OpenAI Provider (cont. 1)"
       },
       {
-       "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-10.md",
+       "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-9.md",
        "title": "Files and Batch API: Gemini Provider (cont. 1)"
       },
       {
-       "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-11.md",
+       "path": "bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch-10.md",
        "title": "Files and Batch API: Next Steps"
       }
      ],
@@ -5633,10 +5509,6 @@
       {
        "path": "bifrost/integrations/bifrost-integrations-genai-sdk-overview-2.md",
        "title": "Overview: Provider/Model Usage Examples (cont. 1)"
-      },
-      {
-       "path": "bifrost/integrations/bifrost-integrations-genai-sdk-overview-3.md",
-       "title": "Overview: Next Steps"
       }
      ],
      "sha256": "0a532c30cb4be6aecc16db36a9fa2c9cf5fd9d75dbb39e65054bc243c4937735",
@@ -5681,10 +5553,6 @@
       {
        "path": "bifrost/integrations/bifrost-integrations-guardrails-azure-language-pii-2.md",
        "title": "Azure AI Language PII: Configuration"
-      },
-      {
-       "path": "bifrost/integrations/bifrost-integrations-guardrails-azure-language-pii-3.md",
-       "title": "Azure AI Language PII: Operational Notes"
       }
      ],
      "sha256": "30085e1369b771c4197f7c1e382af77f6ef00d982dd8c0653263b9b98cd3e2d4",
@@ -5764,15 +5632,11 @@
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-guardrails-google-model-armor-4.md",
-       "title": "Google Model Armor: Configuration (cont. 1)"
+       "title": "Google Model Armor: Configuration (cont. 2)"
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-guardrails-google-model-armor-5.md",
-       "title": "Google Model Armor: Policy Outcomes"
-      },
-      {
-       "path": "bifrost/integrations/bifrost-integrations-guardrails-google-model-armor-6.md",
-       "title": "Google Model Armor: Google Cloud References"
+       "title": "Google Model Armor: Troubleshooting"
       }
      ],
      "sha256": "3b72f4f811533db4e0406e6091a287ce04e012fcf5a94e5e9096e23f963de7c0",
@@ -5824,7 +5688,7 @@
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-guardrails-presidio-2.md",
-       "title": "Microsoft Presidio: Configuration"
+       "title": "Microsoft Presidio: Configuration (cont. 1)"
       }
      ],
      "sha256": "b16c2e8306606e8d48153a713405eafe9320c633d53bcd772aeefaccdb3cfae6",
@@ -5864,7 +5728,7 @@
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-guardrails-singulr-ai-3.md",
-       "title": "Singulr AI: Configure Bifrost (cont. 2)"
+       "title": "Singulr AI: Supported Content and Limitations"
       }
      ],
      "sha256": "bd92abc2d65e6a8ccad7fd4778af1584fc8a3a16be11ec5c55c07bbdcd9a9a6a",
@@ -5936,7 +5800,7 @@
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-openai-sdk-files-and-batch-4.md",
-       "title": "Files and Batch API: Retrieve Batch Status"
+       "title": "Files and Batch API: Cancel a Batch"
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-openai-sdk-files-and-batch-5.md",
@@ -6077,10 +5941,6 @@
       {
        "path": "bifrost/integrations/bifrost-integrations-vector-databases-weaviate.md",
        "title": "Weaviate"
-      },
-      {
-       "path": "bifrost/integrations/bifrost-integrations-vector-databases-weaviate-2.md",
-       "title": "Weaviate: Production Considerations"
       }
      ],
      "sha256": "267c6d4880c103750bb0a01602b940d40c9ad2b8217be1fbe4a3734ccfd67f38",
@@ -6100,7 +5960,7 @@
       },
       {
        "path": "bifrost/integrations/bifrost-integrations-what-is-an-integration-3.md",
-       "title": "What is an integration?: Response Fields"
+       "title": "What is an integration?: Migration Strategies"
       }
      ],
      "sha256": "326e0721a12748d481d1c1416bf6026e2f78d67f437d2b9b634b80a1c4d1fdab",
@@ -6140,7 +6000,7 @@
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-auth-headers-2.md",
-       "title": "Header-Based Authentication: Header lifecycle"
+       "title": "Header-Based Authentication: Combining with per_user_headers"
       }
      ],
      "sha256": "a990a1b4befa3011d8c4c059fd08e5f8a85495f2024f878bfc442e19d8542778",
@@ -6156,7 +6016,7 @@
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-auth-none-2.md",
-       "title": "No Authentication: STDIO example"
+       "title": "No Authentication: Next Steps"
       }
      ],
      "sha256": "9ffe6d6ff698d199196a3083810540b50c3425f5a4506d7d67ba4493cb6dac26",
@@ -6244,15 +6104,11 @@
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-auth-per-user-headers-5.md",
-       "title": "Per-User Headers: End-user submission flow"
+       "title": "Per-User Headers: Identity modes"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-auth-per-user-headers-6.md",
-       "title": "Per-User Headers: Admin discovery credential"
-      },
-      {
-       "path": "bifrost/mcp/bifrost-mcp-auth-per-user-headers-7.md",
-       "title": "Per-User Headers: Troubleshooting"
+       "title": "Per-User Headers: Periodic tool sync"
       }
      ],
      "sha256": "0e8abbe64ab9cf695cdf0d5047caea361afa49415bc50a60660ee372549b411f",
@@ -6396,27 +6252,27 @@
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-connecting-to-servers-7.md",
-       "title": "Connecting to MCP Servers: Environment Variables"
+       "title": "Connecting to MCP Servers: Egress Proxies"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-connecting-to-servers-8.md",
-       "title": "Connecting to MCP Servers: How It Works"
+       "title": "Connecting to MCP Servers: How It Works (cont. 1)"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-connecting-to-servers-9.md",
-       "title": "Connecting to MCP Servers: How It Works (cont. 2)"
+       "title": "Connecting to MCP Servers: Connection States"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-connecting-to-servers-10.md",
-       "title": "Connecting to MCP Servers: Managing Clients at Runtime"
+       "title": "Connecting to MCP Servers: Configuring Health Check Method"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-connecting-to-servers-11.md",
-       "title": "Connecting to MCP Servers: Health Check Behavior"
+       "title": "Connecting to MCP Servers: What Operations Are Retried"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-connecting-to-servers-12.md",
-       "title": "Connecting to MCP Servers: Manual Reconnection"
+       "title": "Connecting to MCP Servers: Next Steps"
       }
      ],
      "sha256": "d3733afb871e8794cccbeebb03260e3dbb3a42ad2c156b84eaadfad3f183fe19",
@@ -6516,35 +6372,31 @@
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-overview-2.md",
-       "title": "Overview: How MCP Works in Bifrost"
+       "title": "Overview: Basic Tool Calling Flow"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-overview-3.md",
-       "title": "Overview: POST /mcp (JSON-RPC)"
+       "title": "Overview: External MCP Client Integration"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-overview-4.md",
-       "title": "Overview: Per-Virtual Key Tool Access"
+       "title": "Overview: Tool Auto-Execution Is Client-Side in Gateway Mode"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-overview-5.md",
-       "title": "Overview: Health Monitoring"
+       "title": "Overview: Reconnection behavior"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-overview-6.md",
-       "title": "Overview: Dynamic Tool Discovery"
+       "title": "Overview: Per-User Auth on the Gateway"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-overview-7.md",
-       "title": "Overview: Per-User Auth on the Gateway (cont. 1)"
+       "title": "Overview: Public URL configuration when behind a proxy"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-overview-8.md",
-       "title": "Overview: Recommended: disable auto tool injection"
-      },
-      {
-       "path": "bifrost/mcp/bifrost-mcp-overview-9.md",
-       "title": "Overview: Next Steps"
+       "title": "Overview: 4. Network Restrictions"
       }
      ],
      "sha256": "35f79f982565270139e24c4f68bebfbff33bbfe4564590e776406921089aa0de",
@@ -6612,7 +6464,7 @@
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-tool-hosting-3.md",
-       "title": "Tool Hosting: Complete Example (cont. 2)"
+       "title": "Tool Hosting: Typed Handlers"
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-tool-hosting-4.md",
@@ -6644,7 +6496,7 @@
       },
       {
        "path": "bifrost/mcp/bifrost-mcp-virtual-mcps-5.md",
-       "title": "Virtual MCPs: Enterprise scoping"
+       "title": "Virtual MCPs: Troubleshooting"
       }
      ],
      "sha256": "68224d061b40359c780f208b6b3d09ee5d080eea079deb96efed6f83fe3f97eb",
@@ -6716,7 +6568,7 @@
       },
       {
        "path": "bifrost/migration-guides/bifrost-migration-guides-v1-5-0-10.md",
-       "title": "Migrating to v1.5.0: Complete Migration Checklist (cont. 2)"
+       "title": "Migrating to v1.5.0: Troubleshooting"
       }
      ],
      "sha256": "1ed4048ffe7f7b917fc71539516672cf862e061e3874150ffff17bb95d3b8ccb",
@@ -6772,15 +6624,7 @@
       },
       {
        "path": "bifrost/general/bifrost-overview-2.md",
-       "title": "Bifrost AI Gateway: MCP Gateway"
-      },
-      {
-       "path": "bifrost/general/bifrost-overview-3.md",
-       "title": "Bifrost AI Gateway: SDK integrations"
-      },
-      {
-       "path": "bifrost/general/bifrost-overview-4.md",
-       "title": "Bifrost AI Gateway: Supported providers (cont. 1)"
+       "title": "Bifrost AI Gateway: Enterprise features"
       }
      ],
      "sha256": "99d782cd5cf3901cd1e0dfcdbfef1b440e068b2ba59ce0190264e41005f55349",
@@ -6828,7 +6672,7 @@
       },
       {
        "path": "bifrost/plugins/bifrost-plugins-getting-started-2.md",
-       "title": "Getting Started: Platform Requirements"
+       "title": "Getting Started: Plugin Lifecycle"
       }
      ],
      "sha256": "4c5cbeb5539d8f23454907832db2395394dd63364e59eb3af2aec3300a0231dc",
@@ -6944,19 +6788,19 @@
       },
       {
        "path": "bifrost/plugins/bifrost-plugins-writing-go-plugin-15.md",
-       "title": "Writing Go Plugins: Stateful Plugins"
+       "title": "Writing Go Plugins: Error Handling with Fallbacks"
       },
       {
        "path": "bifrost/plugins/bifrost-plugins-writing-go-plugin-16.md",
-       "title": "Writing Go Plugins: Version Mismatch Errors"
+       "title": "Writing Go Plugins: Function Not Found"
       },
       {
        "path": "bifrost/plugins/bifrost-plugins-writing-go-plugin-17.md",
-       "title": "Writing Go Plugins: Do I need to rebuild my plugin when upgrading Bifrost?"
+       "title": "Writing Go Plugins: Should plugin builds be part of my deployment pipeline?"
       },
       {
        "path": "bifrost/plugins/bifrost-plugins-writing-go-plugin-18.md",
-       "title": "Writing Go Plugins: How do I test plugins before production deployment?"
+       "title": "Writing Go Plugins: How do I debug plugin loading issues?"
       }
      ],
      "sha256": "249743404da9ea882fb87564e878030b2c7da69a4a24c081ba896085a45ddae6",
@@ -7044,34 +6888,30 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-custom-pricing-2.md",
-       "title": "Custom Pricing: Scope hierarchy"
+       "title": "Custom Pricing: Pattern matching"
       },
       {
        "path": "bifrost/providers/bifrost-providers-custom-pricing-3.md",
-       "title": "Custom Pricing: Request type filtering"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-custom-pricing-4.md",
        "title": "Custom Pricing: Creating an override (cont. 1)"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-custom-pricing-5.md",
+       "path": "bifrost/providers/bifrost-providers-custom-pricing-4.md",
        "title": "Custom Pricing: Creating an override (cont. 3)"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-custom-pricing-6.md",
+       "path": "bifrost/providers/bifrost-providers-custom-pricing-5.md",
        "title": "Custom Pricing: Cache costs"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-custom-pricing-7.md",
+       "path": "bifrost/providers/bifrost-providers-custom-pricing-6.md",
        "title": "Custom Pricing: Image costs"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-custom-pricing-8.md",
+       "path": "bifrost/providers/bifrost-providers-custom-pricing-7.md",
        "title": "Custom Pricing: Audio and video costs"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-custom-pricing-9.md",
+       "path": "bifrost/providers/bifrost-providers-custom-pricing-8.md",
        "title": "Custom Pricing: Time-of-day costs (cont. 1)"
       }
      ],
@@ -7124,19 +6964,15 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-performance-2.md",
-       "title": "Performance Tuning: Initial Pool Size (Global)"
+       "title": "Performance Tuning: Sizing Guidelines"
       },
       {
        "path": "bifrost/providers/bifrost-providers-performance-3.md",
-       "title": "Performance Tuning: Example: 10,000 RPS Across 4 Nodes"
+       "title": "Performance Tuning: Example: 10,000 RPS Across 4 Nodes (cont. 1)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-performance-4.md",
-       "title": "Performance Tuning: Example: Mixed Provider Configuration"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-performance-5.md",
-       "title": "Performance Tuning: Monitoring and Diagnostics"
+       "title": "Performance Tuning: Queue Overflow Handling"
       }
      ],
      "sha256": "fbf1d23052cd5c678b1b391d70a28b279b789b999197c65022451c8f7edcdc0f",
@@ -7160,62 +6996,58 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-provider-routing-4.md",
-       "title": "Provider Routing: Syncing Behavior (cont. 2)"
+       "title": "Provider Routing: Allowed Models Behavior with Examples"
       },
       {
        "path": "bifrost/providers/bifrost-providers-provider-routing-5.md",
-       "title": "Provider Routing: Allowed Models Behavior with Examples (cont. 1)"
+       "title": "Provider Routing: Allowed Models Behavior with Examples (cont. 2)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-provider-routing-6.md",
-       "title": "Provider Routing: Allowed Models Behavior with Examples (cont. 3)"
+       "title": "Provider Routing: Allowed Models Behavior with Examples (cont. 4)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-provider-routing-7.md",
-       "title": "Provider Routing: Allowed Models Behavior with Examples (cont. 5)"
+       "title": "Provider Routing: Allowed Models Behavior with Examples (cont. 6)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-provider-routing-8.md",
-       "title": "Provider Routing: How It's Used in Routing"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-provider-routing-9.md",
        "title": "Provider Routing: How It Works"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-provider-routing-10.md",
+       "path": "bifrost/providers/bifrost-providers-provider-routing-9.md",
        "title": "Provider Routing: Configuration Example"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-provider-routing-11.md",
+       "path": "bifrost/providers/bifrost-providers-provider-routing-10.md",
        "title": "Provider Routing: Adaptive Load Balancing"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-provider-routing-12.md",
+       "path": "bifrost/providers/bifrost-providers-provider-routing-11.md",
        "title": "Provider Routing: Scoring"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-provider-routing-13.md",
+       "path": "bifrost/providers/bifrost-providers-provider-routing-12.md",
        "title": "Provider Routing: Execution Flow"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-provider-routing-14.md",
+       "path": "bifrost/providers/bifrost-providers-provider-routing-13.md",
        "title": "Provider Routing: Execution Order (cont. 1)"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-provider-routing-15.md",
+       "path": "bifrost/providers/bifrost-providers-provider-routing-14.md",
        "title": "Provider Routing: Example Scenarios (cont. 1)"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-provider-routing-16.md",
+       "path": "bifrost/providers/bifrost-providers-provider-routing-15.md",
        "title": "Provider Routing: When Routing Rules Execute"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-provider-routing-17.md",
+       "path": "bifrost/providers/bifrost-providers-provider-routing-16.md",
        "title": "Provider Routing: Key Features"
       },
       {
-       "path": "bifrost/providers/bifrost-providers-provider-routing-18.md",
+       "path": "bifrost/providers/bifrost-providers-provider-routing-17.md",
        "title": "Provider Routing: Choosing the Right Approach"
       }
      ],
@@ -7240,39 +7072,35 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-reasoning-4.md",
-       "title": "Reasoning: Bedrock (Nova Models)"
+       "title": "Reasoning: Gemini"
       },
       {
        "path": "bifrost/providers/bifrost-providers-reasoning-5.md",
-       "title": "Reasoning: Gemini (cont. 1)"
+       "title": "Reasoning: Gemini (cont. 2)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-reasoning-6.md",
-       "title": "Reasoning: Gemini (cont. 3)"
+       "title": "Reasoning: Gemini (cont. 4)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-reasoning-7.md",
-       "title": "Reasoning: Two Reasoning Methods: Effort vs. Max Tokens"
+       "title": "Reasoning: Function 1: Effort \u2192 Max Tokens"
       },
       {
        "path": "bifrost/providers/bifrost-providers-reasoning-8.md",
-       "title": "Reasoning: Function 2: Max Tokens \u2192 Effort"
+       "title": "Reasoning: Provider-Specific Constants"
       },
       {
        "path": "bifrost/providers/bifrost-providers-reasoning-9.md",
-       "title": "Reasoning: Example 1: Estimate tokens from effort (Anthropic)"
+       "title": "Reasoning: Example 2: Estimate effort from tokens (Bedrock Nova)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-reasoning-10.md",
-       "title": "Reasoning: Example 3: Both fields provided (priority used)"
+       "title": "Reasoning: Response Format"
       },
       {
        "path": "bifrost/providers/bifrost-providers-reasoning-11.md",
-       "title": "Reasoning: Streaming"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-reasoning-12.md",
-       "title": "Reasoning: Complete Provider Comparison"
+       "title": "Reasoning: Caveats Summary"
       }
      ],
      "sha256": "5055a145da4d59baddf61264414d379ebe514722d76a79aa497eb334f0d72387",
@@ -7304,46 +7132,42 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-request-options-6.md",
-       "title": "Request Options: Session TTL"
+       "title": "Request Options: Request ID"
       },
       {
        "path": "bifrost/providers/bifrost-providers-request-options-7.md",
-       "title": "Request Options: Send Back Raw Request"
+       "title": "Request Options: Send Back Raw Response"
       },
       {
        "path": "bifrost/providers/bifrost-providers-request-options-8.md",
-       "title": "Request Options: Store Raw Request/Response"
+       "title": "Request Options: Store Raw Request/Response (cont. 1)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-request-options-9.md",
-       "title": "Request Options: Prompt Cache Auto-Inject"
+       "title": "Request Options: Disable Content Logging (Per-Request)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-request-options-10.md",
-       "title": "Request Options: Disable Content Logging (Per-Request) (cont. 1)"
+       "title": "Request Options: Passthrough Extra Parameters"
       },
       {
        "path": "bifrost/providers/bifrost-providers-request-options-11.md",
-       "title": "Request Options: Skip Key Selection (Go SDK Only)"
+       "title": "Request Options: Raw Request Body (Go SDK Only)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-request-options-12.md",
-       "title": "Request Options: Extra Headers (x-bf-eh-\\*)"
+       "title": "Request Options: Cache Key"
       },
       {
        "path": "bifrost/providers/bifrost-providers-request-options-13.md",
-       "title": "Request Options: Cache TTL"
+       "title": "Request Options: Cache No Store"
       },
       {
        "path": "bifrost/providers/bifrost-providers-request-options-14.md",
-       "title": "Request Options: Include Clients"
+       "title": "Request Options: Maxim Generation ID"
       },
       {
        "path": "bifrost/providers/bifrost-providers-request-options-15.md",
-       "title": "Request Options: Unified dimensions (x-bf-dim-\\*)"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-request-options-16.md",
        "title": "Request Options: Prometheus Options"
       }
      ],
@@ -7392,7 +7216,7 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-routing-rules-10.md",
-       "title": "Routing Rules: Best Practices (cont. 1)"
+       "title": "Routing Rules: Rule Not Matching"
       },
       {
        "path": "bifrost/providers/bifrost-providers-routing-rules-11.md",
@@ -7456,15 +7280,15 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-anthropic-4.md",
-       "title": "Anthropic: Message Conversion"
+       "title": "Anthropic: Tool Conversion"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-anthropic-5.md",
-       "title": "Anthropic: Extra Parameters"
+       "title": "Anthropic: Cache Control"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-anthropic-6.md",
-       "title": "Anthropic: 3. Text Completions (Legacy)"
+       "title": "Anthropic: 4. Batch API"
       }
      ],
      "sha256": "dfd64165d250aa930a0b1441f94ac3ab12e396a98a2db799591fa42955e90521",
@@ -7596,27 +7420,23 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-bedrock-16.md",
-       "title": "AWS Bedrock: 7. Image Variation"
+       "title": "AWS Bedrock: 7. Image Variation (cont. 1)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-bedrock-17.md",
-       "title": "AWS Bedrock: 10. List Models"
+       "title": "AWS Bedrock: Authentication Methods"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-bedrock-18.md",
-       "title": "AWS Bedrock: Where to put the ARN: key level vs deployment level"
+       "title": "AWS Bedrock: The ARN must not include the resource ID"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-bedrock-19.md",
-       "title": "AWS Bedrock: Example: application inference profile alongside a cross-region profile"
+       "title": "AWS Bedrock: Example: application inference profile alongside a cross-region profile (cont. 1)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-bedrock-20.md",
-       "title": "AWS Bedrock: Example: application inference profile alongside a cross-region profile (cont. 2)"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-supported-providers-bedrock-21.md",
-       "title": "AWS Bedrock: Caveats"
+       "title": "AWS Bedrock: 12. Error Handling"
       }
      ],
      "sha256": "2e85fa507d842d95d4d37c796ae15dc2201c7558bc321691b13a267cf1507c59",
@@ -7664,11 +7484,11 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-cohere-2.md",
-       "title": "Cohere: Extra Parameters"
+       "title": "Cohere: Request Parameters"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-cohere-3.md",
-       "title": "Cohere: Caveats"
+       "title": "Cohere: Streaming"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-cohere-4.md",
@@ -7808,11 +7628,11 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-gemini-4.md",
-       "title": "Google Gemini: Response Conversion"
+       "title": "Google Gemini: Streaming"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-gemini-5.md",
-       "title": "Google Gemini: Extra Parameters"
+       "title": "Google Gemini: Response Conversion"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-gemini-6.md",
@@ -7829,10 +7649,6 @@
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-gemini-9.md",
        "title": "Google Gemini: Generate (POST /v1/videos)"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-supported-providers-gemini-10.md",
-       "title": "Google Gemini: Caveats"
       }
      ],
      "sha256": "6f95b53aea2a00709c6932d3c16b7c24be59189f0633acdbe3cc879a30430326",
@@ -7852,7 +7668,7 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-github-copilot-3.md",
-       "title": "GitHub Copilot: 3. List Models"
+       "title": "GitHub Copilot: 4. Cost tracking"
       }
      ],
      "sha256": "bf769ca9d15c815da42c29c113cc1f44e400d96957c63c72de0ce1ca81783761",
@@ -7948,7 +7764,7 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-nebius-3.md",
-       "title": "Nebius: 5. Image Generation"
+       "title": "Nebius: 5. Image Generation (cont. 1)"
       }
      ],
      "sha256": "17a98fc228141c08407999ccac9e98faa24d2a8b9b9bd2b386075681444b53c8",
@@ -7965,10 +7781,6 @@
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-ollama-2.md",
        "title": "Ollama: Setup & Configuration"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-supported-providers-ollama-3.md",
-       "title": "Ollama: Caveats"
       }
      ],
      "sha256": "ad7133601c2e1378fca2a456c3ee215b273ca9fc9c1c187db7023ec3a0c6ea65",
@@ -8032,15 +7844,11 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-opencode-2.md",
-       "title": "OpenCode: Choosing a Gateway (cont. 1)"
+       "title": "OpenCode: 1. Chat Completions"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-opencode-3.md",
-       "title": "OpenCode: 3. List Models"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-supported-providers-opencode-4.md",
-       "title": "OpenCode: Caveats"
+       "title": "OpenCode: Pricing"
       }
      ],
      "sha256": "f2abcb603155652e80fdaa0fdd2da80d964e89317059491aaf9fa97403a255df",
@@ -8084,15 +7892,11 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-overview-4.md",
-       "title": "Overview: Response Format"
+       "title": "Overview: Response Format (cont. 1)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-overview-5.md",
-       "title": "Overview: Raw Request/Response Access"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-supported-providers-overview-6.md",
-       "title": "Overview: Raw Request/Response Access (cont. 2)"
+       "title": "Overview: Raw Request/Response Access (cont. 1)"
       }
      ],
      "sha256": "5856ad23ccf7053a5f355704a5de474a8ad6d5251f39244fdfeed1aa3e273e4b",
@@ -8108,7 +7912,7 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-parasail-2.md",
-       "title": "Parasail: 3. List Models"
+       "title": "Parasail: Unsupported Features"
       }
      ],
      "sha256": "6b2bd6a006afbab6486c28246f2d69109fa892b3d0ec634bc0a788689a23125e",
@@ -8196,11 +8000,7 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-runware-5.md",
-       "title": "Runware: 5. 3D Model Generation"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-supported-providers-runware-6.md",
-       "title": "Runware: Setup & Configuration"
+       "title": "Runware: 6. Passthrough"
       }
      ],
      "sha256": "dcf235cc3178b03f7ec221076d0192fadf8d6d7ab8ea56352f69fe5f9d50e55b",
@@ -8213,10 +8013,6 @@
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-runway.md",
        "title": "Runway ML"
-      },
-      {
-       "path": "bifrost/providers/bifrost-providers-supported-providers-runway-2.md",
-       "title": "Runway ML: Reference Links"
       }
      ],
      "sha256": "759d2d8d05b0305faea6445909713163b2b5a1f95592c8d08d276f3b0119188a",
@@ -8288,7 +8084,7 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-vertex-2.md",
-       "title": "Vertex AI: 1. Service Account JSON (Recommended for Production) (cont. 1)"
+       "title": "Vertex AI: 1. Service Account JSON (Recommended for Production)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-vertex-3.md",
@@ -8300,7 +8096,7 @@
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-vertex-5.md",
-       "title": "Vertex AI: 3. API Key (Gemini and Fine-Tuned Models Only) (cont. 3)"
+       "title": "Vertex AI: 3. API Key (Gemini and Fine-Tuned Models Only) (cont. 2)"
       },
       {
        "path": "bifrost/providers/bifrost-providers-supported-providers-vertex-6.md",
@@ -8485,10 +8281,6 @@
       {
        "path": "bifrost/quickstart/bifrost-quickstart-gateway-multimodal-3.md",
        "title": "Multimodal Support: Base64 Images"
-      },
-      {
-       "path": "bifrost/quickstart/bifrost-quickstart-gateway-multimodal-4.md",
-       "title": "Multimodal Support: Next Steps"
       }
      ],
      "sha256": "e9f4bd90fe2455df51648bb325a8885efda8d324dda0fc62093bf1f642f68a73",
@@ -8553,10 +8345,6 @@
       {
        "path": "bifrost/quickstart/bifrost-quickstart-gateway-reranking.md",
        "title": "Reranking"
-      },
-      {
-       "path": "bifrost/quickstart/bifrost-quickstart-gateway-reranking-2.md",
-       "title": "Reranking: Next Steps"
       }
      ],
      "sha256": "159f52758ed3500ed76bb48a2b99bad677eafb8ad889e19aed953c5e17b70831",
@@ -8597,10 +8385,6 @@
       {
        "path": "bifrost/quickstart/bifrost-quickstart-gateway-setting-up-auth-2.md",
        "title": "Setting up auth: Step 4: Configure Whitelisted Routes (Optional)"
-      },
-      {
-       "path": "bifrost/quickstart/bifrost-quickstart-gateway-setting-up-auth-3.md",
-       "title": "Setting up auth: Disabling Authentication"
       }
      ],
      "sha256": "4506cb34599b7feb86422686fd026c5adc2517b2be3524ab3f80208ae5dccbc0",
@@ -8632,7 +8416,7 @@
       },
       {
        "path": "bifrost/quickstart/bifrost-quickstart-gateway-tool-calling-2.md",
-       "title": "Tool Calling: Connecting to MCP Servers (cont. 1)"
+       "title": "Tool Calling: Tool Choice Options"
       }
      ],
      "sha256": "6f63ee8b9109c771297c4adef98d936fa863598af23568135953625c950da652",
@@ -8844,7 +8628,7 @@
       },
       {
        "path": "bifrost/runbooks/bifrost-runbooks-claude-code-bedrock-3.md",
-       "title": "Set up Claude Code with Amazon Bedrock: 3. Setup harness (cont. 2)"
+       "title": "Set up Claude Code with Amazon Bedrock: 4. Test Claude Code"
       }
      ],
      "sha256": "957f500b93f134af92496c3ff53d413f792a9749df67d633e12434771b52c394",
@@ -8880,11 +8664,11 @@
       },
       {
        "path": "bifrost/general/bifrost-security-2.md",
-       "title": "Security at Bifrost: Dockerfile Hardening (cont. 1)"
+       "title": "Security at Bifrost: Dockerfile Hardening"
       },
       {
        "path": "bifrost/general/bifrost-security-3.md",
-       "title": "Security at Bifrost: Dependency Pinning in CI"
+       "title": "Security at Bifrost: NPM Provenance"
       },
       {
        "path": "bifrost/general/bifrost-security-4.md",
@@ -8902,7 +8686,7 @@
    "head": "",
    "pages": {
     "docs/en/hooks": {
-     "built": "98290636082014c7a4de3361ca7910042357817381068ded542332df4c408245",
+     "built": "6b90b26c76c1dca24ec912b96ccfd878b58d12d20d5985861fab92a8ca44adc3",
      "outputs": [
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks.md",
@@ -8926,15 +8710,15 @@
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-6.md",
-       "title": "Hooks reference: Hook locations"
+       "title": "Hooks reference: Hook locations (cont. 1)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-7.md",
-       "title": "Hooks reference: Hook locations (cont. 2)"
+       "title": "Hooks reference: Matcher patterns (cont. 1)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-8.md",
-       "title": "Hooks reference: Matcher patterns (cont. 2)"
+       "title": "Hooks reference: Matcher patterns (cont. 3)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-9.md",
@@ -8990,55 +8774,55 @@
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-22.md",
-       "title": "Hooks reference: JSON output"
+       "title": "Hooks reference: JSON output (cont. 1)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-23.md",
-       "title": "Hooks reference: JSON output (cont. 2)"
+       "title": "Hooks reference: JSON output (cont. 3)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-24.md",
-       "title": "Hooks reference: JSON output (cont. 4)"
+       "title": "Hooks reference: JSON output (cont. 5)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-25.md",
-       "title": "Hooks reference: JSON output (cont. 6)"
+       "title": "Hooks reference: JSON output (cont. 7)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-26.md",
-       "title": "Hooks reference: SessionStart"
+       "title": "Hooks reference: SessionStart (cont. 1)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-27.md",
-       "title": "Hooks reference: SessionStart (cont. 2)"
+       "title": "Hooks reference: SessionStart (cont. 3)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-28.md",
-       "title": "Hooks reference: SessionStart (cont. 4)"
+       "title": "Hooks reference: Setup"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-29.md",
-       "title": "Hooks reference: Setup (cont. 1)"
+       "title": "Hooks reference: InstructionsLoaded"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-30.md",
-       "title": "Hooks reference: InstructionsLoaded (cont. 1)"
+       "title": "Hooks reference: UserPromptSubmit"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-31.md",
-       "title": "Hooks reference: UserPromptSubmit (cont. 1)"
+       "title": "Hooks reference: UserPromptSubmit (cont. 2)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-32.md",
-       "title": "Hooks reference: UserPromptExpansion"
+       "title": "Hooks reference: UserPromptExpansion (cont. 1)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-33.md",
-       "title": "Hooks reference: MessageDisplay (cont. 1)"
+       "title": "Hooks reference: MessageDisplay (cont. 2)"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-34.md",
-       "title": "Hooks reference: MessageDisplay (cont. 3)"
+       "title": "Hooks reference: PreToolUse"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-35.md",
@@ -9197,7 +8981,7 @@
        "title": "Hooks reference: Debug hooks"
       }
      ],
-     "sha256": "98290636082014c7a4de3361ca7910042357817381068ded542332df4c408245",
+     "sha256": "6b90b26c76c1dca24ec912b96ccfd878b58d12d20d5985861fab92a8ca44adc3",
      "url": "https://code.claude.com/docs/en/hooks.md",
      "version": "code.claude.com snapshot 2026-10-06"
     },
@@ -9210,7 +8994,7 @@
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-guide-2.md",
-       "title": "Automate actions with hooks: What you can automate"
+       "title": "Automate actions with hooks: Get notified when Claude needs input"
       },
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-guide-3.md",
@@ -9300,7 +9084,7 @@
       },
       {
        "path": "cline/cli/cline-cli-connectors-3.md",
-       "title": "Connectors: WhatsApp"
+       "title": "Connectors: Linear"
       }
      ],
      "sha256": "19231de915812766d932daa50e8cc630fe1869ea5b474e0ae53a24991db5ce3f",
@@ -9328,11 +9112,11 @@
       },
       {
        "path": "cline/customization/cline-customization-cline-rules-2.md",
-       "title": "Rules: Creating Rules"
+       "title": "Rules: Writing Effective Rules"
       },
       {
        "path": "cline/customization/cline-customization-cline-rules-3.md",
-       "title": "Rules: Conditional Rules"
+       "title": "Rules: Writing Conditional Rules"
       },
       {
        "path": "cline/customization/cline-customization-cline-rules-4.md",
@@ -9578,27 +9362,27 @@
       },
       {
        "path": "gitlab/ci/gitlab-ci-debugging-2.md",
-       "title": "Debugging CI/CD pipelines: Use pipeline names"
+       "title": "Debugging CI/CD pipelines: CI/CD variables"
       },
       {
        "path": "gitlab/ci/gitlab-ci-debugging-3.md",
-       "title": "Debugging CI/CD pipelines: Verify job output"
+       "title": "Debugging CI/CD pipelines: Troubleshoot a failed job with Root Cause Analysis"
       },
       {
        "path": "gitlab/ci/gitlab-ci-debugging-4.md",
-       "title": "Debugging CI/CD pipelines: Unexpected behavior when .gitlab-ci.yml file contains a byte order mark (BOM)"
+       "title": "Debugging CI/CD pipelines: No pipeline or the wrong type of pipeline runs"
       },
       {
        "path": "gitlab/ci/gitlab-ci-debugging-5.md",
-       "title": "Debugging CI/CD pipelines: Error: Identity verification is required in order to run CI jobs"
+       "title": "Debugging CI/CD pipelines: Checking ability to merge automatically message"
       },
       {
        "path": "gitlab/ci/gitlab-ci-debugging-6.md",
-       "title": "Debugging CI/CD pipelines: The parsed YAML is too big message"
+       "title": "Debugging CI/CD pipelines: Failed to pull image messages"
       },
       {
        "path": "gitlab/ci/gitlab-ci-debugging-7.md",
-       "title": "Debugging CI/CD pipelines: Failed to pull image messages (cont. 1)"
+       "title": "Debugging CI/CD pipelines: config should be an array of hashes error message"
       }
      ],
      "sha256": "fe48adafa8f8bca69f03d7fae0c2ed4afa92511035fc4d2e2723599a7950ac79",
@@ -9862,15 +9646,11 @@
       },
       {
        "path": "gitlab/ci/gitlab-ci-pipelines-7.md",
-       "title": "CI/CD pipelines: How pipeline duration is calculated"
+       "title": "CI/CD pipelines: View pipelines"
       },
       {
        "path": "gitlab/ci/gitlab-ci-pipelines-8.md",
-       "title": "CI/CD pipelines: Pipeline mini graphs"
-      },
-      {
-       "path": "gitlab/ci/gitlab-ci-pipelines-9.md",
-       "title": "CI/CD pipelines: Troubleshooting"
+       "title": "CI/CD pipelines: Pipeline badges"
       }
      ],
      "sha256": "04a3005d1a23ef8a2753f6acb79d9b17c526c382506f5a3a7dfc839853c3b1fd",
@@ -9970,7 +9750,7 @@
       },
       {
        "path": "gitlab/ci/gitlab-ci-runners-runners-scope-3.md",
-       "title": "Manage runners: Disable instance runners for a project"
+       "title": "Manage runners: Disable instance runners for a group"
       },
       {
        "path": "gitlab/ci/gitlab-ci-runners-runners-scope-4.md",
@@ -10054,14 +9834,18 @@
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
     "ci/testing": {
-     "built": "1351c8c32eb214e0ee2f824e593e12a079bc870463f82cd398cd98d734c763f0",
+     "built": "d4130e72c73be1235e75c34cc40ce6eb024325edc886dde0b765374069489899",
      "outputs": [
       {
        "path": "gitlab/ci/gitlab-ci-testing.md",
        "title": "Test with GitLab CI/CD"
+      },
+      {
+       "path": "gitlab/ci/gitlab-ci-testing-2.md",
+       "title": "Test with GitLab CI/CD: Security reports"
       }
      ],
-     "sha256": "1351c8c32eb214e0ee2f824e593e12a079bc870463f82cd398cd98d734c763f0",
+     "sha256": "d4130e72c73be1235e75c34cc40ce6eb024325edc886dde0b765374069489899",
      "url": "https://docs.gitlab.com/ci/testing",
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
@@ -10078,7 +9862,7 @@
       },
       {
        "path": "gitlab/ci/gitlab-ci-variables-3.md",
-       "title": "CI/CD variables: For a group (cont. 1)"
+       "title": "CI/CD variables: For an instance"
       },
       {
        "path": "gitlab/ci/gitlab-ci-variables-4.md",
@@ -10118,282 +9902,278 @@
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-2.md",
-       "title": "CI/CD YAML syntax reference: Keywords (cont. 1)"
+       "title": "CI/CD YAML syntax reference: Keywords (cont. 2)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-3.md",
-       "title": "CI/CD YAML syntax reference: default"
+       "title": "CI/CD YAML syntax reference: include"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-4.md",
-       "title": "CI/CD YAML syntax reference: include (cont. 1)"
+       "title": "CI/CD YAML syntax reference: include (cont. 2)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-5.md",
-       "title": "CI/CD YAML syntax reference: include (cont. 3)"
+       "title": "CI/CD YAML syntax reference: include (cont. 4)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-6.md",
-       "title": "CI/CD YAML syntax reference: include (cont. 5)"
+       "title": "CI/CD YAML syntax reference: include (cont. 6)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-7.md",
-       "title": "CI/CD YAML syntax reference: include (cont. 7)"
+       "title": "CI/CD YAML syntax reference: include (cont. 8)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-8.md",
-       "title": "CI/CD YAML syntax reference: stages"
+       "title": "CI/CD YAML syntax reference: workflow"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-9.md",
-       "title": "CI/CD YAML syntax reference: workflow (cont. 1)"
+       "title": "CI/CD YAML syntax reference: workflow (cont. 2)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-10.md",
-       "title": "CI/CD YAML syntax reference: workflow (cont. 3)"
+       "title": "CI/CD YAML syntax reference: workflow (cont. 4)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-11.md",
-       "title": "CI/CD YAML syntax reference: workflow (cont. 5)"
-      },
-      {
-       "path": "gitlab/ci/gitlab-ci-yaml-12.md",
        "title": "CI/CD YAML syntax reference: spec"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-13.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-12.md",
        "title": "CI/CD YAML syntax reference: spec (cont. 2)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-14.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-13.md",
        "title": "CI/CD YAML syntax reference: spec (cont. 4)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-15.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-14.md",
        "title": "CI/CD YAML syntax reference: spec (cont. 6)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-16.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-15.md",
        "title": "CI/CD YAML syntax reference: after_script"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-17.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-16.md",
        "title": "CI/CD YAML syntax reference: after_script (cont. 2)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-18.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-17.md",
        "title": "CI/CD YAML syntax reference: artifacts"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-19.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-18.md",
        "title": "CI/CD YAML syntax reference: artifacts (cont. 2)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-20.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-19.md",
        "title": "CI/CD YAML syntax reference: artifacts (cont. 4)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-21.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-20.md",
        "title": "CI/CD YAML syntax reference: artifacts (cont. 6)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-22.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-21.md",
        "title": "CI/CD YAML syntax reference: before_script"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-23.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-22.md",
        "title": "CI/CD YAML syntax reference: cache (cont. 1)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-24.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-23.md",
        "title": "CI/CD YAML syntax reference: cache (cont. 3)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-25.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-24.md",
        "title": "CI/CD YAML syntax reference: cache (cont. 5)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-26.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-25.md",
        "title": "CI/CD YAML syntax reference: coverage"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-27.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-26.md",
        "title": "CI/CD YAML syntax reference: dependencies"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-28.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-27.md",
        "title": "CI/CD YAML syntax reference: environment (cont. 1)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-29.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-28.md",
        "title": "CI/CD YAML syntax reference: environment (cont. 3)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-30.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-29.md",
        "title": "CI/CD YAML syntax reference: environment (cont. 5)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-31.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-30.md",
        "title": "CI/CD YAML syntax reference: extends"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-32.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-31.md",
        "title": "CI/CD YAML syntax reference: identity"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-33.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-32.md",
        "title": "CI/CD YAML syntax reference: image"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-34.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-33.md",
        "title": "CI/CD YAML syntax reference: image (cont. 2)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-35.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-34.md",
        "title": "CI/CD YAML syntax reference: inputs"
       },
       {
+       "path": "gitlab/ci/gitlab-ci-yaml-35.md",
+       "title": "CI/CD YAML syntax reference: inherit"
+      },
+      {
        "path": "gitlab/ci/gitlab-ci-yaml-36.md",
-       "title": "CI/CD YAML syntax reference: inputs (cont. 2)"
+       "title": "CI/CD YAML syntax reference: interruptible (cont. 1)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-37.md",
-       "title": "CI/CD YAML syntax reference: interruptible"
+       "title": "CI/CD YAML syntax reference: needs (cont. 1)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-38.md",
-       "title": "CI/CD YAML syntax reference: needs"
+       "title": "CI/CD YAML syntax reference: needs (cont. 3)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-39.md",
-       "title": "CI/CD YAML syntax reference: needs (cont. 2)"
+       "title": "CI/CD YAML syntax reference: needs (cont. 5)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-40.md",
-       "title": "CI/CD YAML syntax reference: needs (cont. 4)"
+       "title": "CI/CD YAML syntax reference: needs (cont. 7)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-41.md",
-       "title": "CI/CD YAML syntax reference: needs (cont. 6)"
+       "title": "CI/CD YAML syntax reference: pages (cont. 1)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-42.md",
-       "title": "CI/CD YAML syntax reference: pages"
+       "title": "CI/CD YAML syntax reference: pages (cont. 3)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-43.md",
-       "title": "CI/CD YAML syntax reference: pages (cont. 2)"
+       "title": "CI/CD YAML syntax reference: parallel (cont. 1)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-44.md",
-       "title": "CI/CD YAML syntax reference: parallel"
+       "title": "CI/CD YAML syntax reference: release"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-45.md",
-       "title": "CI/CD YAML syntax reference: parallel (cont. 2)"
+       "title": "CI/CD YAML syntax reference: release (cont. 2)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-46.md",
-       "title": "CI/CD YAML syntax reference: release (cont. 1)"
+       "title": "CI/CD YAML syntax reference: resource_group"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-47.md",
-       "title": "CI/CD YAML syntax reference: release (cont. 3)"
+       "title": "CI/CD YAML syntax reference: retry (cont. 1)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-48.md",
-       "title": "CI/CD YAML syntax reference: retry"
+       "title": "CI/CD YAML syntax reference: retry (cont. 3)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-49.md",
-       "title": "CI/CD YAML syntax reference: retry (cont. 2)"
+       "title": "CI/CD YAML syntax reference: rules (cont. 1)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-50.md",
-       "title": "CI/CD YAML syntax reference: rules"
+       "title": "CI/CD YAML syntax reference: rules (cont. 3)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-51.md",
-       "title": "CI/CD YAML syntax reference: rules (cont. 2)"
+       "title": "CI/CD YAML syntax reference: rules (cont. 5)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-52.md",
-       "title": "CI/CD YAML syntax reference: rules (cont. 4)"
+       "title": "CI/CD YAML syntax reference: rules (cont. 7)"
       },
       {
        "path": "gitlab/ci/gitlab-ci-yaml-53.md",
-       "title": "CI/CD YAML syntax reference: rules (cont. 6)"
-      },
-      {
-       "path": "gitlab/ci/gitlab-ci-yaml-54.md",
        "title": "CI/CD YAML syntax reference: rules (cont. 9)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-55.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-54.md",
        "title": "CI/CD YAML syntax reference: rules (cont. 11)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-56.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-55.md",
        "title": "CI/CD YAML syntax reference: rules (cont. 13)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-57.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-56.md",
        "title": "CI/CD YAML syntax reference: rules (cont. 15)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-58.md",
-       "title": "CI/CD YAML syntax reference: run (cont. 1)"
+       "path": "gitlab/ci/gitlab-ci-yaml-57.md",
+       "title": "CI/CD YAML syntax reference: script"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-59.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-58.md",
        "title": "CI/CD YAML syntax reference: secrets (cont. 1)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-60.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-59.md",
        "title": "CI/CD YAML syntax reference: services"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-61.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-60.md",
        "title": "CI/CD YAML syntax reference: services (cont. 2)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-62.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-61.md",
        "title": "CI/CD YAML syntax reference: services (cont. 4)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-63.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-62.md",
        "title": "CI/CD YAML syntax reference: stage"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-64.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-63.md",
        "title": "CI/CD YAML syntax reference: tags"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-65.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-64.md",
        "title": "CI/CD YAML syntax reference: trigger (cont. 1)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-66.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-65.md",
        "title": "CI/CD YAML syntax reference: trigger (cont. 3)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-67.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-66.md",
        "title": "CI/CD YAML syntax reference: trigger (cont. 5)"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-68.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-67.md",
        "title": "CI/CD YAML syntax reference: when"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-69.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-68.md",
        "title": "CI/CD YAML syntax reference: start_in"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-70.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-69.md",
        "title": "CI/CD YAML syntax reference: Default variables"
       },
       {
-       "path": "gitlab/ci/gitlab-ci-yaml-71.md",
+       "path": "gitlab/ci/gitlab-ci-yaml-70.md",
        "title": "CI/CD YAML syntax reference: variables:expand"
       }
      ],
@@ -10446,7 +10226,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-analytics-2.md",
-       "title": "Analyze GitLab usage: CI/CD analytics"
+       "title": "Analyze GitLab usage: Security analytics"
       }
      ],
      "sha256": "75b3b67ae74e4361417cc5eb5e7c5a8f6e71dd5a878d656782f3801e4b9bb380",
@@ -10546,7 +10326,7 @@
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
     "user/analytics/duo_and_sdlc_trends": {
-     "built": "4e6da094fcffeb3dcc91ce5a6fe9419c2d01875e3a940e4a007947797725fb5b",
+     "built": "a8808f9d4dd32cbe52c62f208ad4d1f88127ae06cd16d6e83ce5491f3eaac2a0",
      "outputs": [
       {
        "path": "gitlab/user/gitlab-user-analytics-duo-and-sdlc-trends.md",
@@ -10562,14 +10342,14 @@
       },
       {
        "path": "gitlab/user/gitlab-user-analytics-duo-and-sdlc-trends-4.md",
-       "title": "GitLab Duo and SDLC trends: Code generation volume trends"
+       "title": "GitLab Duo and SDLC trends: GitLab Duo Code Review requests by role"
       },
       {
        "path": "gitlab/user/gitlab-user-analytics-duo-and-sdlc-trends-5.md",
-       "title": "GitLab Duo and SDLC trends: View GitLab Duo and SDLC trends"
+       "title": "GitLab Duo and SDLC trends: Metric data availability"
       }
      ],
-     "sha256": "4e6da094fcffeb3dcc91ce5a6fe9419c2d01875e3a940e4a007947797725fb5b",
+     "sha256": "a8808f9d4dd32cbe52c62f208ad4d1f88127ae06cd16d6e83ce5491f3eaac2a0",
      "url": "https://docs.gitlab.com/user/analytics/duo_and_sdlc_trends",
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
@@ -10918,7 +10698,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-compliance-3.md",
-       "title": "Compliance features for users: Policy management (cont. 3)"
+       "title": "Compliance features for users: Other compliance features"
       }
      ],
      "sha256": "cb8db31ec6aab39eb6b815c3aa8a2ea8a91110048aef5fa01c06ef1f82cb01f4",
@@ -11022,7 +10802,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-duo-agent-platform-ai-catalog-4.md",
-       "title": "AI Catalog: Private items"
+       "title": "AI Catalog: Restricted items"
       }
      ],
      "sha256": "9b38730ff59937365c55c736755b2b9d14d3796331b5d86a673052d8d05fb668",
@@ -11114,7 +10894,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-duo-agent-platform-flows-2.md",
-       "title": "Flows: Give feedback"
+       "title": "Flows: Related topics"
       }
      ],
      "sha256": "0ed091493c0beae60a737846785eb8da4528b697e041f9e54b288ef46b54bc43",
@@ -11134,22 +10914,18 @@
       },
       {
        "path": "gitlab/user/gitlab-user-duo-agent-platform-model-selection-3.md",
-       "title": "Agent Platform AI models: Supported models (cont. 3)"
+       "title": "Agent Platform AI models: Supported models (cont. 2)"
       },
       {
        "path": "gitlab/user/gitlab-user-duo-agent-platform-model-selection-4.md",
-       "title": "Agent Platform AI models: Supported models (cont. 5)"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-duo-agent-platform-model-selection-5.md",
        "title": "Agent Platform AI models: Select a model for a feature"
       },
       {
-       "path": "gitlab/user/gitlab-user-duo-agent-platform-model-selection-6.md",
+       "path": "gitlab/user/gitlab-user-duo-agent-platform-model-selection-5.md",
        "title": "Agent Platform AI models: Select a model for Agentic Chat"
       },
       {
-       "path": "gitlab/user/gitlab-user-duo-agent-platform-model-selection-7.md",
+       "path": "gitlab/user/gitlab-user-duo-agent-platform-model-selection-6.md",
        "title": "Agent Platform AI models: Troubleshooting"
       }
      ],
@@ -11195,10 +10971,6 @@
       {
        "path": "gitlab/user/gitlab-user-duo-agent-platform-sessions.md",
        "title": "Sessions"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-duo-agent-platform-sessions-2.md",
-       "title": "Sessions: Session retention"
       }
      ],
      "sha256": "2779fec6e5f2d4c73da993d13fa2a0d512f64840eb42dc9145cd32d90c628366",
@@ -11246,11 +11018,11 @@
       },
       {
        "path": "gitlab/user/gitlab-user-duo-agent-platform-turn-on-off-2.md",
-       "title": "Control GitLab Duo Agent Platform availability: Turn GitLab Duo on or off"
+       "title": "Control GitLab Duo Agent Platform availability: On GitLab.com"
       },
       {
        "path": "gitlab/user/gitlab-user-duo-agent-platform-turn-on-off-3.md",
-       "title": "Control GitLab Duo Agent Platform availability: On GitLab.com"
+       "title": "Control GitLab Duo Agent Platform availability: Turn GitLab Duo Core on or off"
       },
       {
        "path": "gitlab/user/gitlab-user-duo-agent-platform-turn-on-off-4.md",
@@ -11490,7 +11262,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-com-9.md",
-       "title": "GitLab.com settings: Puma"
+       "title": "GitLab.com settings: Rate limits on GitLab.com"
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-com-10.md",
@@ -11514,7 +11286,7 @@
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
     "user/gitlab_com/rate_limits": {
-     "built": "3efe297907da02c10193191e417b9a8c75069545221e479b8df2809bebbeb00d",
+     "built": "b5ae20403e845a19a0688cdc76e35f8525acbfee3e3ba82e950eff64c4c50f2f",
      "outputs": [
       {
        "path": "gitlab/user/gitlab-user-gitlab-com-rate-limits.md",
@@ -11541,7 +11313,7 @@
        "title": "GitLab.com rate limits: IP blocks"
       }
      ],
-     "sha256": "3efe297907da02c10193191e417b9a8c75069545221e479b8df2809bebbeb00d",
+     "sha256": "b5ae20403e845a19a0688cdc76e35f8525acbfee3e3ba82e950eff64c4c50f2f",
      "url": "https://docs.gitlab.com/user/gitlab_com/rate_limits",
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
@@ -11578,11 +11350,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-code-review-5.md",
-       "title": "GitLab Duo Code Review (non-agentic): Exclude merge requests for a project"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-gitlab-duo-code-review-6.md",
-       "title": "GitLab Duo Code Review (non-agentic): Exclude merge requests for a group (cont. 1)"
+       "title": "GitLab Duo Code Review (non-agentic): Exclude merge requests for a group"
       }
      ],
      "sha256": "9afe6f27a6975f1c1bde252f9f214baceb39727561bcac88a67d3e653c88a29d",
@@ -11634,7 +11402,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-customize-duo-review-instructions-8.md",
-       "title": "Customize review instructions for GitLab Duo: Use case examples (cont. 7)"
+       "title": "Customize review instructions for GitLab Duo: Use case examples (cont. 6)"
       }
      ],
      "sha256": "07ba8f0910ea0279096d692b40147732ea07c0348080aa5742d404c07b1a0240",
@@ -11667,10 +11435,6 @@
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-feature-summary.md",
        "title": "GitLab Duo Non-Agentic features"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-gitlab-duo-feature-summary-2.md",
-       "title": "GitLab Duo Non-Agentic features: Amazon Q Developer Pro included with GitLab Duo With Amazon Q"
       }
      ],
      "sha256": "5a1cb6768b883e30aca435c7a510cb4dac12f262a7d109f710501187ea4491f7",
@@ -11698,11 +11462,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-model-selection-2.md",
-       "title": "GitLab Duo AI models: GitLab Duo for merge requests"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-gitlab-duo-model-selection-3.md",
-       "title": "GitLab Duo AI models: Troubleshooting"
+       "title": "GitLab Duo AI models: Other GitLab Duo features"
       }
      ],
      "sha256": "8c31594b8bcb45de1e8fa5d7a69b08454528ee0b6e76a08115342ea179866218",
@@ -11846,19 +11606,19 @@
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-chat-agentic-chat-7.md",
-       "title": "GitLab Duo Agentic Chat: Select an agent"
+       "title": "GitLab Duo Agentic Chat: Prompt caching"
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-chat-agentic-chat-8.md",
-       "title": "GitLab Duo Agentic Chat: Tool approvals"
+       "title": "GitLab Duo Agentic Chat: Manage tool approvals"
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-chat-agentic-chat-9.md",
-       "title": "GitLab Duo Agentic Chat: Approve tools in your local environment"
+       "title": "GitLab Duo Agentic Chat: Chat feature comparison"
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-chat-agentic-chat-10.md",
-       "title": "GitLab Duo Agentic Chat: Chat feature comparison (cont. 1)"
+       "title": "GitLab Duo Agentic Chat: Chat feature comparison (cont. 2)"
       }
      ],
      "sha256": "8d84e3747dfa7ca9988c7948829b5a8f4d14a182d26d0ccea875e0745a8846f1",
@@ -11874,7 +11634,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-cli-2.md",
-       "title": "GitLab Duo CLI (duo): File location"
+       "title": "GitLab Duo CLI (duo): Managed settings file"
       }
      ],
      "sha256": "9e16e5373ab01b06904e589a1b313b95788e224f9f70ad64580bc69934820b7e",
@@ -11906,7 +11666,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-cli-customize-6.md",
-       "title": "Customize the GitLab Duo CLI: Install and manage plugins (cont. 2)"
+       "title": "Customize the GitLab Duo CLI: Use an installed plugin"
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-cli-customize-7.md",
@@ -11966,7 +11726,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-cli-use-5.md",
-       "title": "Use the GitLab Duo CLI: For interactive mode"
+       "title": "Use the GitLab Duo CLI: For headless mode"
       },
       {
        "path": "gitlab/user/gitlab-user-gitlab-duo-cli-use-6.md",
@@ -11986,23 +11746,19 @@
       },
       {
        "path": "gitlab/user/gitlab-user-glql-2.md",
-       "title": "GitLab Query Language (GLQL): Values"
+       "title": "GitLab Query Language (GLQL): Embedded views"
       },
       {
        "path": "gitlab/user/gitlab-user-glql-3.md",
-       "title": "GitLab Query Language (GLQL): Syntax (cont. 1)"
+       "title": "GitLab Query Language (GLQL): Syntax (cont. 2)"
       },
       {
        "path": "gitlab/user/gitlab-user-glql-4.md",
-       "title": "GitLab Query Language (GLQL): Syntax"
+       "title": "GitLab Query Language (GLQL): Field parameters"
       },
       {
        "path": "gitlab/user/gitlab-user-glql-5.md",
-       "title": "GitLab Query Language (GLQL): Field parameters (cont. 1)"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-glql-6.md",
-       "title": "GitLab Query Language (GLQL): Advanced Search integration"
+       "title": "GitLab Query Language (GLQL): Custom aliases"
       }
      ],
      "sha256": "6af78e397cbe602c2138fd6100d4db5476db70b0797d0a02e43e441de2b3243f",
@@ -12026,7 +11782,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-group-4.md",
-       "title": "Groups: Find the Group ID"
+       "title": "Groups: View group activity"
       },
       {
        "path": "gitlab/user/gitlab-user-group-5.md",
@@ -12178,15 +11934,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-group-value-stream-analytics-9.md",
-       "title": "Value stream analytics: Reaggregate data after upgrade"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-group-value-stream-analytics-10.md",
-       "title": "Value stream analytics: Feature availability (cont. 1)"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-group-value-stream-analytics-11.md",
-       "title": "Value stream analytics: Troubleshooting"
+       "title": "Value stream analytics: Access permissions"
       }
      ],
      "sha256": "a0bbd7bc4d6670c0e512839ab69eb4e17eb12a61a71563e0855920b299774667",
@@ -12199,10 +11947,6 @@
       {
        "path": "gitlab/user/gitlab-user-import.md",
        "title": "Import and migrate to GitLab"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-import-2.md",
-       "title": "Import and migrate to GitLab: Migrate by engaging Professional Services"
       }
      ],
      "sha256": "a0f64c8f844f76ec550872605107d35812d8564a9fa5cb0e1d309a294eec969a",
@@ -12278,55 +12022,55 @@
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-11.md",
-       "title": "GitLab Flavored Markdown (GLFM): Embed Observability dashboards"
+       "title": "GitLab Flavored Markdown (GLFM): Tables"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-12.md",
-       "title": "GitLab Flavored Markdown (GLFM): Task lists in tables"
+       "title": "GitLab Flavored Markdown (GLFM): Copy and paste from a spreadsheet"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-13.md",
-       "title": "GitLab Flavored Markdown (GLFM): JSON tables"
+       "title": "GitLab Flavored Markdown (GLFM): JSON tables (cont. 1)"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-14.md",
-       "title": "GitLab Flavored Markdown (GLFM): Images"
+       "title": "GitLab Flavored Markdown (GLFM): Change image or video dimensions"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-15.md",
-       "title": "GitLab Flavored Markdown (GLFM): Embedded content"
+       "title": "GitLab Flavored Markdown (GLFM): Blockquotes"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-16.md",
-       "title": "GitLab Flavored Markdown (GLFM): Code spans and blocks"
+       "title": "GitLab Flavored Markdown (GLFM): Embed code from a repository"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-17.md",
-       "title": "GitLab Flavored Markdown (GLFM): Limits"
+       "title": "GitLab Flavored Markdown (GLFM): Mermaid"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-18.md",
-       "title": "GitLab Flavored Markdown (GLFM): Mermaid (cont. 1)"
+       "title": "GitLab Flavored Markdown (GLFM): Math equations"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-19.md",
-       "title": "GitLab Flavored Markdown (GLFM): Table of contents"
+       "title": "GitLab Flavored Markdown (GLFM): Alerts"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-20.md",
-       "title": "GitLab Flavored Markdown (GLFM): Colors"
+       "title": "GitLab Flavored Markdown (GLFM): Emoji (cont. 1)"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-21.md",
-       "title": "GitLab Flavored Markdown (GLFM): Emoji (cont. 2)"
+       "title": "GitLab Flavored Markdown (GLFM): Front matter"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-22.md",
-       "title": "GitLab Flavored Markdown (GLFM): Include limits"
+       "title": "GitLab Flavored Markdown (GLFM): Placeholders"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-23.md",
-       "title": "GitLab Flavored Markdown (GLFM): Escape characters"
+       "title": "GitLab Flavored Markdown (GLFM): Use additional backticks"
       },
       {
        "path": "gitlab/user/gitlab-user-markdown-24.md",
@@ -12406,27 +12150,27 @@
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-5.md",
-       "title": "GitLab MCP server tools: get_merge_request (cont. 2)"
+       "title": "GitLab MCP server tools: list_duo_agents_and_flows"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-6.md",
-       "title": "GitLab MCP server tools: list_duo_agents_and_flows (cont. 1)"
+       "title": "GitLab MCP server tools: start_duo_session (cont. 1)"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-7.md",
-       "title": "GitLab MCP server tools: start_duo_session (cont. 2)"
+       "title": "GitLab MCP server tools: list_duo_sessions"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-8.md",
-       "title": "GitLab MCP server tools: get_duo_session"
+       "title": "GitLab MCP server tools: send_duo_session_input"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-9.md",
-       "title": "GitLab MCP server tools: list_merge_requests"
+       "title": "GitLab MCP server tools: list_merge_requests (cont. 1)"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-10.md",
-       "title": "GitLab MCP server tools: get_merge_request_diffs"
+       "title": "GitLab MCP server tools: get_merge_request_pipelines"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-11.md",
@@ -12446,71 +12190,67 @@
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-15.md",
-       "title": "GitLab MCP server tools: fork_repository"
+       "title": "GitLab MCP server tools: list_branches"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-16.md",
-       "title": "GitLab MCP server tools: list_repository_tree"
+       "title": "GitLab MCP server tools: get_commit"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-17.md",
-       "title": "GitLab MCP server tools: list_commits"
+       "title": "GitLab MCP server tools: list_releases"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-18.md",
-       "title": "GitLab MCP server tools: list_tags"
+       "title": "GitLab MCP server tools: get_pipeline"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-19.md",
-       "title": "GitLab MCP server tools: get_pipeline_jobs"
+       "title": "GitLab MCP server tools: get_job"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-20.md",
-       "title": "GitLab MCP server tools: get_artifact_file"
+       "title": "GitLab MCP server tools: list_pipelines"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-21.md",
-       "title": "GitLab MCP server tools: save_pipeline"
+       "title": "GitLab MCP server tools: manage_pipeline"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-22.md",
-       "title": "GitLab MCP server tools: get_work_item (cont. 1)"
+       "title": "GitLab MCP server tools: get_workitem_notes"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-23.md",
-       "title": "GitLab MCP server tools: link_work_items"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-24.md",
        "title": "GitLab MCP server tools: list_vulnerabilities"
       },
       {
+       "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-24.md",
+       "title": "GitLab MCP server tools: save_work_item"
+      },
+      {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-25.md",
-       "title": "GitLab MCP server tools: save_vulnerability"
+       "title": "GitLab MCP server tools: save_work_item (cont. 2)"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-26.md",
-       "title": "GitLab MCP server tools: save_work_item (cont. 1)"
+       "title": "GitLab MCP server tools: list_work_items (cont. 1)"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-27.md",
-       "title": "GitLab MCP server tools: save_work_item (cont. 3)"
+       "title": "GitLab MCP server tools: list_projects"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-28.md",
-       "title": "GitLab MCP server tools: list_work_items (cont. 2)"
+       "title": "GitLab MCP server tools: search"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-29.md",
-       "title": "GitLab MCP server tools: list_groups"
+       "title": "GitLab MCP server tools: semantic_search"
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-30.md",
-       "title": "GitLab MCP server tools: list_wiki_pages"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools-31.md",
-       "title": "GitLab MCP server tools: semantic_search (cont. 1)"
+       "title": "GitLab MCP server tools: attach_scan_profile"
       }
      ],
      "sha256": "3329cac2786b2a39791ee6d3e21f500d9afca3f14f7b00ec8d2c1ac99d804315",
@@ -12554,11 +12294,11 @@
       },
       {
        "path": "gitlab/user/gitlab-user-okrs-2.md",
-       "title": "Objectives and key results (OKR): Edit title and description"
+       "title": "Objectives and key results (OKR): Prevent truncating descriptions with Read more"
       },
       {
        "path": "gitlab/user/gitlab-user-okrs-3.md",
-       "title": "Objectives and key results (OKR): Assign labels"
+       "title": "Objectives and key results (OKR): Add an objective to a milestone"
       },
       {
        "path": "gitlab/user/gitlab-user-okrs-4.md",
@@ -12574,7 +12314,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-okrs-7.md",
-       "title": "Objectives and key results (OKR): Confidential OKR indicators"
+       "title": "Objectives and key results (OKR): Lock discussion"
       }
      ],
      "sha256": "4f5c0a3e467c2a0407c2d68a8d5e4175c157f5079d1d05a714ef13f5a3ffc629",
@@ -12590,15 +12330,11 @@
       },
       {
        "path": "gitlab/user/gitlab-user-org-mode-2.md",
-       "title": "Org mode: Checkboxes"
+       "title": "Org mode: Tables"
       },
       {
        "path": "gitlab/user/gitlab-user-org-mode-3.md",
-       "title": "Org mode: Comments"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-org-mode-4.md",
-       "title": "Org mode: Math equations"
+       "title": "Org mode: Text blocks"
       }
      ],
      "sha256": "c3c530e8dfb7f496943d1a453efc6bf952c93dce1dc41c96cb245773b650226d",
@@ -12718,7 +12454,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-3.md",
-       "title": "Create a project: Create a project that uses SHA-256 hashing"
+       "title": "Create a project: Why SHA-256?"
       }
      ],
      "sha256": "f3f7e799ce7ba9ee081c0652d4e854caabd507d9729c10cd2c2f110bad252467",
@@ -12734,19 +12470,15 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-badges-2.md",
-       "title": "Badges: Change the default limits"
+       "title": "Badges: Latest release badges"
       },
       {
        "path": "gitlab/user/gitlab-user-project-badges-3.md",
-       "title": "Badges: View the URL of pipeline badges"
+       "title": "Badges: Basic customization"
       },
       {
        "path": "gitlab/user/gitlab-user-project-badges-4.md",
-       "title": "Badges: Custom badges"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-project-badges-5.md",
-       "title": "Badges: Placeholders"
+       "title": "Badges: Add a custom badge image"
       }
      ],
      "sha256": "7fc1beaf9a84c4a949685aeb58e559ece76ac1546abd45b80d898a72d25b7b3b",
@@ -12814,7 +12546,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-deploy-keys-3.md",
-       "title": "Deploy keys: Revoke project access of a deploy key"
+       "title": "Deploy keys: Related topics"
       },
       {
        "path": "gitlab/user/gitlab-user-project-deploy-keys-4.md",
@@ -12914,15 +12646,11 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-integrations-3.md",
-       "title": "Project integrations: Stores"
+       "title": "Project integrations: External issue trackers"
       },
       {
        "path": "gitlab/user/gitlab-user-project-integrations-4.md",
-       "title": "Project integrations: Other"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-project-integrations-5.md",
-       "title": "Project integrations: SSL verification"
+       "title": "Project integrations: Other (cont. 1)"
       }
      ],
      "sha256": "986e2317463224d4653fc7e5d2346251cf8e5bc989861da8ba0c19b6385520ab",
@@ -12978,7 +12706,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-integrations-bamboo-2.md",
-       "title": "Atlassian Bamboo: Update Bamboo build status in GitLab"
+       "title": "Atlassian Bamboo: Troubleshooting"
       }
      ],
      "sha256": "fd079d7c39a9ec4e3a05e6f04cb678fa31676235b9acf0974831fd6cb4082c2e",
@@ -13458,19 +13186,19 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-integrations-webhooks-6.md",
-       "title": "Webhooks: View webhook request history"
+       "title": "Webhooks: Test a webhook"
       },
       {
        "path": "gitlab/user/gitlab-user-project-integrations-webhooks-7.md",
-       "title": "Webhooks: Webhook receiver requirements"
+       "title": "Webhooks: Auto-disabled webhooks"
       },
       {
        "path": "gitlab/user/gitlab-user-project-integrations-webhooks-8.md",
-       "title": "Webhooks: Delivery headers"
+       "title": "Webhooks: Delivery headers (cont. 1)"
       },
       {
        "path": "gitlab/user/gitlab-user-project-integrations-webhooks-9.md",
-       "title": "Webhooks: Image URL display in webhook body"
+       "title": "Webhooks: Related topics"
       }
      ],
      "sha256": "86ecd6070c9b453ba2dedb3324a565f0e26e02b6f836ac89c6b8a9bba7aa78d1",
@@ -13610,23 +13338,19 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-merge-requests-3.md",
-       "title": "Merge requests: Filter the list of merge requests"
+       "title": "Merge requests: By environment or deployment date"
       },
       {
        "path": "gitlab/user/gitlab-user-project-merge-requests-4.md",
-       "title": "Merge requests: Assign a user to a merge request"
+       "title": "Merge requests: Delete the source branch"
       },
       {
        "path": "gitlab/user/gitlab-user-project-merge-requests-5.md",
-       "title": "Merge requests: Update merge requests when target branch merges"
+       "title": "Merge requests: Filter activity in a merge request"
       },
       {
        "path": "gitlab/user/gitlab-user-project-merge-requests-6.md",
-       "title": "Merge requests: Manage comment threads"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-project-merge-requests-7.md",
-       "title": "Merge requests: Move notifications and to-dos"
+       "title": "Merge requests: Automatically resolve threads when they become outdated"
       }
      ],
      "sha256": "ba57cb6f28c07ff31a28ff30401b082426ba88215c4f355802413e53666b94df",
@@ -13890,15 +13614,11 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-requirements-2.md",
-       "title": "Requirements management: Reopen a requirement"
+       "title": "Requirements management: Search for a requirement"
       },
       {
        "path": "gitlab/user/gitlab-user-project-requirements-3.md",
-       "title": "Requirements management: Import requirements from a CSV file"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-project-requirements-4.md",
-       "title": "Requirements management: Export requirements to a CSV file"
+       "title": "Requirements management: Import the file"
       }
      ],
      "sha256": "7e621a9c21368ed77da9ec289250788391bc02a3319b4ebdce5c2e6bfa4b1f4f",
@@ -13954,7 +13674,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-time-tracking-4.md",
-       "title": "Time tracking: Global time tracking report"
+       "title": "Time tracking: Available time units"
       }
      ],
      "sha256": "952416704365e4512ce373f89b6e7ffe9e4d6eb3f9f60bfd4b73894ace86b69f",
@@ -14010,11 +13730,11 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-wiki-3.md",
-       "title": "Wiki: From a template"
+       "title": "Wiki: Create or edit wiki pages locally"
       },
       {
        "path": "gitlab/user/gitlab-user-project-wiki-4.md",
-       "title": "Wiki: Length restrictions for file and directory names"
+       "title": "Wiki: Edit a wiki page"
       },
       {
        "path": "gitlab/user/gitlab-user-project-wiki-5.md",
@@ -14074,7 +13794,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-project-working-with-projects-8.md",
-       "title": "Manage projects: Add a compliance framework to a project"
+       "title": "Manage projects: Manage project access through LDAP groups"
       }
      ],
      "sha256": "309dbb409c852c9273c4d55c4183ea2d24f4bec5e4f68ef20f5ceeb0636fae63",
@@ -14170,7 +13890,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-shortcuts-6.md",
-       "title": "GitLab keyboard shortcuts: Epics"
+       "title": "GitLab keyboard shortcuts: Disable keyboard shortcuts"
       }
      ],
      "sha256": "e818c59f97319b3339ede0245b333683083276281f9447863fa22cf1797bebfb",
@@ -14194,54 +13914,50 @@
       },
       {
        "path": "gitlab/user/gitlab-user-storage-management-automation-4.md",
-       "title": "Automate storage management: Analyze storage in projects and groups (cont. 2)"
+       "title": "Automate storage management: Manage CI/CD pipeline storage"
       },
       {
        "path": "gitlab/user/gitlab-user-storage-management-automation-5.md",
-       "title": "Automate storage management: List job artifacts"
+       "title": "Automate storage management: List job artifacts (cont. 1)"
       },
       {
        "path": "gitlab/user/gitlab-user-storage-management-automation-6.md",
-       "title": "Automate storage management: List job artifacts (cont. 2)"
+       "title": "Automate storage management: Delete job artifacts in bulk (cont. 1)"
       },
       {
        "path": "gitlab/user/gitlab-user-storage-management-automation-7.md",
-       "title": "Automate storage management: Delete all job artifacts for a project"
+       "title": "Automate storage management: Delete old pipelines"
       },
       {
        "path": "gitlab/user/gitlab-user-storage-management-automation-8.md",
-       "title": "Automate storage management: Delete old pipelines (cont. 1)"
+       "title": "Automate storage management: Delete old pipelines (cont. 2)"
       },
       {
        "path": "gitlab/user/gitlab-user-storage-management-automation-9.md",
-       "title": "Automate storage management: Delete old pipelines (cont. 3)"
-      },
-      {
-       "path": "gitlab/user/gitlab-user-storage-management-automation-10.md",
        "title": "Automate storage management: List expiry settings for job artifacts (cont. 1)"
       },
       {
-       "path": "gitlab/user/gitlab-user-storage-management-automation-11.md",
+       "path": "gitlab/user/gitlab-user-storage-management-automation-10.md",
        "title": "Automate storage management: List expiry settings for job artifacts (cont. 2)"
       },
       {
-       "path": "gitlab/user/gitlab-user-storage-management-automation-12.md",
+       "path": "gitlab/user/gitlab-user-storage-management-automation-11.md",
        "title": "Automate storage management: List container registries"
       },
       {
-       "path": "gitlab/user/gitlab-user-storage-management-automation-13.md",
+       "path": "gitlab/user/gitlab-user-storage-management-automation-12.md",
        "title": "Automate storage management: Create a cleanup policy for containers"
       },
       {
-       "path": "gitlab/user/gitlab-user-storage-management-automation-14.md",
+       "path": "gitlab/user/gitlab-user-storage-management-automation-13.md",
        "title": "Automate storage management: Delete packages"
       },
       {
-       "path": "gitlab/user/gitlab-user-storage-management-automation-15.md",
+       "path": "gitlab/user/gitlab-user-storage-management-automation-14.md",
        "title": "Automate storage management: Generate job artifacts"
       },
       {
-       "path": "gitlab/user/gitlab-user-storage-management-automation-16.md",
+       "path": "gitlab/user/gitlab-user-storage-management-automation-15.md",
        "title": "Automate storage management: Generate generic packages"
       }
      ],
@@ -14282,7 +13998,7 @@
       },
       {
        "path": "gitlab/user/gitlab-user-todos-3.md",
-       "title": "To-Do List: How a user's To-Do List is affected when their access changes"
+       "title": "To-Do List: Related topics"
       }
      ],
      "sha256": "0efc13db1b26123028de8fb47c119a5d6c82ba113f59f0dcb29c92cc48471aa5",
@@ -14514,27 +14230,27 @@
       },
       {
        "path": "headroom/docs/headroom-docs-content-docs-api-reference-2.md",
-       "title": "API Reference: chat.completions.simulate()"
+       "title": "API Reference: compress() (TypeScript)"
       },
       {
        "path": "headroom/docs/headroom-docs-content-docs-api-reference-3.md",
-       "title": "API Reference: SmartCrusherConfig"
+       "title": "API Reference: SmartCrusherConfig (cont. 1)"
       },
       {
        "path": "headroom/docs/headroom-docs-content-docs-api-reference-4.md",
-       "title": "API Reference: CacheAlignerConfig (cont. 1)"
+       "title": "API Reference: Context management"
       },
       {
        "path": "headroom/docs/headroom-docs-content-docs-api-reference-5.md",
-       "title": "API Reference: RelevanceScorerConfig"
+       "title": "API Reference: CompressResult (TypeScript)"
       },
       {
        "path": "headroom/docs/headroom-docs-content-docs-api-reference-6.md",
-       "title": "API Reference: RequestMetrics (Python)"
+       "title": "API Reference: Relevance Scoring"
       },
       {
        "path": "headroom/docs/headroom-docs-content-docs-api-reference-7.md",
-       "title": "API Reference: Errors"
+       "title": "API Reference: TypeScript Message Types"
       }
      ],
      "sha256": "28fb483f234cd5ba797cb4b38aee85aa8645d8a3191c5c33727b2d885b428ca4",
@@ -14807,10 +14523,6 @@
       {
        "path": "headroom/docs/headroom-docs-content-docs-docker-install-2.md",
        "title": "Docker-Native Install: Persistent Docker lifecycle from the native wrapper"
-      },
-      {
-       "path": "headroom/docs/headroom-docs-content-docs-docker-install-3.md",
-       "title": "Docker-Native Install: Next steps"
       }
      ],
      "sha256": "c039693b48f6e3eec6a25303e0cbc0f2d22cbd8017e9c45bb4fce305c932a2e1",
@@ -14830,7 +14542,7 @@
       },
       {
        "path": "headroom/docs/headroom-docs-content-docs-errors-3.md",
-       "title": "Error Handling: Safety Guarantee"
+       "title": "Error Handling: Best Practices"
       }
      ],
      "sha256": "d8203968f5f075b13d0539cfda1ecc9e18517c2337b1381571696ae737bc13f1",
@@ -14931,10 +14643,6 @@
       {
        "path": "headroom/docs/headroom-docs-content-docs-index.md",
        "title": "Introduction"
-      },
-      {
-       "path": "headroom/docs/headroom-docs-content-docs-index-2.md",
-       "title": "Introduction: Nothing is lost"
       }
      ],
      "sha256": "03f07d8497f71971b3001bd48112d148ec6ba9fea73f65577ddbbf55f6e2c2c3",
@@ -15434,7 +15142,7 @@
       },
       {
        "path": "headroom/docs/headroom-docs-content-docs-shared-context-2.md",
-       "title": "SharedContext: Configuration"
+       "title": "SharedContext: Framework Examples"
       }
      ],
      "sha256": "eaa9432ddea67a1ffd538e793a37ab9a335b58c3c2f4fb3eb440c2896b3f2a68",
