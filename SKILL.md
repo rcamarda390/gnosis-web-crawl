@@ -10,7 +10,7 @@ Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl n
 ## Sources (10 subjects, 10 entries)
 
 ```
-gnosis-mcp      pypi_readme  pypi.org/project/gnosis-mcp
+gnosis-mcp      github_docs  nicholasglazer/gnosis-mcp  README.md, llms-install.md, docs/ (gnosismcp.com/doc/docs renders these same files and has no .md endpoint, so the site is not crawled; show-hn, releasing, bench-experiments excluded)
 bifrost         llms         docs.getbifrost.ai/llms.txt (+ /_llms/oss.md), api-reference and changelogs excluded
 archify         github_docs  tt-a1i/archify  README.md, docs/
 headroom        github_docs  headroomlabs-ai/headroom  README.md, docs/ (repo docs/content/docs already holds the docs.headroomlabs.ai pages; site has no .md endpoint, every fetch 404)

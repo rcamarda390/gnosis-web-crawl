@@ -249,5 +249,4 @@ Exact parameters of search_docs, get_doc, get_related (limit, category filter, h
 Whether search_git_history has data in this vault.
 Offline embedding model staging path.
 Which frontmatter fields the installed version drops on ingest. Project record says source_url, verified_against, task, last_reviewed. PyPI page does not list them. The blockquote covers it either way.
-Not covered here
-Full upstream docs: docs/overview.md, docs/cli.md, docs/config.md, docs/tools.md, docs/troubleshooting.md, docs/deployment.md, docs/rest-api.md. Add the upstream repo as a github_docs source in sources.json to close the gaps above.
+Upstream docs now in the vault (source: github.com/nicholasglazer/gnosis-mcp, README.md, llms-install.md, docs/): overview, cli, config, tools, troubleshooting, deployment, rest-api, benchmarks. Search them before answering gnosis-mcp questions. The Needs verification items above (tool parameters, config variables) can now be closed from those files.
