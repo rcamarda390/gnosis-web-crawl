@@ -1,0 +1,106 @@
+---
+title: "Groq"
+category: providers
+audience: agent
+tags: ["bifrost"]
+source_url: https://docs.getbifrost.ai/providers/supported-providers/groq.md
+last_reviewed: 2026-10-06
+verified_against: "docs.getbifrost.ai snapshot 2026-10-06"
+task: "Use Groq."
+relates_to: ["bifrost-providers-supported-providers-groq-2"]
+---
+
+# Groq
+
+> Source: https://docs.getbifrost.ai/providers/supported-providers/groq.md · Verified against: docs.getbifrost.ai snapshot 2026-10-06 · Last reviewed: 2026-10-06 · Task: Use Groq.
+
+> Groq API conversion guide - OpenAI-compatible format, parameter handling, text completion fallback, streaming, and tool support
+
+## Overview
+
+Groq is an **OpenAI-compatible provider** offering the same API interface with identical parameter handling. Bifrost delegates most functionality to the OpenAI provider implementation with minimal modifications. Key features:
+
+* **Full OpenAI compatibility** - Identical request/response format
+* **Streaming support** - Server-Sent Events with delta-based updates
+* **Tool calling** - Complete function definition and execution support
+* **Text completion fallback** - Via litellm compatibility mode when enabled
+* **Parameter filtering** - Removes unsupported OpenAI-specific fields
+
+### Supported Operations
+
+| Operation | Non-Streaming | Streaming | Endpoint |
+| - | - | - | - |
+| Chat Completions | ✅ | ✅ | `/v1/chat/completions` |
+| Responses API | ✅ | ✅ | `/v1/chat/completions` |
+| Text Completions | ⚠️ | ⚠️ | Via internal conversion |
+| List Models | ✅ | - | `/v1/models` |
+| Embeddings | ❌ | ❌ | - |
+| Image Generation | ❌ | ❌ | - |
+| Speech (TTS) | ❌ | ❌ | - |
+| Transcriptions (STT) | ❌ | ❌ | - |
+| Files | ❌ | ❌ | - |
+| Batch | ❌ | ❌ | - |
+
+<Note>
+  **Text Completions (⚠️)**: Not supported natively by Groq. When enabled via `x-litellm-fallback` context, Bifrost internally converts text completion requests to chat completion requests, processes them through Chat Completions, and converts the response back to text completion format.
+
+  **Unsupported Operations** (❌): Embeddings, Image Generation, Speech, Transcriptions, Files, and Batch are not supported by the upstream Groq API. These return `UnsupportedOperationError`.
+</Note>
+
+## Setup & Configuration
+
+Configure Groq as a provider.
+
+<Tabs>
+  <Tab title="Web UI">
+    <img src="https://mintcdn.com/bifrost/XlPVYgXkIjrC4Czp/media/provider-dashboard-groq.png?fit=max&auto=format&n=XlPVYgXkIjrC4Czp&q=85&s=8c0c3462d1a07487a3a400c37f566e02" alt="Groq provider dashboard" width="2048" height="1152" data-path="media/provider-dashboard-groq.png" />
+
+    1. Navigate to **Models** > **Model Providers**. Look for **Groq** under **Configured Providers**. If it is missing, click on **Add New Provider** and select **Groq**.
+    2. Click **Add Key** or edit an existing key.
+    3. Set a name for your key.
+    4. Paste your API key directly or use an environment variable (for example, `env.GROQ_API_KEY`).
+    5. Set **Allowed Models** to **All Models** (default) or the specific model allowlist you want this key to serve.
+    6. Save the provider configuration.
+  </Tab>
+
+  <Tab title="config.json">
+    ```json theme={null}
+    {
+      "providers": {
+        "groq": {
+          "keys": [
+            {
+              "name": "groq-key-1",
+              "value": "env.GROQ_API_KEY",
+              "models": [
+                "*"
+              ],
+              "weight": 1.0
+            }
+          ]
+        }
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="API">
+    Refer to the API documentation for [Provider Keys Management](https://docs.getbifrost.ai/api-reference/providers/create-a-key-for-a-provider).
+  </Tab>
+
+  <Tab title="Go SDK">
+    ```go theme={null}
+    case schemas.Groq:
+        return []schemas.Key{{
+            Name:   "groq-key-1",
+            Value:  *schemas.NewSecretVar("env.GROQ_API_KEY"),
+            Models: []string{"*"},
+            Weight: 1.0,
+        }}, nil
+    ```
+  </Tab>
+</Tabs>
+
+***
+
+## 1. Chat Completions
