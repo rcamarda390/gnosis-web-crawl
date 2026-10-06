@@ -381,7 +381,8 @@ def sync(dry, only=None, full=False):
         for k in rem:
             for o in old[k].get("outputs", []):
                 rm(f"{VAULT}/{o['path']}")
-            rm(f"{RAW}/{name}/{k}.md")
+            if k.casefold() not in {x.casefold() for x in h}:  # case-only rename (readme -> README) is one file on Windows and macOS
+                rm(f"{RAW}/{name}/{k}.md")
             del old[k]
         so["version"], so["head"] = meta["version"], meta.get("head", "")
         save_state(st)

@@ -2,8 +2,20 @@
   "sources": [
     {
       "name": "gnosis-mcp",
-      "type": "pypi_readme",
-      "package": "gnosis-mcp"
+      "type": "github_docs",
+      "repo": "https://github.com/nicholasglazer/gnosis-mcp.git",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "CLAUDE.md",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "CODE_OF_CONDUCT.md",
+        "llms-install.md",
+        "docs/",
+        "agents/",
+        "skills/"
+      ]
     },
     {
       "name": "bifrost",

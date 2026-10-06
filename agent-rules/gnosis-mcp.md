@@ -14,7 +14,7 @@ Purpose
 Gnosis = local docs search server. Vault = offline markdown. Air-gapped. No internet.
 Agent searches vault first. Agent does not guess. Agent does not read whole files unless needed.
 Rule order
-Question about vault subject (GitLab, Bifrost, Headroom, Archify, agentmemory, Atlassian MCP, gnosis-mcp, Airflow) → search vault first. Airflow covers only the stable index and best-practices pages. Cline and other earlier subjects are not in sources.json yet: Needs verification whether they are in the DB.
+Question about vault subject (GitLab, Bifrost, Headroom, Archify, agentmemory, Atlassian MCP, gnosis-mcp, Airflow, Claude Code hooks, Cline) → search vault first. Airflow covers only the stable index and best-practices pages. Claude Code covers only hooks and hooks-guide. Cline covers only the Configurations pages plus SDK plugins. Other earlier subjects (codex, copilot, aws-cli, thoughtspot) are not in sources.json: Needs verification whether they are in the DB.
 Search returns excerpt → answer from excerpt.
 Excerpt not enough → fetch full doc.
 Nothing found → say "not in vault". Stop. Do not invent.
@@ -228,7 +228,7 @@ Tunes keyword and semantic fusion.
 GNOSIS_MCP_BACKEND
 ```
 Force sqlite or postgres.
-Remaining variables: docs/config.md in the upstream repo. Not in this vault yet. Needs verification.
+All other variables: search the vault page gnosis-mcp-docs-config (by-subject/gnosis-mcp/docs/). Do not guess.
 Air-gapped notes
 Local embedding model is about 23 MB, auto-downloaded on first run from the internet. Air-gapped host cannot download it. Stage the model file on a connected machine and carry it over. Exact cache location and offline setup: Needs verification.
 Keyword search needs SQLite FTS5 compiled into Python. Check:
@@ -245,9 +245,8 @@ Score the real vault with upstream bench script and a golden query file. Script 
 tests/bench/bench_real_corpus.py
 ```
 Needs verification
-Exact parameters of search_docs, get_doc, get_related (limit, category filter, hops). Source: docs/tools.md upstream. Not fetched.
+Exact parameters of search_docs, get_doc, get_related (limit, category filter, hops): read the vault page gnosis-mcp-docs-tools (by-subject/gnosis-mcp/docs/). Do not guess.
 Whether search_git_history has data in this vault.
 Offline embedding model staging path.
 Which frontmatter fields the installed version drops on ingest. Project record says source_url, verified_against, task, last_reviewed. PyPI page does not list them. The blockquote covers it either way.
-Not covered here
-Full upstream docs: docs/overview.md, docs/cli.md, docs/config.md, docs/tools.md, docs/troubleshooting.md, docs/deployment.md, docs/rest-api.md. Add the upstream repo as a github_docs source in sources.json to close the gaps above.
+Upstream docs now in the vault (source: github.com/nicholasglazer/gnosis-mcp, all markdown): README, CHANGELOG, CLAUDE, CONTRIBUTING, SECURITY, llms-install, docs/ (overview, cli, config, tools, troubleshooting, deployment, rest-api, benchmarks, embeddings-service, how-we-measure-search, bench-experiments, releasing), agents/, skills/. Search them before answering gnosis-mcp questions.

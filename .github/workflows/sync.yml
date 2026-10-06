@@ -2,7 +2,12 @@ name: docs-sync
 on:
   schedule:
     - cron: "0 11 * * 1"   # Mondays 11:00 UTC
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Only this source name from sources.json (partial vault, ingest it WITHOUT --prune). Empty = all sources."
+        required: false
+        default: ""
 permissions:
   contents: write
   pull-requests: write
@@ -13,17 +18,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: sync + build
-        run: python3 scripts/sync.py all --full   # vault/ and raw/ are gitignored: rebuild everything
+        env:
+          SRC: ${{ inputs.source }}
+        run: python3 scripts/sync.py all --full ${SRC:+--source "$SRC"}   # vault/ and raw/ are gitignored: rebuild everything
       - name: validate
         run: python3 scripts/validate.py
       - name: upload vault
         uses: actions/upload-artifact@v7
         with:
-          name: vault
+          name: ${{ inputs.source && format('vault-{0}', inputs.source) || 'vault' }}
           path: vault/
           retention-days: 90
       - name: open PR if state changed (manifest and report only)
-        if: github.ref == 'refs/heads/main'   # test dispatches from other branches only upload the artifact
+        if: github.ref == 'refs/heads/main' && inputs.source == ''   # branch runs and single-source runs only upload the artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

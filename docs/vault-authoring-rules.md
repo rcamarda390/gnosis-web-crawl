@@ -311,15 +311,6 @@ Answered from gnosis-mcp 0.17.5 source (ingest.py, sqlite_backend.py), 2026-10-0
 
 Closing the unverified items needs: crawl upstream docs/ingest and docs/config.md into the vault, or a 5-file test ingest and inspection of the DB with get_doc and get_graph_stats.
 
-## Source pages not yet crawled
+## Upstream gnosis-mcp docs
 
-```
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/docs/overview.md
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/docs/cli.md
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/docs/config.md
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/docs/tools.md
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/docs/troubleshooting.md
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/llms-full.txt
-```
-
-GitHub blob URLs were not fetchable this session (URL gate). Use Firecrawl.
+Crawled from github.com/nicholasglazer/gnosis-mcp (all markdown: README, CHANGELOG, CLAUDE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, llms-install, docs/, agents/, skills/) since 2026-10-06. gnosismcp.com/doc/docs serves the same docs/*.md rendered as HTML and has no markdown endpoint, so only the repo is crawled.
