@@ -10274,15 +10274,31 @@
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
     "user/analytics/contributor_analytics": {
-     "built": "3dcdbeb155e5b9b38abdfbb96459ba48999cda145465fb2249465c689dbbfd83",
+     "built": "0910994920938683dcc02b713d8e067483d43961b29b6037d15dbadc0c25cce9",
      "outputs": [
       {
        "path": "gitlab/user/gitlab-user-analytics-contributor-analytics.md",
        "title": "Contributor analytics"
       }
      ],
-     "sha256": "3dcdbeb155e5b9b38abdfbb96459ba48999cda145465fb2249465c689dbbfd83",
+     "sha256": "0910994920938683dcc02b713d8e067483d43961b29b6037d15dbadc0c25cce9",
      "url": "https://docs.gitlab.com/user/analytics/contributor_analytics",
+     "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
+    },
+    "user/analytics/dap_impact_dashboard": {
+     "built": "1d117a65c1231278eeb998505620990c293f3b671ad86bad6df6060509606cc4",
+     "outputs": [
+      {
+       "path": "gitlab/user/gitlab-user-analytics-dap-impact-dashboard.md",
+       "title": "GitLab Duo Agent Platform Impact dashboard"
+      },
+      {
+       "path": "gitlab/user/gitlab-user-analytics-dap-impact-dashboard-2.md",
+       "title": "GitLab Duo Agent Platform Impact dashboard: Work (cont. 1)"
+      }
+     ],
+     "sha256": "1d117a65c1231278eeb998505620990c293f3b671ad86bad6df6060509606cc4",
+     "url": "https://docs.gitlab.com/user/analytics/dap_impact_dashboard",
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
     "user/analytics/dora_metrics": {
@@ -12130,7 +12146,7 @@
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
     "user/model_context_protocol/mcp_server_tools": {
-     "built": "3329cac2786b2a39791ee6d3e21f500d9afca3f14f7b00ec8d2c1ac99d804315",
+     "built": "e2b19c5b7da444cbe2db94ae9f7498bb334f54b3b1e62d79c6f867e7db128ae1",
      "outputs": [
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-tools.md",
@@ -12253,12 +12269,12 @@
        "title": "GitLab MCP server tools: attach_scan_profile"
       }
      ],
-     "sha256": "3329cac2786b2a39791ee6d3e21f500d9afca3f14f7b00ec8d2c1ac99d804315",
+     "sha256": "e2b19c5b7da444cbe2db94ae9f7498bb334f54b3b1e62d79c6f867e7db128ae1",
      "url": "https://docs.gitlab.com/user/model_context_protocol/mcp_server_tools",
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
     "user/model_context_protocol/mcp_server_troubleshooting": {
-     "built": "84e8faf7f6d07b996d58ac8f22831a441eeb9df1dda9b43b01091b7449c9667e",
+     "built": "092d5bb21f8b8186cf7e4d968a3e77ddc5b8b06d9519803ae4c5d4516ddd81ca",
      "outputs": [
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-troubleshooting.md",
@@ -12266,10 +12282,14 @@
       },
       {
        "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-troubleshooting-2.md",
-       "title": "Troubleshooting the GitLab MCP server: Troubleshoot the GitLab MCP Server in Cursor"
+       "title": "Troubleshooting the GitLab MCP server: Error: 403 Forbidden tool result from start_duo_session"
+      },
+      {
+       "path": "gitlab/user/gitlab-user-model-context-protocol-mcp-server-troubleshooting-3.md",
+       "title": "Troubleshooting the GitLab MCP server: Debugging and development tools"
       }
      ],
-     "sha256": "84e8faf7f6d07b996d58ac8f22831a441eeb9df1dda9b43b01091b7449c9667e",
+     "sha256": "092d5bb21f8b8186cf7e4d968a3e77ddc5b8b06d9519803ae4c5d4516ddd81ca",
      "url": "https://docs.gitlab.com/user/model_context_protocol/mcp_server_troubleshooting",
      "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
     },
@@ -14057,42 +14077,766 @@
    "version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
   },
   "gnosis-mcp": {
-   "head": "",
+   "head": "8397bd0631dd0effc0a35cf6bc805d3cfede824f",
    "pages": {
-    "readme": {
-     "built": "1099ce2da75869a9d3bf1741f5edd1aac17b206a698ccee9e4b3a223c3d14e7b",
+    "CHANGELOG": {
+     "built": "75404ed961b8ac69a3e2da69c272e178b32e8aa39ebfb49138c7bb0eacd4b0f6",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog.md",
+       "title": "Changelog"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-2.md",
+       "title": "Changelog: [0.17.1] - 2026-09-11"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-3.md",
+       "title": "Changelog: Added (cont. 1)"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-4.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-5.md",
+       "title": "Changelog: [0.16.1] - 2026-09-10"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-6.md",
+       "title": "Changelog: Changed"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-7.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-8.md",
+       "title": "Changelog: Fixed"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-9.md",
+       "title": "Changelog: [0.13.2] - 2026-04-19"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-10.md",
+       "title": "Changelog: [0.12.0] - 2026-04-19"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-11.md",
+       "title": "Changelog: [0.11.6] - 2026-04-19"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-12.md",
+       "title": "Changelog: Fixed"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-13.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-14.md",
+       "title": "Changelog: [0.11.2] - 2026-04-19"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-15.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-16.md",
+       "title": "Changelog: Security"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-17.md",
+       "title": "Changelog: Added (cont. 1)"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-18.md",
+       "title": "Changelog: [0.10.11] - 2026-04-07"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-19.md",
+       "title": "Changelog: [0.10.0] - 2026-02-23"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-20.md",
+       "title": "Changelog: [0.9.2] - 2026-02-23"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-21.md",
+       "title": "Changelog: [0.8.1] - 2026-02-22"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-changelog-22.md",
+       "title": "Changelog: [0.7.0] - 2026-02-19"
+      }
+     ],
+     "sha256": "75404ed961b8ac69a3e2da69c272e178b32e8aa39ebfb49138c7bb0eacd4b0f6",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/CHANGELOG.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "CLAUDE": {
+     "built": "d3578527b09880b6793ac34778ed4e0c043bc8505710e6a80e0376cfb4cdf50e",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-claude.md",
+       "title": "Gnosis MCP -- MCP Documentation Server"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-claude-2.md",
+       "title": "Gnosis MCP -- MCP Documentation Server: Tools"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-claude-3.md",
+       "title": "Gnosis MCP -- MCP Documentation Server: Key Design Decisions"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-claude-4.md",
+       "title": "Gnosis MCP -- MCP Documentation Server: Key Design Decisions (cont. 2)"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-claude-5.md",
+       "title": "Gnosis MCP -- MCP Documentation Server: Rules"
+      }
+     ],
+     "sha256": "d3578527b09880b6793ac34778ed4e0c043bc8505710e6a80e0376cfb4cdf50e",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/CLAUDE.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "CODE_OF_CONDUCT": {
+     "built": "bda184d7bc8a37f00be5fcc2cd703c5cc79944f57071046e8d023dd8fb2cb57a",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-code-of-conduct.md",
+       "title": "Contributor Covenant Code of Conduct"
+      }
+     ],
+     "sha256": "bda184d7bc8a37f00be5fcc2cd703c5cc79944f57071046e8d023dd8fb2cb57a",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/CODE_OF_CONDUCT.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "CONTRIBUTING": {
+     "built": "dc6883f7231a02934bc4e834a9b353f0d3676ace6b606e7f8eae8d06cc823cd3",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-contributing.md",
+       "title": "Contributing to gnosis-mcp"
+      }
+     ],
+     "sha256": "dc6883f7231a02934bc4e834a9b353f0d3676ace6b606e7f8eae8d06cc823cd3",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/CONTRIBUTING.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "README": {
+     "built": "f6602b133871ce6b19646799566cc205f4ec3e4ecfbe484a47fb3274bbb354e9",
      "outputs": [
       {
        "path": "gnosis-mcp/general/gnosis-mcp-readme.md",
-       "title": "gnosis-mcp readme"
+       "title": "gnosis-mcp README"
       },
       {
        "path": "gnosis-mcp/general/gnosis-mcp-readme-2.md",
-       "title": "gnosis-mcp readme: Performance"
+       "title": "gnosis-mcp README: Performance"
       },
       {
        "path": "gnosis-mcp/general/gnosis-mcp-readme-3.md",
-       "title": "gnosis-mcp readme: Quick Start"
+       "title": "gnosis-mcp README: Quick Start"
       },
       {
        "path": "gnosis-mcp/general/gnosis-mcp-readme-4.md",
-       "title": "gnosis-mcp readme: Documentation"
+       "title": "gnosis-mcp README: Documentation"
       },
       {
        "path": "gnosis-mcp/general/gnosis-mcp-readme-5.md",
-       "title": "gnosis-mcp readme: Tools (cont. 1)"
+       "title": "gnosis-mcp README: Tools (cont. 1)"
       },
       {
        "path": "gnosis-mcp/general/gnosis-mcp-readme-6.md",
-       "title": "gnosis-mcp readme: AI-Friendly Docs"
+       "title": "gnosis-mcp README: AI-Friendly Docs"
       }
      ],
-     "sha256": "1099ce2da75869a9d3bf1741f5edd1aac17b206a698ccee9e4b3a223c3d14e7b",
-     "url": "https://pypi.org/project/gnosis-mcp/",
-     "version": "gnosis-mcp 0.17.5"
+     "sha256": "f6602b133871ce6b19646799566cc205f4ec3e4ecfbe484a47fb3274bbb354e9",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/README.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "SECURITY": {
+     "built": "2a2add5c205e36d6bfaf5232608343241e87841e4efd8c5f6d6c85a01e537928",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-security.md",
+       "title": "Security Policy"
+      }
+     ],
+     "sha256": "2a2add5c205e36d6bfaf5232608343241e87841e4efd8c5f6d6c85a01e537928",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/SECURITY.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "agents/README": {
+     "built": "b23cc40d0449c328be03720191a37a1bc6d635e03a734fe60112bf768a065314",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-readme.md",
+       "title": "Agents for gnosis-mcp"
+      },
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-readme-2.md",
+       "title": "Agents for gnosis-mcp: doc-keeper (sonnet, single-file writes)"
+      },
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-readme-3.md",
+       "title": "Agents for gnosis-mcp: How they compose (common flows)"
+      },
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-readme-4.md",
+       "title": "Agents for gnosis-mcp: Pair skills"
+      }
+     ],
+     "sha256": "b23cc40d0449c328be03720191a37a1bc6d635e03a734fe60112bf768a065314",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/agents/README.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "agents/context-loader": {
+     "built": "f0462b9d11bd947d1bd761f04330fbad4fce8a870e2d65f298e463c043bfc4a5",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-context-loader.md",
+       "title": "Context Loader"
+      }
+     ],
+     "sha256": "f0462b9d11bd947d1bd761f04330fbad4fce8a870e2d65f298e463c043bfc4a5",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/agents/context-loader.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "agents/corpus-sync": {
+     "built": "e6f7e0bfdc62d2c555e59f817e78cf4c7f33ee70d20a0c0a3b708343328e51dc",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-corpus-sync.md",
+       "title": "Corpus Sync"
+      },
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-corpus-sync-2.md",
+       "title": "Corpus Sync: Playbook E \u2014 git commit history"
+      },
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-corpus-sync-3.md",
+       "title": "Corpus Sync: Tools you can't use (don't try)"
+      }
+     ],
+     "sha256": "e6f7e0bfdc62d2c555e59f817e78cf4c7f33ee70d20a0c0a3b708343328e51dc",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/agents/corpus-sync.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "agents/deployment-check": {
+     "built": "93a7e3e1633fb4370852929815aebe7b75bb0e5827eb2a9fc0594a80b28aaabb",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-deployment-check.md",
+       "title": "Deployment Check"
+      },
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-deployment-check-2.md",
+       "title": "Deployment Check: 5. The SessionStart hook agrees with reality"
+      }
+     ],
+     "sha256": "93a7e3e1633fb4370852929815aebe7b75bb0e5827eb2a9fc0594a80b28aaabb",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/agents/deployment-check.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "agents/doc-explorer": {
+     "built": "061cbe29a7ddbcf37b1d44793e99f1f4ef8b5ad42483af9f207db9fc323ed09a",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-doc-explorer.md",
+       "title": "Documentation Explorer"
+      }
+     ],
+     "sha256": "061cbe29a7ddbcf37b1d44793e99f1f4ef8b5ad42483af9f207db9fc323ed09a",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/agents/doc-explorer.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "agents/doc-keeper": {
+     "built": "629aab7f68d03106ea1ed73046f2b4b39a4b741cf676a7ff4f51462773e9b44f",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-doc-keeper.md",
+       "title": "Documentation Keeper"
+      },
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-doc-keeper-2.md",
+       "title": "Documentation Keeper: Playbook D \u2014 stale doc repair"
+      }
+     ],
+     "sha256": "629aab7f68d03106ea1ed73046f2b4b39a4b741cf676a7ff4f51462773e9b44f",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/agents/doc-keeper.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "agents/doc-reviewer": {
+     "built": "7ca9bebae662cf59c20027fbd4f8628904b03e49c4545a2d5fa7cab00c69aafe",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-doc-reviewer.md",
+       "title": "Documentation Reviewer"
+      }
+     ],
+     "sha256": "7ca9bebae662cf59c20027fbd4f8628904b03e49c4545a2d5fa7cab00c69aafe",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/agents/doc-reviewer.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "agents/retrieval-eval": {
+     "built": "9c384ccbcb47e41a86b08ea39573a41c8e2f0c6b6e6c9a1b14be2026aa5d8138",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-retrieval-eval.md",
+       "title": "Retrieval Eval"
+      },
+      {
+       "path": "gnosis-mcp/agents/gnosis-mcp-agents-retrieval-eval-2.md",
+       "title": "Retrieval Eval: Done, and what to return when you can't measure"
+      }
+     ],
+     "sha256": "9c384ccbcb47e41a86b08ea39573a41c8e2f0c6b6e6c9a1b14be2026aa5d8138",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/agents/retrieval-eval.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/bench-experiments-2026-04-18": {
+     "built": "abd35e8b291369a771384e9fcb47926345c5604141b854416afaa807bbedabd0",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-bench-experiments-2026-04-18.md",
+       "title": "Bench experiments \u2014 what actually moves retrieval quality"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-bench-experiments-2026-04-18-2.md",
+       "title": "Bench experiments \u2014 what actually moves retrieval quality: Experiment 3 \u2014 title prepending (real corpus, with --title-pr"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-bench-experiments-2026-04-18-3.md",
+       "title": "Bench experiments \u2014 what actually moves retrieval quality: Experiment 6 \u2014 embedder shoot-out (real corpus, same setup as"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-bench-experiments-2026-04-18-4.md",
+       "title": "Bench experiments \u2014 what actually moves retrieval quality: Things we did *not* measure (deliberate)"
+      }
+     ],
+     "sha256": "abd35e8b291369a771384e9fcb47926345c5604141b854416afaa807bbedabd0",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/bench-experiments-2026-04-18.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/benchmarks": {
+     "built": "0cb44dd1d5a205468cb4edaa06e1560f78e5a97c58d8c3a0c705b169a9d53ff5",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-benchmarks.md",
+       "title": "Benchmarks"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-benchmarks-2.md",
+       "title": "Benchmarks: 3. Retrieval quality \u2014 RAG-native metrics"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-benchmarks-3.md",
+       "title": "Benchmarks: Methodology notes"
+      }
+     ],
+     "sha256": "0cb44dd1d5a205468cb4edaa06e1560f78e5a97c58d8c3a0c705b169a9d53ff5",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/benchmarks.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/cli": {
+     "built": "c60d8b235241a2d7e95d8cee66282a73eaade683a94ccd26d4dccae3afd27b3d",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-cli.md",
+       "title": "CLI Reference"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-cli-2.md",
+       "title": "CLI Reference: serve"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-cli-3.md",
+       "title": "CLI Reference: ingest (cont. 1)"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-cli-4.md",
+       "title": "CLI Reference: ingest-git"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-cli-5.md",
+       "title": "CLI Reference: check"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-cli-6.md",
+       "title": "CLI Reference: fix-link-types"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-cli-7.md",
+       "title": "CLI Reference: Environment overrides"
+      }
+     ],
+     "sha256": "c60d8b235241a2d7e95d8cee66282a73eaade683a94ccd26d4dccae3afd27b3d",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/cli.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/config": {
+     "built": "1d7c3dd2f8523c210b9ae325917991054684d5b7bee0afa9501f991b3fc53b3e",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-config.md",
+       "title": "Configuration Reference"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-config-2.md",
+       "title": "Configuration Reference: GNOSIS_MCP_INGEST_EXCLUDE"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-config-3.md",
+       "title": "Configuration Reference: Reranking"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-config-4.md",
+       "title": "Configuration Reference: Postgres-specific"
+      }
+     ],
+     "sha256": "1d7c3dd2f8523c210b9ae325917991054684d5b7bee0afa9501f991b3fc53b3e",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/config.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/deployment": {
+     "built": "421940844024c153318f736fa7b5056c66ed6cae6e2cb42050a3e4351184bea4",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-deployment.md",
+       "title": "Deployment"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-deployment-2.md",
+       "title": "Deployment: Reverse proxy"
+      }
+     ],
+     "sha256": "421940844024c153318f736fa7b5056c66ed6cae6e2cb42050a3e4351184bea4",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/deployment.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/embeddings-service": {
+     "built": "d6a1a5da4f8dbd1be3df6706515d7cda2883881752cdef6285a1046e71f6a1c8",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-embeddings-service.md",
+       "title": "gnosis-mcp as your self-hosted embeddings service"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-embeddings-service-2.md",
+       "title": "gnosis-mcp as your self-hosted embeddings service: Throughput, roughly"
+      }
+     ],
+     "sha256": "d6a1a5da4f8dbd1be3df6706515d7cda2883881752cdef6285a1046e71f6a1c8",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/embeddings-service.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/how-we-measure-search": {
+     "built": "b92c32b7af63975fd4c5d74325c3d65780d1e828de9aa76c7546ab4a260d4992",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-how-we-measure-search.md",
+       "title": "How we measure search quality"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-how-we-measure-search-2.md",
+       "title": "How we measure search quality: So how good is \"good\"? Industry context"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-how-we-measure-search-3.md",
+       "title": "How we measure search quality: Three honest gotchas we discovered"
+      }
+     ],
+     "sha256": "b92c32b7af63975fd4c5d74325c3d65780d1e828de9aa76c7546ab4a260d4992",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/how-we-measure-search.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/overview": {
+     "built": "99433e627f305e67596889a02e06d4db338532d98d3bd854260204304038227d",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-overview.md",
+       "title": "Documentation"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-overview-2.md",
+       "title": "Documentation: Ingestion"
+      }
+     ],
+     "sha256": "99433e627f305e67596889a02e06d4db338532d98d3bd854260204304038227d",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/overview.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/releasing": {
+     "built": "68fd594eca9e34ce07d5b8060eb0b6c42d8d3f15538061d39371b44e72cb0ae1",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-releasing.md",
+       "title": "Releasing gnosis-mcp"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-releasing-2.md",
+       "title": "Releasing gnosis-mcp: 5. What the tag push automates"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-releasing-3.md",
+       "title": "Releasing gnosis-mcp: Lower-maintenance alternative: -git flavor only"
+      }
+     ],
+     "sha256": "68fd594eca9e34ce07d5b8060eb0b6c42d8d3f15538061d39371b44e72cb0ae1",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/releasing.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/rest-api": {
+     "built": "c95f893e13765ab0bc9fbefb8060b66f9d541eedabbd8b4836e67e7368e6c461",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-rest-api.md",
+       "title": "REST API Reference"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-rest-api-2.md",
+       "title": "REST API Reference: Errors"
+      }
+     ],
+     "sha256": "c95f893e13765ab0bc9fbefb8060b66f9d541eedabbd8b4836e67e7368e6c461",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/rest-api.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/show-hn": {
+     "built": "8f69aa9f1007e0597e8a1e0edb6b2d5359d2cee934197c796f17fbc1b9184bb3",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-show-hn.md",
+       "title": "Show HN: Gnosis MCP \u2013 Zero-config documentation server for AI coding agents"
+      }
+     ],
+     "sha256": "8f69aa9f1007e0597e8a1e0edb6b2d5359d2cee934197c796f17fbc1b9184bb3",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/show-hn.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/tools": {
+     "built": "379fb30b4c77264e7153f1ce379481ab54ea47047ec6070ca9525796e94fd41a",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-tools.md",
+       "title": "MCP Tools Reference"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-tools-2.md",
+       "title": "MCP Tools Reference: search_git_history"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-tools-3.md",
+       "title": "MCP Tools Reference: update_metadata"
+      }
+     ],
+     "sha256": "379fb30b4c77264e7153f1ce379481ab54ea47047ec6070ca9525796e94fd41a",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/tools.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "docs/troubleshooting": {
+     "built": "47d7cf378fc48a67edfe285e3b693d4d0a8aba65b5833644be409d01e8806a78",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-troubleshooting.md",
+       "title": "Troubleshooting"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-troubleshooting-2.md",
+       "title": "Troubleshooting: MCP client integration"
+      },
+      {
+       "path": "gnosis-mcp/docs/gnosis-mcp-docs-troubleshooting-3.md",
+       "title": "Troubleshooting: Web crawl"
+      }
+     ],
+     "sha256": "47d7cf378fc48a67edfe285e3b693d4d0a8aba65b5833644be409d01e8806a78",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/docs/troubleshooting.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "llms-install": {
+     "built": "3ea760fa68724e115ce7c3a1550641945c0bace0056623f28f50cb52b71e50f0",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-llms-install.md",
+       "title": "Gnosis MCP \u2014 Installation Guide"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-llms-install-2.md",
+       "title": "Gnosis MCP \u2014 Installation Guide: Wire the client"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-llms-install-3.md",
+       "title": "Gnosis MCP \u2014 Installation Guide: Platforms"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-llms-install-4.md",
+       "title": "Gnosis MCP \u2014 Installation Guide: Path B \u2014 Manual copy-paste"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-llms-install-5.md",
+       "title": "Gnosis MCP \u2014 Installation Guide: Step 4: Connect to Your Editor"
+      },
+      {
+       "path": "gnosis-mcp/general/gnosis-mcp-llms-install-6.md",
+       "title": "Gnosis MCP \u2014 Installation Guide: Optional: Add Semantic Search"
+      }
+     ],
+     "sha256": "3ea760fa68724e115ce7c3a1550641945c0bace0056623f28f50cb52b71e50f0",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/llms-install.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "skills/README": {
+     "built": "c39c14c07659a4a8cc1bfff0d8f8e83028ab4c344f7d04081bfbeedcbf51b92b",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-readme.md",
+       "title": "Skills for gnosis-mcp"
+      },
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-readme-2.md",
+       "title": "Skills for gnosis-mcp: v0.11 reminders"
+      }
+     ],
+     "sha256": "c39c14c07659a4a8cc1bfff0d8f8e83028ab4c344f7d04081bfbeedcbf51b92b",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/skills/README.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "skills/context/SKILL": {
+     "built": "3427ab6c15efbc2be852f2bccaa938a65bdf1cdf14959905f8dfb7986659f684",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-context-skill.md",
+       "title": "Context Loading"
+      }
+     ],
+     "sha256": "3427ab6c15efbc2be852f2bccaa938a65bdf1cdf14959905f8dfb7986659f684",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/skills/context/SKILL.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "skills/eval/SKILL": {
+     "built": "467fa5d314c7d2cf4353eb64d418011da844ef935b21fcbc35c0ebfc01cfc403",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-eval-skill.md",
+       "title": "Eval"
+      },
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-eval-skill-2.md",
+       "title": "Eval: Step 2 \u2014 interpret"
+      },
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-eval-skill-3.md",
+       "title": "Eval: When to skip /gnosis:eval"
+      }
+     ],
+     "sha256": "467fa5d314c7d2cf4353eb64d418011da844ef935b21fcbc35c0ebfc01cfc403",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/skills/eval/SKILL.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "skills/ingest/SKILL": {
+     "built": "0e9ad3a393b3a83f0b01423048abbd6aaacd767b5dd220618eb9ae372bc2586f",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-ingest-skill.md",
+       "title": "Ingest"
+      },
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-ingest-skill-2.md",
+       "title": "Ingest: ingest crawl <url> \u2014 web crawl"
+      }
+     ],
+     "sha256": "0e9ad3a393b3a83f0b01423048abbd6aaacd767b5dd220618eb9ae372bc2586f",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/skills/ingest/SKILL.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "skills/manage/SKILL": {
+     "built": "41da7c4e587be997271ce27b555b5b6c0cb4af5f2a6cb9e690a4866b3886686c",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-manage-skill.md",
+       "title": "Manage"
+      },
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-manage-skill-2.md",
+       "title": "Manage: stats \u2014 corpus inventory"
+      }
+     ],
+     "sha256": "41da7c4e587be997271ce27b555b5b6c0cb4af5f2a6cb9e690a4866b3886686c",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/skills/manage/SKILL.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "skills/search/SKILL": {
+     "built": "affa2f29ddd935cca6b47c6b29b44f4e6b5a3eddda413b119ab652c93aa4ff77",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-search-skill.md",
+       "title": "Search"
+      },
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-search-skill-2.md",
+       "title": "Search: Reranker \u2014 off by default, and intentionally"
+      }
+     ],
+     "sha256": "affa2f29ddd935cca6b47c6b29b44f4e6b5a3eddda413b119ab652c93aa4ff77",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/skills/search/SKILL.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "skills/setup/SKILL": {
+     "built": "6efb6c756c754fbd5274ffa3a639e407b1fda2340c2416f93fa3f2aa54e2d214",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-setup-skill.md",
+       "title": "Setup"
+      },
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-setup-skill-2.md",
+       "title": "Setup: Optional \u2014 extras"
+      }
+     ],
+     "sha256": "6efb6c756c754fbd5274ffa3a639e407b1fda2340c2416f93fa3f2aa54e2d214",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/skills/setup/SKILL.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "skills/status/SKILL": {
+     "built": "512f75bbac1dd67ea1e763cabd113212c16d0959a7ebc5d57cedd31f02ca4f82",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-status-skill.md",
+       "title": "Status"
+      },
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-status-skill-2.md",
+       "title": "Status: Step 5 \u2014 server transport (HTTP deployments only)"
+      }
+     ],
+     "sha256": "512f75bbac1dd67ea1e763cabd113212c16d0959a7ebc5d57cedd31f02ca4f82",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/skills/status/SKILL.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
+    },
+    "skills/tune/SKILL": {
+     "built": "34206038f80f83b2e13140426d0fd45cdf4d99d91b55da963cf582342d73bbc6",
+     "outputs": [
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-tune-skill.md",
+       "title": "Tune"
+      },
+      {
+       "path": "gnosis-mcp/skills/gnosis-mcp-skills-tune-skill-2.md",
+       "title": "Tune: Programmatic golden-set from existing access logs"
+      }
+     ],
+     "sha256": "34206038f80f83b2e13140426d0fd45cdf4d99d91b55da963cf582342d73bbc6",
+     "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/skills/tune/SKILL.md",
+     "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     }
    },
-   "version": "gnosis-mcp 0.17.5"
+   "version": "gnosis-mcp@8397bd0 (2026-09-23)"
   },
   "headroom": {
    "head": "01185e32d393c02ae63b104429f6dbfc6cdd1da0",
