@@ -1,0 +1,10 @@
+{"q": "gitlab ci yaml rules keyword", "expect": "by-subject/gitlab/ci/gitlab-ci-yaml"}
+{"q": "gitlab 19 release notes", "expect": "by-subject/gitlab/releases/"}
+{"q": "bifrost provider configuration concurrency queue size", "expect": "bifrost-quickstart-gateway-provider-configuration"}
+{"q": "bifrost write go plugin shared object", "expect": "bifrost-plugins-writing-go-plugin"}
+{"q": "atlassian mcp oauth authentication", "expect": "atlassian-mcp-docs-authentication"}
+{"q": "airflow best practices top level code dag", "expect": "airflow-apache-airflow-stable-best-practices"}
+{"q": "agentmemory environment variables", "expect": "agentmemory-readme"}
+{"q": "headroom proxy compress claude code", "expect": "by-subject/headroom/docs/"}
+{"q": "archify authoring cookbook", "expect": "archify-docs-authoring-cookbook"}
+{"q": "gnosis ingest prune stale", "expect": "gnosis-mcp-readme"}

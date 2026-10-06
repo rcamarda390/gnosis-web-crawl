@@ -71,7 +71,7 @@ Full doc content.
 ```
 gnosis://categories
 ```
-Categories with doc counts. Category = parent folder under by-subject.
+Categories with doc counts. Category = first path segment under the subject folder (for example docs, ci, user, general). It is not the subject. The subject is in each file's tags and in the file name prefix, so put the subject name in search queries.
 Lookup workflow
 Step 1. Session start:
 ```

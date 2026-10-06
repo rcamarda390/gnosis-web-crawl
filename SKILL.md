@@ -7,14 +7,13 @@ description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp mark
 
 Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
 
-## Sources (all 8 subjects, 10 entries)
+## Sources (all 8 subjects, 9 entries)
 
 ```
 gnosis-mcp      pypi_readme  pypi.org/project/gnosis-mcp
 bifrost         llms         docs.getbifrost.ai/llms.txt (+ /_llms/oss.md), api-reference and changelogs excluded
 archify         github_docs  tt-a1i/archify  README.md, docs/
-headroom        github_docs  headroomlabs-ai/headroom  README.md, docs/
-headroom-docs   llms         docs.headroomlabs.ai/llms.txt
+headroom        github_docs  headroomlabs-ai/headroom  README.md, docs/ (repo docs/content/docs already holds the docs.headroomlabs.ai pages; site has no .md endpoint, every fetch 404)
 atlassian-mcp   llms         mcp-atlassian.soomiles.com/llms.txt
 gitlab          llms         docs.gitlab.com latest: /user, /ci, /releases/19
 airflow         sphinx_html  stable index.html, best-practices.html
@@ -37,8 +36,8 @@ scripts/sync.py       plan | sync | build | all
 scripts/validate.py   gnosis checks, must pass before merge
 state/manifest.json   per page sha256, source version, output files
 state/last-run.md     human report, becomes PR body
-raw/<source>/         cleaned source markdown, committed
-vault/                gnosis input. Run: gnosis-mcp ingest ./vault/
+raw/<source>/         cleaned source markdown. GITIGNORED, regenerated every run
+vault/                gnosis input. GITIGNORED, shipped as the workflow artifact "vault". Run: gnosis-mcp ingest ./vault/ --prune
 tests/selfcheck.py    offline test of change detection
 ```
 
@@ -49,15 +48,18 @@ python3 scripts/sync.py plan
 python3 scripts/sync.py all --source gitlab
 python3 scripts/validate.py
 python3 tests/selfcheck.py
+GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting ./vault/ into that DB
 ```
 
 ## Replay loop
 
 1. Run plan. Read added / changed / removed / errors.
-2. Run all. Only changed pages rebuild.
-3. Run validate. Must print "All checks passed."
-4. Weekly GitHub Action does 1-3 and opens PR. Human reviews diff, merges.
-5. Ingest merged vault into gnosis.
+2. Run all. Local runs rebuild only changed pages. Add --full to rebuild every page (CI always does).
+3. Run validate. Must print "All checks passed." Errors: structure, fences, wikilinks, bold, file over 8192 chars (unless it holds one unsplittable block over 2000 chars). Warnings: file over 6500, H2 or code block over 2000, leftover inline backticks.
+4. Weekly GitHub Action runs sync all --full, validate, uploads vault/ as artifact "vault" (90 days), and opens a PR only if state/ changed. The PR holds state/manifest.json and state/last-run.md: its diff is the change report.
+5. Download the artifact, carry it to the gnosis host, ingest with --prune.
+
+vault/ and raw/ are never committed. Formatting (no bold, no inline backticks outside code blocks) is applied at build by plain() in sync.py.
 
 ## Change detection
 
@@ -84,8 +86,7 @@ Add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (e
 ## Needs verification
 
 - GitLab 18.11.11-ee docs source (git tag v18.11.11-ee or instance /help).
-- Airflow sphinx_html adapter: tested offline on a saved page only, no live run yet. Code blocks carry no language tag.
-- headroom-docs: /docs/x.md fetch not yet run live. Errors list shows if not.
+- Airflow sphinx_html adapter: ran live (2 pages). verified_against says Needs verification because the stable page title carried no version. Code blocks carry no language tag.
 - Mintlify .md output stable across fetches (second real run will show).
 - last_reviewed = date page last rebuilt, not date last checked.
 

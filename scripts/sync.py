@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """doc-vault-sync: fetch -> hash -> split -> gnosis vault. stdlib only.
 
-usage: sync.py {plan|sync|build|all} [--source NAME]
+usage: sync.py {plan|sync|build|all} [--source NAME] [--full]
   plan   fetch + diff, write nothing
   sync   fetch + diff, write raw/ and state/manifest.json, delete removed pages
   build  split changed raw pages into vault/ files, regenerate indexes
   all    sync then build
+  --full rebuild every page, not only changed ones (CI: vault/ and raw/ are gitignored)
 """
 import datetime, hashlib, html.parser, json, os, re, shutil, subprocess, sys, tempfile, time
 import urllib.error, urllib.parse, urllib.request
@@ -63,13 +64,28 @@ def clean(text):
     return one_h1(text)
 
 
+def fenced(lines):
+    """yield (line, inside, open_after). inside: line is fence content or a fence delimiter.
+    A fence closes on the same character, at least as long as the opener, with no info string,
+    so a three-backtick block nested in a four-backtick block stays inside."""
+    mark = None
+    for l in lines:
+        m = re.match(r"\s*(`{3,}|~{3,})(.*)$", l)
+        if mark is None:
+            if m:
+                mark = m.group(1)
+            yield l, bool(m), bool(m)
+        else:
+            if m and m.group(1)[0] == mark[0] and len(m.group(1)) >= len(mark) and not m.group(2).strip():
+                mark = None
+            yield l, True, mark is not None
+
+
 def one_h1(text):
     """Keep the first H1 outside fences, demote later ones to H2 (validate and build need exactly one)."""
-    out, fence, seen = [], False, False
-    for l in text.split("\n"):
-        if l.strip().startswith("```"):
-            fence = not fence
-        elif not fence and l.startswith("# "):
+    out, seen = [], False
+    for l, inside, _ in fenced(text.split("\n")):
+        if not inside and l.startswith("# "):
             if seen:
                 l = "#" + l
             seen = True
@@ -326,13 +342,14 @@ def rm(path):
 
 
 # ---------- sync ----------
-def sync(dry, only=None):
+def sync(dry, only=None, full=False):
+    """full: refetch every source and rebuild every page (vault/ and raw/ are not in git, so CI starts empty)."""
     st, rep = load_state(), {}
     for src in sources(only):
         name = src["name"]
         so = st["sources"].setdefault(name, {"pages": {}})
         try:
-            meta, pages, errs = ADAPTERS[src["type"]](src, so)
+            meta, pages, errs = ADAPTERS[src["type"]](src, {} if full else so)
         except Exception as e:
             rep[name] = {"error": str(e)}
             continue
@@ -357,6 +374,10 @@ def sync(dry, only=None):
             o = old.get(k, {})
             old[k] = {"url": pages[k][0], "sha256": h[k], "built": "", "version": meta["version"],
                       "outputs": o.get("outputs", [])}
+        for k in h:  # full: unchanged pages get raw rewritten and a rebuild, manifest entry otherwise kept (no churn)
+            if full and k not in add and k not in chg:
+                write(f"{RAW}/{name}/{k}.md", pages[k][1])
+                old[k]["built"] = ""
         for k in rem:
             for o in old[k].get("outputs", []):
                 rm(f"{VAULT}/{o['path']}")
@@ -369,11 +390,9 @@ def sync(dry, only=None):
 
 # ---------- chunking (fence-aware H2/H3 packer) ----------
 def split_fence(text, rx):
-    blocks, head, cur, fence = [], None, [], False
-    for line in text.split("\n"):
-        if line.strip().startswith("```"):
-            fence = not fence
-        if not fence and rx.match(line):
+    blocks, head, cur = [], None, []
+    for line, inside, _ in fenced(text.split("\n")):
+        if not inside and rx.match(line):
             blocks.append((head, "\n".join(cur).strip("\n")))
             head, cur = line, []
         else:
@@ -400,14 +419,13 @@ def split_lines(p):
     """One paragraph over MAX (usually a table): cut at line boundaries, repeat table header."""
     lines = p.split("\n")
     head = lines[:2] if lines[0].lstrip().startswith("|") else []
-    out, buf, fence = [], list(head), False
-    for l in lines[len(head):]:
-        if not fence and len(buf) > len(head) and len("\n".join(buf + [l])) > CHUNK:
+    out, buf, open_ = [], list(head), False
+    for l, _, open_after in fenced(lines[len(head):]):
+        if not open_ and len(buf) > len(head) and len("\n".join(buf + [l])) > CHUNK:
             out.append("\n".join(buf))
             buf = list(head)
         buf.append(l)
-        if l.strip().startswith("```"):
-            fence = not fence  # never cut inside a fence
+        open_ = open_after  # never cut inside a fence
     return out + ["\n".join(buf)]
 
 
@@ -415,12 +433,10 @@ def shatter(h, b, title=""):
     """Fallback for blocks still over MAX after H3 promotion: split at blank lines outside fences."""
     if len(btext(h, b)) <= CHUNK:
         return [(h, b)]
-    paras, cur, fence = [], [], False
-    for line in b.split("\n"):
-        if line.strip().startswith("```"):
-            fence = not fence
+    paras, cur = [], []
+    for line, inside, _ in fenced(b.split("\n")):
         cur.append(line)
-        if not fence and not line.strip():
+        if not inside and not line.strip():
             paras.append("\n".join(cur).strip("\n"))
             cur = []
     paras.append("\n".join(cur).strip("\n"))
@@ -459,7 +475,27 @@ def fm(title, category, tags, url, version, task, rel):
             f"task: {j(task)}\nrelates_to: {j(rel)}\n---\n\n")
 
 
+def plain(text):
+    """Vault rule: no bold, no inline backticks. Fenced blocks untouched. Bold may span lines inside a paragraph.
+    ponytail: regex pass, an inline span holding ** or a stray single backtick can slip through; validate.py catches it."""
+    def fix(t):
+        t = re.sub(r"\*\*(?=\S)((?:(?!\*\*|\n[ \t]*\n).)+?)\*\*", r"\1", t, flags=re.S)
+        # keep spans holding [[ ]]: bare, gnosis would auto-link them as wikilinks
+        return re.sub(r"`{1,2}([^`\n]+?)`{1,2}", lambda m: m.group(0) if "[[" in m.group(1) else m.group(1), t)
+    out, buf = [], []
+    for l, inside, _ in fenced(text.split("\n")):
+        if inside:
+            out += fix("\n".join(buf)).split("\n") if buf else []
+            buf = []
+            out.append(l)
+        else:
+            buf.append(l)
+    out += fix("\n".join(buf)).split("\n") if buf else []
+    return "\n".join(out)
+
+
 def write_page(name, key, p, text):
+    text = plain(text)
     m = re.match(r"#\s+(.+)", text)
     title = re.sub(r"[`*]", "", m.group(1)).strip() if m else f"{name} {key}"
     blocks = split_fence(text, re.compile(r"^## "))
@@ -579,7 +615,7 @@ if __name__ == "__main__":
     only = args[args.index("--source") + 1] if "--source" in args else None
     rep, built = {}, {}
     if cmd in ("plan", "sync", "all"):
-        rep = sync(cmd == "plan", only)
+        rep = sync(cmd == "plan", only, "--full" in args)
     if cmd in ("build", "all"):
         built = build(only)
     text, changed = report(rep, built)

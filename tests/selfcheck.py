@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline self-check: fake docs site, run sync/build, assert change detection. Run: python3 tests/selfcheck.py"""
-import http.server, json, os, subprocess, sys, tempfile, threading
+import http.server, json, os, shutil, subprocess, sys, tempfile, threading
 
 tmp = tempfile.mkdtemp()
 os.environ.update(DVS_ROOT=tmp, DVS_CONFIG=f"{tmp}/sources.json", DVS_DELAY="0", DVS_RETRY="0")
@@ -97,6 +97,15 @@ assert rep["removed"] == ["guide/c"], rep
 assert not [k for k in vault_files() if "fake-guide-c" in k]
 validate()
 
+# 5b. full mode: vault/ and raw/ wiped (CI checkout) -> full rebuild is identical, report shows no changes, manifest untouched
+before, man = vault_files(), open(f"{tmp}/state/manifest.json").read()
+shutil.rmtree(f"{tmp}/vault"); shutil.rmtree(f"{tmp}/raw")
+rep = sync.sync(False, full=True)["fake"]
+sync.build()
+assert not (rep["added"] or rep["changed"] or rep["removed"]), rep
+assert vault_files() == before and open(f"{tmp}/state/manifest.json").read() == man
+validate()
+
 # 6. broken index (empty) -> error, nothing deleted
 SITE["/llms.txt"] = ""
 before = vault_files()
@@ -115,4 +124,11 @@ assert "# T" in md and "## S" in md and "`foo`" not in md and "```\na = 1" in md
 # 9. extra H1s outside fences become H2, fenced "# comment" lines untouched
 t = sync.clean("# A\n\n# B\n\n```bash\n# c\n```\n")
 assert "\n# B" not in t and t.startswith("# A") and "## B" in t and "\n# c\n" in t, t
+# 10. plain(): bold and inline backticks gone outside fences, kept inside; [[ ]] spans kept
+t = sync.plain("a **b** `c` and `[[x]]`\n```\n**k** `v`\n```")
+assert t == "a b c and `[[x]]`\n```\n**k** `v`\n```", t
+# 11. plain(): multi-line bold stripped; code nested in a longer fence untouched
+t = sync.plain("a **not a\nmulti** x\n\n````md\n```json\n\"b\": \"**22**\"\n```\n````\n")
+assert t == "a not a\nmulti x\n\n````md\n```json\n\"b\": \"**22**\"\n```\n````\n", t
+assert [i for _, i, _ in sync.fenced(["````", "```", "x", "```", "````", "y"])] == [True] * 5 + [False]
 print("selfcheck OK")
