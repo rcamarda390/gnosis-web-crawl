@@ -36,8 +36,8 @@ scripts/sync.py       plan | sync | build | all
 scripts/validate.py   gnosis checks, must pass before merge
 state/manifest.json   per page sha256, source version, output files
 state/last-run.md     human report, becomes PR body
-raw/<source>/         cleaned source markdown, committed
-vault/                gnosis input. Run: gnosis-mcp ingest ./vault/
+raw/<source>/         cleaned source markdown. GITIGNORED, regenerated every run
+vault/                gnosis input. GITIGNORED, shipped as the workflow artifact "vault". Run: gnosis-mcp ingest ./vault/ --prune
 tests/selfcheck.py    offline test of change detection
 ```
 
@@ -54,10 +54,12 @@ GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting
 ## Replay loop
 
 1. Run plan. Read added / changed / removed / errors.
-2. Run all. Only changed pages rebuild.
-3. Run validate. Must print "All checks passed."
-4. Weekly GitHub Action does 1-3 and opens PR. Human reviews diff, merges.
-5. Ingest merged vault into gnosis.
+2. Run all. Local runs rebuild only changed pages. Add --full to rebuild every page (CI always does).
+3. Run validate. Must print "All checks passed." Errors: structure, fences, wikilinks, bold, file over 8192 chars. Warnings: file over 6500, H2 or code block over 2000, leftover inline backticks.
+4. Weekly GitHub Action runs sync all --full, validate, uploads vault/ as artifact "vault" (90 days), and opens a PR only if state/ changed. The PR holds state/manifest.json and state/last-run.md: its diff is the change report.
+5. Download the artifact, carry it to the gnosis host, ingest with --prune.
+
+vault/ and raw/ are never committed. Formatting (no bold, no inline backticks outside code blocks) is applied at build by plain() in sync.py.
 
 ## Change detection
 

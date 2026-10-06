@@ -6,7 +6,7 @@ ROOT = os.environ.get("DVS_ROOT") or os.path.dirname(os.path.dirname(os.path.abs
 VAULT = f"{ROOT}/vault"
 FIELDS = ["title", "category", "audience", "tags", "source_url", "last_reviewed",
           "verified_against", "task", "relates_to"]
-MAX_FILE, CHUNK = 6500, 2000  # project hard cap (chars); gnosis default chunk size
+MAX_FILE, HARD_FILE, CHUNK = 6500, 8192, 2000  # project soft cap warns, runaway cap errors; gnosis default chunk size
 
 files = sorted(glob.glob(f"{VAULT}/**/*.md", recursive=True))
 content = [p for p in files if os.path.basename(p) != "index.md"]
@@ -66,7 +66,11 @@ for p in files:
             errors.append(f"{rel}: body blockquote missing or differs from frontmatter")
         if len(text) > MAX_FILE:
             big = any(len(b) > CHUNK for b in re.findall(r"```[^\n]*\n(.*?)```", text, re.S))
-            (warns if big else errors).append(f"{rel}: {len(text)} chars, over {MAX_FILE}")
+            (warns if big or len(text) <= HARD_FILE else errors).append(f"{rel}: {len(text)} chars, over {MAX_FILE}")
+        if re.search(r"\*\*[^*\n]+\*\*", outside_fences(body)):
+            errors.append(f"{rel}: bold text (vault rule: no bold)")
+        if re.search(r"`[^`\n]+`", outside_fences(body)):
+            warns.append(f"{rel}: inline backticks left (vault rule: use code blocks)")  # warn: [[ ]] spans are kept on purpose
         h2 = re.findall(r"^## (.+)$", outside_fences(body), re.M)
         for d in {x for x in h2 if h2.count(x) > 1}:
             warns.append(f"{rel}: duplicate H2 '{d}'")

@@ -13,10 +13,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: sync + build
-        run: python3 scripts/sync.py all
+        run: python3 scripts/sync.py all --full   # vault/ and raw/ are gitignored: rebuild everything
       - name: validate
         run: python3 scripts/validate.py
-      - name: open PR if anything changed
+      - name: upload vault
+        uses: actions/upload-artifact@v4
+        with:
+          name: vault
+          path: vault/
+          retention-days: 90
+      - name: open PR if state changed (manifest and report only)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
