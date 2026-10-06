@@ -87,7 +87,7 @@ def sha(s):
 
 def url_key(url):
     p = urllib.parse.urlparse(url).path
-    return re.sub(r"(/index)?\.?(mdx?)?$", "", p).strip("/") or "index"
+    return re.sub(r"(/index)?\.?(mdx?|html)?$", "", p).strip("/") or "index"
 
 
 def slugify(s):
@@ -400,12 +400,14 @@ def split_lines(p):
     """One paragraph over MAX (usually a table): cut at line boundaries, repeat table header."""
     lines = p.split("\n")
     head = lines[:2] if lines[0].lstrip().startswith("|") else []
-    out, buf = [], list(head)
+    out, buf, fence = [], list(head), False
     for l in lines[len(head):]:
-        if len(buf) > len(head) and len("\n".join(buf + [l])) > CHUNK:
+        if not fence and len(buf) > len(head) and len("\n".join(buf + [l])) > CHUNK:
             out.append("\n".join(buf))
             buf = list(head)
         buf.append(l)
+        if l.strip().startswith("```"):
+            fence = not fence  # never cut inside a fence
     return out + ["\n".join(buf)]
 
 
@@ -424,7 +426,7 @@ def shatter(h, b, title=""):
     paras.append("\n".join(cur).strip("\n"))
     flat = []
     for q in paras:
-        if q and len(q) > CHUNK and "```" not in q:  # never cut through a fence
+        if q and len(q) > CHUNK:
             flat += split_lines(q)
         elif q:
             flat.append(q)
