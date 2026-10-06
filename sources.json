@@ -1,0 +1,56 @@
+{
+  "sources": [
+    {
+      "name": "gnosis-mcp",
+      "type": "pypi_readme",
+      "package": "gnosis-mcp"
+    },
+    {
+      "name": "bifrost",
+      "type": "llms",
+      "index": "https://docs.getbifrost.ai/llms.txt",
+      "follow_indexes": ["/_llms/oss\\.md$"],
+      "exclude": ["^/api-reference/", "^/changelogs?/"],
+      "version_label": "docs.getbifrost.ai snapshot"
+    },
+    {
+      "name": "archify",
+      "type": "github_docs",
+      "repo": "https://github.com/tt-a1i/archify.git",
+      "paths": ["README.md", "docs/"]
+    },
+    {
+      "name": "headroom",
+      "type": "github_docs",
+      "repo": "https://github.com/headroomlabs-ai/headroom.git",
+      "paths": ["README.md", "docs/"]
+    },
+    {
+      "name": "atlassian-mcp",
+      "type": "llms",
+      "index": "https://mcp-atlassian.soomiles.com/llms.txt",
+      "version_label": "mcp-atlassian.soomiles.com snapshot"
+    },
+    {
+      "name": "gitlab",
+      "type": "llms",
+      "index": "https://docs.gitlab.com/llms.txt",
+      "include": ["^/user", "^/ci", "^/releases/19"],
+      "extra_pages": ["https://docs.gitlab.com/releases/19"],
+      "page_suffixes": ["/index.md", ".md"],
+      "version_label": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee)"
+    },
+    {
+      "name": "agentmemory",
+      "type": "github_docs",
+      "repo": "https://github.com/rohitg00/agentmemory.git",
+      "paths": ["README.md", "docs/"]
+    },
+    {
+      "name": "airflow",
+      "type": "sphinx_html",
+      "enabled": false,
+      "note": "Needs verification: no llms.txt or sitemap found. Options: git source at tag 3.3.2, or Firecrawl per page."
+    }
+  ]
+}

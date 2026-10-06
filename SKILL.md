@@ -1,0 +1,69 @@
+---
+name: doc-vault-sync
+description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp markdown vault. Detect which source pages changed since last run and rebuild only those. Use when asked to update, re-crawl, add, or check the doc vault.
+---
+
+# doc-vault-sync
+
+Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
+
+## Layout
+
+```
+sources.json          what to crawl (edit this to add or scope a source)
+scripts/sync.py       plan | sync | build | all
+scripts/validate.py   gnosis checks, must pass before merge
+state/manifest.json   per page sha256, source version, output files
+state/last-run.md     human report, becomes PR body
+raw/<source>/         cleaned source markdown, committed
+vault/                gnosis input. Run: gnosis-mcp ingest ./vault/
+tests/selfcheck.py    offline test of change detection
+```
+
+## Commands
+
+```bash
+python3 scripts/sync.py plan
+python3 scripts/sync.py all --source gitlab
+python3 scripts/validate.py
+python3 tests/selfcheck.py
+```
+
+## Replay loop
+
+1. Run plan. Read added / changed / removed / errors.
+2. Run all. Only changed pages rebuild.
+3. Run validate. Must print "All checks passed."
+4. Weekly GitHub Action does 1-3 and opens PR. Human reviews diff, merges.
+5. Ingest merged vault into gnosis.
+
+## Change detection
+
+```
+llms         sha256 of each cleaned page vs manifest
+github_docs  git ls-remote HEAD sha vs manifest. Same sha = skip clone.
+pypi_readme  sha256 of README + package version
+```
+
+## Rules
+
+- Never stamp a version the source did not give. verified_against comes from source.
+- gitlab entry is docs.gitlab.com latest, NOT 18.11.11-ee. Label says so. Do not relabel.
+- Fetch failure never deletes a page. Index returning empty aborts that source.
+- More than 50 percent of pages vanishing blocks removal.
+- Output path derives from URL or repo path, never title. Updates overwrite.
+- No frontmatter in raw/. Frontmatter added at build.
+- Do not invent facts. Unknown = write "Needs verification".
+
+## Add a source
+
+Add entry to sources.json. Types: llms, github_docs, pypi_readme. Run plan, then all, then validate.
+
+## Needs verification
+
+- Bifrost sub-index format at /_llms/oss.md (follow_indexes assumes same link syntax as llms.txt).
+- GitLab pages serve raw markdown at /index.md or .md. Errors list shows if not.
+- GitLab 18.11.11-ee docs source (git tag v18.11.11-ee or instance /help).
+- Airflow: no llms.txt or sitemap found. Entry disabled. No adapter yet.
+- Mintlify .md output stable across fetches (selfcheck cannot prove, second real run will).
+- last_reviewed = date page last rebuilt, not date last checked.
