@@ -3,7 +3,7 @@ Project history and rules carried over from the Claude project "Gnosis / Web Mar
 ```
 objective.md                  original task brief. Folder layout and file sections there are superseded by the by-subject layout in SKILL.md.
 gnosis-import-rules.md        gnosis-mcp sizing, frontmatter, linking, skip rules. Still in force.
-vault-authoring-rules.md      producer-side rules from a gnosis-mcp 0.17.5 review. Chunk size, blockquote, link and index rules, test steps. Applied to scripts on 2026-10-06 except: link rewriting, TOC and boilerplate stripping, index file size, post-build golden-query test.
+vault-authoring-rules.md      producer-side rules from a gnosis-mcp 0.17.5 review. Chunk size, blockquote, link and index rules, test steps. Applied to scripts on 2026-10-06: all items done (link rewriting, TOC and boilerplate stripping, index sharding, golden-query test).
 formatting-rules.md           code-block and no-bold rules. Enforced: plain() in sync.py at build, validate.py errors on bold.
 history/                      conversion logs from earlier chat-based batches. Historical, not current.
 history/crawl-manifest-legacy.md      old URL log. Holds the GitLab 18.11.11-ee crawl record. Not read by sync.py.
