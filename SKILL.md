@@ -7,7 +7,7 @@ description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp mark
 
 Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
 
-## Sources (all 8 subjects, 9 entries)
+## Sources (9 subjects, 11 entries)
 
 ```
 gnosis-mcp      pypi_readme  pypi.org/project/gnosis-mcp
@@ -18,6 +18,8 @@ atlassian-mcp   llms         mcp-atlassian.soomiles.com/llms.txt
 gitlab          llms         docs.gitlab.com latest: /user, /ci, /releases/19
 airflow         sphinx_html  stable index.html, best-practices.html
 agentmemory     github_docs  rohitg00/agentmemory  README.md, docs/
+claude-code-hooks llms       code.claude.com/docs/llms.txt: hooks.md, hooks-guide.md only
+cline           llms         docs.cline.bot/llms.txt: Configurations pages (tools, rules, skills, plugins, MCP, hooks, scheduling, connectors, clineignore) plus /sdk/plugins
 ```
 
 ## Loading into gnosis (verified in gnosis-mcp 0.17.5 source)
