@@ -12,20 +12,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: sync + build
-        run: python3 scripts/sync.py all
-      - name: validate
-        run: python3 scripts/validate.py
-      - name: open PR if anything changed
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: plan (temporary)
         run: |
-          if [ -z "$(git status --porcelain)" ]; then echo "no changes"; exit 0; fi
-          b="sync-$(date +%Y%m%d-%H%M)"
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git checkout -b "$b"
-          git add -A
-          git commit -m "docs sync $(date +%F)"
-          git push -u origin "$b"
-          gh pr create --title "docs sync $(date +%F)" --body-file state/last-run.md
+          for s in bifrost atlassian-mcp gitlab; do python3 scripts/sync.py plan --source $s || true; done
+          curl -s https://docs.getbifrost.ai/_llms/oss.md | head -20 || true
