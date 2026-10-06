@@ -14,7 +14,7 @@ Purpose
 Gnosis = local docs search server. Vault = offline markdown. Air-gapped. No internet.
 Agent searches vault first. Agent does not guess. Agent does not read whole files unless needed.
 Rule order
-Question about vault subject (GitLab, Cline, Bifrost, Headroom, Archify, agentmemory, Atlassian MCP, gnosis-mcp) → search vault first. Airflow is not in the vault yet.
+Question about vault subject (GitLab, Bifrost, Headroom, Archify, agentmemory, Atlassian MCP, gnosis-mcp, Airflow) → search vault first. Airflow covers only the stable index and best-practices pages. Cline and other earlier subjects are not in sources.json yet: Needs verification whether they are in the DB.
 Search returns excerpt → answer from excerpt.
 Excerpt not enough → fetch full doc.
 Nothing found → say "not in vault". Stop. Do not invent.

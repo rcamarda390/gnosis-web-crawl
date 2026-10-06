@@ -7,6 +7,28 @@ description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp mark
 
 Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
 
+## Sources (all 8 subjects, 10 entries)
+
+```
+gnosis-mcp      pypi_readme  pypi.org/project/gnosis-mcp
+bifrost         llms         docs.getbifrost.ai/llms.txt (+ /_llms/oss.md), api-reference and changelogs excluded
+archify         github_docs  tt-a1i/archify  README.md, docs/
+headroom        github_docs  headroomlabs-ai/headroom  README.md, docs/
+headroom-docs   llms         docs.headroomlabs.ai/llms.txt
+atlassian-mcp   llms         mcp-atlassian.soomiles.com/llms.txt
+gitlab          llms         docs.gitlab.com latest: /user, /ci, /releases/19
+airflow         sphinx_html  stable index.html, best-practices.html
+agentmemory     github_docs  rohitg00/agentmemory  README.md, docs/
+```
+
+## Loading into gnosis (verified in gnosis-mcp 0.17.5 source)
+
+```
+gnosis-mcp ingest ./vault/ --prune
+```
+
+Keep the full vault/ tree on the host. Ingest is incremental: unchanged files (same content hash) are skipped, new and changed files are added or replaced, nothing is removed. Pages dropped from a source are deleted from vault/ by sync, so ingest needs --prune to remove their chunks from the DB. Preview with gnosis-mcp diff ./vault/ and gnosis-mcp prune ./vault/ --dry-run. Path is the document identity, so renames leave stale chunks until pruned.
+
 ## Layout
 
 ```
