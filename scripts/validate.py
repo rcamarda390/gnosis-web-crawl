@@ -78,7 +78,12 @@ print(f"{len(files)} files checked, {len(warns)} warnings")
 for w in warns[:15]:
     print(" warn:", w)
 if errors:
-    print(f"\n{len(errors)} error(s):")
+    kinds = {}
+    for e in errors:
+        k = re.sub(r"^\S+: ", "", e)
+        k = re.sub(r"\[\[.*?\]\]|'[^']*'", "...", k)
+        kinds[k] = kinds.get(k, 0) + 1
+    print(f"\n{len(errors)} error(s), by kind: {kinds}")
     for e in errors[:50]:
         print(" -", e)
     sys.exit(1)
