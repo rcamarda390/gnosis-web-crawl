@@ -23,6 +23,7 @@ jobs:
           path: vault/
           retention-days: 90
       - name: open PR if state changed (manifest and report only)
+        if: github.ref == 'refs/heads/main'   # test dispatches from other branches only upload the artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
