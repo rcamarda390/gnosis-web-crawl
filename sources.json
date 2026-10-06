@@ -14,7 +14,8 @@
       ],
       "exclude": [
         "^/api-reference/",
-        "^/changelogs?/"
+        "^/changelogs?/",
+        "^/openapi/"
       ],
       "version_label": "docs.getbifrost.ai snapshot"
     },
