@@ -64,13 +64,28 @@ def clean(text):
     return one_h1(text)
 
 
+def fenced(lines):
+    """yield (line, inside, open_after). inside: line is fence content or a fence delimiter.
+    A fence closes on the same character, at least as long as the opener, with no info string,
+    so a three-backtick block nested in a four-backtick block stays inside."""
+    mark = None
+    for l in lines:
+        m = re.match(r"\s*(`{3,}|~{3,})(.*)$", l)
+        if mark is None:
+            if m:
+                mark = m.group(1)
+            yield l, bool(m), bool(m)
+        else:
+            if m and m.group(1)[0] == mark[0] and len(m.group(1)) >= len(mark) and not m.group(2).strip():
+                mark = None
+            yield l, True, mark is not None
+
+
 def one_h1(text):
     """Keep the first H1 outside fences, demote later ones to H2 (validate and build need exactly one)."""
-    out, fence, seen = [], False, False
-    for l in text.split("\n"):
-        if l.strip().startswith("```"):
-            fence = not fence
-        elif not fence and l.startswith("# "):
+    out, seen = [], False
+    for l, inside, _ in fenced(text.split("\n")):
+        if not inside and l.startswith("# "):
             if seen:
                 l = "#" + l
             seen = True
@@ -375,11 +390,9 @@ def sync(dry, only=None, full=False):
 
 # ---------- chunking (fence-aware H2/H3 packer) ----------
 def split_fence(text, rx):
-    blocks, head, cur, fence = [], None, [], False
-    for line in text.split("\n"):
-        if line.strip().startswith("```"):
-            fence = not fence
-        if not fence and rx.match(line):
+    blocks, head, cur = [], None, []
+    for line, inside, _ in fenced(text.split("\n")):
+        if not inside and rx.match(line):
             blocks.append((head, "\n".join(cur).strip("\n")))
             head, cur = line, []
         else:
@@ -406,14 +419,13 @@ def split_lines(p):
     """One paragraph over MAX (usually a table): cut at line boundaries, repeat table header."""
     lines = p.split("\n")
     head = lines[:2] if lines[0].lstrip().startswith("|") else []
-    out, buf, fence = [], list(head), False
-    for l in lines[len(head):]:
-        if not fence and len(buf) > len(head) and len("\n".join(buf + [l])) > CHUNK:
+    out, buf, open_ = [], list(head), False
+    for l, _, open_after in fenced(lines[len(head):]):
+        if not open_ and len(buf) > len(head) and len("\n".join(buf + [l])) > CHUNK:
             out.append("\n".join(buf))
             buf = list(head)
         buf.append(l)
-        if l.strip().startswith("```"):
-            fence = not fence  # never cut inside a fence
+        open_ = open_after  # never cut inside a fence
     return out + ["\n".join(buf)]
 
 
@@ -421,12 +433,10 @@ def shatter(h, b, title=""):
     """Fallback for blocks still over MAX after H3 promotion: split at blank lines outside fences."""
     if len(btext(h, b)) <= CHUNK:
         return [(h, b)]
-    paras, cur, fence = [], [], False
-    for line in b.split("\n"):
-        if line.strip().startswith("```"):
-            fence = not fence
+    paras, cur = [], []
+    for line, inside, _ in fenced(b.split("\n")):
         cur.append(line)
-        if not fence and not line.strip():
+        if not inside and not line.strip():
             paras.append("\n".join(cur).strip("\n"))
             cur = []
     paras.append("\n".join(cur).strip("\n"))
@@ -466,17 +476,21 @@ def fm(title, category, tags, url, version, task, rel):
 
 
 def plain(text):
-    """Vault rule: no bold, no inline backticks. Fenced blocks untouched.
+    """Vault rule: no bold, no inline backticks. Fenced blocks untouched. Bold may span lines inside a paragraph.
     ponytail: regex pass, an inline span holding ** or a stray single backtick can slip through; validate.py catches it."""
-    out, fence = [], False
-    for l in text.split("\n"):
-        if l.strip().startswith("```"):
-            fence = not fence
-        elif not fence:
-            l = re.sub(r"\*\*([^*\n]+?)\*\*", r"\1", l)
-            # keep spans holding [[ ]]: bare, gnosis would auto-link them as wikilinks
-            l = re.sub(r"`{1,2}([^`\n]+?)`{1,2}", lambda m: m.group(0) if "[[" in m.group(1) else m.group(1), l)
-        out.append(l)
+    def fix(t):
+        t = re.sub(r"\*\*(?=\S)((?:(?!\*\*|\n[ \t]*\n).)+?)\*\*", r"\1", t, flags=re.S)
+        # keep spans holding [[ ]]: bare, gnosis would auto-link them as wikilinks
+        return re.sub(r"`{1,2}([^`\n]+?)`{1,2}", lambda m: m.group(0) if "[[" in m.group(1) else m.group(1), t)
+    out, buf = [], []
+    for l, inside, _ in fenced(text.split("\n")):
+        if inside:
+            out += fix("\n".join(buf)).split("\n") if buf else []
+            buf = []
+            out.append(l)
+        else:
+            buf.append(l)
+    out += fix("\n".join(buf)).split("\n") if buf else []
     return "\n".join(out)
 
 

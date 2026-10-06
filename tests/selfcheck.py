@@ -127,4 +127,8 @@ assert "\n# B" not in t and t.startswith("# A") and "## B" in t and "\n# c\n" in
 # 10. plain(): bold and inline backticks gone outside fences, kept inside; [[ ]] spans kept
 t = sync.plain("a **b** `c` and `[[x]]`\n```\n**k** `v`\n```")
 assert t == "a b c and `[[x]]`\n```\n**k** `v`\n```", t
+# 11. plain(): multi-line bold stripped; code nested in a longer fence untouched
+t = sync.plain("a **not a\nmulti** x\n\n````md\n```json\n\"b\": \"**22**\"\n```\n````\n")
+assert t == "a not a\nmulti x\n\n````md\n```json\n\"b\": \"**22**\"\n```\n````\n", t
+assert [i for _, i, _ in sync.fenced(["````", "```", "x", "```", "````", "y"])] == [True] * 5 + [False]
 print("selfcheck OK")

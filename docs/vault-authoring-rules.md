@@ -70,7 +70,7 @@ gnosis-mcp ingest ./vault/ --wipe
 File:
 
 ```
-2-4 KB soft target. 6.5 KB warns (project guard, not a gnosis limit: gnosis chunks by H2, its only size limit is max_doc_bytes 50 MB on upsert). 8192 chars errors (runaway split).
+2-4 KB soft target. 6.5 KB warns (project guard, not a gnosis limit: gnosis chunks by H2, its only size limit is max_doc_bytes 50 MB on upsert). 8192 chars errors (runaway split), except a file holding a code block or table over 2000 chars that cannot be split: that only warns, because the content is the source's and no split can fix it.
 One topic per file.
 Never under 50 chars.
 Stable file path. Path is the doc identity (get_doc, upsert, prune all key on it).

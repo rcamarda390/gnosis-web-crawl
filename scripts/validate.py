@@ -2,6 +2,9 @@
 """Validate the vault for gnosis-mcp. Exit 1 on errors, warnings never fail."""
 import glob, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sync import fenced  # one fence rule for build and validate
+
 ROOT = os.environ.get("DVS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VAULT = f"{ROOT}/vault"
 FIELDS = ["title", "category", "audience", "tags", "source_url", "last_reviewed",
@@ -16,14 +19,7 @@ errors, warns = [], []
 
 
 def outside_fences(text):
-    out, fence = [], False
-    for l in text.split("\n"):
-        if l.strip().startswith("```"):
-            fence = not fence
-            continue
-        if not fence:
-            out.append(l)
-    return "\n".join(out)
+    return "\n".join(l for l, inside, _ in fenced(text.split("\n")) if not inside)
 
 
 for n in sorted({n for n in names if names.count(n) > 1}):
@@ -43,7 +39,7 @@ for p in files:
     for f in FIELDS:
         if not re.search(rf"^{f}:", fm, re.M):
             errors.append(f"{rel}: frontmatter missing '{f}'")
-    if sum(1 for l in text.split("\n") if l.strip().startswith("```")) % 2:
+    if [o for *_, o in fenced(text.split("\n"))][-1:] == [True]:
         errors.append(f"{rel}: unbalanced code fence")
     prose = re.sub(r"`[^`\n]*`", "", outside_fences(body))  # fence-aware: bash [[ ]], TOML [[t]], $[[ ]] are not links
     for wl in re.findall(r"(?<!\$)\[\[([^\]]+)\]\]", prose):
@@ -67,7 +63,7 @@ for p in files:
         if len(text) > MAX_FILE:
             big = any(len(b) > CHUNK for b in re.findall(r"```[^\n]*\n(.*?)```", text, re.S))
             (warns if big or len(text) <= HARD_FILE else errors).append(f"{rel}: {len(text)} chars, over {MAX_FILE}")
-        if re.search(r"\*\*[^*\n]+\*\*", outside_fences(body)):
+        if re.search(r"\*\*(?=\S)(?:(?!\*\*|\n[ \t]*\n).)+?\*\*", outside_fences(body), re.S):
             errors.append(f"{rel}: bold text (vault rule: no bold)")
         if re.search(r"`[^`\n]+`", outside_fences(body)):
             warns.append(f"{rel}: inline backticks left (vault rule: use code blocks)")  # warn: [[ ]] spans are kept on purpose

@@ -55,7 +55,7 @@ GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting
 
 1. Run plan. Read added / changed / removed / errors.
 2. Run all. Local runs rebuild only changed pages. Add --full to rebuild every page (CI always does).
-3. Run validate. Must print "All checks passed." Errors: structure, fences, wikilinks, bold, file over 8192 chars. Warnings: file over 6500, H2 or code block over 2000, leftover inline backticks.
+3. Run validate. Must print "All checks passed." Errors: structure, fences, wikilinks, bold, file over 8192 chars (unless it holds one unsplittable block over 2000 chars). Warnings: file over 6500, H2 or code block over 2000, leftover inline backticks.
 4. Weekly GitHub Action runs sync all --full, validate, uploads vault/ as artifact "vault" (90 days), and opens a PR only if state/ changed. The PR holds state/manifest.json and state/last-run.md: its diff is the change report.
 5. Download the artifact, carry it to the gnosis host, ingest with --prune.
 
