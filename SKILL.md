@@ -7,7 +7,7 @@ description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp mark
 
 Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
 
-## Sources (9 subjects, 11 entries)
+## Sources (10 subjects, 10 entries)
 
 ```
 gnosis-mcp      pypi_readme  pypi.org/project/gnosis-mcp
