@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Validate the vault for gnosis-mcp. Exit 1 on errors, warnings never fail."""
-import glob, os, re, sys
+import glob, json, os, re, sys
 
 ROOT = os.environ.get("DVS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VAULT = f"{ROOT}/vault"
 FIELDS = ["title", "category", "audience", "tags", "source_url", "last_reviewed",
           "verified_against", "task", "relates_to"]
-MAX_FILE, MAX_BLOCK = 8192, 4200
+MAX_FILE, CHUNK = 6500, 2000  # project hard cap (chars); gnosis default chunk size
 
 files = sorted(glob.glob(f"{VAULT}/**/*.md", recursive=True))
 content = [p for p in files if os.path.basename(p) != "index.md"]
@@ -14,40 +14,68 @@ names = [os.path.basename(p)[:-3] for p in content]
 slugs = set(names)
 errors, warns = [], []
 
+
+def outside_fences(text):
+    out, fence = [], False
+    for l in text.split("\n"):
+        if l.strip().startswith("```"):
+            fence = not fence
+            continue
+        if not fence:
+            out.append(l)
+    return "\n".join(out)
+
+
 for n in sorted({n for n in names if names.count(n) > 1}):
     errors.append(f"duplicate basename: {n}")
 
 for p in files:
     text = open(p, encoding="utf-8").read()
     rel = os.path.relpath(p, VAULT)
+    is_index = os.path.basename(p) == "index.md"
     if len(text) < 50:
         errors.append(f"{rel}: under 50 chars (gnosis skip-rule)")
     end = text.find("\n---\n", 4) if text.startswith("---\n") else -1
     if end == -1:
         errors.append(f"{rel}: missing or unterminated frontmatter")
         continue
-    fm = text[4:end]
+    fm, body = text[4:end], text[end + 5:]
     for f in FIELDS:
         if not re.search(rf"^{f}:", fm, re.M):
             errors.append(f"{rel}: frontmatter missing '{f}'")
     if sum(1 for l in text.split("\n") if l.strip().startswith("```")) % 2:
         errors.append(f"{rel}: unbalanced code fence")
-    for wl in re.findall(r"(?<!\$)\[\[([^\]]+)\]\]", text):
+    prose = re.sub(r"`[^`\n]*`", "", outside_fences(body))  # fence-aware: bash [[ ]], TOML [[t]], $[[ ]] are not links
+    for wl in re.findall(r"(?<!\$)\[\[([^\]]+)\]\]", prose):
         if wl.split("|")[0].strip() not in slugs:
             errors.append(f"{rel}: wikilink [[{wl}]] does not resolve")
     m = re.search(r"^relates_to:\s*\[(.*)\]\s*$", fm, re.M)
     for r in re.findall(r'"([^"]+)"', m.group(1) if m else ""):
         if r not in slugs:
             errors.append(f"{rel}: relates_to '{r}' does not resolve")
-    big = [len(b) for b in re.findall(r"```[^\n]*\n(.*?)```", text, re.S) if len(b) > MAX_BLOCK]
-    for n in big:
-        warns.append(f"{rel}: single code block {n} bytes (gnosis will not split it)")
-    if os.path.basename(p) != "index.md" and len(text) > MAX_FILE:
-        # a file is only an error when it is oversized for a reason the splitter could have fixed
-        (warns if big else errors).append(f"{rel}: {len(text)} chars, over {MAX_FILE}")
+    if len(re.findall(r"^# ", outside_fences(body), re.M)) != 1:
+        errors.append(f"{rel}: needs exactly one H1")
+    if not is_index:
+        g = lambda k: (re.search(rf"^{k}:\s*(.*)$", fm, re.M) or [None, ""])[1].strip()
+        try:
+            want = (f"> Source: {g('source_url')} · Verified against: {json.loads(g('verified_against'))}"
+                    f" · Last reviewed: {g('last_reviewed')} · Task: {json.loads(g('task'))}")
+        except ValueError:
+            want = None
+        if want is None or want not in body:
+            errors.append(f"{rel}: body blockquote missing or differs from frontmatter")
+        if len(text) > MAX_FILE:
+            big = any(len(b) > CHUNK for b in re.findall(r"```[^\n]*\n(.*?)```", text, re.S))
+            (warns if big else errors).append(f"{rel}: {len(text)} chars, over {MAX_FILE}")
+        h2 = re.findall(r"^## (.+)$", outside_fences(body), re.M)
+        for d in {x for x in h2 if h2.count(x) > 1}:
+            warns.append(f"{rel}: duplicate H2 '{d}'")
+        for sec in re.split(r"^## ", body, flags=re.M)[1:]:
+            if len(sec) > CHUNK + 50:
+                warns.append(f"{rel}: H2 '{sec.splitlines()[0][:50]}' is {len(sec)} chars, over chunk size {CHUNK}")
 
 print(f"{len(files)} files checked, {len(warns)} warnings")
-for w in warns[:20]:
+for w in warns[:15]:
     print(" warn:", w)
 if errors:
     print(f"\n{len(errors)} error(s):")
