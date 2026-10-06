@@ -313,4 +313,4 @@ Closing the unverified items needs: crawl upstream docs/ingest and docs/config.m
 
 ## Upstream gnosis-mcp docs
 
-Crawled from github.com/nicholasglazer/gnosis-mcp (README.md, llms-install.md, docs/) since 2026-10-06. gnosismcp.com/doc/docs serves the same docs/*.md rendered as HTML and has no markdown endpoint, so only the repo is crawled.
+Crawled from github.com/nicholasglazer/gnosis-mcp (all markdown: README, CHANGELOG, CLAUDE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, llms-install, docs/, agents/, skills/) since 2026-10-06. gnosismcp.com/doc/docs serves the same docs/*.md rendered as HTML and has no markdown endpoint, so only the repo is crawled.

@@ -10,7 +10,7 @@ Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl n
 ## Sources (10 subjects, 10 entries)
 
 ```
-gnosis-mcp      github_docs  nicholasglazer/gnosis-mcp  README.md, llms-install.md, docs/ (gnosismcp.com/doc/docs renders these same files and has no .md endpoint, so the site is not crawled; show-hn, releasing, bench-experiments excluded)
+gnosis-mcp      github_docs  nicholasglazer/gnosis-mcp  all markdown: README, CHANGELOG, CLAUDE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, llms-install, docs/, agents/, skills/ (gnosismcp.com/doc/docs renders the same docs/ files, has no .md endpoint, and its version lags, so the site is not crawled)
 bifrost         llms         docs.getbifrost.ai/llms.txt (+ /_llms/oss.md), api-reference and changelogs excluded
 archify         github_docs  tt-a1i/archify  README.md, docs/
 headroom        github_docs  headroomlabs-ai/headroom  README.md, docs/ (repo docs/content/docs already holds the docs.headroomlabs.ai pages; site has no .md endpoint, every fetch 404)
@@ -60,6 +60,8 @@ GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting
 3. Run validate. Must print "All checks passed." Errors: structure, fences, wikilinks, bold, file over 8192 chars (unless it holds one unsplittable block over 2000 chars). Warnings: file over 6500, H2 or code block over 2000, leftover inline backticks.
 4. Weekly GitHub Action runs sync all --full, validate, uploads vault/ as artifact "vault" (90 days), and opens a PR only if state/ changed. The PR holds state/manifest.json and state/last-run.md: its diff is the change report.
 5. Download the artifact, carry it to the gnosis host, ingest with --prune.
+
+One source only: Actions, docs-sync, Run workflow, type the source name (for example gnosis-mcp). The artifact is named vault-<source> and holds that subject only. Ingest it WITHOUT --prune: a partial vault under --prune deletes every other subject from the DB. Locally: python3 scripts/sync.py all --full --source gnosis-mcp.
 
 Links between crawled pages are rewritten at build to vault-root-relative paths (gnosis keys links on the stored path); links to pages not in the vault become absolute URLs. Index files shard into index.md, index-2.md, ... under 4 KB. relates_to is a YAML list of vault-root paths.
 
