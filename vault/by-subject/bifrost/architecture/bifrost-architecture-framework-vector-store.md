@@ -1,0 +1,140 @@
+---
+title: "Vector Store"
+category: architecture
+audience: agent
+tags: ["bifrost"]
+source_url: https://docs.getbifrost.ai/architecture/framework/vector-store.md
+last_reviewed: 2026-10-06
+verified_against: "docs.getbifrost.ai snapshot 2026-10-06"
+task: "Use Vector Store."
+relates_to: ["bifrost-architecture-framework-vector-store-2"]
+---
+
+# Vector Store
+
+> Source: https://docs.getbifrost.ai/architecture/framework/vector-store.md · Verified against: docs.getbifrost.ai snapshot 2026-10-06 · Last reviewed: 2026-10-06 · Task: Use Vector Store.
+
+> Vector database implementations for semantic search, embeddings storage, and AI-powered features in Bifrost.
+
+## Overview
+
+The VectorStore is a core component of Bifrost's framework package that provides a unified interface for vector database operations. It enables plugins to store embeddings, perform similarity searches, and build AI-powered features like semantic caching, content recommendations, and knowledge retrieval.
+
+**Key Capabilities:**
+
+* **Vector Similarity Search**: Find semantically similar content using embeddings
+* **Namespace Management**: Organize data into separate collections with custom schemas
+* **Flexible Filtering**: Query data with complex filters and pagination
+* **Multiple Backends**: Support for Weaviate, Redis/Valkey-compatible, Qdrant, and Pinecone vector stores
+* **High Performance**: Optimized for production workloads
+* **Scalable Storage**: Handle millions of vectors with efficient indexing
+
+## Creating Namespaces
+
+Create collections (namespaces) with custom schemas:
+
+```go theme={null}
+// Define properties for your data
+properties := map[string]vectorstore.VectorStoreProperties{
+    "content": {
+        DataType:    vectorstore.VectorStorePropertyTypeString,
+        Description: "The main content text",
+    },
+    "category": {
+        DataType:    vectorstore.VectorStorePropertyTypeString,
+        Description: "Content category",
+    },
+    "tags": {
+        DataType:    vectorstore.VectorStorePropertyTypeStringArray,
+        Description: "Content tags",
+    },
+}
+
+// Create namespace
+err := store.CreateNamespace(ctx, "my_content", 1536, properties)
+if err != nil {
+    log.Fatal("Failed to create namespace:", err)
+}
+```
+
+## Storing Data with Embeddings
+
+Add data with vector embeddings for similarity search:
+
+```go theme={null}
+// Your embedding data (typically from an embedding model)
+embedding := []float32{0.1, 0.2, 0.3 } // example 3-dimensional vector
+
+// Metadata associated with this vector
+metadata := map[string]interface{}{
+    "content":  "This is my content text",
+    "category": "documentation",
+    "tags":     []string{"guide", "tutorial"},
+}
+
+// Store in vector database
+err := store.Add(ctx, "my_content", "unique-id-123", embedding, metadata)
+if err != nil {
+    log.Fatal("Failed to add data:", err)
+}
+```
+
+## Similarity Search
+
+Find similar content using vector similarity:
+
+```go theme={null}
+// Query embedding (from user query)
+queryEmbedding := []float32{0.15, 0.25, 0.35, ...}
+
+// Optional filters
+filters := []vectorstore.Query{
+    {
+        Field:    "category",
+        Operator: vectorstore.QueryOperatorEqual,
+        Value:    "documentation",
+    },
+}
+
+// Perform similarity search
+results, err := store.GetNearest(
+    ctx,
+    "my_content",        // namespace
+    queryEmbedding,      // query vector
+    filters,             // optional filters
+    []string{"content", "category"}, // fields to return
+    0.7,                 // similarity threshold (0-1)
+    10,                  // limit
+)
+
+for _, result := range results {
+    fmt.Printf("Score: %.3f, Content: %s\n", *result.Score, result.Properties["content"])
+}
+```
+
+## Data Retrieval and Management
+
+Query and manage stored data:
+
+```go theme={null}
+// Get specific item by ID
+item, err := store.GetChunk(ctx, "my_content", "unique-id-123")
+if err != nil {
+    log.Fatal("Failed to get item:", err)
+}
+
+// Get all items with filtering and pagination
+allResults, cursor, err := store.GetAll(
+    ctx,
+    "my_content",
+    []vectorstore.Query{
+        {Field: "category", Operator: vectorstore.QueryOperatorEqual, Value: "documentation"},
+    },
+    []string{"content", "tags"}, // select fields
+    nil,  // cursor for pagination
+    50,   // limit
+)
+
+// Delete items
+err = store.Delete(ctx, "my_content", "unique-id-123")
+```
