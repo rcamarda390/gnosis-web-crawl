@@ -1,323 +1,253 @@
-# Gnosis vault authoring rules
-
-Audience: Claude in project Gnosis / Web Markdowns. Producer side. Not Cline.
-Purpose: know what gnosis expects, so crawl → markdown output retrieves well.
+Gnosis MCP: agent rules
+Source: https://pypi.org/project/gnosis-mcp/
 Verified against: gnosis-mcp 0.17.5 (PyPI, 2026-09-11)
 Last reviewed: 2026-10-06
-
-Evidence tags used below:
-
+Install path for this file on the agent workstation:
 ```
-Confirmed-PyPI    = stated on pypi.org/project/gnosis-mcp 0.17.5
-Confirmed-agent   = stated in upstream doc-keeper agent (sharedcontext.ai)
-Confirmed-project = learned in earlier project sessions
-Confirmed-old     = stated on older PyPI versions only, may have changed
-Inference         = Claude reasoning, test before trusting
+.clinerules/gnosis-mcp.md
 ```
-
-## What gnosis is
-
-Local search server over a folder of docs. SQLite default. Hybrid search: BM25 keyword plus optional local embeddings. Agent calls search, gets short excerpts (200-800 tokens), not whole files.
-
-Consequence: every chunk must make sense alone. Chunk is what the agent reads.
-
-## Ingest pipeline (what happens to our files)
-
-Confirmed-agent: no frontmatter → title from first H1, category from first path segment.
-Confirmed-project: file split at H2. One H2 section = one chunk.
-Confirmed-project: files under 50 chars skipped.
-Confirmed-PyPI: long section falls back to H3/H4 split. Single code block or table is never split.
-Confirmed-old: ingest uses content hashing (unchanged files skipped).
-Confirmed-PyPI: accepted file types:
-
+Repo source of this file:
 ```
-.md .txt .ipynb .toml .csv .json  (core)
-.rst .pdf                         (optional extras)
+agent-rules/gnosis-mcp.md
 ```
-
-Confirmed-project: ingest drops source_url, verified_against, task, last_reviewed from frontmatter. Body blockquote keeps them.
-
-Confirmed-agent: frontmatter fields gnosis understands:
-
+Purpose
+Gnosis = local docs search server. Vault = offline markdown. Air-gapped. No internet.
+Agent searches vault first. Agent does not guess. Agent does not read whole files unless needed.
+Rule order
+Question about vault subject (GitLab, Cline, Bifrost, Headroom, Archify, agentmemory, Atlassian MCP, gnosis-mcp) → search vault first. Airflow is not in the vault yet.
+Search returns excerpt → answer from excerpt.
+Excerpt not enough → fetch full doc.
+Nothing found → say "not in vault". Stop. Do not invent.
+Never answer from training memory when vault covers the subject.
+Tools (read, always on)
 ```
-title, category, audience, tags, relates_to, relations
+search_docs
 ```
-
-Confirmed-agent: update_metadata patches title, category, tags without re-chunking.
-
-## Chunk size
-
-Confirmed-agent and project addendum: current default is 2000 chars.
-Confirmed-old: 0.6-0.8 docs said 4000. Default changed between versions.
-Env var:
-
+Keyword or hybrid search. Returns ranked excerpts with highlight. First call every time.
 ```
-GNOSIS_MCP_CHUNK_SIZE
+get_doc
 ```
-
-Confirmed-agent: tune with bench harness against a golden query file, then set env var and re-ingest with wipe:
-
+Full document by path. Use after search hit when excerpt is cut off.
 ```
-tests/bench/bench_real_corpus.py
+get_related
 ```
-
+Follow links from a doc. Multi-hop. Use when file says "see also" or has relates_to.
 ```
-gnosis-mcp ingest ./vault/ --wipe
+search_git_history
 ```
-
-## Rules for every output file
-
-File:
-
+Search indexed commit history. Only if git history was ingested. Needs verification that this vault has it.
 ```
-2-4 KB soft target. 6.5 KB hard cap.
-One topic per file.
-Never under 50 chars.
-Stable file path. Path is the doc identity (get_doc, upsert, prune all key on it).
-No timestamps or batch ids in vault file names. Zip names only.
-Lowercase, hyphen slugs, task-intent names.
+get_context
 ```
-
-Why stable path: rename = old chunks stay in DB until prune runs. Inference: duplicates in search results meanwhile.
-
-Headings:
-
+Usage-weighted context summary. Call once at session start.
 ```
-One H1 per file. Descriptive. Product name in it.
-Each H2 = one self-contained chunk. Target 2000 chars or less.
-H2 title carries the keyword someone would search.
-Repeat subject name inside the H2 body when meaning depends on it.
-No heading inside a code fence.
-No skipped levels. No duplicate H2 titles inside one file.
+get_graph_stats
 ```
-
-Why: BM25 matches tokens. A chunk saying "Set this to true" with no subject is unfindable. Inference.
-
-Code blocks and tables:
-
+Graph topology: orphans, hubs, relation counts. Maintenance use. Not for answering questions.
+Tools (write, off by default)
 ```
-Verbatim. Never reflow. Never split.
-Each block under chunk size. Over limit = one oversized, badly ranked chunk.
-Block over limit and cannot split: put it alone under its own H2, label it, note size in log.
-Keep the command or key name in prose next to the block, not only inside it.
+upsert_doc
 ```
-
-Frontmatter (top of file):
-
-```yaml
----
-title: 
-category: 
-audience: agent
-tags: []
-source_url: 
-last_reviewed: 
-verified_against: 
-task: 
-relates_to: []
----
 ```
-
-Body blockquote (right after H1) mirrors the dropped fields:
-
+delete_doc
+```
+```
+update_metadata
+```
+Hidden from tool list unless this env var is true:
+```
+GNOSIS_MCP_WRITABLE
+```
+Rule: agent does not edit vault through write tools. Vault is built by script, committed to git, ingested. Agent sees write tools in list → do not call. Tell user.
+Resources
+```
+gnosis://docs
+```
+List all docs: path, title, category, chunk count.
+```
+gnosis://docs/{path}
+```
+Full doc content.
+```
+gnosis://categories
+```
+Categories with doc counts. Category = parent folder under by-subject.
+Lookup workflow
+Step 1. Session start:
+```
+get_context
+```
+Step 2. Search with specific terms. Product name + feature + error text. Short.
+```
+search_docs
+```
+Step 3. Read the metadata blockquote under the H1 of each hit: Source, Verified against, Last reviewed, Task. Gnosis drops those fields from frontmatter on ingest, so every vault file mirrors them in the body.
+Step 4. Compare Verified against to the version the user runs. Mismatch → say so in answer. Example: GitLab files are stamped docs.gitlab.com latest, not 18.11.11-ee.
+Step 5. Excerpt cut off or code block incomplete:
+```
+get_doc
+```
+Step 6. File points to sibling topic:
+```
+get_related
+```
+Step 7. Answer. Cite vault file path. Cite the Verified against value.
+Query tips
+One topic per query. Split multi-part questions into several searches.
+Use exact identifiers: tool names, config keys, CLI flags, error strings.
+Zero hits → retry once with fewer words or a synonym. Still zero → "not in vault".
+Hybrid (semantic) search works only if embeddings were enabled at ingest and serve. Keyword still works without.
+Vault format (what agent will see)
+Every file: YAML frontmatter. Fields:
+```
+title, category, audience, tags, source_url, last_reviewed, verified_against, task, relates_to
+```
+Body repeats the dropped fields in a blockquote right after the H1. Trust the blockquote:
 ```
 > Source: <url> · Verified against: <version> · Last reviewed: <date> · Task: <sentence>
 ```
-
-Category:
-
+Chunking: one H2 section = one retrievable chunk. Default chunk size:
 ```
-Parent folder name under by-subject/. Keep folder names clean. They become gnosis categories.
+GNOSIS_MCP_CHUNK_SIZE
 ```
-
-Links:
-
+Value: 2000 chars (per project addendum, docs/gnosis-import-rules.md). Files under 50 chars are skipped at ingest.
+Gaps in source are marked: Needs verification. Treat as unknown. Do not fill in.
+Answer rules
+Command, path, tool name, config key → always in a fenced block.
+Quote vault code blocks verbatim. Do not reformat.
+Warning or limitation in source → keep it in the answer.
+Two files conflict → show both, name both paths, name both Verified against values.
+Last reviewed older than the user's version release → flag as possibly stale.
+Human-side commands (agent may suggest, user runs)
+Load docs:
 ```
-relates_to in frontmatter = link graph used by get_related.
-Plain markdown links and [[wikilinks]] in body also auto-link.
-Typed edges optional via relations block.
+gnosis-mcp ingest ./vault/
 ```
-
-Typed edge names:
-
+Load docs and embeddings:
 ```
-prerequisite, depends_on, summarizes, summarized_by, extends, extended_by, replaces, replaced_by, audited_by, audits, implements, implemented_by, tests, tested_by, example_of, references
+gnosis-mcp ingest ./vault/ --embed
 ```
-
-Use prerequisite for setup-before-use. Use example_of for example files. Use replaces for version successors. Inference: only where true. No decorative edges.
-
-## Crawl cleaning rules (retrieval-driven)
-
+Re-ingest and drop chunks of deleted files:
 ```
-Strip nav, footer, breadcrumbs, cookie text, survey links, "Was this helpful", edit links, permalink anchors.
-Strip in-page table of contents. It duplicates headings and pollutes ranking. Inference.
-Strip repeated boilerplate that appears on every page. Repeated text dilutes keyword ranking. Inference.
-Strip history / changelog blocks unless the user asked for them.
-Keep warnings, limitations, defaults, version notes, error strings verbatim.
-Images: drop file, keep alt text if it carries meaning. No base64.
-Unescape markdown punctuation Firecrawl over-escapes.
+gnosis-mcp ingest ./vault/ --prune
 ```
-
-Links in scraped pages:
-
+Preview prune:
 ```
-Target page is in vault → rewrite to [[slug]] or relative link.
-Target not in vault → keep absolute source URL as plain text. Do not create a wikilink to a file that does not exist.
+gnosis-mcp prune ./vault/ --dry-run
 ```
-
-Marker for gaps:
-
+Full reset first:
 ```
-Needs verification
+gnosis-mcp ingest ./vault/ --wipe
 ```
-
-Never fill a gap from memory.
-
-## Versioning and duplicates
-
-Confirmed-project: one DB serves many subjects.
-Rule: two versions of the same docs must not share a path. Put version in subject path or category, and in tags.
-Inference: same text under two paths returns twice in search and the agent cannot tell which to trust.
-Cline relabel case: same scrape stamped 4.1.16 and 4.0.12 is not two real versions. Do not ingest both into one DB.
-
-## Index files
-
-Objective requires index.md files. They are ingested like any other file.
-Inference: index chunks hold many keywords and can outrank real content on broad queries.
-Rules:
-
+Serve:
 ```
-One line per target file: title, path, one-phrase intent.
-No pasted content from targets.
-Keep each index file under 4 KB. Split by category.
+gnosis-mcp serve
 ```
-
-## Validation gates (add to validate.py)
-
-Existing:
-
+Health gate (backend up, schema present, FTS5 ready):
 ```
-min 50 chars, frontmatter present and complete, fence balance, wikilink resolution (fence-aware), max file size
+gnosis-mcp check
 ```
-
-Add:
-
+Test search outside the editor:
 ```
-H2 section over chunk size → warn (list file and heading)
-Code block or table over chunk size → warn, require labelled standalone H2
-Body blockquote present and matches frontmatter values
-H1 present, exactly one
-Duplicate H2 titles in one file → warn
-Duplicate file paths across batches → error
-Link to non-existent vault file → error
+gnosis-mcp search "getting started"
 ```
-
-Current mismatch found in project scripts:
-
-```
-build.py TARGET_MAX = 4200 (file packing, and H2 split trigger at 5000)
-validate.py code block cap = 4200
-gnosis default chunk size = 2000
-```
-
-Result: H2 sections between 2000 and 5000 chars reach gnosis unsplit by us. Gnosis then splits by H3/H4 on its own. Code blocks 2000-4200 become oversized chunks.
-Two fixes, pick one:
-
-```
-Option 1: tighten build.py and validate.py to 2000 per H2 and per block. Keep gnosis default.
-Option 2: raise GNOSIS_MCP_CHUNK_SIZE to 4200 at ingest. Keep scripts. Risk: bigger chunks, less precise ranking.
-```
-
-Recommendation: Option 1, then measure with the bench harness before touching chunk size. Needs a golden query file (below).
-
-## Post-build test (before delivering a zip)
-
-Step 1. Ingest into a throwaway DB:
-
-```
-GNOSIS_MCP_DATABASE_URL=/tmp/vault-test.db gnosis-mcp ingest ./vault/ --dry-run
-```
-
-Step 2. Real ingest into that DB, then counts:
-
+Index stats:
 ```
 gnosis-mcp stats
 ```
-
-Step 3. Run 3-5 golden queries per batch. Each query = phrase a user would type, plus expected file path. Pass = expected file in top 5.
-
+Has any client actually called the server:
 ```
-gnosis-mcp search "<query>" -n 5
+gnosis-mcp doctor
 ```
-
-Step 4. Golden file format upstream expects is in tests/bench/golden-knowledge.jsonl. Copy its shape. Needs verification.
-Do not use the eval command as quality proof. Confirmed-PyPI: it ingests nine bundled docs and ten bundled queries. Same numbers for every corpus.
-
+Queries that matched nothing, most and least served docs:
+```
+gnosis-mcp usage
+```
+Token savings ledger:
+```
+gnosis-mcp savings --days 7
+```
+Embed existing chunks later:
+```
+gnosis-mcp embed
+```
+Install:
+```
+pip install gnosis-mcp
+```
+With local embeddings:
+```
+pip install gnosis-mcp[embeddings]
+```
+Python needed: 3.11 or newer.
+Cline MCP config
+```json
+{
+  "mcpServers": {
+    "docs": {
+      "command": "gnosis-mcp",
+      "args": ["serve"]
+    }
+  }
+}
+```
+Alternative: auto-write client configs.
+```
+gnosis-mcp setup --write
+```
+Silent failure mode: server mounted, agent never calls it. This file is the fix. Agent must call search_docs before answering vault-subject questions.
+Config keys
+```
+GNOSIS_MCP_DATABASE_URL
+```
+SQLite file path or PostgreSQL URL. Unset = SQLite at the path below.
+```
+~/.local/share/gnosis-mcp/docs.db
+```
+```
+GNOSIS_MCP_WRITABLE
+```
+Default false. Enables write tools.
+```
+GNOSIS_MCP_EMBED_PROVIDER
+```
+Unset = keyword only. Value local = hybrid search (needs embeddings extra). Other values: openai, ollama, custom.
+```
+GNOSIS_MCP_API_KEY
+```
+Optional Bearer auth for REST endpoints except health.
+```
+GNOSIS_MCP_ACCESS_LOG
+```
+Default on. Set false to disable usage tracking. Also disables usage weighting in get_context.
+```
+GNOSIS_MCP_RRF_K
+```
+Tunes keyword and semantic fusion.
+```
+GNOSIS_MCP_BACKEND
+```
+Force sqlite or postgres.
+Remaining variables: docs/config.md in the upstream repo. Not in this vault yet. Needs verification.
+Air-gapped notes
+Local embedding model is about 23 MB, auto-downloaded on first run from the internet. Air-gapped host cannot download it. Stage the model file on a connected machine and carry it over. Exact cache location and offline setup: Needs verification.
+Keyword search needs SQLite FTS5 compiled into Python. Check:
+```
+gnosis-mcp check
+```
+Reranker extra stays off. Upstream measured it hurting dev-doc retrieval.
+Eval command is a smoke test only. Same nine bundled docs and ten bundled queries for every corpus. It does not score this vault.
 ```
 gnosis-mcp eval
 ```
-
-## Alternative pipeline: gnosis built-in crawler
-
-Confirmed-PyPI: gnosis can crawl sites itself via extra web. Confirmed-agent: sitemap or BFS, include/exclude globs, ETag-aware recrawl.
-
+Score the real vault with upstream bench script and a golden query file. Script path in upstream repo, not here:
 ```
-pip install gnosis-mcp[web]
+tests/bench/bench_real_corpus.py
 ```
-
-```
-gnosis-mcp crawl https://docs.example.com --sitemap --dry-run
-```
-
-Why we do not default to it: output is raw page text, not our micro-files. No frontmatter, no splitting rules, no version stamp, no cleaning control. Also needs internet at crawl time, so it runs on a connected machine only. Crawled docs are treated apart from files at prune time (need include-crawled flag).
-Use case: quick bulk crawl for a subject we have not hand-built. Inference. Test before relying.
-
-## Re-ingest rules
-
-```
-Reorganized or renamed files → ingest with --prune (Confirmed-agent: single safe command)
-Preview first → gnosis-mcp prune ./vault/ --dry-run
-Full reset → --wipe. Irreversible. Ask Rob first.
-Changed embedder model → old vectors incompatible → --wipe re-ingest required.
-```
-
-Flag edit-only-frontmatter case: content hash may skip the file. Needs verification. Fallback: force flag or update_metadata.
-
-## Limits to remember
-
-```
-MAX_DOC_BYTES exists (Confirmed-agent: oversized upsert fails silently). Value unknown. Needs verification.
-Writes need GNOSIS_MCP_WRITABLE=true. Our vault path does not use writes.
-Python 3.11 or newer.
-Reranker extra stays off. Confirmed-PyPI: hurt dev-doc retrieval.
-Local embedding model downloads on first use. Air-gapped host cannot. Stage by hand. Needs verification.
-```
-
-## Needs verification (open)
-
-```
-1. Does gnosis auto-link [[...]] inside fenced code? Our content has bash [[ ]], TOML [[table]], GitLab $[[ inputs ]]. Could create junk links.
-2. Wikilink resolution rule: file stem, path, or title? Our vault uses stems.
-3. relates_to value format: stem, relative path, or doc path?
-4. Does ingest merge tiny adjacent H2 sections up to chunk size, or keep each as its own chunk?
-5. Is title indexed for keyword search? If yes, keep subject name in title.
-6. Which frontmatter fields persist in the DB beyond title, category, tags.
-7. Exact MAX_DOC_BYTES value.
-8. Offline embedding model path.
-9. Chunk-size default history: 4000 (old) → 2000 (now). Confirm in docs/config.md.
-```
-
-Closing items 1-6 needs: crawl upstream docs/ingest and docs/config.md into the vault, or run a 5-file test ingest and inspect the DB with get_doc and get_graph_stats.
-
-## Source pages not yet crawled
-
-```
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/docs/overview.md
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/docs/cli.md
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/docs/config.md
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/docs/tools.md
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/docs/troubleshooting.md
-https://github.com/nicholasglazer/gnosis-mcp/blob/main/llms-full.txt
-```
-
-GitHub blob URLs were not fetchable this session (URL gate). Use Firecrawl.
+Needs verification
+Exact parameters of search_docs, get_doc, get_related (limit, category filter, hops). Source: docs/tools.md upstream. Not fetched.
+Whether search_git_history has data in this vault.
+Offline embedding model staging path.
+Which frontmatter fields the installed version drops on ingest. Project record says source_url, verified_against, task, last_reviewed. PyPI page does not list them. The blockquote covers it either way.
+Not covered here
+Full upstream docs: docs/overview.md, docs/cli.md, docs/config.md, docs/tools.md, docs/troubleshooting.md, docs/deployment.md, docs/rest-api.md. Add the upstream repo as a github_docs source in sources.json to close the gaps above.
