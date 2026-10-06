@@ -37,15 +37,6 @@
       ]
     },
     {
-      "name": "headroom-docs",
-      "type": "llms",
-      "index": "https://docs.headroomlabs.ai/llms.txt",
-      "page_suffixes": [
-        ".md"
-      ],
-      "version_label": "docs.headroomlabs.ai snapshot"
-    },
-    {
       "name": "atlassian-mcp",
       "type": "llms",
       "index": "https://mcp-atlassian.soomiles.com/llms.txt",

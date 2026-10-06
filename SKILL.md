@@ -7,14 +7,13 @@ description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp mark
 
 Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
 
-## Sources (all 8 subjects, 10 entries)
+## Sources (all 8 subjects, 9 entries)
 
 ```
 gnosis-mcp      pypi_readme  pypi.org/project/gnosis-mcp
 bifrost         llms         docs.getbifrost.ai/llms.txt (+ /_llms/oss.md), api-reference and changelogs excluded
 archify         github_docs  tt-a1i/archify  README.md, docs/
-headroom        github_docs  headroomlabs-ai/headroom  README.md, docs/
-headroom-docs   llms         docs.headroomlabs.ai/llms.txt
+headroom        github_docs  headroomlabs-ai/headroom  README.md, docs/ (repo docs/content/docs already holds the docs.headroomlabs.ai pages; site has no .md endpoint, every fetch 404)
 atlassian-mcp   llms         mcp-atlassian.soomiles.com/llms.txt
 gitlab          llms         docs.gitlab.com latest: /user, /ci, /releases/19
 airflow         sphinx_html  stable index.html, best-practices.html
@@ -49,6 +48,7 @@ python3 scripts/sync.py plan
 python3 scripts/sync.py all --source gitlab
 python3 scripts/validate.py
 python3 tests/selfcheck.py
+GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting ./vault/ into that DB
 ```
 
 ## Replay loop
@@ -84,8 +84,7 @@ Add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (e
 ## Needs verification
 
 - GitLab 18.11.11-ee docs source (git tag v18.11.11-ee or instance /help).
-- Airflow sphinx_html adapter: tested offline on a saved page only, no live run yet. Code blocks carry no language tag.
-- headroom-docs: /docs/x.md fetch not yet run live. Errors list shows if not.
+- Airflow sphinx_html adapter: ran live (2 pages). verified_against says Needs verification because the stable page title carried no version. Code blocks carry no language tag.
 - Mintlify .md output stable across fetches (second real run will show).
 - last_reviewed = date page last rebuilt, not date last checked.
 
