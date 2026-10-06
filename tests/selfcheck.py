@@ -102,4 +102,14 @@ SITE["/llms.txt"] = ""
 before = vault_files()
 rep = sync.sync(False)["fake"]
 assert "error" in rep and vault_files() == before, rep
+# 7. oversize paragraph holding a fence is never cut mid-fence
+body = "Step\n```go\n" + "x := 1\n" * 500 + "```"
+assert all(t.count("```") % 2 == 0 for _, t in sync.shatter("## H", body))
+
+# 8. sphinx html -> markdown: no inline backticks, first h1 kept, later h1 demoted
+sp = sync.Sphinx()
+sp.feed('<section><h1>T<a class="headerlink" href="#t">x</a></h1><p>use <code>foo</code></p>'
+        '<section><h1>S</h1><div class="highlight"><pre>a = 1</pre></div></section></section>')
+md = sp.text()
+assert "# T" in md and "## S" in md and "`foo`" not in md and "```\na = 1" in md, md
 print("selfcheck OK")

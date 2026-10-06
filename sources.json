@@ -9,21 +9,41 @@
       "name": "bifrost",
       "type": "llms",
       "index": "https://docs.getbifrost.ai/llms.txt",
-      "follow_indexes": ["/_llms/oss\\.md$"],
-      "exclude": ["^/api-reference/", "^/changelogs?/"],
+      "follow_indexes": [
+        "/_llms/oss\\.md$"
+      ],
+      "exclude": [
+        "^/api-reference/",
+        "^/changelogs?/"
+      ],
       "version_label": "docs.getbifrost.ai snapshot"
     },
     {
       "name": "archify",
       "type": "github_docs",
       "repo": "https://github.com/tt-a1i/archify.git",
-      "paths": ["README.md", "docs/"]
+      "paths": [
+        "README.md",
+        "docs/"
+      ]
     },
     {
       "name": "headroom",
       "type": "github_docs",
       "repo": "https://github.com/headroomlabs-ai/headroom.git",
-      "paths": ["README.md", "docs/"]
+      "paths": [
+        "README.md",
+        "docs/"
+      ]
+    },
+    {
+      "name": "headroom-docs",
+      "type": "llms",
+      "index": "https://docs.headroomlabs.ai/llms.txt",
+      "page_suffixes": [
+        ".md"
+      ],
+      "version_label": "docs.headroomlabs.ai snapshot"
     },
     {
       "name": "atlassian-mcp",
@@ -35,22 +55,37 @@
       "name": "gitlab",
       "type": "llms",
       "index": "https://docs.gitlab.com/llms.txt",
-      "include": ["^/user", "^/ci", "^/releases/19"],
-      "extra_pages": ["https://docs.gitlab.com/releases/19"],
-      "page_suffixes": ["/index.md", ".md"],
+      "include": [
+        "^/user",
+        "^/ci",
+        "^/releases/19"
+      ],
+      "extra_pages": [
+        "https://docs.gitlab.com/releases/19"
+      ],
+      "page_suffixes": [
+        "/index.md",
+        ".md"
+      ],
       "version_label": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee)"
     },
     {
       "name": "agentmemory",
       "type": "github_docs",
       "repo": "https://github.com/rohitg00/agentmemory.git",
-      "paths": ["README.md", "docs/"]
+      "paths": [
+        "README.md",
+        "docs/"
+      ]
     },
     {
       "name": "airflow",
       "type": "sphinx_html",
-      "enabled": false,
-      "note": "Needs verification: no llms.txt or sitemap found. Options: git source at tag 3.3.2, or Firecrawl per page."
+      "pages": [
+        "https://airflow.apache.org/docs/apache-airflow/stable/index.html",
+        "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+      ],
+      "version_label": "airflow.apache.org stable"
     }
   ]
 }

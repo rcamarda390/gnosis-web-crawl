@@ -57,13 +57,14 @@ pypi_readme  sha256 of README + package version
 
 ## Add a source
 
-Add entry to sources.json. Types: llms, github_docs, pypi_readme. Run plan, then all, then validate.
+Add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown). Run plan, then all, then validate.
 
 ## Needs verification
 
-- Bifrost sub-index format at /_llms/oss.md (follow_indexes assumes same link syntax as llms.txt).
-- GitLab pages serve raw markdown at /index.md or .md. Errors list shows if not.
 - GitLab 18.11.11-ee docs source (git tag v18.11.11-ee or instance /help).
-- Airflow: no llms.txt or sitemap found. Entry disabled. No adapter yet.
-- Mintlify .md output stable across fetches (selfcheck cannot prove, second real run will).
+- Airflow sphinx_html adapter: tested offline on a saved page only, no live run yet. Code blocks carry no language tag.
+- headroom-docs: /docs/x.md fetch not yet run live. Errors list shows if not.
+- Mintlify .md output stable across fetches (second real run will show).
 - last_reviewed = date page last rebuilt, not date last checked.
+
+Verified by Actions plan run 37479771971 (2026-10-06): bifrost sub-index /_llms/oss.md uses llms.txt link syntax (299 pages), atlassian-mcp 27 pages, gitlab 205 pages with .md fetch, no errors.
