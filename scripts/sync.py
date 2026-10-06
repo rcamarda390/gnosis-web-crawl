@@ -60,7 +60,21 @@ def clean(text):
     text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
     if meta.get("title") and not re.match(r"#\s", text):
         text = f"# {meta['title']}\n\n{text}"
-    return text
+    return one_h1(text)
+
+
+def one_h1(text):
+    """Keep the first H1 outside fences, demote later ones to H2 (validate and build need exactly one)."""
+    out, fence, seen = [], False, False
+    for l in text.split("\n"):
+        if l.strip().startswith("```"):
+            fence = not fence
+        elif not fence and l.startswith("# "):
+            if seen:
+                l = "#" + l
+            seen = True
+        out.append(l)
+    return "\n".join(out)
 
 
 def looks_html(t):

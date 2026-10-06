@@ -112,4 +112,7 @@ sp.feed('<section><h1>T<a class="headerlink" href="#t">x</a></h1><p>use <code>fo
         '<section><h1>S</h1><div class="highlight"><pre>a = 1</pre></div></section></section>')
 md = sp.text()
 assert "# T" in md and "## S" in md and "`foo`" not in md and "```\na = 1" in md, md
+# 9. extra H1s outside fences become H2, fenced "# comment" lines untouched
+t = sync.clean("# A\n\n# B\n\n```bash\n# c\n```\n")
+assert "\n# B" not in t and t.startswith("# A") and "## B" in t and "\n# c\n" in t, t
 print("selfcheck OK")
