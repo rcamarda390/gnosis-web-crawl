@@ -483,6 +483,9 @@ RULE = re.compile(r"^\s*(\*{3,}|-{3,}|_{3,})\s*$")
 IMG_ONLY = re.compile(r"^\s*(\[?!\[[^\]]*\]\([^)]*\)\]?(\([^)]*\))?\s*)+$")  # badge and image-only lines
 FOOTER = re.compile(r"^(this documentation is built and hosted on \[mintlify\]|was this (page|article) helpful\??$|edit this page\b|suggest edits\b)", re.I)
 TOC_HEAD = re.compile(r"^#{1,6}\s*(table of contents|contents|on this page|toc)\s*$", re.I)
+TOC_CTX = re.compile(r"^(#{1,6}\s*)?(table of contents|contents|on this page|in this (page|article|section)|toc)\s*:?\s*$", re.I)
+IMG = re.compile(r"!\[([^\]]*)\]\(([^)]*)\)")
+BADGE = re.compile(r"shields\.io|badge|badgen|codecov|coveralls|travis-ci|circleci|/workflows/", re.I)
 TOC_ITEM = re.compile(r"^\s*([-*+]|\d+\.)\s+\[[^\]]+\]\(#[^)]+\)\s*$")
 TOC_TAG = re.compile(r"^\s*(\[\[_?TOC_?\]\]|\{:toc\}|-\s+TOC)\s*$", re.I)
 
@@ -503,14 +506,25 @@ def strip_boilerplate(text):
             j = i
             while j < len(rows) and not rows[j][1] and (TOC_ITEM.match(rows[j][0]) or not rows[j][0].strip()):
                 j += 1
-            if sum(1 for r in rows[i - 1:j] if TOC_ITEM.match(r[0])) >= 3:
+            prev = next((x for x in reversed(out) if x.strip()), "")
+            # only with TOC context: GitLab has anchor lists that are content (supported values, badge types)
+            if sum(1 for r in rows[i - 1:j] if TOC_ITEM.match(r[0])) >= 3 and TOC_CTX.match(prev.strip()):
                 while out and not out[-1].strip():
                     out.pop()
-                if out and TOC_HEAD.match(out[-1]):
-                    out.pop()
+                out.pop()  # the TOC heading or lead-in line
                 i = j
                 continue
-        if TOC_TAG.match(l) or FOOTER.match(l.strip()) or RULE.match(l) or SHORTCODE.match(l) or IMG_ONLY.match(l):
+        if IMG_ONLY.match(l):  # badges go, content images keep their alt text
+            alts = [a for a, src in IMG.findall(l) if a.strip() and not BADGE.search(src)]
+            if alts:
+                out.append(" ".join(alts))
+            continue
+        if SHORTCODE.match(l):  # {{< tab title="X" >}}: wrapper goes, title stays as a plain line
+            t = re.search(r'title="([^"]*)"', l)
+            if t and not re.match(r"\s*\{\{[<%]\s*/", l):
+                out += ["", t.group(1) + ":", ""]
+            continue
+        if TOC_TAG.match(l) or FOOTER.match(l.strip()) or RULE.match(l):
             continue
         m = TAG_ONE.match(l)
         if m:

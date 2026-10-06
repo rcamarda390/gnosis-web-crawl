@@ -138,9 +138,13 @@ assert t == "[a](by-subject/s/g/s-guide-a.md) [b](https://x.dev/nope.md) c [m](m
 # 13. strip_boilerplate: toc, footer, rules, shortcodes, JSX wrappers go; callout text, labels, tab titles stay; fences untouched
 t = sync.strip_boilerplate("# T\n\n## Table of contents\n\n- [A](#a)\n- [B](#b)\n- [C](#c)\n\n***\n\n{{< history >}}\n\n- Introduced in 17.0.\n\n{{< /history >}}\n"
                            "<Note>\n  Be careful.\n</Note>\n\n<Tabs>\n  <Tab title=\"Web UI\">\n    Click save.\n  </Tab>\n</Tabs>\n"
-                           "[![badge](b.svg)](https://x.dev)\n![shot](a.png) after\n```\n<Note>\n***\n- [A](#a)\n```\nThis documentation is built and hosted on [Mintlify](https://mintlify.com), a platform\n")
+                           "[![badge](https://img.shields.io/badge/b.svg)](https://x.dev)\n![shot](a.png) after\n```\n<Note>\n***\n- [A](#a)\n```\nThis documentation is built and hosted on [Mintlify](https://mintlify.com), a platform\n")
 assert "Table of contents" not in t and "[A](#a)\n- [B]" not in t and "***\n\n" not in t.split("```")[0] and "{{" not in t and "<Tab" not in t
 assert "Note:" in t and "Be careful." in t and "Web UI:" in t and "Introduced in 17.0." in t and "shot after" in t and "badge" not in t and "Mintlify" not in t
 assert "```\n<Note>\n***\n- [A](#a)\n```" in t, t
 assert sync.strip_boilerplate("select Create new ({{< icon name=\"x\" >}}) now\n| a | {{< yes >}} |") == "select Create new now\n| a | Yes |"
+# 14. review fixes: anchor list without TOC context kept, badge dropped but content image alt kept, shortcode tab title kept
+t = sync.strip_boilerplate("Supported values:\n\n- [a](#a)\n- [b](#b)\n- [c](#c)\n\n![Pipeline graph with two stages](g.png)\n[![ci](https://img.shields.io/badge/x.svg)](https://x.dev)\n{{< tab title=\"glab\" >}}\ntext\n{{< /tab >}}\n")
+assert "- [a](#a)\n- [b](#b)\n- [c](#c)" in t and "Pipeline graph with two stages" in t and "shields" not in t and "glab:" in t and "{{" not in t, t
+assert "[a](#a)" not in sync.strip_boilerplate("On this page:\n\n- [a](#a)\n- [b](#b)\n- [c](#c)\n\nbody")
 print("selfcheck OK")
