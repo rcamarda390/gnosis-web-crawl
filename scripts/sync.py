@@ -1,0 +1,476 @@
+#!/usr/bin/env python3
+"""doc-vault-sync: fetch -> hash -> split -> gnosis vault. stdlib only.
+
+usage: sync.py {plan|sync|build|all} [--source NAME]
+  plan   fetch + diff, write nothing
+  sync   fetch + diff, write raw/ and state/manifest.json, delete removed pages
+  build  split changed raw pages into vault/ files, regenerate indexes
+  all    sync then build
+"""
+import datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
+import urllib.error, urllib.parse, urllib.request
+
+ROOT = os.environ.get("DVS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CFG = os.environ.get("DVS_CONFIG") or f"{ROOT}/sources.json"
+STATE, RAW, VROOT = f"{ROOT}/state/manifest.json", f"{ROOT}/raw", f"{ROOT}/vault"
+VAULT = f"{VROOT}/by-subject"
+TODAY = datetime.date.today().isoformat()
+MAX = 4200  # chunk target bytes; gnosis chunks at ~2000 chars, files stay 2-4KB
+DELAY = float(os.environ.get("DVS_DELAY", "0.2"))
+RETRY = float(os.environ.get("DVS_RETRY", "1"))
+
+
+# ---------- http / cleaning ----------
+def get(url):
+    """text, or None on 404. Raises after 3 tries on anything else."""
+    for i in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "doc-vault-sync/1"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if i == 2:
+                raise
+        except Exception:
+            if i == 2:
+                raise
+        time.sleep(RETRY * (1 + i))
+
+
+FM = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+
+
+def clean(text):
+    text = text.replace("\r\n", "\n")
+    meta = {}
+    m = FM.match(text)
+    if m:
+        for line in m.group(1).split("\n"):
+            k, _, v = line.partition(":")
+            if k.strip() == "title":
+                meta["title"] = v.strip().strip("\"'")
+        text = text[m.end():]
+    # Mintlify prepends a "Documentation Index ... llms.txt" blockquote
+    text = re.sub(r"\A(?:>[^\n]*\n)+\s*",
+                  lambda m: "" if "llms.txt" in m.group(0) else m.group(0), text)
+    text = "\n".join(l.rstrip() for l in text.split("\n"))
+    text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+    if meta.get("title") and not re.match(r"#\s", text):
+        text = f"# {meta['title']}\n\n{text}"
+    return text
+
+
+def looks_html(t):
+    return "<html" in t[:500].lower() or t.lstrip()[:15].lower().startswith("<!doctype")
+
+
+def sha(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+
+
+def url_key(url):
+    p = urllib.parse.urlparse(url).path
+    return re.sub(r"(/index)?\.?(mdx?)?$", "", p).strip("/") or "index"
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def outname(name, key):
+    segs = [slugify(s) for s in key.split("/")]
+    # ponytail: slug collisions (a-b vs a/b) not detected here; validate.py flags duplicate basenames
+    return f"{name}-{'-'.join(segs)}", (segs[0] if len(segs) > 1 else "general")
+
+
+# ---------- adapters: (src, source_state) -> (meta, pages|None, errors) ----------
+# pages: {key: (source_url, cleaned_text)}; None = source unchanged, skip.
+# errors: [(key|None, message)]; a failed key is never treated as removed.
+def fetch_llms(src, so):
+    host = urllib.parse.urlparse(src["index"]).netloc
+    links = lambda t: [u.split("#")[0] for u in re.findall(r"\]\((https?://[^)\s]+)\)", t)]
+    idx = get(src["index"])
+    if not idx:
+        raise RuntimeError("index fetch failed or empty")
+    urls = links(idx)
+    for pat in src.get("follow_indexes", []):  # ponytail: one level of sub-indexes
+        for u in [x for x in urls if re.search(pat, x)]:
+            sub = get(u)
+            if sub:
+                urls += links(sub)
+    keep = []
+    for u in dict.fromkeys(urls):
+        path = urllib.parse.urlparse(u).path
+        if urllib.parse.urlparse(u).netloc != host or "/_llms/" in path:
+            continue
+        if any(re.search(p, path) for p in src.get("exclude", [])):
+            continue
+        inc = src.get("include")
+        if inc and not any(re.search(p, path) for p in inc):
+            continue
+        keep.append(u)
+    keep += [u for u in src.get("extra_pages", []) if u not in keep]
+    if not keep:
+        raise RuntimeError("index yielded no pages after include/exclude")
+    pages, errs = {}, []
+    for u in keep:
+        key = url_key(u)
+        cands = [u] if u.endswith(".md") else [u.rstrip("/") + s for s in src.get("page_suffixes", [".md"])]
+        text, err = None, None
+        for c in cands:
+            try:
+                text = get(c)
+            except Exception as e:
+                err = f"{c}: {e}"
+            if text and looks_html(text):
+                text, err = None, f"{c}: server returned HTML, not markdown"
+            if text:
+                break
+        if text:
+            pages[key] = (u, clean(text))
+        else:
+            errs.append((key, err or f"{u}: 404"))
+        time.sleep(DELAY)
+    return {"version": f"{src['version_label']} {TODAY}"}, pages, errs
+
+
+def fetch_git(src, so):
+    repo, ref = src["repo"], src.get("ref", "HEAD")
+    head = subprocess.check_output(["git", "ls-remote", repo, ref], text=True).split()[0]
+    if so.get("head") == head:
+        return {"head": head, "version": so["version"]}, None, []
+    tmp = tempfile.mkdtemp()
+    try:
+        r = f"{tmp}/r"
+        subprocess.check_call(["git", "clone", "-q", "--depth", "1"]
+                              + (["--branch", ref] if ref != "HEAD" else []) + [repo, r])
+        date = subprocess.check_output(["git", "-C", r, "log", "-1", "--format=%cs"], text=True).strip()
+        pages = {}
+        for dp, dn, fn in os.walk(r):
+            dn[:] = [d for d in dn if d != ".git"]
+            for f in fn:
+                rel = os.path.relpath(os.path.join(dp, f), r)
+                if not rel.lower().endswith((".md", ".mdx")):
+                    continue
+                if not any(rel.startswith(p) for p in src["paths"]):
+                    continue
+                if any(x in rel for x in src.get("exclude", [])):
+                    continue
+                with open(os.path.join(dp, f), encoding="utf-8", errors="replace") as fh:
+                    pages[os.path.splitext(rel)[0]] = (
+                        f"{repo.removesuffix('.git')}/blob/{ref}/{rel}", clean(fh.read()))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    if not pages:
+        raise RuntimeError("no markdown files matched paths")
+    return {"head": head, "version": f"{os.path.basename(repo.removesuffix('.git'))}@{head[:7]} ({date})"}, pages, []
+
+
+def fetch_pypi(src, so):
+    pkg = src["package"]
+    raw = get(f"https://pypi.org/pypi/{pkg}/json")
+    if not raw:
+        raise RuntimeError("pypi 404")
+    info = json.loads(raw)["info"]
+    ver = info["version"]
+    return ({"version": f"{pkg} {ver}", "salt": ver},
+            {"readme": (f"https://pypi.org/project/{pkg}/", clean(info.get("description") or ""))}, [])
+
+
+ADAPTERS = {"llms": fetch_llms, "github_docs": fetch_git, "pypi_readme": fetch_pypi}
+
+
+# ---------- state ----------
+def load_state():
+    try:
+        with open(STATE) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"sources": {}}
+
+
+def save_state(st):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE, "w") as f:
+        json.dump(st, f, indent=1, sort_keys=True)
+
+
+def write(path, content):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def sources(only):
+    with open(CFG) as f:
+        for s in json.load(f)["sources"]:
+            if s.get("enabled", True) and (not only or s["name"] == only):
+                yield s
+
+
+def rm(path):
+    if os.path.exists(path):
+        os.remove(path)
+        d = os.path.dirname(path)
+        while d.startswith(VROOT) and d != VROOT and not os.listdir(d):
+            os.rmdir(d)
+            d = os.path.dirname(d)
+
+
+# ---------- sync ----------
+def sync(dry, only=None):
+    st, rep = load_state(), {}
+    for src in sources(only):
+        name = src["name"]
+        so = st["sources"].setdefault(name, {"pages": {}})
+        try:
+            meta, pages, errs = ADAPTERS[src["type"]](src, so)
+        except Exception as e:
+            rep[name] = {"error": str(e)}
+            continue
+        if pages is None:
+            rep[name] = {"unchanged": meta["version"]}
+            continue
+        salt = meta.get("salt", "")
+        h = {k: sha(salt + t) for k, (_, t) in pages.items()}
+        old, failed = so["pages"], {k for k, _ in errs}
+        add = sorted(k for k in h if k not in old)
+        chg = sorted(k for k in h if k in old and old[k]["sha256"] != h[k])
+        rem = sorted(k for k in old if k not in h and k not in failed)
+        r = {"added": add, "changed": chg, "removed": rem, "errors": [m for _, m in errs]}
+        if len(rem) > max(5, len(old) // 2):  # data-loss guard: index probably broke
+            r["errors"].append(f"mass removal blocked: {len(rem)} of {len(old)} pages")
+            r["removed"], rem = [], []
+        rep[name] = r
+        if dry:
+            continue
+        for k in add + chg:
+            write(f"{RAW}/{name}/{k}.md", pages[k][1])
+            o = old.get(k, {})
+            old[k] = {"url": pages[k][0], "sha256": h[k], "built": "", "version": meta["version"],
+                      "outputs": o.get("outputs", [])}
+        for k in rem:
+            for o in old[k].get("outputs", []):
+                rm(f"{VAULT}/{o['path']}")
+            rm(f"{RAW}/{name}/{k}.md")
+            del old[k]
+        so["version"], so["head"] = meta["version"], meta.get("head", "")
+        save_state(st)
+    return rep
+
+
+# ---------- chunking (fence-aware H2/H3 packer) ----------
+def split_fence(text, rx):
+    blocks, head, cur, fence = [], None, [], False
+    for line in text.split("\n"):
+        if line.strip().startswith("```"):
+            fence = not fence
+        if not fence and rx.match(line):
+            blocks.append((head, "\n".join(cur).strip("\n")))
+            head, cur = line, []
+        else:
+            cur.append(line)
+    blocks.append((head, "\n".join(cur).strip("\n")))
+    return blocks
+
+
+def btext(h, b):
+    return "\n\n".join(p for p in (h, b) if p).strip() + "\n"
+
+
+def expand(h, b):
+    if len(btext(h, b)) <= MAX + 800:
+        return [(h, b)]
+    sub = split_fence(b, re.compile(r"^### "))
+    if len(sub) <= 1:
+        return [(h, b)]
+    out = [(h, sub[0][1])] if sub[0][1] else []
+    return out + [(x.replace("### ", "## ", 1), y) for x, y in sub[1:]]
+
+
+def split_lines(p):
+    """One paragraph over MAX (usually a table): cut at line boundaries, repeat table header."""
+    lines = p.split("\n")
+    head = lines[:2] if lines[0].lstrip().startswith("|") else []
+    out, buf = [], list(head)
+    for l in lines[len(head):]:
+        if len(buf) > len(head) and len("\n".join(buf + [l])) > MAX:
+            out.append("\n".join(buf))
+            buf = list(head)
+        buf.append(l)
+    return out + ["\n".join(buf)]
+
+
+def shatter(h, b):
+    """Fallback for blocks still over MAX after H3 promotion: split at blank lines outside fences."""
+    if len(btext(h, b)) <= MAX + 800:
+        return [(h, b)]
+    paras, cur, fence = [], [], False
+    for line in b.split("\n"):
+        if line.strip().startswith("```"):
+            fence = not fence
+        cur.append(line)
+        if not fence and not line.strip():
+            paras.append("\n".join(cur).strip("\n"))
+            cur = []
+    paras.append("\n".join(cur).strip("\n"))
+    flat = []
+    for q in paras:
+        if q and len(q) > MAX and not q.lstrip().startswith("```"):
+            flat += split_lines(q)
+        elif q:
+            flat.append(q)
+    out, buf = [], []
+    for q in flat:  # ponytail: a single fenced block over MAX stays whole, validate.py warns
+        if buf and len("\n\n".join(buf + [q])) > MAX:
+            out.append("\n\n".join(buf))
+            buf = []
+        buf.append(q)
+    out.append("\n\n".join(buf))
+    return [(h if i == 0 else (f"{h} (cont.)" if h else None), x) for i, x in enumerate(out)]
+
+
+def pack(blocks):
+    chunks, cur, n = [], [], 0
+    for h, b in blocks:
+        t = btext(h, b)
+        if cur and n + len(t) > MAX:
+            chunks.append(cur)
+            cur, n = [], 0
+        cur.append((h, b))
+        n += len(t)
+    return chunks + ([cur] if cur else [])
+
+
+def fm(title, category, tags, url, version, task, rel):
+    j = lambda x: json.dumps(x, ensure_ascii=False)
+    return (f"---\ntitle: {j(title)}\ncategory: {category}\naudience: agent\ntags: {j(tags)}\n"
+            f"source_url: {url}\nlast_reviewed: {TODAY}\nverified_against: {j(version)}\n"
+            f"task: {j(task)}\nrelates_to: {j(rel)}\n---\n\n")
+
+
+def write_page(name, key, p, text):
+    m = re.match(r"#\s+(.+)", text)
+    title = re.sub(r"[`*]", "", m.group(1)).strip() if m else f"{name} {key}"
+    blocks = split_fence(text, re.compile(r"^## "))
+    expanded = [x for h, b in blocks[1:] for x in expand(h, b)]
+    flat = [y for h, b in [blocks[0]] + expanded for y in shatter(h, b)]
+    chunks = pack(flat)
+    base, cat = outname(name, key)
+    names = [base if i == 0 else f"{base}-{i + 1}" for i in range(len(chunks))]
+    outs = []
+    for i, ch in enumerate(chunks):
+        body = "\n".join(btext(h, b) for h, b in ch).strip() + "\n"
+        heading = re.sub(r"^#+\s*", "", ch[0][0]) if ch[0][0] else f"part {i + 1}"
+        t = title if i == 0 else f"{title}: {heading}"[:120]
+        content = fm(t, cat, [name], p["url"], p["version"], f"Use {t}.",
+                     [n for n in names if n != names[i]]) + body
+        if len(body) < 50:  # gnosis skip-rule
+            continue
+        rel = f"{name}/{cat}/{names[i]}.md"
+        write(f"{VAULT}/{rel}", content)
+        outs.append({"path": rel, "title": t})
+    return outs
+
+
+# ---------- build ----------
+def build(only=None):
+    st, built = load_state(), {}
+    for src in sources(only):
+        name = src["name"]
+        so = st["sources"].get(name, {"pages": {}})
+        for key, p in so["pages"].items():
+            if p["built"] == p["sha256"]:
+                continue
+            with open(f"{RAW}/{name}/{key}.md", encoding="utf-8") as f:
+                outs = write_page(name, key, p, f.read())
+            keep = {o["path"] for o in outs}
+            for o in p["outputs"]:
+                if o["path"] not in keep:
+                    rm(f"{VAULT}/{o['path']}")
+            p["outputs"], p["built"] = outs, p["sha256"]
+            built[name] = built.get(name, 0) + 1
+    save_state(st)
+    write_indexes(st, only)
+    return built
+
+
+def index_doc(title, cat, tags, url, version, task, lines, group=25):
+    body = f"# {title}\n\n"
+    if len(lines) <= group:
+        body += "\n".join(lines) + "\n"
+    else:  # ponytail: H2 groups keep each index chunk small; shard into files past ~2000 entries
+        for i in range(0, len(lines), group):
+            body += f"## Entries {i + 1}-{min(i + group, len(lines))}\n\n" + "\n".join(lines[i:i + group]) + "\n\n"
+    return fm(title, cat, tags, url, version, task, []) + body
+
+
+def write_indexes(st, only=None):
+    subjects = []
+    for src in sources(only):
+        name, so = src["name"], st["sources"].get(src["name"], {"pages": {}})
+        url = src.get("index") or src.get("repo") or f"https://pypi.org/project/{src.get('package', '')}/"
+        ver = so.get("version", "unknown")
+        cats = {}
+        for p in so["pages"].values():
+            for o in p["outputs"]:
+                cats.setdefault(o["path"].split("/")[1], []).append(o)
+        for cat, outs in cats.items():
+            lines = [f"- [[{os.path.basename(o['path'])[:-3]}]]: {o['title']}" for o in sorted(outs, key=lambda o: o["path"])]
+            write(f"{VAULT}/{name}/{cat}/index.md", index_doc(
+                f"{name} / {cat} index", cat, [name, "index"], url, ver, f"Find the right {name} {cat} page.", lines))
+        d = f"{VAULT}/{name}"
+        if os.path.isdir(d):  # drop index files of categories that no longer exist
+            for c in os.listdir(d):
+                if os.path.isdir(f"{d}/{c}") and c not in cats:
+                    rm(f"{d}/{c}/index.md")
+        if cats:
+            lines = [f"- [{c}]({c}/index.md): {len(o)} files" for c, o in sorted(cats.items())]
+            write(f"{VAULT}/{name}/index.md", index_doc(
+                f"{name} index", name, [name, "index"], url, ver, f"Find the right {name} topic.", lines))
+            subjects.append((name, sum(len(o) for o in cats.values()), ver))
+    if subjects:
+        lines = [f"- [{n}](by-subject/{n}/index.md): {c} files, {v}" for n, c, v in subjects]
+        write(f"{VROOT}/index.md", index_doc(
+            "Documentation vault index", "root", ["index"], "n/a", TODAY, "Pick the subject folder for a question.", lines))
+
+
+# ---------- report ----------
+def report(rep, built):
+    out, changed = [f"# docs sync {TODAY}\n"], False
+    for name, r in rep.items():
+        out.append(f"## {name}")
+        if "error" in r:
+            out.append(f"- ERROR: {r['error']}\n")
+            changed = True
+            continue
+        if "unchanged" in r:
+            out.append(f"- unchanged at {r['unchanged']}\n")
+            continue
+        for k in ("added", "changed", "removed"):
+            if r[k]:
+                changed = True
+                out.append(f"- {k}: {len(r[k])}")
+                out += [f"  - {x}" for x in r[k][:30]] + ([f"  - ... +{len(r[k]) - 30} more"] if len(r[k]) > 30 else [])
+        for e in r["errors"][:20]:
+            changed = True
+            out.append(f"- error: {e}")
+        out.append(f"- pages rebuilt: {built.get(name, 0)}\n")
+    return "\n".join(out), changed
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    cmd = args[0] if args else "all"
+    only = args[args.index("--source") + 1] if "--source" in args else None
+    rep, built = {}, {}
+    if cmd in ("plan", "sync", "all"):
+        rep = sync(cmd == "plan", only)
+    if cmd in ("build", "all"):
+        built = build(only)
+    text, changed = report(rep, built)
+    print(text)
+    if changed and cmd in ("sync", "all"):
+        write(f"{ROOT}/state/last-run.md", text + "\n")
