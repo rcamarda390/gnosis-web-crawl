@@ -61,6 +61,8 @@ GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting
 4. Weekly GitHub Action runs sync all --full, validate, uploads vault/ as artifact "vault" (90 days), and opens a PR only if state/ changed. The PR holds state/manifest.json and state/last-run.md: its diff is the change report.
 5. Download the artifact, carry it to the gnosis host, ingest with --prune.
 
+Links between crawled pages are rewritten at build to vault-root-relative paths (gnosis keys links on the stored path); links to pages not in the vault become absolute URLs. Index files shard into index.md, index-2.md, ... under 4 KB. relates_to is a YAML list of vault-root paths.
+
 vault/ and raw/ are never committed. Formatting (no bold, no inline backticks outside code blocks) is applied at build by plain() in sync.py.
 
 ## Change detection

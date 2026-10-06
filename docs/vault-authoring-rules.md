@@ -161,7 +161,7 @@ Unescape markdown punctuation Firecrawl over-escapes.
 Links in scraped pages:
 
 ```
-Target page is in vault → rewrite to [[slug]] or relative link.
+Target page is in vault → rewrite to a markdown link with the vault-root-relative path (done at build by rewrite_links in sync.py; links land on the page's first chunk).
 Target not in vault → keep absolute source URL as plain text. Do not create a wikilink to a file that does not exist.
 ```
 
@@ -295,19 +295,21 @@ Local embedding model downloads on first use. Air-gapped host cannot. Stage by h
 
 ## Needs verification (open)
 
+Answered from gnosis-mcp 0.17.5 source (ingest.py, sqlite_backend.py), 2026-10-06:
+
 ```
-1. Does gnosis auto-link [[...]] inside fenced code? Our content has bash [[ ]], TOML [[table]], GitLab $[[ inputs ]]. Could create junk links.
-2. Wikilink resolution rule: file stem, path, or title? Our vault uses stems.
-3. relates_to value format: stem, relative path, or doc path?
-4. Does ingest merge tiny adjacent H2 sections up to chunk size, or keep each as its own chunk?
-5. Is title indexed for keyword search? If yes, keep subject name in title.
-6. Which frontmatter fields persist in the DB beyond title, category, tags.
-7. Exact MAX_DOC_BYTES value.
-8. Offline embedding model path.
-9. Chunk-size default history: 4000 (old) → 2000 (now). Confirm in docs/config.md.
+1. Auto-link inside fenced code: YES. The wikilink regex runs on the raw body, so $[[ inputs.x ]] and bash [[ ]] in code create edges to nonexistent targets (about 70 of 4600 content links in this vault, harmless).
+2. Link targets are stored as the raw string and joined to file_path by exact match. Stems and ../relative paths never match. Use vault-root-relative paths (by-subject/<subject>/<category>/<file>.md).
+3. relates_to: comma-separated inline value or a YAML list of vault-root-relative paths. A JSON array is split on commas and stored as junk (found and fixed 2026-10-06). Aliased wikilinks [[a|b]] are not extracted.
+4. Tiny adjacent H2 merging: still unverified.
+5. Title indexed for keyword search: still unverified.
+6. Frontmatter fields persisted beyond title, category, tags: still unverified.
+7. MAX_DOC_BYTES: 50,000,000, applies to upsert_doc only.
+8. Offline embedding model path: still unverified.
+9. Chunk size default is 2000 (config.py), minimum 500.
 ```
 
-Closing items 1-6 needs: crawl upstream docs/ingest and docs/config.md into the vault, or run a 5-file test ingest and inspect the DB with get_doc and get_graph_stats.
+Closing the unverified items needs: crawl upstream docs/ingest and docs/config.md into the vault, or a 5-file test ingest and inspection of the DB with get_doc and get_graph_stats.
 
 ## Source pages not yet crawled
 

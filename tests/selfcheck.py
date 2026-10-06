@@ -131,4 +131,8 @@ assert t == "a b c and `[[x]]`\n```\n**k** `v`\n```", t
 t = sync.plain("a **not a\nmulti** x\n\n````md\n```json\n\"b\": \"**22**\"\n```\n````\n")
 assert t == "a not a\nmulti x\n\n````md\n```json\n\"b\": \"**22**\"\n```\n````\n", t
 assert [i for _, i, _ in sync.fenced(["````", "```", "x", "```", "````", "y"])] == [True] * 5 + [False]
+# 12. link rewriting: vault page -> root-relative path, unknown -> absolute URL, anchor -> text, fenced untouched
+lm = {sync.norm("https://x.dev/guide/a"): "by-subject/s/g/s-guide-a.md"}
+t = sync.rewrite_links("[a](a.md#h) [b](../nope.md) [c](#top) [m](mailto:z@x.dev)\n```\n[a](a.md)\n```", "https://x.dev/guide/index", lm)
+assert t == "[a](by-subject/s/g/s-guide-a.md) [b](https://x.dev/nope.md) c [m](mailto:z@x.dev)\n```\n[a](a.md)\n```", t
 print("selfcheck OK")
