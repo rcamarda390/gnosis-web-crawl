@@ -106,6 +106,20 @@ assert not (rep["added"] or rep["changed"] or rep["removed"]), rep
 assert vault_files() == before and open(f"{tmp}/state/manifest.json").read() == man
 validate()
 
+# 5c. case-only key rename (readme -> README): raw file of the old key is not deleted, it is the new key's file on Windows and macOS
+SITE["/guide/Zed.md"] = "# Zed\n\nCase rename body text that is long enough to keep.\n"
+cycle()
+del SITE["/guide/Zed.md"]
+SITE["/guide/zed.md"] = "# Zed\n\nCase rename body text that is long enough to keep.\n"
+removed, real_rm = [], sync.rm
+sync.rm = lambda p: (removed.append(p), real_rm(p))
+rep, _ = cycle()
+sync.rm = real_rm
+assert not [r for r in removed if r.endswith("raw/fake/guide/Zed.md")], removed
+del SITE["/guide/zed.md"]
+cycle()
+validate()
+
 # 6. broken index (empty) -> error, nothing deleted
 SITE["/llms.txt"] = ""
 before = vault_files()
