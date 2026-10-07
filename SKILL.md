@@ -61,7 +61,7 @@ GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting
 1. Run plan. Read added / changed / removed / errors.
 2. Run all. Local runs rebuild only changed pages. Add --full to rebuild every page (CI always does).
 3. Run validate. Must print "All checks passed." Errors: structure, fences, wikilinks, bold, file over 8192 chars (unless it holds one unsplittable block over 2000 chars). Warnings: file over 6500, H2 or code block over 2000, leftover inline backticks.
-4. Weekly GitHub Action runs sync all --full, validate, uploads vault/ as artifact "vault" (90 days), and opens a PR only if state/ changed. The PR holds state/manifest.json and state/last-run.md: its diff is the change report.
+4. Manual-only GitHub Action (cron removed 2026-10-07) runs sync all --full, validate, uploads vault/ as artifact "vault" (90 days), and opens a PR only if state/ changed. The PR holds state/manifest.json and state/last-run.md: its diff is the change report.
 5. Download the artifact, carry it to the gnosis host, ingest with --prune.
 
 One source only: Actions, docs-sync, Run workflow, type the source name (for example gnosis-mcp). The artifact is named vault-<source> and holds that subject only. Ingest it WITHOUT --prune: a partial vault under --prune deletes every other subject from the DB. Locally: python3 scripts/sync.py all --full --source gnosis-mcp.
