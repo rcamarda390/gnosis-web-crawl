@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """doc-vault-sync: fetch -> hash -> split -> gnosis vault. stdlib only.
 
-usage: sync.py {plan|sync|build|all} [--source NAME] [--full]
+usage: sync.py {plan|sync|build|all} [--source NAME[,NAME...]] [--full]
   plan   fetch + diff, write nothing
   sync   fetch + diff, write raw/ and state/manifest.json, delete removed pages
   build  split changed raw pages into vault/ files, regenerate indexes
@@ -219,15 +219,17 @@ class Sphinx(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.out, self.skip, self.pre, self.href, self.lists, self.h1 = [], 0, False, [], [], 0
+        self.head = self.cell = False
 
     def handle_starttag(self, tag, a):
         a, c = dict(a), (dict(a).get("class") or "")
-        if tag in self.SKIP or "headerlink" in c or "toctree-wrapper" in c:
+        if tag in self.SKIP or any(x in c for x in ("headerlink", "toctree-wrapper", "viewcode-link", "footnote-reference")):
             self.skip += 1
         elif self.skip:
             self.skip += 1
         elif tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self.h1 += tag == "h1"
+            self.head = True
             # sphinx emits h1 for nested sections too: keep the first, demote the rest
             self.out.append(f"\n\n{'#' * (2 if tag == 'h1' and self.h1 > 1 else int(tag[1]))} ")
         elif tag == "pre":
@@ -237,13 +239,15 @@ class Sphinx(html.parser.HTMLParser):
             self.lists.append(tag)
         elif tag == "li":
             self.out.append("\n" + "  " * (len(self.lists) - 1) + ("- " if self.lists[-1:] == ["ul"] else "1. "))
+        elif tag in ("td", "th"):
+            self.cell = True
         elif tag in ("p", "div", "table", "blockquote"):
-            self.out.append("\n\n")
+            self.out.append(" " if self.cell and tag in ("p", "div") else "\n\n")
         elif tag == "br":
             self.out.append("\n")
         elif tag == "tr":
             self.out.append("\n| ")
-        elif tag == "a" and a.get("href"):
+        elif tag == "a" and a.get("href") and not self.head:  # headings stay plain text: gnosis titles come from them
             self.href.append(a["href"])
             self.out.append("[")
         elif tag == "a":
@@ -259,7 +263,10 @@ class Sphinx(html.parser.HTMLParser):
         elif tag in ("ul", "ol") and self.lists:
             self.lists.pop()
         elif tag in ("td", "th"):
+            self.cell = False
             self.out.append(" | ")
+        elif tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.head = False
         elif tag == "a" and self.href:
             h = self.href.pop()
             if h:
@@ -273,7 +280,10 @@ class Sphinx(html.parser.HTMLParser):
     def text(self):
         t = "".join(self.out)
         t = re.sub(r"\[\s*\]\([^)]*\)", "", t)
-        return re.sub(r"(?m)^(\s*(?:- |1\. ))\n+", r"\1", t)
+        t = re.sub(r"(?m)^(\s*(?:- |1\. ))\n+", r"\1", t)
+        # literal [[x]] in prose (python re, typing, citations) would read as a wikilink: space the brackets apart
+        return "\n".join(l if inside else l.replace("[[", "[ [").replace("]]", "] ]")
+                         for l, inside, _ in fenced(t.split("\n")))
 
 
 def fetch_sphinx(src, so):
@@ -286,12 +296,12 @@ def fetch_sphinx(src, so):
             h = None
             errs.append((url_key(u), f"{u}: {e}"))
             continue
-        m = re.search(r'<div class="body"[^>]*>(.*?)<div class="pager"', h or "", re.S)
+        m = re.search(src.get("body_re", r'<div class="body"[^>]*>(.*?)(?:<div class="pager"|<div class="clearer")'), h or "", re.S)
         if not m:
             errs.append((url_key(u), f"{u}: no div.body/div.pager found"))
             continue
         t = re.search(r"<title>(.*?)</title>", h, re.S)
-        v = re.search(r"([\d.]+) Documentation", t.group(1)) if t else None
+        v = re.search(r"([\d.]+) [Dd]ocumentation", t.group(1)) if t else None
         ver = ver or (v.group(1) if v else None)
         sp = Sphinx()
         sp.feed(re.sub(r'<div id="search-modal".*?</div>\s*</div>\s*</div>\s*</div>', "", m.group(1), flags=re.S))
@@ -326,9 +336,10 @@ def write(path, content):
 
 
 def sources(only):
+    names = only.split(",") if only else None  # --source a,b
     with open(CFG) as f:
         for s in json.load(f)["sources"]:
-            if s.get("enabled", True) and (not only or s["name"] == only):
+            if s.get("enabled", True) and (not names or s["name"] in names):
                 yield s
 
 
@@ -709,7 +720,7 @@ def write_indexes(st, only=None):
             write_index(f"{VAULT}/{name}/index.md", f"{name} index", name, [name, "index"], url, ver,
                         f"Find the right {name} topic.", lines)
             subjects.append((name, sum(len(o) for o in cats.values()), ver))
-    if subjects:
+    if subjects and not only:  # a partial run must not overwrite the root index with fewer subjects
         lines = [f"- [{n}](by-subject/{n}/index.md): {c} files, {v}" for n, c, v in subjects]
         write_index(f"{VROOT}/index.md", "Documentation vault index", "root", ["index"], "n/a", TODAY,
                     "Pick the subject folder for a question.", lines)

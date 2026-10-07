@@ -7,7 +7,7 @@ description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp mark
 
 Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
 
-## Sources (10 subjects, 10 entries)
+## Sources (13 subjects, 13 entries)
 
 ```
 gnosis-mcp      github_docs  nicholasglazer/gnosis-mcp  all markdown: README, CHANGELOG, CLAUDE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, llms-install, docs/, agents/, skills/ (gnosismcp.com/doc/docs renders the same docs/ files, has no .md endpoint, and its version lags, so the site is not crawled)
@@ -20,6 +20,9 @@ airflow         sphinx_html  stable index.html, best-practices.html
 agentmemory     github_docs  rohitg00/agentmemory  README.md, docs/
 claude-code-hooks llms       code.claude.com/docs/llms.txt: hooks.md, hooks-guide.md only
 cline           llms         docs.cline.bot/llms.txt: Configurations pages (tools, rules, skills, plugins, MCP, hooks, scheduling, connectors, clineignore) plus /sdk/plugins
+aws-cli         llms         docs.aws.amazon.com/cli/latest/userguide/llms.txt (.md endpoints), full.md and document-history.md excluded
+python          sphinx_html  docs.python.org/3 tutorial, cmdline, reference index, 30 stdlib pages (body ends at div.clearer, no pager)
+git             sphinx_html  git-scm.com/docs 30 command and concept pages (body_re: div#main up to footer)
 ```
 
 ## Loading into gnosis (verified in gnosis-mcp 0.17.5 source)
@@ -35,7 +38,8 @@ Keep the full vault/ tree on the host. Ingest is incremental: unchanged files (s
 ```
 sources.json          what to crawl (edit this to add or scope a source)
 scripts/sync.py       plan | sync | build | all
-scripts/validate.py   gnosis checks, must pass before merge
+scripts/validate.py   gnosis checks, must pass before merge (DVS_PARTIAL=1 for partial vaults)
+scripts/configure.py  workflow inputs -> sources.json edits (new site, widen)
 state/manifest.json   per page sha256, source version, output files
 state/last-run.md     human report, becomes PR body
 raw/<source>/         cleaned source markdown. GITIGNORED, regenerated every run
@@ -56,12 +60,25 @@ GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting
 ## Replay loop
 
 1. Run plan. Read added / changed / removed / errors.
-2. Run all. Local runs rebuild only changed pages. Add --full to rebuild every page (CI always does).
+2. Run all. Rebuilds only changed pages. Add --full to rebuild every page.
 3. Run validate. Must print "All checks passed." Errors: structure, fences, wikilinks, bold, file over 8192 chars (unless it holds one unsplittable block over 2000 chars). Warnings: file over 6500, H2 or code block over 2000, leftover inline backticks.
-4. Weekly GitHub Action runs sync all --full, validate, uploads vault/ as artifact "vault" (90 days), and opens a PR only if state/ changed. The PR holds state/manifest.json and state/last-run.md: its diff is the change report.
+4. Manual-only GitHub Action (cron removed 2026-10-07): configure, sync all, validate, upload artifact (90 days), open a PR if anything changed. The PR holds state/manifest.json, state/last-run.md and any sources.json change: its diff is the change report.
 5. Download the artifact, carry it to the gnosis host, ingest with --prune.
 
-One source only: Actions, docs-sync, Run workflow, type the source name (for example gnosis-mcp). The artifact is named vault-<source> and holds that subject only. Ingest it WITHOUT --prune: a partial vault under --prune deletes every other subject from the DB. Locally: python3 scripts/sync.py all --full --source gnosis-mcp.
+Actions, docs-sync, Run workflow (manual only, no cron). Inputs:
+
+```
+sources     existing names, comma separated, or "all". Required unless new_name is set
+new_name    crawl a NEW site (kebab-case). Needs new_type and new_target
+new_type    llms | github_docs | sphinx_html
+new_target  llms: index URL. github_docs: repo URL. sphinx_html: space-separated page URLs
+widen       crawl DEEPER into the one source in sources. Space-separated: page URLs (llms, sphinx_html), repo path prefixes (github_docs), ^regex (llms that already has include)
+full        rebuild every page of the selected sources. Default false: only new or changed pages are built
+```
+
+Refresh = sources only. Unchanged pages (same hash as state/manifest.json) are not rebuilt and not in the artifact. github_docs sources with the same HEAD sha are skipped outright. Run on main: the PR then carries state/manifest.json, state/last-run.md and any sources.json change from new_name or widen. Branch runs only upload the artifact and do not save the config change.
+
+Artifact is vault (sources all) or vault-<names>. A selective artifact is PARTIAL: ingest it WITHOUT --prune (a partial vault under --prune deletes every other subject). Validate runs with DVS_PARTIAL=1 for selective runs: links to pages that are in the manifest but not in the artifact are accepted. For --prune: run sources=all, full=true, then ingest the whole vault. Locally: python3 scripts/sync.py all --full --source gnosis-mcp,git (comma list ok).
 
 Links between crawled pages are rewritten at build to vault-root-relative paths (gnosis keys links on the stored path); links to pages not in the vault become absolute URLs. Index files shard into index.md, index-2.md, ... under 4 KB. relates_to is a YAML list of vault-root paths.
 
@@ -87,12 +104,13 @@ pypi_readme  sha256 of README + package version
 
 ## Add a source
 
-Add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown). Run plan, then all, then validate.
+Easiest: workflow inputs new_name, new_type, new_target (scripts/configure.py edits sources.json, PR saves it). By hand: add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown). Run plan, then all, then validate.
 
 ## Needs verification
 
 - GitLab 18.11.11-ee docs source (git tag v18.11.11-ee or instance /help).
 - Airflow sphinx_html adapter: ran live (2 pages). verified_against says Needs verification because the stable page title carried no version. Code blocks carry no language tag.
+- New sources aws-cli, python, git, and 20 added airflow pages: untested live (sandbox egress blocked). Run Actions plan, then check errors list. Python and git verified_against stays Needs verification unless title carries a version.
 - Mintlify .md output stable across fetches (second real run will show).
 - last_reviewed = date page last rebuilt, not date last checked.
 
