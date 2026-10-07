@@ -7,7 +7,7 @@ description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp mark
 
 Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
 
-## Sources (10 subjects, 10 entries)
+## Sources (13 subjects, 13 entries)
 
 ```
 gnosis-mcp      github_docs  nicholasglazer/gnosis-mcp  all markdown: README, CHANGELOG, CLAUDE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, llms-install, docs/, agents/, skills/ (gnosismcp.com/doc/docs renders the same docs/ files, has no .md endpoint, and its version lags, so the site is not crawled)
@@ -20,6 +20,9 @@ airflow         sphinx_html  stable index.html, best-practices.html
 agentmemory     github_docs  rohitg00/agentmemory  README.md, docs/
 claude-code-hooks llms       code.claude.com/docs/llms.txt: hooks.md, hooks-guide.md only
 cline           llms         docs.cline.bot/llms.txt: Configurations pages (tools, rules, skills, plugins, MCP, hooks, scheduling, connectors, clineignore) plus /sdk/plugins
+aws-cli         llms         docs.aws.amazon.com/cli/latest/userguide/llms.txt (.md endpoints), full.md and document-history.md excluded
+python          sphinx_html  docs.python.org/3 tutorial, cmdline, reference index, 30 stdlib pages (body ends at div.clearer, no pager)
+git             sphinx_html  git-scm.com/docs 30 command and concept pages (body_re: div#main up to footer)
 ```
 
 ## Loading into gnosis (verified in gnosis-mcp 0.17.5 source)
@@ -93,6 +96,7 @@ Add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (e
 
 - GitLab 18.11.11-ee docs source (git tag v18.11.11-ee or instance /help).
 - Airflow sphinx_html adapter: ran live (2 pages). verified_against says Needs verification because the stable page title carried no version. Code blocks carry no language tag.
+- New sources aws-cli, python, git, and 20 added airflow pages: untested live (sandbox egress blocked). Run Actions plan, then check errors list. Python and git verified_against stays Needs verification unless title carries a version.
 - Mintlify .md output stable across fetches (second real run will show).
 - last_reviewed = date page last rebuilt, not date last checked.
 

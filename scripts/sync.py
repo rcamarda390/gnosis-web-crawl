@@ -286,12 +286,12 @@ def fetch_sphinx(src, so):
             h = None
             errs.append((url_key(u), f"{u}: {e}"))
             continue
-        m = re.search(r'<div class="body"[^>]*>(.*?)<div class="pager"', h or "", re.S)
+        m = re.search(src.get("body_re", r'<div class="body"[^>]*>(.*?)(?:<div class="pager"|<div class="clearer")'), h or "", re.S)
         if not m:
             errs.append((url_key(u), f"{u}: no div.body/div.pager found"))
             continue
         t = re.search(r"<title>(.*?)</title>", h, re.S)
-        v = re.search(r"([\d.]+) Documentation", t.group(1)) if t else None
+        v = re.search(r"([\d.]+) [Dd]ocumentation", t.group(1)) if t else None
         ver = ver or (v.group(1) if v else None)
         sp = Sphinx()
         sp.feed(re.sub(r'<div id="search-modal".*?</div>\s*</div>\s*</div>\s*</div>', "", m.group(1), flags=re.S))
