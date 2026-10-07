@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """doc-vault-sync: fetch -> hash -> split -> gnosis vault. stdlib only.
 
-usage: sync.py {plan|sync|build|all} [--source NAME] [--full]
+usage: sync.py {plan|sync|build|all} [--source NAME[,NAME...]] [--full]
   plan   fetch + diff, write nothing
   sync   fetch + diff, write raw/ and state/manifest.json, delete removed pages
   build  split changed raw pages into vault/ files, regenerate indexes
@@ -280,7 +280,10 @@ class Sphinx(html.parser.HTMLParser):
     def text(self):
         t = "".join(self.out)
         t = re.sub(r"\[\s*\]\([^)]*\)", "", t)
-        return re.sub(r"(?m)^(\s*(?:- |1\. ))\n+", r"\1", t)
+        t = re.sub(r"(?m)^(\s*(?:- |1\. ))\n+", r"\1", t)
+        # literal [[x]] in prose (python re, typing, citations) would read as a wikilink: space the brackets apart
+        return "\n".join(l if inside else l.replace("[[", "[ [").replace("]]", "] ]")
+                         for l, inside, _ in fenced(t.split("\n")))
 
 
 def fetch_sphinx(src, so):
@@ -333,9 +336,10 @@ def write(path, content):
 
 
 def sources(only):
+    names = only.split(",") if only else None  # --source a,b
     with open(CFG) as f:
         for s in json.load(f)["sources"]:
-            if s.get("enabled", True) and (not only or s["name"] == only):
+            if s.get("enabled", True) and (not names or s["name"] in names):
                 yield s
 
 
@@ -716,7 +720,7 @@ def write_indexes(st, only=None):
             write_index(f"{VAULT}/{name}/index.md", f"{name} index", name, [name, "index"], url, ver,
                         f"Find the right {name} topic.", lines)
             subjects.append((name, sum(len(o) for o in cats.values()), ver))
-    if subjects:
+    if subjects and not only:  # a partial run must not overwrite the root index with fewer subjects
         lines = [f"- [{n}](by-subject/{n}/index.md): {c} files, {v}" for n, c, v in subjects]
         write_index(f"{VROOT}/index.md", "Documentation vault index", "root", ["index"], "n/a", TODAY,
                     "Pick the subject folder for a question.", lines)

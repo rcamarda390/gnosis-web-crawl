@@ -2,10 +2,30 @@ name: docs-sync
 on:
   workflow_dispatch:
     inputs:
-      source:
-        description: "Only this source name from sources.json (partial vault, ingest it WITHOUT --prune). Empty = all sources."
+      sources:
+        description: "Existing source names, comma separated, or 'all'. Ignored when new_name is set."
         required: false
         default: ""
+      new_name:
+        description: "Crawl a NEW site: kebab-case name. Needs new_type and new_target. Saved to sources.json by the PR."
+        required: false
+        default: ""
+      new_type:
+        description: "llms | github_docs | sphinx_html"
+        required: false
+        default: ""
+      new_target:
+        description: "llms: index URL. github_docs: repo URL. sphinx_html: space-separated page URLs."
+        required: false
+        default: ""
+      widen:
+        description: "Crawl DEEPER into the one source named in 'sources'. Space-separated: page URLs (llms, sphinx_html), repo path prefixes (github_docs), ^regex (llms with include). Saved by the PR."
+        required: false
+        default: ""
+      full:
+        description: "Rebuild every page of the selected sources, not only new or changed ones. Needed before ingest --prune."
+        type: boolean
+        default: false
 permissions:
   contents: write
   pull-requests: write
@@ -15,20 +35,43 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+      - name: configure
+        id: cfg
+        env:
+          SOURCES: ${{ inputs.sources }}
+          NEW_NAME: ${{ inputs.new_name }}
+          NEW_TYPE: ${{ inputs.new_type }}
+          NEW_TARGET: ${{ inputs.new_target }}
+          WIDEN: ${{ inputs.widen }}
+        run: |
+          if [ -z "$SOURCES$NEW_NAME" ]; then echo "set 'sources' (names or all) or new_name"; exit 1; fi
+          src="$(python3 scripts/configure.py)"
+          echo "src=$src" >> "$GITHUB_OUTPUT"
       - name: sync + build
         env:
-          SRC: ${{ inputs.source }}
-        run: python3 scripts/sync.py all --full ${SRC:+--source "$SRC"}   # vault/ and raw/ are gitignored: rebuild everything
+          SRC: ${{ steps.cfg.outputs.src }}
+          FULL: ${{ inputs.full }}
+        run: |
+          args=()
+          [ "$FULL" = "true" ] && args+=(--full)
+          [ -n "$SRC" ] && args+=(--source "$SRC")
+          python3 scripts/sync.py all "${args[@]}"
       - name: validate
-        run: python3 scripts/validate.py
+        env:
+          SRC: ${{ steps.cfg.outputs.src }}
+          FULL: ${{ inputs.full }}
+        run: |
+          if [ "$FULL" != "true" ] || [ -n "$SRC" ]; then export DVS_PARTIAL=1; fi
+          python3 scripts/validate.py
       - name: upload vault
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ inputs.source && format('vault-{0}', inputs.source) || 'vault' }}
+          name: ${{ steps.cfg.outputs.src && format('vault-{0}', steps.cfg.outputs.src) || 'vault' }}
           path: vault/
+          if-no-files-found: ignore
           retention-days: 90
-      - name: open PR if state changed (manifest and report only)
-        if: github.ref == 'refs/heads/main' && inputs.source == ''   # branch runs and single-source runs only upload the artifact
+      - name: open PR (manifest, report, sources.json)
+        if: github.ref == 'refs/heads/main'   # branch runs only upload the artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

@@ -17,6 +17,14 @@ content = [p for p in files if not INDEX.fullmatch(os.path.basename(p))]
 names = [os.path.basename(p)[:-3] for p in content]
 slugs = set(names)
 errors, warns = [], []
+# partial vault (selective crawl): targets that are not on disk but are in the manifest are fine, the full vault has them
+KNOWN = set()
+if os.environ.get("DVS_PARTIAL"):
+    with open(f"{ROOT}/state/manifest.json") as f:
+        for so in json.load(f)["sources"].values():
+            for pg in so["pages"].values():
+                KNOWN |= {f"by-subject/{o['path']}" for o in pg["outputs"]}
+slugs |= {os.path.basename(k)[:-3] for k in KNOWN}
 
 
 def outside_fences(text):
@@ -48,13 +56,13 @@ for p in files:
             errors.append(f"{rel}: wikilink [[{wl}]] does not resolve")
     m = re.search(r"^relates_to:[^\n]*((?:\n[ \t]+-[^\n]*)*)", fm, re.M)  # gnosis format: YAML list of vault-root paths
     for r in re.findall(r"^[ \t]+-[ \t]+(\S+)", m.group(1) if m else "", re.M):
-        if not os.path.isfile(f"{VAULT}/{r}"):
+        if not os.path.isfile(f"{VAULT}/{r}") and r not in KNOWN:
             errors.append(f"{rel}: relates_to '{r}' does not resolve")
     if re.search(r"^relates_to:[ \t]*\S", fm, re.M):
         errors.append(f"{rel}: relates_to must be a YAML list (gnosis splits inline values on commas)")
     for href in re.findall(r"(?<!!)\[[^\]\n]*\]\(([^)\s]+)\)", outside_fences(body)):
         t = href.split("#")[0]
-        if t.endswith(".md") and not t.startswith(("http://", "https://")) and not os.path.isfile(f"{VAULT}/{t}"):
+        if t.endswith(".md") and not t.startswith(("http://", "https://")) and not os.path.isfile(f"{VAULT}/{t}") and t not in KNOWN:
             errors.append(f"{rel}: link to non-existent vault file {t}")
     if len(re.findall(r"^# ", outside_fences(body), re.M)) != 1:
         errors.append(f"{rel}: needs exactly one H1")

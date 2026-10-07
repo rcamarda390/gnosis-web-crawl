@@ -38,7 +38,8 @@ Keep the full vault/ tree on the host. Ingest is incremental: unchanged files (s
 ```
 sources.json          what to crawl (edit this to add or scope a source)
 scripts/sync.py       plan | sync | build | all
-scripts/validate.py   gnosis checks, must pass before merge
+scripts/validate.py   gnosis checks, must pass before merge (DVS_PARTIAL=1 for partial vaults)
+scripts/configure.py  workflow inputs -> sources.json edits (new site, widen)
 state/manifest.json   per page sha256, source version, output files
 state/last-run.md     human report, becomes PR body
 raw/<source>/         cleaned source markdown. GITIGNORED, regenerated every run
@@ -64,7 +65,20 @@ GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting
 4. Manual-only GitHub Action (cron removed 2026-10-07) runs sync all --full, validate, uploads vault/ as artifact "vault" (90 days), and opens a PR only if state/ changed. The PR holds state/manifest.json and state/last-run.md: its diff is the change report.
 5. Download the artifact, carry it to the gnosis host, ingest with --prune.
 
-One source only: Actions, docs-sync, Run workflow, type the source name (for example gnosis-mcp). The artifact is named vault-<source> and holds that subject only. Ingest it WITHOUT --prune: a partial vault under --prune deletes every other subject from the DB. Locally: python3 scripts/sync.py all --full --source gnosis-mcp.
+Actions, docs-sync, Run workflow (manual only, no cron). Inputs:
+
+```
+sources     existing names, comma separated, or "all". Required unless new_name is set
+new_name    crawl a NEW site (kebab-case). Needs new_type and new_target
+new_type    llms | github_docs | sphinx_html
+new_target  llms: index URL. github_docs: repo URL. sphinx_html: space-separated page URLs
+widen       crawl DEEPER into the one source in sources. Space-separated: page URLs (llms, sphinx_html), repo path prefixes (github_docs), ^regex (llms that already has include)
+full        rebuild every page of the selected sources. Default false: only new or changed pages are built
+```
+
+Refresh = sources only. Unchanged pages (same hash as state/manifest.json) are not rebuilt and not in the artifact. github_docs sources with the same HEAD sha are skipped outright. Run on main: the PR then carries state/manifest.json, state/last-run.md and any sources.json change from new_name or widen. Branch runs only upload the artifact and do not save the config change.
+
+Artifact is vault (sources all) or vault-<names>. A selective artifact is PARTIAL: ingest it WITHOUT --prune (a partial vault under --prune deletes every other subject). Validate runs with DVS_PARTIAL=1 for selective runs: links to pages that are in the manifest but not in the artifact are accepted. For --prune: run sources=all, full=true, then ingest the whole vault. Locally: python3 scripts/sync.py all --full --source gnosis-mcp,git (comma list ok).
 
 Links between crawled pages are rewritten at build to vault-root-relative paths (gnosis keys links on the stored path); links to pages not in the vault become absolute URLs. Index files shard into index.md, index-2.md, ... under 4 KB. relates_to is a YAML list of vault-root paths.
 
@@ -90,7 +104,7 @@ pypi_readme  sha256 of README + package version
 
 ## Add a source
 
-Add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown). Run plan, then all, then validate.
+Easiest: workflow inputs new_name, new_type, new_target (scripts/configure.py edits sources.json, PR saves it). By hand: add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown). Run plan, then all, then validate.
 
 ## Needs verification
 
