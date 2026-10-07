@@ -41,13 +41,13 @@ def index():
 
 
 SITE["/llms.txt"] = ""
-json.dump({"sources": [{"name": "fake", "type": "llms", "index": f"{base}/llms.txt", "version_label": "fake snapshot"}]},
+json.dump({"sources": [{"name": "fake", "type": "llms", "index": f"{base}/llms.txt", "version": "1.0", "version_label": "fake snapshot"}]},
           open(f"{tmp}/sources.json", "w"))
 
 
 def cycle():
     SITE["/llms.txt"] = index()
-    rep = sync.sync(False)["fake"]
+    rep = sync.sync(False)["fake@1.0"]
     return rep, sync.build()
 
 
@@ -66,9 +66,9 @@ rep, built = cycle()
 assert sorted(rep["added"]) == ["a", "guide/b", "guide/c"], rep
 assert not rep["changed"] and not rep["removed"] and not rep["errors"], rep
 v1 = vault_files()
-assert sum(1 for k in v1 if "fake-guide-c" in k) > 1, "big page should split"
-assert "Documentation Index" not in v1["vault/by-subject/fake/guide/fake-guide-b.md"], "index noise stripped"
-assert "# Page A" in v1["vault/by-subject/fake/general/fake-a.md"], "title from frontmatter becomes H1"
+assert sum(1 for k in v1 if "fake-guide-c-" in k) > 1, "big page should split"
+assert "Documentation Index" not in v1["vault/by-subject/fake/1.0/guide/fake-guide-b-1-0.md"], "index noise stripped"
+assert "# Page A" in v1["vault/by-subject/fake/1.0/general/fake-a-1-0.md"], "title from frontmatter becomes H1"
 validate()
 
 # 2. no change -> nothing detected, nothing rewritten
@@ -79,28 +79,28 @@ assert vault_files() == v1
 # 3. edit one page -> only it changes
 SITE["/guide/b.md"] += "\nNew paragraph added to the page.\n"
 rep, built = cycle()
-assert rep["changed"] == ["guide/b"] and built == {"fake": 1}, (rep, built)
+assert rep["changed"] == ["guide/b"] and built == {"fake@1.0": 1}, (rep, built)
 v3 = vault_files()
-assert [k for k in v3 if v3[k] != v1.get(k) and "index" not in k] == ["vault/by-subject/fake/guide/fake-guide-b.md"]
+assert [k for k in v3 if v3[k] != v1.get(k) and "index" not in k] == ["vault/by-subject/fake/1.0/guide/fake-guide-b-1-0.md"]
 
 # 4. page fails (500): kept, error reported, NOT removed
 FAIL.add("/a.md")
 rep, _ = cycle()
 assert not rep["removed"] and rep["errors"], rep
-assert "vault/by-subject/fake/general/fake-a.md" in vault_files()
+assert "vault/by-subject/fake/1.0/general/fake-a-1-0.md" in vault_files()
 FAIL.clear()
 
 # 5. page dropped from index -> outputs deleted
 del SITE["/guide/c.md"]
 rep, _ = cycle()
 assert rep["removed"] == ["guide/c"], rep
-assert not [k for k in vault_files() if "fake-guide-c" in k]
+assert not [k for k in vault_files() if "fake-guide-c-" in k]
 validate()
 
 # 5b. full mode: vault/ and raw/ wiped (CI checkout) -> full rebuild is identical, report shows no changes, manifest untouched
 before, man = vault_files(), open(f"{tmp}/state/manifest.json").read()
 shutil.rmtree(f"{tmp}/vault"); shutil.rmtree(f"{tmp}/raw")
-rep = sync.sync(False, full=True)["fake"]
+rep = sync.sync(False, full=True)["fake@1.0"]
 sync.build()
 assert not (rep["added"] or rep["changed"] or rep["removed"]), rep
 assert vault_files() == before and open(f"{tmp}/state/manifest.json").read() == man
@@ -115,7 +115,7 @@ removed, real_rm = [], sync.rm
 sync.rm = lambda p: (removed.append(p), real_rm(p))
 rep, _ = cycle()
 sync.rm = real_rm
-assert not [r for r in removed if r.endswith("raw/fake/guide/Zed.md")], removed
+assert not [r for r in removed if r.endswith("raw/fake/1.0/guide/Zed.md")], removed
 del SITE["/guide/zed.md"]
 cycle()
 validate()
@@ -123,7 +123,7 @@ validate()
 # 6. broken index (empty) -> error, nothing deleted
 SITE["/llms.txt"] = ""
 before = vault_files()
-rep = sync.sync(False)["fake"]
+rep = sync.sync(False)["fake@1.0"]
 assert "error" in rep and vault_files() == before, rep
 # 7. oversize paragraph holding a fence is never cut mid-fence
 body = "Step\n```go\n" + "x := 1\n" * 500 + "```"
@@ -161,4 +161,27 @@ assert sync.strip_boilerplate("select Create new ({{< icon name=\"x\" >}}) now\n
 t = sync.strip_boilerplate("Supported values:\n\n- [a](#a)\n- [b](#b)\n- [c](#c)\n\n![Pipeline graph with two stages](g.png)\n[![ci](https://img.shields.io/badge/x.svg)](https://x.dev)\n{{< tab title=\"glab\" >}}\ntext\n{{< /tab >}}\n")
 assert "- [a](#a)\n- [b](#b)\n- [c](#c)" in t and "Pipeline graph with two stages" in t and "shields" not in t and "glab:" in t and "{{" not in t, t
 assert "[a](#a)" not in sync.strip_boilerplate("On this page:\n\n- [a](#a)\n- [b](#b)\n- [c](#c)\n\nbody")
+# 15. versions are additive: same pages at a second version, no slug collision, both folders survive, subject index lists both
+SITE["/llms.txt"] = index()
+v1 = vault_files()
+rep = sync.sync(False, only="fake", version="2.0")["fake@2.0"]
+sync.build("fake", "2.0")
+v2 = vault_files()
+assert all(v2[k] == v1[k] for k in v1 if "/1.0/" in k), "1.0 files must be untouched"
+n1 = [k for k in v2 if "/fake/1.0/" in k and not k.endswith("index.md")]
+n2 = [k for k in v2 if "/fake/2.0/" in k and not k.endswith("index.md")]
+assert n1 and len(n1) == len(n2), (n1, n2)
+stems = [os.path.basename(k) for k in n1 + n2]
+assert len(stems) == len(set(stems)), "slug collision across versions"
+assert all(os.path.basename(k)[:-3].endswith("-2-0") for k in n2) and 'tags: ["fake", "fake-2.0"]' in v2[n2[0]]
+assert "[1.0]" in v2["vault/by-subject/fake/index.md"] and "[2.0]" in v2["vault/by-subject/fake/index.md"]
+assert set(json.load(open(f"{tmp}/state/manifest.json"))["sources"]) == {"fake@1.0", "fake@2.0"}
+validate()
+# 16. no version, no run
+json.dump({"sources": [{"name": "x", "type": "llms", "index": "u", "version_label": "x"}]}, open(f"{tmp}/sources.json", "w"))
+try:
+    sync.sync(True)
+    raise AssertionError("ran without a version")
+except SystemExit as e:
+    assert "version required" in str(e)
 print("selfcheck OK")

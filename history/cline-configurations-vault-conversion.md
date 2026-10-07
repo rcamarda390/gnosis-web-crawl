@@ -66,3 +66,8 @@ gnosis-mcp serve
 `build_index.py <version>` — generates root/subject/category `index.md` files (version-stamped) from `/tmp/manifest-<version>.json`.
 `validate.py <vault-path>` — checks min size, frontmatter presence, fence balance, wikilink resolution, max size.
 All worked from `/tmp/cline-raw/*.md` (page markdown fetched via Firecrawl scrape, once) in the session's cloud workspace; that workspace is ephemeral, so re-running means re-fetching the 9 pages (URLs are in `llms.txt`) and re-running `build.py <version>` for each version tag needed.
+
+## Status 2026-10-07
+
+- 4.0.12 build: Needs verification. Relabeled copy of the 4.1.16 scrape, not a real 4.0.12 snapshot. Kept, not deleted. Do not ingest both builds into one DB.
+- Current repo pipeline stamps cline as version "unpinned" (docs.cline.bot snapshot). Add a real Cline version with a new sources.json entry or --version when Rob names it.

@@ -58,7 +58,18 @@ for p in files:
             errors.append(f"{rel}: link to non-existent vault file {t}")
     if len(re.findall(r"^# ", outside_fences(body), re.M)) != 1:
         errors.append(f"{rel}: needs exactly one H1")
+    parts = rel.split("/")  # by-subject/<name>/<version>/<category>/<file>
+    if len(parts) >= 4 and parts[0] == "by-subject":
+        name, ver = parts[1], parts[2]
+        if f'"{name}-{ver}"' not in (re.search(r"^tags:(.*)$", fm, re.M) or [0, ""])[1]:
+            errors.append(f"{rel}: missing version tag {name}-{ver}")
+        if not is_index and not parts[-1][:-3].endswith("-" + re.sub(r"[^a-z0-9]+", "-", ver.lower()).strip("-")):
+            errors.append(f"{rel}: slug does not end in version suffix of folder {ver}")
+    elif not (is_index and len(parts) <= 3):  # root and subject indexes sit above the version folders
+        errors.append(f"{rel}: not under by-subject/<name>/<version>/")
     if not is_index:
+        if not re.sub(r'^"|"$', "", (re.search(r"^verified_against:\s*(.*)$", fm, re.M) or [0, ""])[1].strip()).strip():
+            errors.append(f"{rel}: empty or missing verified_against")
         g = lambda k: (re.search(rf"^{k}:\s*(.*)$", fm, re.M) or [None, ""])[1].strip()
         try:
             want = (f"> Source: {g('source_url')} · Verified against: {json.loads(g('verified_against'))}"

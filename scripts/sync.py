@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """doc-vault-sync: fetch -> hash -> split -> gnosis vault. stdlib only.
 
-usage: sync.py {plan|sync|build|all} [--source NAME] [--full]
+usage: sync.py {plan|sync|build|all} [--source NAME [--version V]] [--full]
   plan   fetch + diff, write nothing
   sync   fetch + diff, write raw/ and state/manifest.json, delete removed pages
   build  split changed raw pages into vault/ files, regenerate indexes
   all    sync then build
   --full rebuild every page, not only changed ones (CI: vault/ and raw/ are gitignored)
+  --version V  scrape that version of --source NAME (overrides the version in sources.json, runs even if the entry is disabled)
+Every source needs a version. Versions are additive: name@version is its own manifest key, raw/ dir and vault folder.
 """
 import datetime, hashlib, html.parser, json, os, re, shutil, subprocess, sys, tempfile, time
 import urllib.error, urllib.parse, urllib.request
@@ -110,7 +112,12 @@ def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
+def vslug(ver):
+    return slugify(ver)
+
+
 def outname(name, key):
+    """(slug stem without version suffix, category folder)"""
     segs = [slugify(s) for s in key.split("/")]
     # ponytail: slug collisions (a-b vs a/b) not detected here; validate.py flags duplicate basenames
     return f"{name}-{'-'.join(segs)}", (segs[0] if len(segs) > 1 else "general")
@@ -325,11 +332,20 @@ def write(path, content):
         f.write(content)
 
 
-def sources(only):
+def sources(only=None, version=None):
+    """Yield source entries with "ver" and "sid" (name@ver) set. No version, no run.
+    {version} in any config string is replaced by it (versioned URLs, labels).
+    --source NAME runs the entry even when disabled; --version V overrides its version."""
     with open(CFG) as f:
         for s in json.load(f)["sources"]:
-            if s.get("enabled", True) and (not only or s["name"] == only):
-                yield s
+            if only and s["name"] != only or not only and not s.get("enabled", True):
+                continue
+            ver = (version if only else None) or s.get("version")
+            if not ver or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", ver):
+                raise SystemExit(f"{s['name']}: version required (sources.json 'version' or --version), got {ver!r}")
+            s = json.loads(json.dumps(s).replace("{version}", ver))
+            s["ver"], s["sid"] = ver, f"{s['name']}@{ver}"
+            yield s
 
 
 def rm(path):
@@ -342,19 +358,20 @@ def rm(path):
 
 
 # ---------- sync ----------
-def sync(dry, only=None, full=False):
+def sync(dry, only=None, full=False, version=None):
     """full: refetch every source and rebuild every page (vault/ and raw/ are not in git, so CI starts empty)."""
     st, rep = load_state(), {}
-    for src in sources(only):
-        name = src["name"]
-        so = st["sources"].setdefault(name, {"pages": {}})
+    for src in sources(only, version):
+        name, ver_ = src["name"], src["ver"]
+        so = st["sources"].setdefault(src["sid"], {"pages": {}})
+        so["release"] = ver_
         try:
             meta, pages, errs = ADAPTERS[src["type"]](src, {} if full else so)
         except Exception as e:
-            rep[name] = {"error": str(e)}
+            rep[src["sid"]] = {"error": str(e)}
             continue
         if pages is None:
-            rep[name] = {"unchanged": meta["version"]}
+            rep[src["sid"]] = {"unchanged": meta["version"]}
             continue
         salt = meta.get("salt", "")
         h = {k: sha(salt + t) for k, (_, t) in pages.items()}
@@ -366,23 +383,23 @@ def sync(dry, only=None, full=False):
         if len(rem) > max(5, len(old) // 2):  # data-loss guard: index probably broke
             r["errors"].append(f"mass removal blocked: {len(rem)} of {len(old)} pages")
             r["removed"], rem = [], []
-        rep[name] = r
+        rep[src["sid"]] = r
         if dry:
             continue
         for k in add + chg:
-            write(f"{RAW}/{name}/{k}.md", pages[k][1])
+            write(f"{RAW}/{name}/{ver_}/{k}.md", pages[k][1])
             o = old.get(k, {})
             old[k] = {"url": pages[k][0], "sha256": h[k], "built": "", "version": meta["version"],
-                      "outputs": o.get("outputs", [])}
+                      "release": ver_, "outputs": o.get("outputs", [])}
         for k in h:  # full: unchanged pages get raw rewritten and a rebuild, manifest entry otherwise kept (no churn)
             if full and k not in add and k not in chg:
-                write(f"{RAW}/{name}/{k}.md", pages[k][1])
+                write(f"{RAW}/{name}/{ver_}/{k}.md", pages[k][1])
                 old[k]["built"] = ""
         for k in rem:
             for o in old[k].get("outputs", []):
                 rm(f"{VAULT}/{o['path']}")
             if k.casefold() not in {x.casefold() for x in h}:  # case-only rename (readme -> README) is one file on Windows and macOS
-                rm(f"{RAW}/{name}/{k}.md")
+                rm(f"{RAW}/{name}/{ver_}/{k}.md")
             del old[k]
         so["version"], so["head"] = meta["version"], meta.get("head", "")
         save_state(st)
@@ -569,7 +586,7 @@ def plain(text):
     return "\n".join(out)
 
 
-def write_page(name, key, p, text):
+def write_page(name, ver, key, p, text):
     text = plain(strip_boilerplate(text))
     m = re.match(r"#\s+(.+)", text)
     title = re.sub(r"[`*]", "", m.group(1)).strip() if m else f"{name} {key}"
@@ -579,7 +596,9 @@ def write_page(name, key, p, text):
     flat = [y for h, b in [blocks[0]] + expanded for y in shatter(h, b, title)]
     chunks = pack([x for x in flat if x[0] or x[1].strip()])
     base, cat = outname(name, key)
-    names = [base if i == 0 else f"{base}-{i + 1}" for i in range(len(chunks))]
+    vs = vslug(ver)  # version is always the last slug segment: same stem in two versions never collides
+    names = [f"{base}-{vs}" if i == 0 else f"{base}-{i + 1}-{vs}" for i in range(len(chunks))]
+    tags = [name, f"{name}-{ver}"]
     outs = []
     for i, ch in enumerate(chunks):
         heading = re.sub(r"^#+\s*", "", ch[0][0]) if ch[0][0] else f"part {i + 1}"
@@ -590,9 +609,9 @@ def write_page(name, key, p, text):
         body = "\n".join(btext(h, b) for h, b in ch).strip() + "\n"
         if len(body) + len(title) < 48:  # gnosis skip-rule (50 chars), stub pages produce no file
             continue
-        content = (fm(t, cat, [name], p["url"], p["version"], task, [f"by-subject/{name}/{cat}/{names[j]}.md" for j in sorted({0, i - 1, i + 1}) if 0 <= j < len(names) and j != i])
+        content = (fm(t, name, tags, p["url"], p["version"], task, [f"by-subject/{name}/{ver}/{cat}/{names[j]}.md" for j in sorted({0, i - 1, i + 1}) if 0 <= j < len(names) and j != i])
                    + f"# {title}\n\n{meta}\n\n" + body)
-        rel = f"{name}/{cat}/{names[i]}.md"
+        rel = f"{name}/{ver}/{cat}/{names[i]}.md"
         write(f"{VAULT}/{rel}", content)
         outs.append({"path": rel, "title": t})
     return outs
@@ -631,22 +650,22 @@ def rewrite_links(text, base, lm):
     return "\n".join(l if inside else LINK.sub(one, l) for l, inside, _ in fenced(text.split("\n")))
 
 
-def build(only=None):
+def build(only=None, version=None):
     st, built, todo = load_state(), {}, []
-    for src in sources(only):
-        name = src["name"]
-        so = st["sources"].get(name, {"pages": {}})
+    for src in sources(only, version):
+        name, ver = src["name"], src["ver"]
+        so = st["sources"].get(src["sid"], {"pages": {}})
         for key, p in so["pages"].items():
             if p["built"] == p["sha256"]:
                 continue
-            with open(f"{RAW}/{name}/{key}.md", encoding="utf-8") as f:
-                outs = write_page(name, key, p, f.read())
+            with open(f"{RAW}/{name}/{ver}/{key}.md", encoding="utf-8") as f:
+                outs = write_page(name, ver, key, p, f.read())
             keep = {o["path"] for o in outs}
             for o in p["outputs"]:
                 if o["path"] not in keep:
                     rm(f"{VAULT}/{o['path']}")
             p["outputs"], p["built"] = outs, p["sha256"]
-            built[name] = built.get(name, 0) + 1
+            built[src["sid"]] = built.get(src["sid"], 0) + 1
             todo.append(p)
     lm = link_map(st)  # after the loop: every page's outputs are known
     for p in todo:
@@ -657,7 +676,7 @@ def build(only=None):
             head, sep, body = t.partition("\n---\n\n")
             write(f, head + sep + rewrite_links(body, p["url"], lm))
     save_state(st)
-    write_indexes(st, only)
+    write_indexes(st, only, version)
     return built
 
 
@@ -685,32 +704,46 @@ def write_index(path, title, cat, tags, url, ver, task, lines):
         write(f"{d}/{fn}", fm(t, cat, tags, url, ver, task, []) + body)
 
 
-def write_indexes(st, only=None):
-    subjects = []
-    for src in sources(only):
-        name, so = src["name"], st["sources"].get(src["name"], {"pages": {}})
+def write_indexes(st, only=None, version=None):
+    """root index -> subject index (lists versions) -> version index (lists categories) -> category index (lists pages)."""
+    subjects = {}
+    for src in sources(only, version):
+        name, ver, so = src["name"], src["ver"], st["sources"].get(src["sid"], {"pages": {}})
         url = src.get("index") or src.get("repo") or f"https://pypi.org/project/{src.get('package', '')}/"
-        ver = so.get("version", "unknown")
+        vver = so.get("version", "unknown")
         cats = {}
         for p in so["pages"].values():
             for o in p["outputs"]:
-                cats.setdefault(o["path"].split("/")[1], []).append(o)
+                cats.setdefault(o["path"].split("/")[2], []).append(o)
+        vd, tags = f"{VAULT}/{name}/{ver}", [name, f"{name}-{ver}", "index"]
         for cat, outs in cats.items():
             lines = [f"- [{o['title']}](by-subject/{o['path']})" for o in sorted(outs, key=lambda o: o["path"])]
-            write_index(f"{VAULT}/{name}/{cat}/index.md", f"{name} / {cat} index", cat, [name, "index"], url, ver,
-                        f"Find the right {name} {cat} page.", lines)
-        d = f"{VAULT}/{name}"
-        if os.path.isdir(d):  # drop index files of categories that no longer exist
-            for c in os.listdir(d):
-                if os.path.isdir(f"{d}/{c}") and c not in cats:
-                    rm(f"{d}/{c}/index.md")
+            write_index(f"{vd}/{cat}/index.md", f"{name} {ver} / {cat} index", name, tags, url, vver,
+                        f"Find the right {name} {ver} {cat} page.", lines)
+        if os.path.isdir(vd):  # drop index files of categories that no longer exist
+            for c in os.listdir(vd):
+                if os.path.isdir(f"{vd}/{c}") and c not in cats:
+                    rm(f"{vd}/{c}/index.md")
         if cats:
-            lines = [f"- [{c}](by-subject/{name}/{c}/index.md): {len(o)} files" for c, o in sorted(cats.items())]
-            write_index(f"{VAULT}/{name}/index.md", f"{name} index", name, [name, "index"], url, ver,
-                        f"Find the right {name} topic.", lines)
-            subjects.append((name, sum(len(o) for o in cats.values()), ver))
+            lines = [f"- [{c}](by-subject/{name}/{ver}/{c}/index.md): {len(o)} files" for c, o in sorted(cats.items())]
+            write_index(f"{vd}/index.md", f"{name} {ver} index", name, tags, url, vver,
+                        f"Find the right {name} {ver} topic.", lines)
+            subjects[name] = url
+    for name, url in subjects.items():  # every version on disk, not only the ones this run touched
+        vers = {}
+        for r in os.listdir(f"{VAULT}/{name}"):
+            so = st["sources"].get(f"{name}@{r}")
+            if so and os.path.isfile(f"{VAULT}/{name}/{r}/index.md"):
+                vers[r] = (so.get("version", "unknown"), sum(len(p["outputs"]) for p in so["pages"].values()))
+        lines = [f"- [{r}](by-subject/{name}/{r}/index.md): {n} files, {v}" for r, (v, n) in sorted(vers.items())]
+        write_index(f"{VAULT}/{name}/index.md", f"{name} index", name, [name, "index"], url, f"{len(vers)} version(s)",
+                    f"Pick the {name} version that matches the user's install.", lines)
     if subjects:
-        lines = [f"- [{n}](by-subject/{n}/index.md): {c} files, {v}" for n, c, v in subjects]
+        lines = []
+        for n in sorted(os.listdir(VAULT)):
+            if os.path.isfile(f"{VAULT}/{n}/index.md"):
+                vs = sorted(d for d in os.listdir(f"{VAULT}/{n}") if os.path.isfile(f"{VAULT}/{n}/{d}/index.md"))
+                lines.append(f"- [{n}](by-subject/{n}/index.md): versions {', '.join(vs)}")
         write_index(f"{VROOT}/index.md", "Documentation vault index", "root", ["index"], "n/a", TODAY,
                     "Pick the subject folder for a question.", lines)
 
@@ -743,11 +776,14 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     cmd = args[0] if args else "all"
     only = args[args.index("--source") + 1] if "--source" in args else None
+    ver = args[args.index("--version") + 1] if "--version" in args else None
+    if ver and not only:
+        raise SystemExit("--version needs --source")
     rep, built = {}, {}
     if cmd in ("plan", "sync", "all"):
-        rep = sync(cmd == "plan", only, "--full" in args)
+        rep = sync(cmd == "plan", only, "--full" in args, ver)
     if cmd in ("build", "all"):
-        built = build(only)
+        built = build(only, ver)
     text, changed = report(rep, built)
     print(text)
     if changed and cmd in ("sync", "all"):

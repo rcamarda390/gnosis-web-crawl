@@ -30,6 +30,23 @@ gnosis-mcp ingest ./vault/ --prune
 
 Keep the full vault/ tree on the host. Ingest is incremental: unchanged files (same content hash) are skipped, new and changed files are added or replaced, nothing is removed. Pages dropped from a source are deleted from vault/ by sync, so ingest needs --prune to remove their chunks from the DB. Preview with gnosis-mcp diff ./vault/ and gnosis-mcp prune ./vault/ --dry-run. Path is the document identity, so renames leave stale chunks until pruned.
 
+## Versions
+
+Every source has a version. sources.json "version" is required (no version, no run). Versions are additive: name@version is its own manifest key, raw/<name>/<version>/ and vault/by-subject/<name>/<version>/. A new version never replaces another.
+
+```
+by-subject/<name>/<version>/<category>/<name>-<path>-<version-slug>.md
+frontmatter: category: <name>, tags: ["<name>", "<name>-<version>"]
+slug always ends in the version slug (2.10.5 -> 2-10-5), so same page at two versions never collides on wikilink stem
+indexes: root -> by-subject/<name>/index.md (lists versions) -> <version>/index.md -> <category>/index.md
+```
+
+Real version known: set "version": "2.10.5" and use {version} in URLs and version_label (see airflow entry, disabled until Rob names versions). Source gives no version: "unpinned" (label stays "snapshot <date>", verified_against says what the source gave). Never invent one.
+
+```bash
+python3 scripts/sync.py all --full --source airflow --version 2.10.5   # runs even while the entry is disabled
+```
+
 ## Layout
 
 ```

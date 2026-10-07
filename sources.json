@@ -3,6 +3,7 @@
     {
       "name": "gnosis-mcp",
       "type": "github_docs",
+      "version": "unpinned",
       "repo": "https://github.com/nicholasglazer/gnosis-mcp.git",
       "paths": [
         "README.md",
@@ -20,6 +21,7 @@
     {
       "name": "bifrost",
       "type": "llms",
+      "version": "unpinned",
       "index": "https://docs.getbifrost.ai/llms.txt",
       "follow_indexes": [
         "/_llms/oss\\.md$"
@@ -34,6 +36,7 @@
     {
       "name": "archify",
       "type": "github_docs",
+      "version": "unpinned",
       "repo": "https://github.com/tt-a1i/archify.git",
       "paths": [
         "README.md",
@@ -43,6 +46,7 @@
     {
       "name": "headroom",
       "type": "github_docs",
+      "version": "unpinned",
       "repo": "https://github.com/headroomlabs-ai/headroom.git",
       "paths": [
         "README.md",
@@ -52,12 +56,14 @@
     {
       "name": "atlassian-mcp",
       "type": "llms",
+      "version": "unpinned",
       "index": "https://mcp-atlassian.soomiles.com/llms.txt",
       "version_label": "mcp-atlassian.soomiles.com snapshot"
     },
     {
       "name": "gitlab",
       "type": "llms",
+      "version": "unpinned",
       "index": "https://docs.gitlab.com/llms.txt",
       "include": [
         "^/user",
@@ -76,6 +82,7 @@
     {
       "name": "agentmemory",
       "type": "github_docs",
+      "version": "unpinned",
       "repo": "https://github.com/rohitg00/agentmemory.git",
       "paths": [
         "README.md",
@@ -85,15 +92,17 @@
     {
       "name": "airflow",
       "type": "sphinx_html",
+      "enabled": false,
       "pages": [
-        "https://airflow.apache.org/docs/apache-airflow/stable/index.html",
-        "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+        "https://airflow.apache.org/docs/apache-airflow/{version}/index.html",
+        "https://airflow.apache.org/docs/apache-airflow/{version}/best-practices.html"
       ],
-      "version_label": "airflow.apache.org stable"
+      "version_label": "Apache Airflow v{version}"
     },
     {
       "name": "claude-code-hooks",
       "type": "llms",
+      "version": "unpinned",
       "index": "https://code.claude.com/docs/llms.txt",
       "include": [
         "^/docs/en/hooks(-guide)?\\.md$"
@@ -103,6 +112,7 @@
     {
       "name": "cline",
       "type": "llms",
+      "version": "unpinned",
       "index": "https://docs.cline.bot/llms.txt",
       "include": [
         "^/tools-reference/all-cline-tools\\.md$",
