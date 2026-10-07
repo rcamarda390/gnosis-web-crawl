@@ -217,7 +217,8 @@
       "index": "https://docs.aws.amazon.com/cli/latest/userguide/llms.txt",
       "exclude": [
         "/full\\.md$",
-        "/document-history\\.md$"
+        "/document-history\\.md$",
+        "/cli_code_examples\\.md$"
       ],
       "version_label": "AWS CLI v2 user guide snapshot"
     }

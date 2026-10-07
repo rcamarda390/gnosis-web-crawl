@@ -219,15 +219,17 @@ class Sphinx(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.out, self.skip, self.pre, self.href, self.lists, self.h1 = [], 0, False, [], [], 0
+        self.head = self.cell = False
 
     def handle_starttag(self, tag, a):
         a, c = dict(a), (dict(a).get("class") or "")
-        if tag in self.SKIP or "headerlink" in c or "toctree-wrapper" in c:
+        if tag in self.SKIP or any(x in c for x in ("headerlink", "toctree-wrapper", "viewcode-link", "footnote-reference")):
             self.skip += 1
         elif self.skip:
             self.skip += 1
         elif tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self.h1 += tag == "h1"
+            self.head = True
             # sphinx emits h1 for nested sections too: keep the first, demote the rest
             self.out.append(f"\n\n{'#' * (2 if tag == 'h1' and self.h1 > 1 else int(tag[1]))} ")
         elif tag == "pre":
@@ -237,13 +239,15 @@ class Sphinx(html.parser.HTMLParser):
             self.lists.append(tag)
         elif tag == "li":
             self.out.append("\n" + "  " * (len(self.lists) - 1) + ("- " if self.lists[-1:] == ["ul"] else "1. "))
+        elif tag in ("td", "th"):
+            self.cell = True
         elif tag in ("p", "div", "table", "blockquote"):
-            self.out.append("\n\n")
+            self.out.append(" " if self.cell and tag in ("p", "div") else "\n\n")
         elif tag == "br":
             self.out.append("\n")
         elif tag == "tr":
             self.out.append("\n| ")
-        elif tag == "a" and a.get("href"):
+        elif tag == "a" and a.get("href") and not self.head:  # headings stay plain text: gnosis titles come from them
             self.href.append(a["href"])
             self.out.append("[")
         elif tag == "a":
@@ -259,7 +263,10 @@ class Sphinx(html.parser.HTMLParser):
         elif tag in ("ul", "ol") and self.lists:
             self.lists.pop()
         elif tag in ("td", "th"):
+            self.cell = False
             self.out.append(" | ")
+        elif tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.head = False
         elif tag == "a" and self.href:
             h = self.href.pop()
             if h:
