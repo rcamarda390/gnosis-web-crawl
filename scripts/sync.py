@@ -305,7 +305,9 @@ def fetch_sphinx(src, so):
         ver = ver or (v.group(1) if v else None)
         sp = Sphinx()
         sp.feed(re.sub(r'<div id="search-modal".*?</div>\s*</div>\s*</div>\s*</div>', "", m.group(1), flags=re.S))
-        t = re.sub(r"\A.*?(?=^# )", "", sp.text(), count=1, flags=re.S | re.M)  # AWS: [ aws . svc ] breadcrumb precedes the H1
+        lines = sp.text().split("\n")  # AWS: [ aws . svc ] breadcrumb precedes the H1; a "# " shell comment inside a code block is not one
+        h1 = next((i for i, (l, inside, _) in enumerate(fenced(lines)) if not inside and l.startswith("# ")), None)
+        t = "\n".join(lines[h1:]) if h1 is not None else f"# {re.sub(' Documentation$', '', t.group(1)) if t else src['name']}\n\n" + sp.text()  # git-scm pages have no H1: title from <title>
         pages[url_key(u).removeprefix("docs/")] = (u, clean(t))
         time.sleep(DELAY)
     label = f"{src['version_label']} {ver}" if ver else f"{src['version_label']} Needs verification"
