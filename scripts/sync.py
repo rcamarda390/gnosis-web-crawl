@@ -305,7 +305,8 @@ def fetch_sphinx(src, so):
         ver = ver or (v.group(1) if v else None)
         sp = Sphinx()
         sp.feed(re.sub(r'<div id="search-modal".*?</div>\s*</div>\s*</div>\s*</div>', "", m.group(1), flags=re.S))
-        pages[url_key(u).removeprefix("docs/")] = (u, clean(sp.text()))
+        t = re.sub(r"\A.*?(?=^# )", "", sp.text(), count=1, flags=re.S | re.M)  # AWS: [ aws . svc ] breadcrumb precedes the H1
+        pages[url_key(u).removeprefix("docs/")] = (u, clean(t))
         time.sleep(DELAY)
     label = f"{src['version_label']} {ver}" if ver else f"{src['version_label']} Needs verification"
     return {"version": f"{label} {TODAY}"}, pages, errs
