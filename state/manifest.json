@@ -17865,6 +17865,22 @@
      "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/reset-enabled-control.html",
      "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
     },
+    "cli/latest/reference/controltower/reset-landing-zone": {
+     "built": "e5198017ab1d6dd1dec69e04d764adf565c1c794a18b551efa3a875568e51c55",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-reset-landing-zone.md",
+       "title": "reset-landing-zone"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-reset-landing-zone-2.md",
+       "title": "reset-landing-zone: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "e5198017ab1d6dd1dec69e04d764adf565c1c794a18b551efa3a875568e51c55",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/reset-landing-zone.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
     "cli/latest/reference/controltower/tag-resource": {
      "built": "6f0bd6b0fd93c716c168fdf835817d6ae5d403ff432351c22adea2bd53097514",
      "outputs": [
