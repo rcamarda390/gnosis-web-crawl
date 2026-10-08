@@ -1,72 +1,25 @@
-# docs sync 2026-10-06
+# docs sync 2026-10-08
 
-## gnosis-mcp
-- added: 37
-  - CHANGELOG
-  - CLAUDE
-  - CODE_OF_CONDUCT
-  - CONTRIBUTING
-  - README
-  - SECURITY
-  - agents/README
-  - agents/context-loader
-  - agents/corpus-sync
-  - agents/deployment-check
-  - agents/doc-explorer
-  - agents/doc-keeper
-  - agents/doc-reviewer
-  - agents/retrieval-eval
-  - docs/bench-experiments-2026-04-18
-  - docs/benchmarks
-  - docs/cli
-  - docs/config
-  - docs/deployment
-  - docs/embeddings-service
-  - docs/how-we-measure-search
-  - docs/overview
-  - docs/releasing
-  - docs/rest-api
-  - docs/show-hn
-  - docs/tools
-  - docs/troubleshooting
-  - llms-install
-  - skills/README
-  - skills/context/SKILL
-  - ... +7 more
-- removed: 1
-  - readme
-- pages rebuilt: 37
-
-## bifrost
-- pages rebuilt: 299
-
-## archify
-- pages rebuilt: 17
-
-## headroom
-- pages rebuilt: 65
-
-## atlassian-mcp
-- pages rebuilt: 27
-
-## gitlab
-- added: 1
-  - user/analytics/dap_impact_dashboard
-- changed: 3
-  - user/analytics/contributor_analytics
-  - user/model_context_protocol/mcp_server_tools
-  - user/model_context_protocol/mcp_server_troubleshooting
-- pages rebuilt: 206
-
-## agentmemory
-- pages rebuilt: 9
-
-## airflow
-- pages rebuilt: 2
-
-## claude-code-hooks
-- pages rebuilt: 2
-
-## cline
-- pages rebuilt: 10
+## aws-cli-controltower
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/index.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/create-landing-zone.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/delete-landing-zone.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/get-landing-zone.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/list-landing-zones.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/update-landing-zone.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/get-landing-zone-operation.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/list-landing-zone-operations.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/enable-control.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/disable-control.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/get-control-operation.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/list-control-operations.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/get-enabled-control.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/list-enabled-controls.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/update-enabled-control.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/reset-enabled-control.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/enable-baseline.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/disable-baseline.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/get-baseline.html: no div.body/div.pager found
+- error: https://docs.aws.amazon.com/cli/latest/reference/controltower/get-baseline-operation.html: no div.body/div.pager found
+- pages rebuilt: 0
 

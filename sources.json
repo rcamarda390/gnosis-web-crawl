@@ -221,6 +221,41 @@
         "/cli_code_examples\\.md$"
       ],
       "version_label": "AWS CLI v2 user guide snapshot"
+    },
+    {
+      "name": "aws-cli-controltower",
+      "type": "sphinx_html",
+      "pages": [
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/index.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/create-landing-zone.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/delete-landing-zone.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-landing-zone.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-landing-zones.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/update-landing-zone.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-landing-zone-operation.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-landing-zone-operations.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/enable-control.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/disable-control.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-control-operation.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-control-operations.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-enabled-control.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-enabled-controls.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/update-enabled-control.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/reset-enabled-control.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/enable-baseline.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/disable-baseline.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-baseline.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-baseline-operation.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-baselines.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-enabled-baseline.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-enabled-baselines.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/update-enabled-baseline.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/reset-enabled-baseline.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-tags-for-resource.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/tag-resource.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/untag-resource.html"
+      ],
+      "version_label": "aws-cli-controltower snapshot"
     }
   ]
 }

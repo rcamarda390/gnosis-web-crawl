@@ -1112,6 +1112,11 @@
    },
    "version": "mcp-atlassian.soomiles.com snapshot 2026-10-06"
   },
+  "aws-cli-controltower": {
+   "head": "",
+   "pages": {},
+   "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+  },
   "bifrost": {
    "head": "",
    "pages": {
