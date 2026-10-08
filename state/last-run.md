@@ -1,72 +1,34 @@
-# docs sync 2026-10-06
+# docs sync 2026-10-08
 
-## gnosis-mcp
-- added: 37
-  - CHANGELOG
-  - CLAUDE
-  - CODE_OF_CONDUCT
-  - CONTRIBUTING
-  - README
-  - SECURITY
-  - agents/README
-  - agents/context-loader
-  - agents/corpus-sync
-  - agents/deployment-check
-  - agents/doc-explorer
-  - agents/doc-keeper
-  - agents/doc-reviewer
-  - agents/retrieval-eval
-  - docs/bench-experiments-2026-04-18
-  - docs/benchmarks
-  - docs/cli
-  - docs/config
-  - docs/deployment
-  - docs/embeddings-service
-  - docs/how-we-measure-search
-  - docs/overview
-  - docs/releasing
-  - docs/rest-api
-  - docs/show-hn
-  - docs/tools
-  - docs/troubleshooting
-  - llms-install
-  - skills/README
-  - skills/context/SKILL
-  - ... +7 more
-- removed: 1
-  - readme
-- pages rebuilt: 37
-
-## bifrost
-- pages rebuilt: 299
-
-## archify
-- pages rebuilt: 17
-
-## headroom
-- pages rebuilt: 65
-
-## atlassian-mcp
-- pages rebuilt: 27
-
-## gitlab
-- added: 1
-  - user/analytics/dap_impact_dashboard
-- changed: 3
-  - user/analytics/contributor_analytics
-  - user/model_context_protocol/mcp_server_tools
-  - user/model_context_protocol/mcp_server_troubleshooting
-- pages rebuilt: 206
-
-## agentmemory
-- pages rebuilt: 9
-
-## airflow
-- pages rebuilt: 2
-
-## claude-code-hooks
-- pages rebuilt: 2
-
-## cline
-- pages rebuilt: 10
+## aws-cli-controltower
+- added: 28
+  - cli/latest/reference/controltower
+  - cli/latest/reference/controltower/create-landing-zone
+  - cli/latest/reference/controltower/delete-landing-zone
+  - cli/latest/reference/controltower/disable-baseline
+  - cli/latest/reference/controltower/disable-control
+  - cli/latest/reference/controltower/enable-baseline
+  - cli/latest/reference/controltower/enable-control
+  - cli/latest/reference/controltower/get-baseline
+  - cli/latest/reference/controltower/get-baseline-operation
+  - cli/latest/reference/controltower/get-control-operation
+  - cli/latest/reference/controltower/get-enabled-baseline
+  - cli/latest/reference/controltower/get-enabled-control
+  - cli/latest/reference/controltower/get-landing-zone
+  - cli/latest/reference/controltower/get-landing-zone-operation
+  - cli/latest/reference/controltower/list-baselines
+  - cli/latest/reference/controltower/list-control-operations
+  - cli/latest/reference/controltower/list-enabled-baselines
+  - cli/latest/reference/controltower/list-enabled-controls
+  - cli/latest/reference/controltower/list-landing-zone-operations
+  - cli/latest/reference/controltower/list-landing-zones
+  - cli/latest/reference/controltower/list-tags-for-resource
+  - cli/latest/reference/controltower/reset-enabled-baseline
+  - cli/latest/reference/controltower/reset-enabled-control
+  - cli/latest/reference/controltower/tag-resource
+  - cli/latest/reference/controltower/untag-resource
+  - cli/latest/reference/controltower/update-enabled-baseline
+  - cli/latest/reference/controltower/update-enabled-control
+  - cli/latest/reference/controltower/update-landing-zone
+- pages rebuilt: 28
 

@@ -1112,6 +1112,532 @@
    },
    "version": "mcp-atlassian.soomiles.com snapshot 2026-10-06"
   },
+  "aws-cli-controltower": {
+   "head": "",
+   "pages": {
+    "cli/latest/reference/controltower": {
+     "built": "88afd7d9067b2ec2e792965e2640ac6e01c88b9dba9df2f25ef2d3d4a2e425c3",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower.md",
+       "title": "controltower"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-2.md",
+       "title": "controltower: Description (cont. 2)"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-3.md",
+       "title": "controltower: Note"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-4.md",
+       "title": "controltower: Note (cont. 2)"
+      }
+     ],
+     "sha256": "88afd7d9067b2ec2e792965e2640ac6e01c88b9dba9df2f25ef2d3d4a2e425c3",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/index.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/create-landing-zone": {
+     "built": "2fa416281a0e7d364b1441128388288b70036e7260b2dc818ab5679d405f6bb4",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-create-landing-zone.md",
+       "title": "create-landing-zone"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-create-landing-zone-2.md",
+       "title": "create-landing-zone: Global Options"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-create-landing-zone-3.md",
+       "title": "create-landing-zone: Output"
+      }
+     ],
+     "sha256": "2fa416281a0e7d364b1441128388288b70036e7260b2dc818ab5679d405f6bb4",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/create-landing-zone.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/delete-landing-zone": {
+     "built": "b781f3f97414d2f02cb2b7583d3175b1249216b866350d5de1dec55133a2ff6f",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-delete-landing-zone.md",
+       "title": "delete-landing-zone"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-delete-landing-zone-2.md",
+       "title": "delete-landing-zone: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "b781f3f97414d2f02cb2b7583d3175b1249216b866350d5de1dec55133a2ff6f",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/delete-landing-zone.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/disable-baseline": {
+     "built": "e752c2db943a1b88f702719f1d06aa54698955100499efba63e3c8fdfdc751e3",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-disable-baseline.md",
+       "title": "disable-baseline"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-disable-baseline-2.md",
+       "title": "disable-baseline: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "e752c2db943a1b88f702719f1d06aa54698955100499efba63e3c8fdfdc751e3",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/disable-baseline.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/disable-control": {
+     "built": "d6b780f74e886b3f77e4ca1ece24702b8cf3c1337d6cc7d1a13c8e5029ce3811",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-disable-control.md",
+       "title": "disable-control"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-disable-control-2.md",
+       "title": "disable-control: Global Options"
+      }
+     ],
+     "sha256": "d6b780f74e886b3f77e4ca1ece24702b8cf3c1337d6cc7d1a13c8e5029ce3811",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/disable-control.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/enable-baseline": {
+     "built": "eaff1c235b98fc1bf99efa25a10b98dd6529662e5c8928c8272e00c1e0541682",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-enable-baseline.md",
+       "title": "enable-baseline"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-enable-baseline-2.md",
+       "title": "enable-baseline: Global Options"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-enable-baseline-3.md",
+       "title": "enable-baseline: Note"
+      }
+     ],
+     "sha256": "eaff1c235b98fc1bf99efa25a10b98dd6529662e5c8928c8272e00c1e0541682",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/enable-baseline.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/enable-control": {
+     "built": "e3c99f0297264c4069ef9fbe6b0448b2530b883ec86997b223789c702585b912",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-enable-control.md",
+       "title": "enable-control"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-enable-control-2.md",
+       "title": "enable-control: Global Options"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-enable-control-3.md",
+       "title": "enable-control: Output"
+      }
+     ],
+     "sha256": "e3c99f0297264c4069ef9fbe6b0448b2530b883ec86997b223789c702585b912",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/enable-control.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/get-baseline": {
+     "built": "f5eb377637ff59cd5a0c7acfa483df1023135c33ff2acb1581842964349af2e4",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-baseline.md",
+       "title": "get-baseline"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-baseline-2.md",
+       "title": "get-baseline: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "f5eb377637ff59cd5a0c7acfa483df1023135c33ff2acb1581842964349af2e4",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-baseline.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/get-baseline-operation": {
+     "built": "f2b289ced8cbc5b0eb5e0cef566fd5c7f6cb1a97ec3a773c0d98472ce1c39e66",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-baseline-operation.md",
+       "title": "get-baseline-operation"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-baseline-operation-2.md",
+       "title": "get-baseline-operation: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "f2b289ced8cbc5b0eb5e0cef566fd5c7f6cb1a97ec3a773c0d98472ce1c39e66",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-baseline-operation.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/get-control-operation": {
+     "built": "2c9133510a95d6623a5404ffadf1dbbbf31b3bce5ddfcd933cc59df1a5ae3a7f",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-control-operation.md",
+       "title": "get-control-operation"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-control-operation-2.md",
+       "title": "get-control-operation: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "2c9133510a95d6623a5404ffadf1dbbbf31b3bce5ddfcd933cc59df1a5ae3a7f",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-control-operation.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/get-enabled-baseline": {
+     "built": "db8cbf74c0f7143a6211c17a9ba5c51f0945f5b2007ab6e2c4f85a419acd55d4",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-enabled-baseline.md",
+       "title": "get-enabled-baseline"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-enabled-baseline-2.md",
+       "title": "get-enabled-baseline: Global Options (cont. 1)"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-enabled-baseline-3.md",
+       "title": "get-enabled-baseline: Output"
+      }
+     ],
+     "sha256": "db8cbf74c0f7143a6211c17a9ba5c51f0945f5b2007ab6e2c4f85a419acd55d4",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-enabled-baseline.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/get-enabled-control": {
+     "built": "56ca079e29c18aa8a4211daecbfe2ae36b8f05e0a0d836012f088a49b6b9cf13",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-enabled-control.md",
+       "title": "get-enabled-control"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-enabled-control-2.md",
+       "title": "get-enabled-control: Global Options (cont. 1)"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-enabled-control-3.md",
+       "title": "get-enabled-control: Output"
+      }
+     ],
+     "sha256": "56ca079e29c18aa8a4211daecbfe2ae36b8f05e0a0d836012f088a49b6b9cf13",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-enabled-control.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/get-landing-zone": {
+     "built": "25ac548b5616c11ca5dcf780d662d4ce974d4782110f41725672ea79e17b164f",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-landing-zone.md",
+       "title": "get-landing-zone"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-landing-zone-2.md",
+       "title": "get-landing-zone: Global Options (cont. 1)"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-landing-zone-3.md",
+       "title": "get-landing-zone: Output"
+      }
+     ],
+     "sha256": "25ac548b5616c11ca5dcf780d662d4ce974d4782110f41725672ea79e17b164f",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-landing-zone.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/get-landing-zone-operation": {
+     "built": "11f6631a06b6e51b6b8766203047baa8ab473da05b10896937886d5c55e1683c",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-landing-zone-operation.md",
+       "title": "get-landing-zone-operation"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-get-landing-zone-operation-2.md",
+       "title": "get-landing-zone-operation: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "11f6631a06b6e51b6b8766203047baa8ab473da05b10896937886d5c55e1683c",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-landing-zone-operation.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/list-baselines": {
+     "built": "97db1cd179aa2895feea5c2982fe10edf8000c4168801bb4c5970e066c2343ce",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-baselines.md",
+       "title": "list-baselines"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-baselines-2.md",
+       "title": "list-baselines: Global Options"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-baselines-3.md",
+       "title": "list-baselines: Note (cont. 1)"
+      }
+     ],
+     "sha256": "97db1cd179aa2895feea5c2982fe10edf8000c4168801bb4c5970e066c2343ce",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-baselines.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/list-control-operations": {
+     "built": "fe0f2cf7fc257231bc2a69539f082db9997d7dbeda04af8de68008dfe94bd76f",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-control-operations.md",
+       "title": "list-control-operations"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-control-operations-2.md",
+       "title": "list-control-operations: Options (cont. 1)"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-control-operations-3.md",
+       "title": "list-control-operations: Global Options (cont. 1)"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-control-operations-4.md",
+       "title": "list-control-operations: Output"
+      }
+     ],
+     "sha256": "fe0f2cf7fc257231bc2a69539f082db9997d7dbeda04af8de68008dfe94bd76f",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-control-operations.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/list-enabled-baselines": {
+     "built": "d8c831af8e00f0a8c5460ea3968b432f25515cca662c28fa7ee8f262ece47d56",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-enabled-baselines.md",
+       "title": "list-enabled-baselines"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-enabled-baselines-2.md",
+       "title": "list-enabled-baselines: Options (cont. 1)"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-enabled-baselines-3.md",
+       "title": "list-enabled-baselines: Global Options (cont. 1)"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-enabled-baselines-4.md",
+       "title": "list-enabled-baselines: Output"
+      }
+     ],
+     "sha256": "d8c831af8e00f0a8c5460ea3968b432f25515cca662c28fa7ee8f262ece47d56",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-enabled-baselines.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/list-enabled-controls": {
+     "built": "a814de595e2c6b706a681f7cd1530496b72817bcc7a672fe1c19b3084869a9f2",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-enabled-controls.md",
+       "title": "list-enabled-controls"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-enabled-controls-2.md",
+       "title": "list-enabled-controls: Options (cont. 1)"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-enabled-controls-3.md",
+       "title": "list-enabled-controls: Global Options"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-enabled-controls-4.md",
+       "title": "list-enabled-controls: Note"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-enabled-controls-5.md",
+       "title": "list-enabled-controls: Output (cont. 1)"
+      }
+     ],
+     "sha256": "a814de595e2c6b706a681f7cd1530496b72817bcc7a672fe1c19b3084869a9f2",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-enabled-controls.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/list-landing-zone-operations": {
+     "built": "7003c79f596a8359c288c5d1de0dc72dc5fd7d2465cfe44976d20648cf9c5c40",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-landing-zone-operations.md",
+       "title": "list-landing-zone-operations"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-landing-zone-operations-2.md",
+       "title": "list-landing-zone-operations: Options (cont. 1)"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-landing-zone-operations-3.md",
+       "title": "list-landing-zone-operations: Examples"
+      }
+     ],
+     "sha256": "7003c79f596a8359c288c5d1de0dc72dc5fd7d2465cfe44976d20648cf9c5c40",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-landing-zone-operations.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/list-landing-zones": {
+     "built": "3b7b88118962d4a80e20b2375f675bab2c517cfedec4e0d8249e6087da874a58",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-landing-zones.md",
+       "title": "list-landing-zones"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-landing-zones-2.md",
+       "title": "list-landing-zones: Global Options"
+      }
+     ],
+     "sha256": "3b7b88118962d4a80e20b2375f675bab2c517cfedec4e0d8249e6087da874a58",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-landing-zones.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/list-tags-for-resource": {
+     "built": "42aba23f0c28a40200c30e52e47b6f6b5c4be2ad3309f2ebd4e4cbe4b2b2bae0",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-tags-for-resource.md",
+       "title": "list-tags-for-resource"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-list-tags-for-resource-2.md",
+       "title": "list-tags-for-resource: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "42aba23f0c28a40200c30e52e47b6f6b5c4be2ad3309f2ebd4e4cbe4b2b2bae0",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-tags-for-resource.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/reset-enabled-baseline": {
+     "built": "bb117c9f3e364fd7110d054a5f6da3668c422856f0c18452893eab5677e4598b",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-reset-enabled-baseline.md",
+       "title": "reset-enabled-baseline"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-reset-enabled-baseline-2.md",
+       "title": "reset-enabled-baseline: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "bb117c9f3e364fd7110d054a5f6da3668c422856f0c18452893eab5677e4598b",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/reset-enabled-baseline.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/reset-enabled-control": {
+     "built": "bce4fe4380bfbb8a6a95423cc4df646f66da69edb1d4ff428079509ff818723d",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-reset-enabled-control.md",
+       "title": "reset-enabled-control"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-reset-enabled-control-2.md",
+       "title": "reset-enabled-control: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "bce4fe4380bfbb8a6a95423cc4df646f66da69edb1d4ff428079509ff818723d",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/reset-enabled-control.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/tag-resource": {
+     "built": "6f0bd6b0fd93c716c168fdf835817d6ae5d403ff432351c22adea2bd53097514",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-tag-resource.md",
+       "title": "tag-resource"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-tag-resource-2.md",
+       "title": "tag-resource: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "6f0bd6b0fd93c716c168fdf835817d6ae5d403ff432351c22adea2bd53097514",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/tag-resource.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/untag-resource": {
+     "built": "feb3a5ddc062ba4bd5781f9b11b6c6c7ac69e6e7cbf92c538fc0405992308efa",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-untag-resource.md",
+       "title": "untag-resource"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-untag-resource-2.md",
+       "title": "untag-resource: Global Options (cont. 1)"
+      }
+     ],
+     "sha256": "feb3a5ddc062ba4bd5781f9b11b6c6c7ac69e6e7cbf92c538fc0405992308efa",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/untag-resource.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/update-enabled-baseline": {
+     "built": "00268c592a6aaab4a19e6b31b917934081b218e8c45c55303b9f956c7f1377df",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-update-enabled-baseline.md",
+       "title": "update-enabled-baseline"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-update-enabled-baseline-2.md",
+       "title": "update-enabled-baseline: Global Options"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-update-enabled-baseline-3.md",
+       "title": "update-enabled-baseline: Examples"
+      }
+     ],
+     "sha256": "00268c592a6aaab4a19e6b31b917934081b218e8c45c55303b9f956c7f1377df",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/update-enabled-baseline.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/update-enabled-control": {
+     "built": "c2d98ad1d4462027d3ec29cfc23367983c92eda18fbc9ebd6c214a62bc840f0e",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-update-enabled-control.md",
+       "title": "update-enabled-control"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-update-enabled-control-2.md",
+       "title": "update-enabled-control: Global Options"
+      }
+     ],
+     "sha256": "c2d98ad1d4462027d3ec29cfc23367983c92eda18fbc9ebd6c214a62bc840f0e",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/update-enabled-control.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    },
+    "cli/latest/reference/controltower/update-landing-zone": {
+     "built": "8e358f6628092b26be2f0dbda9b5e43e4d90d62ec98c186b9beb9d4d70107244",
+     "outputs": [
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-update-landing-zone.md",
+       "title": "update-landing-zone"
+      },
+      {
+       "path": "aws-cli-controltower/cli/aws-cli-controltower-cli-latest-reference-controltower-update-landing-zone-2.md",
+       "title": "update-landing-zone: Global Options"
+      }
+     ],
+     "sha256": "8e358f6628092b26be2f0dbda9b5e43e4d90d62ec98c186b9beb9d4d70107244",
+     "url": "https://docs.aws.amazon.com/cli/latest/reference/controltower/update-landing-zone.html",
+     "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+    }
+   },
+   "version": "aws-cli-controltower snapshot Needs verification 2026-10-08"
+  },
   "bifrost": {
    "head": "",
    "pages": {
