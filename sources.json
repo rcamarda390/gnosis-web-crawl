@@ -242,6 +242,7 @@
         "https://docs.aws.amazon.com/cli/latest/reference/controltower/list-enabled-controls.html",
         "https://docs.aws.amazon.com/cli/latest/reference/controltower/update-enabled-control.html",
         "https://docs.aws.amazon.com/cli/latest/reference/controltower/reset-enabled-control.html",
+        "https://docs.aws.amazon.com/cli/latest/reference/controltower/reset-landing-zone.html",
         "https://docs.aws.amazon.com/cli/latest/reference/controltower/enable-baseline.html",
         "https://docs.aws.amazon.com/cli/latest/reference/controltower/disable-baseline.html",
         "https://docs.aws.amazon.com/cli/latest/reference/controltower/get-baseline.html",
