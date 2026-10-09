@@ -88,11 +88,3 @@ No preview or beta label was found for Haiku 5.5 on Bedrock. The model is listed
 ### Gaps
 - Whether Haiku 5.5 requires an access request or AWS allowlisting. The AWS console model-access page was not reachable from these sources.
 - Whether the Anthropic page's "See Access" entry for Haiku 5.5 corresponds to a limited launch or a standard gated model.
-
-## Source Date Notes
-- AWS ML blog and AWS What's New: published 2026-10-07 (blog metadata: publishedTime 2026-10-07T10:52:10-08:00).
-- AWS model card: launch date 2026-10-07 stated on page; scrape undated.
-- Anthropic pricing and Claude-in-Bedrock pages: undated; current at scrape time (2026-10-09).
-- AWS pricing page: cached copy, undated, incomplete for Anthropic models.
-- OpenRouter: dated price-history snapshot, Oct 7 to Oct 9 2026 (third-party).
-- DevelopersIO, DataCamp, LiteLLM: third-party, dated by relative phrases in search results ("1 day ago", "2 days ago").
