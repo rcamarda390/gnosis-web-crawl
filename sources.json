@@ -272,6 +272,23 @@
         "^/learn/"
       ],
       "version_label": "code.visualstudio.com snapshot"
+    },
+    {
+      "name": "strategy-inmemory-analytics",
+      "type": "sphinx_html",
+      "pages": [
+        "https://www2.strategy.com/producthelp/current/InMemoryAnalytics/WebHelp/Lang_1033/Content/InMemoryAnalysis/BookOverview.htm",
+        "https://www2.strategy.com/producthelp/current/InMemoryAnalytics/WebHelp/Lang_1033/Content/InMemoryAnalysis/I-Cubes.htm",
+        "https://www2.strategy.com/producthelp/current/InMemoryAnalytics/WebHelp/Lang_1033/Content/InMemoryAnalysis/Derived_elements.htm",
+        "https://www2.strategy.com/producthelp/current/InMemoryAnalytics/WebHelp/Lang_1033/Content/InMemoryAnalysis/Derived_metrics.htm",
+        "https://www2.strategy.com/producthelp/current/InMemoryAnalytics/WebHelp/Lang_1033/Content/InMemoryAnalysis/View_filters.htm",
+        "https://www2.strategy.com/producthelp/current/InMemoryAnalytics/WebHelp/Lang_1033/Content/InMemoryAnalysis/Dynamic_Caching.htm",
+        "https://www2.strategy.com/producthelp/current/InMemoryAnalytics/WebHelp/Lang_1033/Content/InMemoryAnalysis/Dynamic_aggregation.htm",
+        "https://www2.strategy.com/producthelp/current/InMemoryAnalytics/WebHelp/Lang_1033/Content/InMemoryAnalysis/AppendixFunctionsPartitionedDatasets.htm",
+        "https://www2.strategy.com/producthelp/current/InMemoryAnalytics/WebHelp/Lang_1033/Content/InMemoryAnalysis/Best_practice_for_PRIME.htm"
+      ],
+      "body_re": "<div role=\"main\" id=\"mc-main-content\"[^>]*>(.*?)<footer",
+      "version_label": "strategy.com InMemoryAnalytics WebHelp"
     }
   ]
 }
