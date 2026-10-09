@@ -269,7 +269,10 @@
         "^/docs/datascience/azure-machine-learning",
         "^/docs/java/java-on-azure",
         "^/docs/python/python-on-azure",
-        "^/learn/"
+        "^/learn/",
+        "^/api/references/vscode-api\\.md$",
+        "^/docs/python/jupyter-support-py\\.md$",
+        "^/docs/sourcecontrol/repos-remotes\\.md$"
       ],
       "version_label": "code.visualstudio.com snapshot"
     },
