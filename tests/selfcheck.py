@@ -138,6 +138,15 @@ assert "# T" in md and "## S" in md and "`foo`" not in md and "```\na = 1" in md
 # 9. extra H1s outside fences become H2, fenced "# comment" lines untouched
 t = sync.clean("# A\n\n# B\n\n```bash\n# c\n```\n")
 assert "\n# B" not in t and t.startswith("# A") and "## B" in t and "\n# c\n" in t, t
+# 9b. sphinx drops text before the first H1 only outside fences (git man pages have no H1, "# comment" lives in a code block)
+assert sync.drop_before_h1("[ aws ]\n\n# T\nx") == "# T\nx"
+t = "## NAME\n\n```\n# c\n```\n"
+assert sync.drop_before_h1(t) == t
+# 9c. commented-out fence does not leave an unclosed fence; comment inside a fence is kept
+t = sync.clean("# A\n\n<!--\n```\n#%%\n``` -->\n\ntext\n\n```html\n<!-- keep -->\n```\n")
+assert "#%%" not in t and "<!-- keep -->" in t and [o for *_, o in sync.fenced(t.split("\n"))][-1:] == [False], t
+# 9d. literal [[x]] outside code spans is spaced apart, inside spans kept
+assert sync.plain("<code>[[a, [b]]]</code> `[[k]]`") == "<code>[ [a, [b] ]]</code> `[[k]]`"
 # 10. plain(): bold and inline backticks gone outside fences, kept inside; [[ ]] spans kept
 t = sync.plain("a **b** `c` and `[[x]]`\n```\n**k** `v`\n```")
 assert t == "a b c and `[[x]]`\n```\n**k** `v`\n```", t
