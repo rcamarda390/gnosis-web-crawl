@@ -57,6 +57,7 @@ def clean(text):
     # Mintlify prepends a "Documentation Index ... llms.txt" blockquote
     text = re.sub(r"\A(?:>[^\n]*\n)+\s*",
                   lambda m: "" if "llms.txt" in m.group(0) else m.group(0), text)
+    text = strip_comments(text)
     text = "\n".join(l.rstrip() for l in text.split("\n"))
     text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
     if meta.get("title") and not re.match(r"#\s", text):
@@ -79,6 +80,27 @@ def fenced(lines):
             if m and m.group(1)[0] == mark[0] and len(m.group(1)) >= len(mark) and not m.group(2).strip():
                 mark = None
             yield l, True, mark is not None
+
+
+def strip_comments(text):
+    """Drop HTML comments that start a line outside fences. A commented-out code block
+    ("<!--", fence, "``` -->") would otherwise leave an unclosed fence."""
+    state, out, comment = {"open": False}, [], False
+
+    def lines():
+        nonlocal comment
+        for l in text.split("\n"):
+            if comment:
+                comment = "-->" not in l
+            elif not state["open"] and l.lstrip().startswith("<!--"):
+                comment = "-->" not in l.lstrip()[4:]
+            else:
+                yield l
+
+    for l, _, open_after in fenced(lines()):  # fenced reads lazily: state is current when the next line is produced
+        state["open"] = open_after
+        out.append(l)
+    return "\n".join(out)
 
 
 def one_h1(text):
@@ -286,6 +308,15 @@ class Sphinx(html.parser.HTMLParser):
                          for l, inside, _ in fenced(t.split("\n")))
 
 
+def drop_before_h1(text):
+    """Drop text before the first H1 outside fences; no such H1 (git man pages) keeps the text whole."""
+    lines = text.split("\n")
+    for i, (l, inside, _) in enumerate(fenced(lines)):
+        if not inside and l.startswith("# "):
+            return "\n".join(lines[i:])
+    return text
+
+
 def fetch_sphinx(src, so):
     """Explicit page list only. Body = first section after div.body up to div.pager."""
     pages, errs, ver = {}, [], None
@@ -305,7 +336,7 @@ def fetch_sphinx(src, so):
         ver = ver or (v.group(1) if v else None)
         sp = Sphinx()
         sp.feed(re.sub(r'<div id="search-modal".*?</div>\s*</div>\s*</div>\s*</div>', "", m.group(1), flags=re.S))
-        t = re.sub(r"\A.*?(?=^# )", "", sp.text(), count=1, flags=re.S | re.M)  # AWS: [ aws . svc ] breadcrumb precedes the H1
+        t = drop_before_h1(sp.text())  # AWS: [ aws . svc ] breadcrumb precedes the H1
         pages[url_key(u).removeprefix("docs/")] = (u, clean(t))
         time.sleep(DELAY)
     label = f"{src['version_label']} {ver}" if ver else f"{src['version_label']} Needs verification"
@@ -567,6 +598,8 @@ def plain(text):
     ponytail: regex pass, an inline span holding ** or a stray single backtick can slip through; validate.py catches it."""
     def fix(t):
         t = re.sub(r"\*\*(?=\S)((?:(?!\*\*|\n[ \t]*\n).)+?)\*\*", r"\1", t, flags=re.S)
+        # literal [[x]] outside code spans (raw <code> tags in vscode-api) would read as a wikilink: space the brackets apart
+        t = re.sub(r"(`{1,2}[^`\n]+?`{1,2})|\[\[|\]\]", lambda m: m.group(1) or ("[ [" if m.group(0) == "[[" else "] ]"), t)
         # keep spans holding [[ ]]: bare, gnosis would auto-link them as wikilinks
         return re.sub(r"`{1,2}([^`\n]+?)`{1,2}", lambda m: m.group(0) if "[[" in m.group(1) else m.group(1), t)
     out, buf = [], []
