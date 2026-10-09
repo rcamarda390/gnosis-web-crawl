@@ -258,6 +258,20 @@
       ],
       "version_label": "aws-cli-controltower snapshot",
       "body_re": "<div class=\"body\"[^>]*>(.*?)<div class=\"clearfix\""
+    },
+    {
+      "name": "vscode-docs",
+      "type": "llms",
+      "index": "https://code.visualstudio.com/llms.txt",
+      "exclude": [
+        "^/docs/azure/",
+        "^/docs/intelligentapps/",
+        "^/docs/datascience/azure-machine-learning",
+        "^/docs/java/java-on-azure",
+        "^/docs/python/python-on-azure",
+        "^/learn/"
+      ],
+      "version_label": "code.visualstudio.com snapshot"
     }
   ]
 }
