@@ -1,10 +1,10 @@
 {
  "sources": {
   "agentmemory": {
-   "head": "007a1a7fe8646a03d8652eb0712400cc6f0fcca3",
+   "head": "1c2f0ad9e23608994fcb051478bf6292cc06667f",
    "pages": {
     "README": {
-     "built": "9f98fa47d601890d84ab63b1d2a659d8a5e5818d03e97ff84bb4d38d08e88209",
+     "built": "",
      "outputs": [
       {
        "path": "agentmemory/general/agentmemory-readme.md",
@@ -143,12 +143,12 @@
        "title": "agentmemory README: Environment Variables (cont. 8)"
       }
      ],
-     "sha256": "9f98fa47d601890d84ab63b1d2a659d8a5e5818d03e97ff84bb4d38d08e88209",
+     "sha256": "370ec7e9d81b36926ccf83998a94b9ef0252ce283332e508593872f11de9c24b",
      "url": "https://github.com/rohitg00/agentmemory/blob/HEAD/README.md",
-     "version": "agentmemory@007a1a7 (2026-10-06)"
+     "version": "agentmemory@1c2f0ad (2026-10-12)"
     },
     "docs/benchmarks/2026-05-20-coding-agent-life-v1": {
-     "built": "d3b3d1519775c794f91093338983055bd7ff87c7beb05646453c4303dea5ca1f",
+     "built": "",
      "outputs": [
       {
        "path": "agentmemory/docs/agentmemory-docs-benchmarks-2026-05-20-coding-agent-life-v1.md",
@@ -163,8 +163,15 @@
      "url": "https://github.com/rohitg00/agentmemory/blob/HEAD/docs/benchmarks/2026-05-20-coding-agent-life-v1.md",
      "version": "agentmemory@007a1a7 (2026-10-06)"
     },
+    "docs/benchmarks/2026-10-09-evaluation-baseline": {
+     "built": "",
+     "outputs": [],
+     "sha256": "5d15a34fb17385dabad1d87a932dee38d8ae8862641d5159ca0762715f8a0600",
+     "url": "https://github.com/rohitg00/agentmemory/blob/HEAD/docs/benchmarks/2026-10-09-evaluation-baseline.md",
+     "version": "agentmemory@1c2f0ad (2026-10-12)"
+    },
     "docs/benchmarks/TEMPLATE": {
-     "built": "7aa9f0d585aa2eec31bdbe94ca84089a241a9c9780b1c6d3d835d5258a4614e5",
+     "built": "",
      "outputs": [
       {
        "path": "agentmemory/docs/agentmemory-docs-benchmarks-template.md",
@@ -176,7 +183,7 @@
      "version": "agentmemory@007a1a7 (2026-10-06)"
     },
     "docs/plugins/antigravity": {
-     "built": "e341d5d8b91a134ef80b97c410a5bdc6ef8d756ed5f797419d762cc5b7281c15",
+     "built": "",
      "outputs": [
       {
        "path": "agentmemory/docs/agentmemory-docs-plugins-antigravity.md",
@@ -188,7 +195,7 @@
      "version": "agentmemory@007a1a7 (2026-10-06)"
     },
     "docs/plugins/codex-local": {
-     "built": "4bd6e24d5de6a32f7c180be370f8285419f0ce5ac5d6033f81797ceb6e24cfdc",
+     "built": "",
      "outputs": [
       {
        "path": "agentmemory/docs/agentmemory-docs-plugins-codex-local.md",
@@ -212,7 +219,7 @@
      "version": "agentmemory@007a1a7 (2026-10-06)"
     },
     "docs/plugins/codex-submission": {
-     "built": "349b26f8e95e5d367a3c943301444eb8438511b5aa38323093c808b13db79643",
+     "built": "",
      "outputs": [
       {
        "path": "agentmemory/docs/agentmemory-docs-plugins-codex-submission.md",
@@ -228,7 +235,7 @@
      "version": "agentmemory@007a1a7 (2026-10-06)"
     },
     "docs/plugins/copilot": {
-     "built": "96023449daa9850703faa8f308055b010d1145c22ddaaf27dff92a23780fb7d6",
+     "built": "",
      "outputs": [
       {
        "path": "agentmemory/docs/agentmemory-docs-plugins-copilot.md",
@@ -243,8 +250,15 @@
      "url": "https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/copilot.md",
      "version": "agentmemory@007a1a7 (2026-10-06)"
     },
+    "docs/recall": {
+     "built": "",
+     "outputs": [],
+     "sha256": "c6d4632dcc8b2c500e3e80f6f3f2a2922e72b6e20c3748e5dcc313363a1ae69f",
+     "url": "https://github.com/rohitg00/agentmemory/blob/HEAD/docs/recall.md",
+     "version": "agentmemory@1c2f0ad (2026-10-12)"
+    },
     "docs/recipes/pairings": {
-     "built": "10ea3f77b3dee9724a06aabfed5d424577efca5b138fc4ab9b58256046702090",
+     "built": "",
      "outputs": [
       {
        "path": "agentmemory/docs/agentmemory-docs-recipes-pairings.md",
@@ -264,7 +278,7 @@
      "version": "agentmemory@007a1a7 (2026-10-06)"
     },
     "docs/reliability/source-and-vector-recovery": {
-     "built": "d78f42f501aaaefd15f556eb036e2fe9b396b09235106c4b29092172d5f0e317",
+     "built": "",
      "outputs": [
       {
        "path": "agentmemory/docs/agentmemory-docs-reliability-source-and-vector-recovery.md",
@@ -280,107 +294,18 @@
      "version": "agentmemory@007a1a7 (2026-10-06)"
     }
    },
-   "version": "agentmemory@007a1a7 (2026-10-06)"
+   "version": "agentmemory@1c2f0ad (2026-10-12)"
   },
   "airflow": {
    "head": "",
-   "pages": {
-    "apache-airflow/stable": {
-     "built": "7245583c3cc88535e2577a55b15754ed8893ef3b82a920eb63cfba3dc2accb8f",
-     "outputs": [
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable.md",
-       "title": "What is Airflow\u00ae?"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-2.md",
-       "title": "What is Airflow\u00ae?: Why Airflow\u00ae?"
-      }
-     ],
-     "sha256": "7245583c3cc88535e2577a55b15754ed8893ef3b82a920eb63cfba3dc2accb8f",
-     "url": "https://airflow.apache.org/docs/apache-airflow/stable/index.html",
-     "version": "airflow.apache.org stable Needs verification 2026-10-06"
-    },
-    "apache-airflow/stable/best-practices": {
-     "built": "560d10ddc26de1c6fd40b9d41a4845ebaf91d9f5e7dbe80484beb6fc629bd524",
-     "outputs": [
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices.md",
-       "title": "Best Practices"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-2.md",
-       "title": "Best Practices: Top level Python Code"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-3.md",
-       "title": "Best Practices: How to check if my code is \u201ctop-level\u201d code"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-4.md",
-       "title": "Best Practices: Example"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-5.md",
-       "title": "Best Practices: Airflow Variables (cont. 1)"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-6.md",
-       "title": "Best Practices: Example of watcher pattern with trigger rules"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-7.md",
-       "title": "Best Practices: Using AirflowClusterPolicySkipDag exception in cluster policies to skip specific Dags"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-8.md",
-       "title": "Best Practices: Reducing Dag complexity (cont. 2)"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-9.md",
-       "title": "Best Practices: Unit tests"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-10.md",
-       "title": "Best Practices: Staging environment"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-11.md",
-       "title": "Best Practices: Prune data before upgrading"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-12.md",
-       "title": "Best Practices: Using PythonVirtualenvOperator"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-13.md",
-       "title": "Best Practices: Using PythonVirtualenvOperator (cont. 2)"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-14.md",
-       "title": "Best Practices: Using ExternalPythonOperator"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-15.md",
-       "title": "Best Practices: Using ExternalPythonOperator (cont. 3)"
-      },
-      {
-       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-16.md",
-       "title": "Best Practices: Using DockerOperator or Kubernetes Pod Operator (cont. 2)"
-      }
-     ],
-     "sha256": "560d10ddc26de1c6fd40b9d41a4845ebaf91d9f5e7dbe80484beb6fc629bd524",
-     "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
-     "version": "airflow.apache.org stable Needs verification 2026-10-06"
-    }
-   },
-   "version": "airflow.apache.org stable Needs verification 2026-10-06"
+   "pages": {},
+   "version": "airflow.apache.org stable Needs verification 2026-10-12"
   },
   "archify": {
-   "head": "73aaa0696e8f72c232ea710e6fa94fd953f3e773",
+   "head": "58ab0b98d2d0def8e49dced705c7b566936723ec",
    "pages": {
     "README": {
-     "built": "d0878178de48c0b06cc5835ed6c6c333949da1a69057c9d4576906d9ae264367",
+     "built": "",
      "outputs": [
       {
        "path": "archify/general/archify-readme.md",
@@ -415,12 +340,12 @@
        "title": "archify README: Community"
       }
      ],
-     "sha256": "d0878178de48c0b06cc5835ed6c6c333949da1a69057c9d4576906d9ae264367",
+     "sha256": "f35257455c29c305b65d1d698f2acc8aab27eb2244a7019266c15e4e59c3bce8",
      "url": "https://github.com/tt-a1i/archify/blob/HEAD/README.md",
-     "version": "archify@73aaa06 (2026-10-05)"
+     "version": "archify@58ab0b9 (2026-10-10)"
     },
     "docs/article-archify": {
-     "built": "2ece9a57f2bcee3c45625d65c2bc51eb56a8d7dc8e5180d646c53e1d08a5d191",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-article-archify.md",
@@ -436,7 +361,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/artifact-install-v2-measurement": {
-     "built": "6237fbf3174ec364ad3077d9483f91d75a5fcac5bc2e82b43c8fa63b4edf6f57",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-artifact-install-v2-measurement.md",
@@ -448,7 +373,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/authoring-cookbook": {
-     "built": "d07f6f4188c4e31868a0a26486f6f0a74ea122b8d2db0968c3df95b1eca1196d",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-authoring-cookbook.md",
@@ -464,7 +389,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/authoring-cookbook.zh-CN": {
-     "built": "1ea319b94b8b9c12a8a0c5a045bfa124090994ec71c233a3eb3cb2699de3aaf4",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-authoring-cookbook-zh-cn.md",
@@ -476,7 +401,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/cursor-acceptance-2026-07": {
-     "built": "2fbdc0866da14399c3f41d38cd88918f2b852931d36de398381397a4a81f82bf",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-cursor-acceptance-2026-07.md",
@@ -488,7 +413,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/deployment-ownership-profile-acceptance-2026-07-23": {
-     "built": "fabb09db2c995eabe682eebae064c6c552d5f6a117114cac39e1f0f3f8ee748d",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-deployment-ownership-profile-acceptance-2026-07-23.md",
@@ -504,7 +429,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/evidence/node-icons/README": {
-     "built": "7860455e25909d0bb6afc13bda41590582554ebf46aa62e05f6b09f3d8622fad",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-evidence-node-icons-readme.md",
@@ -516,7 +441,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/issue-52-visual-evidence/README": {
-     "built": "4dab8b4eea338e17bf5b188cd5e88d4c65f60523851448459e233d97477ce33e",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-issue-52-visual-evidence-readme.md",
@@ -528,7 +453,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/reading-evidence/README": {
-     "built": "552f8167eeec7a8168f629ce46e50cd7fde727463482cb5eee7882ed35af9c0a",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-reading-evidence-readme.md",
@@ -540,7 +465,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/reading-evidence/merge-2026-09-11": {
-     "built": "a55d63856e27e7a8057e393cb8a825559de220e92d3ca6270a8af365fb6389ae",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-reading-evidence-merge-2026-09-11.md",
@@ -552,7 +477,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/research/skill-plugin-update-reminder-market-design": {
-     "built": "0de6d30afdb08973a71465c2329410ca67bb7a85b4ea7831448f119f2ee1bc36",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-research-skill-plugin-update-reminder-market-design.md",
@@ -588,7 +513,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/reviews/dev-stability-repair-20260922": {
-     "built": "2410e6fdc83b2e001f613226c76c99acf6311b92af8a449fd5179a4ea055abe0",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-reviews-dev-stability-repair-20260922.md",
@@ -604,7 +529,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/reviews/issue-199/README": {
-     "built": "9e8a5086d999ab792ef963b492083a287ba3c36710814c05361bb993a7eaf383",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-reviews-issue-199-readme.md",
@@ -620,7 +545,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/skill-embedded-optional-update-notifier-design": {
-     "built": "f40b1a39a6003b5cc54aced5ff96d9ca93dddf248f0e75fd098cbf02a0cdc195",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-skill-embedded-optional-update-notifier-design.md",
@@ -656,7 +581,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/specs/readability-layered-reading": {
-     "built": "a04efcf3d76b7f92d31872a6e90f810d7a015b472ab1d644cf49eacda2270430",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-specs-readability-layered-reading.md",
@@ -668,7 +593,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     },
     "docs/specs/workflow-routing-clarity-validation": {
-     "built": "681e22f6b263bdd2f16f7e81d63d6c5bde74ffe93688b5fa907e823274a2deba",
+     "built": "",
      "outputs": [
       {
        "path": "archify/docs/archify-docs-specs-workflow-routing-clarity-validation.md",
@@ -684,7 +609,7 @@
      "version": "archify@73aaa06 (2026-10-05)"
     }
    },
-   "version": "archify@73aaa06 (2026-10-05)"
+   "version": "archify@58ab0b9 (2026-10-10)"
   },
   "atlassian-mcp": {
    "head": "",
@@ -25542,7 +25467,7 @@
    "head": "",
    "pages": {
     "docs/en/hooks": {
-     "built": "6b90b26c76c1dca24ec912b96ccfd878b58d12d20d5985861fab92a8ca44adc3",
+     "built": "",
      "outputs": [
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks.md",
@@ -25837,12 +25762,12 @@
        "title": "Hooks reference: Debug hooks"
       }
      ],
-     "sha256": "6b90b26c76c1dca24ec912b96ccfd878b58d12d20d5985861fab92a8ca44adc3",
+     "sha256": "c2a7077a655f43347e02cf82d2a72c554f7afe7ff7c0babed156df600db80c40",
      "url": "https://code.claude.com/docs/en/hooks.md",
-     "version": "code.claude.com snapshot 2026-10-06"
+     "version": "code.claude.com snapshot 2026-10-12"
     },
     "docs/en/hooks-guide": {
-     "built": "e787b074c2191b9930b3ce1422b8327e91847754353e600a34fa055fc620ad00",
+     "built": "",
      "outputs": [
       {
        "path": "claude-code-hooks/docs/claude-code-hooks-docs-en-hooks-guide.md",
@@ -25917,12 +25842,12 @@
        "title": "Automate actions with hooks: Debug techniques"
       }
      ],
-     "sha256": "e787b074c2191b9930b3ce1422b8327e91847754353e600a34fa055fc620ad00",
+     "sha256": "11c561f29b9c4cb92375bed6a2d7a6eb493c708a4875b945ac7f20dbc5a9391c",
      "url": "https://code.claude.com/docs/en/hooks-guide.md",
-     "version": "code.claude.com snapshot 2026-10-06"
+     "version": "code.claude.com snapshot 2026-10-12"
     }
    },
-   "version": "code.claude.com snapshot 2026-10-06"
+   "version": "code.claude.com snapshot 2026-10-12"
   },
   "cline": {
    "head": "",
@@ -28429,6 +28354,196 @@
     }
    },
    "version": "codeburn@3ebcfb1 (2026-10-11)"
+  },
+  "codeburn-site": {
+   "head": "",
+   "pages": {
+    "agent": {
+     "built": "3c5023b2e4503d121aebc9453a21a3eb6c41933bd2ee51758abe1f7435021075",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-agent.md",
+       "title": "CodeBurn"
+      },
+      {
+       "path": "codeburn-site/general/codeburn-site-agent-2.md",
+       "title": "CodeBurn: Providers"
+      }
+     ],
+     "sha256": "3c5023b2e4503d121aebc9453a21a3eb6c41933bd2ee51758abe1f7435021075",
+     "url": "https://codeburn.app/agent",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "ai-coding-cost-tracker": {
+     "built": "4ffd76f8503de5a25fa93ea77e5b981c31607f6073922e6083d5a5fab6fce15f",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-ai-coding-cost-tracker.md",
+       "title": "AI Coding Cost Tracker"
+      }
+     ],
+     "sha256": "4ffd76f8503de5a25fa93ea77e5b981c31607f6073922e6083d5a5fab6fce15f",
+     "url": "https://codeburn.app/ai-coding-cost-tracker",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "blog": {
+     "built": "38f12db992cea7b93117188875b1cde7b7b870ddc81e39a6f1c44618c92b5746",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-blog.md",
+       "title": "Blog"
+      }
+     ],
+     "sha256": "38f12db992cea7b93117188875b1cde7b7b870ddc81e39a6f1c44618c92b5746",
+     "url": "https://codeburn.app/blog",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "blog--i-scored-an-f": {
+     "built": "1cf494c7ee63773c5f0bffda9c844f53700ff5f5c46d035b032e6fc8f751fa7d",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-blog-i-scored-an-f.md",
+       "title": "I Scored an F on My Own AI Coding Audit"
+      },
+      {
+       "path": "codeburn-site/general/codeburn-site-blog-i-scored-an-f-2.md",
+       "title": "I Scored an F on My Own AI Coding Audit: What was actually worth fixing"
+      }
+     ],
+     "sha256": "1cf494c7ee63773c5f0bffda9c844f53700ff5f5c46d035b032e6fc8f751fa7d",
+     "url": "https://codeburn.app/blog/i-scored-an-f",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "blog--the-real-cost-of-vibe-coding": {
+     "built": "b9cf255c357878e99df3cf2bd0bd3d5568ef6e5c73b370742f489847672d2d6c",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-blog-the-real-cost-of-vibe-coding.md",
+       "title": "The Real Cost of Vibe Coding"
+      },
+      {
+       "path": "codeburn-site/general/codeburn-site-blog-the-real-cost-of-vibe-coding-2.md",
+       "title": "The Real Cost of Vibe Coding: The cost does not stop when the code appears"
+      }
+     ],
+     "sha256": "b9cf255c357878e99df3cf2bd0bd3d5568ef6e5c73b370742f489847672d2d6c",
+     "url": "https://codeburn.app/blog/the-real-cost-of-vibe-coding",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "blog--where-ai-coding-spend-goes": {
+     "built": "963f3525c18832a9a2de70cda3374685f855db12761c214aa56d82218da5674a",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-blog-where-ai-coding-spend-goes.md",
+       "title": "Less Than Half My AI Coding Spend Is Actually Writing Code"
+      },
+      {
+       "path": "codeburn-site/general/codeburn-site-blog-where-ai-coding-spend-goes-2.md",
+       "title": "Less Than Half My AI Coding Spend Is Actually Writing Code: Model Breakdown by Task"
+      },
+      {
+       "path": "codeburn-site/general/codeburn-site-blog-where-ai-coding-spend-goes-3.md",
+       "title": "Less Than Half My AI Coding Spend Is Actually Writing Code: Yield Tracking"
+      }
+     ],
+     "sha256": "963f3525c18832a9a2de70cda3374685f855db12761c214aa56d82218da5674a",
+     "url": "https://codeburn.app/blog/where-ai-coding-spend-goes",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "blog--you-are-flying-blind": {
+     "built": "16e98cda06e8edb51c2bd55a5d37e62b298251377a1af5471fdead9f1cce9125",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-blog-you-are-flying-blind.md",
+       "title": "You Are Flying Blind on AI Coding Costs"
+      },
+      {
+       "path": "codeburn-site/general/codeburn-site-blog-you-are-flying-blind-2.md",
+       "title": "You Are Flying Blind on AI Coding Costs: What mine looked like"
+      }
+     ],
+     "sha256": "16e98cda06e8edb51c2bd55a5d37e62b298251377a1af5471fdead9f1cce9125",
+     "url": "https://codeburn.app/blog/you-are-flying-blind",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "claude-code-cost-tracker": {
+     "built": "f62d4966abeb42ea29c5e172f8153bac02325373623582b7208273c4ceef4a03",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-claude-code-cost-tracker.md",
+       "title": "Claude Code Cost Tracker"
+      }
+     ],
+     "sha256": "f62d4966abeb42ea29c5e172f8153bac02325373623582b7208273c4ceef4a03",
+     "url": "https://codeburn.app/claude-code-cost-tracker",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "codex-usage": {
+     "built": "38f0776703968bdb865523aa99a8dbaed86bd12ed56864dd32493d0437997640",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-codex-usage.md",
+       "title": "OpenAI Codex CLI Token Usage & Cost Tracker"
+      }
+     ],
+     "sha256": "38f0776703968bdb865523aa99a8dbaed86bd12ed56864dd32493d0437997640",
+     "url": "https://codeburn.app/codex-usage",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "compare": {
+     "built": "e94790665918306e2b5a2024143e54dfd75131dc047976871d9b09a5076bac06",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-compare.md",
+       "title": "AI Coding Cost Trackers, Compared"
+      }
+     ],
+     "sha256": "e94790665918306e2b5a2024143e54dfd75131dc047976871d9b09a5076bac06",
+     "url": "https://codeburn.app/compare",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "compare--ccusage": {
+     "built": "3b992cd91b6e099df1e2b7e0e3dce574cc32fe4999dc8e1910abd7ca12592695",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-compare-ccusage.md",
+       "title": "CodeBurn vs ccusage"
+      }
+     ],
+     "sha256": "3b992cd91b6e099df1e2b7e0e3dce574cc32fe4999dc8e1910abd7ca12592695",
+     "url": "https://codeburn.app/compare/ccusage",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "cursor-usage": {
+     "built": "1f786cc6e94473c50005ff5557f8378791b0477f4689421c2b43f3c99a55c9cd",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-cursor-usage.md",
+       "title": "Cursor Token Usage & Cost Tracker"
+      }
+     ],
+     "sha256": "1f786cc6e94473c50005ff5557f8378791b0477f4689421c2b43f3c99a55c9cd",
+     "url": "https://codeburn.app/cursor-usage",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    },
+    "telemetry": {
+     "built": "26afbcb8ff3270ecd09476883cbcba3d14b3a05e812ff87cf69dc672806c57b7",
+     "outputs": [
+      {
+       "path": "codeburn-site/general/codeburn-site-telemetry.md",
+       "title": "Telemetry & Privacy"
+      },
+      {
+       "path": "codeburn-site/general/codeburn-site-telemetry-2.md",
+       "title": "Telemetry & Privacy: Inside the once-daily usage snapshot"
+      }
+     ],
+     "sha256": "26afbcb8ff3270ecd09476883cbcba3d14b3a05e812ff87cf69dc672806c57b7",
+     "url": "https://codeburn.app/telemetry",
+     "version": "codeburn.app non-docs snapshot 2026-10-12"
+    }
+   },
+   "version": "codeburn.app non-docs snapshot 2026-10-12"
   },
   "gitlab": {
    "head": "",
@@ -33268,7 +33383,7 @@
    "head": "8397bd0631dd0effc0a35cf6bc805d3cfede824f",
    "pages": {
     "CHANGELOG": {
-     "built": "75404ed961b8ac69a3e2da69c272e178b32e8aa39ebfb49138c7bb0eacd4b0f6",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/general/gnosis-mcp-changelog.md",
@@ -33364,7 +33479,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "CLAUDE": {
-     "built": "d3578527b09880b6793ac34778ed4e0c043bc8505710e6a80e0376cfb4cdf50e",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/general/gnosis-mcp-claude.md",
@@ -33392,7 +33507,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "CODE_OF_CONDUCT": {
-     "built": "bda184d7bc8a37f00be5fcc2cd703c5cc79944f57071046e8d023dd8fb2cb57a",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/general/gnosis-mcp-code-of-conduct.md",
@@ -33404,7 +33519,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "CONTRIBUTING": {
-     "built": "dc6883f7231a02934bc4e834a9b353f0d3676ace6b606e7f8eae8d06cc823cd3",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/general/gnosis-mcp-contributing.md",
@@ -33416,7 +33531,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "README": {
-     "built": "f6602b133871ce6b19646799566cc205f4ec3e4ecfbe484a47fb3274bbb354e9",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/general/gnosis-mcp-readme.md",
@@ -33443,12 +33558,12 @@
        "title": "gnosis-mcp README: AI-Friendly Docs"
       }
      ],
-     "sha256": "f6602b133871ce6b19646799566cc205f4ec3e4ecfbe484a47fb3274bbb354e9",
+     "sha256": "9ef3ad8d5a41d0d7e05e7f364a5b25124cec1e73dd64844465ebd5cf912bea99",
      "url": "https://github.com/nicholasglazer/gnosis-mcp/blob/HEAD/README.md",
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "SECURITY": {
-     "built": "2a2add5c205e36d6bfaf5232608343241e87841e4efd8c5f6d6c85a01e537928",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/general/gnosis-mcp-security.md",
@@ -33460,7 +33575,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "agents/README": {
-     "built": "b23cc40d0449c328be03720191a37a1bc6d635e03a734fe60112bf768a065314",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/agents/gnosis-mcp-agents-readme.md",
@@ -33484,7 +33599,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "agents/context-loader": {
-     "built": "f0462b9d11bd947d1bd761f04330fbad4fce8a870e2d65f298e463c043bfc4a5",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/agents/gnosis-mcp-agents-context-loader.md",
@@ -33496,7 +33611,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "agents/corpus-sync": {
-     "built": "e6f7e0bfdc62d2c555e59f817e78cf4c7f33ee70d20a0c0a3b708343328e51dc",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/agents/gnosis-mcp-agents-corpus-sync.md",
@@ -33516,7 +33631,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "agents/deployment-check": {
-     "built": "93a7e3e1633fb4370852929815aebe7b75bb0e5827eb2a9fc0594a80b28aaabb",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/agents/gnosis-mcp-agents-deployment-check.md",
@@ -33532,7 +33647,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "agents/doc-explorer": {
-     "built": "061cbe29a7ddbcf37b1d44793e99f1f4ef8b5ad42483af9f207db9fc323ed09a",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/agents/gnosis-mcp-agents-doc-explorer.md",
@@ -33544,7 +33659,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "agents/doc-keeper": {
-     "built": "629aab7f68d03106ea1ed73046f2b4b39a4b741cf676a7ff4f51462773e9b44f",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/agents/gnosis-mcp-agents-doc-keeper.md",
@@ -33560,7 +33675,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "agents/doc-reviewer": {
-     "built": "7ca9bebae662cf59c20027fbd4f8628904b03e49c4545a2d5fa7cab00c69aafe",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/agents/gnosis-mcp-agents-doc-reviewer.md",
@@ -33572,7 +33687,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "agents/retrieval-eval": {
-     "built": "9c384ccbcb47e41a86b08ea39573a41c8e2f0c6b6e6c9a1b14be2026aa5d8138",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/agents/gnosis-mcp-agents-retrieval-eval.md",
@@ -33588,7 +33703,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/bench-experiments-2026-04-18": {
-     "built": "abd35e8b291369a771384e9fcb47926345c5604141b854416afaa807bbedabd0",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-bench-experiments-2026-04-18.md",
@@ -33612,7 +33727,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/benchmarks": {
-     "built": "0cb44dd1d5a205468cb4edaa06e1560f78e5a97c58d8c3a0c705b169a9d53ff5",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-benchmarks.md",
@@ -33632,7 +33747,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/cli": {
-     "built": "c60d8b235241a2d7e95d8cee66282a73eaade683a94ccd26d4dccae3afd27b3d",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-cli.md",
@@ -33668,7 +33783,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/config": {
-     "built": "1d7c3dd2f8523c210b9ae325917991054684d5b7bee0afa9501f991b3fc53b3e",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-config.md",
@@ -33692,7 +33807,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/deployment": {
-     "built": "421940844024c153318f736fa7b5056c66ed6cae6e2cb42050a3e4351184bea4",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-deployment.md",
@@ -33708,7 +33823,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/embeddings-service": {
-     "built": "d6a1a5da4f8dbd1be3df6706515d7cda2883881752cdef6285a1046e71f6a1c8",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-embeddings-service.md",
@@ -33724,7 +33839,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/how-we-measure-search": {
-     "built": "b92c32b7af63975fd4c5d74325c3d65780d1e828de9aa76c7546ab4a260d4992",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-how-we-measure-search.md",
@@ -33744,7 +33859,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/overview": {
-     "built": "99433e627f305e67596889a02e06d4db338532d98d3bd854260204304038227d",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-overview.md",
@@ -33760,7 +33875,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/releasing": {
-     "built": "68fd594eca9e34ce07d5b8060eb0b6c42d8d3f15538061d39371b44e72cb0ae1",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-releasing.md",
@@ -33780,7 +33895,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/rest-api": {
-     "built": "c95f893e13765ab0bc9fbefb8060b66f9d541eedabbd8b4836e67e7368e6c461",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-rest-api.md",
@@ -33796,7 +33911,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/show-hn": {
-     "built": "8f69aa9f1007e0597e8a1e0edb6b2d5359d2cee934197c796f17fbc1b9184bb3",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-show-hn.md",
@@ -33808,7 +33923,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/tools": {
-     "built": "379fb30b4c77264e7153f1ce379481ab54ea47047ec6070ca9525796e94fd41a",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-tools.md",
@@ -33828,7 +33943,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "docs/troubleshooting": {
-     "built": "47d7cf378fc48a67edfe285e3b693d4d0a8aba65b5833644be409d01e8806a78",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/docs/gnosis-mcp-docs-troubleshooting.md",
@@ -33848,7 +33963,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "llms-install": {
-     "built": "3ea760fa68724e115ce7c3a1550641945c0bace0056623f28f50cb52b71e50f0",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/general/gnosis-mcp-llms-install.md",
@@ -33880,7 +33995,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "skills/README": {
-     "built": "c39c14c07659a4a8cc1bfff0d8f8e83028ab4c344f7d04081bfbeedcbf51b92b",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/skills/gnosis-mcp-skills-readme.md",
@@ -33896,7 +34011,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "skills/context/SKILL": {
-     "built": "3427ab6c15efbc2be852f2bccaa938a65bdf1cdf14959905f8dfb7986659f684",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/skills/gnosis-mcp-skills-context-skill.md",
@@ -33908,7 +34023,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "skills/eval/SKILL": {
-     "built": "467fa5d314c7d2cf4353eb64d418011da844ef935b21fcbc35c0ebfc01cfc403",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/skills/gnosis-mcp-skills-eval-skill.md",
@@ -33928,7 +34043,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "skills/ingest/SKILL": {
-     "built": "0e9ad3a393b3a83f0b01423048abbd6aaacd767b5dd220618eb9ae372bc2586f",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/skills/gnosis-mcp-skills-ingest-skill.md",
@@ -33944,7 +34059,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "skills/manage/SKILL": {
-     "built": "41da7c4e587be997271ce27b555b5b6c0cb4af5f2a6cb9e690a4866b3886686c",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/skills/gnosis-mcp-skills-manage-skill.md",
@@ -33960,7 +34075,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "skills/search/SKILL": {
-     "built": "affa2f29ddd935cca6b47c6b29b44f4e6b5a3eddda413b119ab652c93aa4ff77",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/skills/gnosis-mcp-skills-search-skill.md",
@@ -33976,7 +34091,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "skills/setup/SKILL": {
-     "built": "6efb6c756c754fbd5274ffa3a639e407b1fda2340c2416f93fa3f2aa54e2d214",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/skills/gnosis-mcp-skills-setup-skill.md",
@@ -33992,7 +34107,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "skills/status/SKILL": {
-     "built": "512f75bbac1dd67ea1e763cabd113212c16d0959a7ebc5d57cedd31f02ca4f82",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/skills/gnosis-mcp-skills-status-skill.md",
@@ -34008,7 +34123,7 @@
      "version": "gnosis-mcp@8397bd0 (2026-09-23)"
     },
     "skills/tune/SKILL": {
-     "built": "34206038f80f83b2e13140426d0fd45cdf4d99d91b55da963cf582342d73bbc6",
+     "built": "",
      "outputs": [
       {
        "path": "gnosis-mcp/skills/gnosis-mcp-skills-tune-skill.md",
@@ -34027,10 +34142,10 @@
    "version": "gnosis-mcp@8397bd0 (2026-09-23)"
   },
   "headroom": {
-   "head": "01185e32d393c02ae63b104429f6dbfc6cdd1da0",
+   "head": "976aa714ef3e19174dc0cb586cee7b20d064e4ef",
    "pages": {
     "README": {
-     "built": "f8ba1f335f5582f1d10ae95db188a721c56364fc322b7511390299270432542e",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/general/headroom-readme.md",
@@ -34069,12 +34184,12 @@
        "title": "headroom README: Telemetry"
       }
      ],
-     "sha256": "f8ba1f335f5582f1d10ae95db188a721c56364fc322b7511390299270432542e",
+     "sha256": "3d258e654f878b34a8a7c9102801fd3c6e3d091149c15edde1a4ac2530c2da49",
      "url": "https://github.com/headroomlabs-ai/headroom/blob/HEAD/README.md",
-     "version": "headroom@0d7d61d (2026-10-06)"
+     "version": "headroom@976aa71 (2026-10-10)"
     },
     "docs/README": {
-     "built": "b56fe694ed07894580d1a83ab28abe7f5e1d27adc644072f144981624a6c4fb3",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-readme.md",
@@ -34086,7 +34201,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/claude-code-bedrock-headroom": {
-     "built": "090937963a1ac0db7363bc13fe48740fcd3a56da442e363ade9be6231b91ee79",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-claude-code-bedrock-headroom.md",
@@ -34102,7 +34217,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/agent-hooks": {
-     "built": "2212bd3ac202d4e4b0c854c07d3c6c14cfbdf606af5c4560d0e0a411e4baaffb",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-agent-hooks.md",
@@ -34114,7 +34229,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/agent-orchestration": {
-     "built": "d67a26286f34f67a8d7833932c597daa8d4b0319e21e23c637cc2a25299d09fc",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-agent-orchestration.md",
@@ -34130,7 +34245,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/agno": {
-     "built": "aeef01d6b1da0d1046e080b825a08cfa2fe4dc95a6f8bc446a13df117ef4a9e5",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-agno.md",
@@ -34142,7 +34257,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/anthropic-sdk": {
-     "built": "e917c64f8accbf4c168aae113db5b9e4203d68ba1b3679f1ef9988528c791675",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-anthropic-sdk.md",
@@ -34154,7 +34269,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/api-reference": {
-     "built": "28fb483f234cd5ba797cb4b38aee85aa8645d8a3191c5c33727b2d885b428ca4",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-api-reference.md",
@@ -34190,7 +34305,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/architecture": {
-     "built": "25c07f0fa21c8e1c345737aa355114332be8dacff870dc01b15ccd8e1c752f6e",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-architecture.md",
@@ -34210,7 +34325,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/autogen": {
-     "built": "1c25fca893ec17eba3a7fcc591ab954497b4c5ff3069c7dc4f809a30d518df36",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-autogen.md",
@@ -34222,7 +34337,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/benchmarks": {
-     "built": "713adab4ee21343b7e34c40b6c3c3fa22154508c009f6154e974b9018b99fd36",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-benchmarks.md",
@@ -34238,7 +34353,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/cache-optimization": {
-     "built": "df3a14f067faaaa6436911ad6f5e56e5ca967dc25bdf20e1631b7ef9acbf4f17",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-cache-optimization.md",
@@ -34249,12 +34364,12 @@
        "title": "Cache Optimization: Cold-prefix recompaction (when the cache lapses)"
       }
      ],
-     "sha256": "df3a14f067faaaa6436911ad6f5e56e5ca967dc25bdf20e1631b7ef9acbf4f17",
+     "sha256": "ef85ed812d56d75478924aa3b7ed28b5ccf97cc944bee9d82c9e3def44d5f3ac",
      "url": "https://github.com/headroomlabs-ai/headroom/blob/HEAD/docs/content/docs/cache-optimization.mdx",
-     "version": "headroom@0d7d61d (2026-10-06)"
+     "version": "headroom@976aa71 (2026-10-10)"
     },
     "docs/content/docs/ccr": {
-     "built": "e5d7767b62ce5eb650cc40d48691b6d3fec05da1085a961f14a9421fc5604d8c",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-ccr.md",
@@ -34274,7 +34389,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/ci-cd-flows": {
-     "built": "6f6c42b6d42a19e1ff76b224f53f8dc163b0419122877a07e6a0785ef1ba6925",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-ci-cd-flows.md",
@@ -34294,7 +34409,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/claude-code-azure-foundry": {
-     "built": "7815d0a8a6990011e97d7556f0e95addecff30373a94000ff503f43e6644f8c9",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-claude-code-azure-foundry.md",
@@ -34306,7 +34421,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/claude-code-vertex": {
-     "built": "2969a8e3697ef9bc30166b4f68057ad91f256f9bd0be52f193428a4b81e415d5",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-claude-code-vertex.md",
@@ -34322,7 +34437,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/code-compression": {
-     "built": "963ac0e26d0fee16eaed50dc8bfba73870647529aa4868130d73fcdb3ff989bd",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-code-compression.md",
@@ -34338,7 +34453,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/codex-recovery": {
-     "built": "7de58c4b408bf50d09a25e101f00d36f6658be960ef48f187ebb18ac1e431619",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-codex-recovery.md",
@@ -34354,7 +34469,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/configuration": {
-     "built": "46c52f783dc7c8af9b882540aa35909f39a7997d07e2c67f0a2daba3e8f10487",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-configuration.md",
@@ -34406,7 +34521,7 @@
      "version": "headroom@01185e3 (2026-10-06)"
     },
     "docs/content/docs/context-management": {
-     "built": "111345f92618debda7c2db9e6f7fdfe77bbb191b3800b6222220d1eaa384d3b3",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-context-management.md",
@@ -34418,7 +34533,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/corporate-networks": {
-     "built": "9bdedc70126d1f74479af832429e8740d4f4e1c2b0ba9a82bdecb39735f4d3d9",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-corporate-networks.md",
@@ -34434,7 +34549,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/crewai": {
-     "built": "f31c8763a2571e11c6e7eba0cb7da831e8b0b13d0e8002e52dd9e7e40e06a599",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-crewai.md",
@@ -34446,7 +34561,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/docker-install": {
-     "built": "c039693b48f6e3eec6a25303e0cbc0f2d22cbd8017e9c45bb4fce305c932a2e1",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-docker-install.md",
@@ -34462,7 +34577,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/errors": {
-     "built": "d8203968f5f075b13d0539cfda1ecc9e18517c2337b1381571696ae737bc13f1",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-errors.md",
@@ -34482,7 +34597,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/failure-learning": {
-     "built": "ef1cbbe20471e7fbd995d035ee58733558e750958591f27a8ad24cb1810147f9",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-failure-learning.md",
@@ -34498,7 +34613,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/filesystem-contract": {
-     "built": "142aa1f22bed9b90d47badd274f8b29405a9f135b92af2201485820b2d8aae1b",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-filesystem-contract.md",
@@ -34514,7 +34629,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/grok-build": {
-     "built": "ab6f2b3bac549b329b215fd166a41a4da4433f2dd114aa6356c5b3e895bf6870",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-grok-build.md",
@@ -34526,7 +34641,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/hermes": {
-     "built": "07ca67de147bede130a6778e78c27e5212bf7bbd6787b7425e9bf0b733d66378",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-hermes.md",
@@ -34538,7 +34653,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/how-compression-works": {
-     "built": "d76570157873c7f89e8184e13f66b03e5381eb3aa3009ff0d151964e157c3b0a",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-how-compression-works.md",
@@ -34549,12 +34664,12 @@
        "title": "How Compression Works: Configuring the Compressor"
       }
      ],
-     "sha256": "d76570157873c7f89e8184e13f66b03e5381eb3aa3009ff0d151964e157c3b0a",
+     "sha256": "725401ebd5a4cb12807e485e0fc194a5a96cb3e60cb555ea3329a81f16857d81",
      "url": "https://github.com/headroomlabs-ai/headroom/blob/HEAD/docs/content/docs/how-compression-works.mdx",
-     "version": "headroom@0d7d61d (2026-10-06)"
+     "version": "headroom@976aa71 (2026-10-10)"
     },
     "docs/content/docs/image-compression": {
-     "built": "9d95259c5b3062978d3caddc48020d77f11699ad676b7669da75b0ed0262bb21",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-image-compression.md",
@@ -34570,7 +34685,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/index": {
-     "built": "03f07d8497f71971b3001bd48112d148ec6ba9fea73f65577ddbbf55f6e2c2c3",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-index.md",
@@ -34582,7 +34697,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/installation": {
-     "built": "e38faf4628cbb3c4e40542bb05fb3ad905cee727a0b1ab88211a624eb13941f1",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-installation.md",
@@ -34605,12 +34720,12 @@
        "title": "Installation: Dashboard"
       }
      ],
-     "sha256": "e38faf4628cbb3c4e40542bb05fb3ad905cee727a0b1ab88211a624eb13941f1",
+     "sha256": "d8a36ea63ee6a1f2e34179744f569089804b2b802ccd88a4b5581f212aa80f37",
      "url": "https://github.com/headroomlabs-ai/headroom/blob/HEAD/docs/content/docs/installation.mdx",
-     "version": "headroom@0d7d61d (2026-10-06)"
+     "version": "headroom@976aa71 (2026-10-10)"
     },
     "docs/content/docs/langchain": {
-     "built": "a3d53694063d028a4b606fbc0394d55fd881861af23122dd1e9e2f63a2d5d3f1",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-langchain.md",
@@ -34630,7 +34745,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/limitations": {
-     "built": "6aea50bfdfcc7c53f2fe659a898e1cf14843a2c5273f5f70ebd09c8411881ae6",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-limitations.md",
@@ -34650,7 +34765,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/litellm": {
-     "built": "0ad25e5247b434f63eb89eb9dd9c0882f37dfcf1ee90e9bfa2caffe3b6ef0131",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-litellm.md",
@@ -34666,7 +34781,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/local-llm-prefill": {
-     "built": "3fc56528d436ea1f145a93407a171abc3942cc85b3bf7fb6edad1cf6229c1bca",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-local-llm-prefill.md",
@@ -34682,7 +34797,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/mcp": {
-     "built": "b6f3b8930ec345e9807ff17fc75e5b9ed5f8929e9d6ec1ac2946275515b3b9ba",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-mcp.md",
@@ -34702,7 +34817,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/memory": {
-     "built": "de48d6a38c7b6b24bf097351c44b095bdb32a9410427f6330464695cbbe12bf4",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-memory.md",
@@ -34722,7 +34837,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/metrics": {
-     "built": "2868d6e971bee01805b446a74ba0054cb29e5d7c400005edf48fb02ad4a7db08",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-metrics.md",
@@ -34746,7 +34861,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/oauth2-upstream": {
-     "built": "e5c18a3fb631c4efb0bf81b80c3c8b1d50835f9549570114b6739a0e13a8b66b",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-oauth2-upstream.md",
@@ -34758,7 +34873,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/openai-sdk": {
-     "built": "4caf9b4c097bfec211c2f259a32aa80ef53149404e759c82f51cfb32db086e83",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-openai-sdk.md",
@@ -34770,7 +34885,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/openclaw": {
-     "built": "e5358c2b0ac553bc0233791dfb1e5be27ee346099c5f57fb2412c828a9b55daf",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-openclaw.md",
@@ -34786,7 +34901,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/opencode": {
-     "built": "f8d4c3de4479c1f7ba6517d2f0e31fb83cd9e3922ea46ef8374473ec610a7594",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-opencode.md",
@@ -34801,12 +34916,12 @@
        "title": "OpenCode Integration: How It Works Under The Hood"
       }
      ],
-     "sha256": "f8d4c3de4479c1f7ba6517d2f0e31fb83cd9e3922ea46ef8374473ec610a7594",
+     "sha256": "50193459d1cd98f59e8d5b54bf57b8aaf4a1ddf5be16af63f961e7f867d99bfe",
      "url": "https://github.com/headroomlabs-ai/headroom/blob/HEAD/docs/content/docs/opencode.mdx",
-     "version": "headroom@0d7d61d (2026-10-06)"
+     "version": "headroom@976aa71 (2026-10-10)"
     },
     "docs/content/docs/opencode-deepseek": {
-     "built": "b8cd1fcaf5c97b031665da7aa42b5a1780887b6bb98d36e09ea4fda453aee938",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-opencode-deepseek.md",
@@ -34826,7 +34941,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/persistent-installs": {
-     "built": "ad6f5efa33ba37acd10bfed0c628dcd3f22aa64dae4a0fe03663b3d860369159",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-persistent-installs.md",
@@ -34841,12 +34956,12 @@
        "title": "Persistent Installs: Docker-native relationship"
       }
      ],
-     "sha256": "ad6f5efa33ba37acd10bfed0c628dcd3f22aa64dae4a0fe03663b3d860369159",
+     "sha256": "a7eaafd166ca602e2e68e36b75a32a562b1aacc16c53048637e66d61cfcdd4e7",
      "url": "https://github.com/headroomlabs-ai/headroom/blob/HEAD/docs/content/docs/persistent-installs.mdx",
-     "version": "headroom@0d7d61d (2026-10-06)"
+     "version": "headroom@976aa71 (2026-10-10)"
     },
     "docs/content/docs/pipeline-extensions": {
-     "built": "071bd30d67871fad577873d918b62e0796ad723c2ae92dbc9bd1e067bdc7f55c",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-pipeline-extensions.md",
@@ -34862,7 +34977,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/proxy": {
-     "built": "cd7fbdc13097f0ff5177b23bcfab928c7fede5c21f3d96c48aa8c4d3dec03afa",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-proxy.md",
@@ -34953,12 +35068,12 @@
        "title": "Proxy Server: Bedrock via a local gateway"
       }
      ],
-     "sha256": "cd7fbdc13097f0ff5177b23bcfab928c7fede5c21f3d96c48aa8c4d3dec03afa",
+     "sha256": "a3eef817c7b39af674f445bdff50d73f6a04b606a44cfd41ee6f1916c1a04b0a",
      "url": "https://github.com/headroomlabs-ai/headroom/blob/HEAD/docs/content/docs/proxy.mdx",
-     "version": "headroom@0d7d61d (2026-10-06)"
+     "version": "headroom@976aa71 (2026-10-10)"
     },
     "docs/content/docs/quickstart": {
-     "built": "ca06d3a7dc2b9f3b15c6750cb3c93136857a845024facaa80edb81429250a5eb",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-quickstart.md",
@@ -34974,7 +35089,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/releases": {
-     "built": "d695624514561b5b46a7f4420074c2d8a160d380dab7204c78f20ad636b58001",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-releases.md",
@@ -34998,7 +35113,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/runtime-rollouts": {
-     "built": "c6317fc42886d25c15beb058435cf046a21276bf3d55e1751b03b04c968946c2",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-runtime-rollouts.md",
@@ -35014,7 +35129,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/savings": {
-     "built": "58595a6df34bb43cd96676d6cca9dc38308558f808468c85bef8d26e00edf94d",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-savings.md",
@@ -35026,7 +35141,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/security-model": {
-     "built": "5f5f9f38c0358fffc5f5e76f9e27288a8c1fb2df13a1d618b8d3df6cf26bf163",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-security-model.md",
@@ -35061,12 +35176,12 @@
        "title": "Security Model: Governed knobs"
       }
      ],
-     "sha256": "5f5f9f38c0358fffc5f5e76f9e27288a8c1fb2df13a1d618b8d3df6cf26bf163",
+     "sha256": "3e4f83f7b96606e8e7945889f08f4c5be8075cbc13e2040f5a5ad7a7fc7a85a8",
      "url": "https://github.com/headroomlabs-ai/headroom/blob/HEAD/docs/content/docs/security-model.mdx",
-     "version": "headroom@0d7d61d (2026-10-06)"
+     "version": "headroom@976aa71 (2026-10-10)"
     },
     "docs/content/docs/shared-context": {
-     "built": "eaa9432ddea67a1ffd538e793a37ab9a335b58c3c2f4fb3eb440c2896b3f2a68",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-shared-context.md",
@@ -35082,7 +35197,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/simulation": {
-     "built": "4ae7b0b3bd8aca6544d5d1a2ce8bf1e12fee6662ec5d6c3abf7c352bbbb87aa8",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-simulation.md",
@@ -35098,7 +35213,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/smart-crusher": {
-     "built": "096fe4f2afcffb215f60b00048e03cc02350381159889be5886b3e90d9224e43",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-smart-crusher.md",
@@ -35114,7 +35229,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/strands": {
-     "built": "2ad6cee6d8a9c2cb7225c4c38c9d68acfdb6db1299adc4ced04fb230ddf2f5a7",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-strands.md",
@@ -35125,8 +35240,15 @@
      "url": "https://github.com/headroomlabs-ai/headroom/blob/HEAD/docs/content/docs/strands.mdx",
      "version": "headroom@0d7d61d (2026-10-06)"
     },
+    "docs/content/docs/teams": {
+     "built": "",
+     "outputs": [],
+     "sha256": "c28053c65fba04f84b6620159c37fae35306b084c14a0ddb0cc521ebc32aff1b",
+     "url": "https://github.com/headroomlabs-ai/headroom/blob/HEAD/docs/content/docs/teams.mdx",
+     "version": "headroom@976aa71 (2026-10-10)"
+    },
     "docs/content/docs/text-and-logs": {
-     "built": "6bbec7f4b7fe5df36f22a23c91ce69cff743cb16c708539cba18f246f1e18b1f",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-text-and-logs.md",
@@ -35142,7 +35264,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/troubleshooting": {
-     "built": "5749536b1093cf1938b31caf860db23f5a9afa487ef020255d3b5ec0dff94b00",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-troubleshooting.md",
@@ -35178,7 +35300,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/vercel-ai-sdk": {
-     "built": "53615fdfcd347513fed1efbbd10ed6ee154de931dac37b1e948bcbcfc0ffd378",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-vercel-ai-sdk.md",
@@ -35190,7 +35312,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/vscode-claude-code": {
-     "built": "1d780deda53815b6041cd0f05706451a6bd040f927a9f0344a94a574705cdede",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-vscode-claude-code.md",
@@ -35206,7 +35328,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/content/docs/vscode-copilot": {
-     "built": "d662bc3375306225c9a88ab6f37406af7aeaec8e06bf652ded8e7f8115a6d851",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-content-docs-vscode-copilot.md",
@@ -35222,7 +35344,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/context-mode-integration-analysis": {
-     "built": "4b62eca596ec3ad8de86ba800b5dd3e316c80ad36868c5628fc9540585bbcaa1",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-context-mode-integration-analysis.md",
@@ -35258,7 +35380,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/metrics-technical-guide": {
-     "built": "6605fae6e24f83b4d1f7384ab907b97e06b348c15484921419a9c38a498443d0",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-metrics-technical-guide.md",
@@ -35290,7 +35412,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/observability": {
-     "built": "e19fea94664bf3734a0b2bb7b81790c6f1b5cdc0fc5db1d1090f5c05e3c4821d",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-observability.md",
@@ -35314,7 +35436,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     },
     "docs/platform-stabilization": {
-     "built": "0cbb3fe76707900c29d1ead7e63b8e5e51047d6714acb2a336a09f1a7bf6763f",
+     "built": "",
      "outputs": [
       {
        "path": "headroom/docs/headroom-docs-platform-stabilization.md",
@@ -35326,7 +35448,7 @@
      "version": "headroom@0d7d61d (2026-10-06)"
     }
    },
-   "version": "headroom@01185e3 (2026-10-06)"
+   "version": "headroom@976aa71 (2026-10-10)"
   },
   "headroom-docs": {
    "head": "",
