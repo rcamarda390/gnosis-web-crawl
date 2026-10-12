@@ -26098,6 +26098,536 @@
    },
    "version": "docs.cline.bot snapshot 2026-10-06"
   },
+  "codeburn": {
+   "head": "",
+   "pages": {
+    "budget": {
+     "built": "4d43d52f291537bf2460cc90674ee7d1d3f3bc15769bd1364989ca34b8874ce3",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-budget.md",
+       "title": "Budgets"
+      }
+     ],
+     "sha256": "4d43d52f291537bf2460cc90674ee7d1d3f3bc15769bd1364989ca34b8874ce3",
+     "url": "https://codeburn.app/docs/budget",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "cli-options": {
+     "built": "9b6feb6aa27fec6b31492e451eba6a661ffa1b774695c1f0d3aca2aaf4af3c20",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-cli-options.md",
+       "title": "Command-Line Options"
+      },
+      {
+       "path": "codeburn/general/codeburn-cli-options-2.md",
+       "title": "Command-Line Options: Sharing & devices"
+      }
+     ],
+     "sha256": "9b6feb6aa27fec6b31492e451eba6a661ffa1b774695c1f0d3aca2aaf4af3c20",
+     "url": "https://codeburn.app/docs/cli-options",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "compare": {
+     "built": "dbcff9dcd385814d87ace0041bd322d1942f5259b4c082ee7deea510b1f24144",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-compare.md",
+       "title": "Compare"
+      }
+     ],
+     "sha256": "dbcff9dcd385814d87ace0041bd322d1942f5259b4c082ee7deea510b1f24144",
+     "url": "https://codeburn.app/docs/compare",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "contributing": {
+     "built": "f5d51d9521d3f31a061cc4a95ec1e0b5469ca3b357c58288cf71c6c732ae1b17",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-contributing.md",
+       "title": "Contributing"
+      }
+     ],
+     "sha256": "f5d51d9521d3f31a061cc4a95ec1e0b5469ca3b357c58288cf71c6c732ae1b17",
+     "url": "https://codeburn.app/docs/contributing",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "cursor-sync": {
+     "built": "63bd3e6a1e91bfc4694a8d3f372e2feb4a1a4da5cc85eb092ff0d2ab7277a1fb",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-cursor-sync.md",
+       "title": "Cursor Sync and Import"
+      }
+     ],
+     "sha256": "63bd3e6a1e91bfc4694a8d3f372e2feb4a1a4da5cc85eb092ff0d2ab7277a1fb",
+     "url": "https://codeburn.app/docs/cursor-sync",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "dashboard": {
+     "built": "02fee14957dfadba4431923c4e3a958ef2778be367e51c43f4f5bcd062344b2f",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-dashboard.md",
+       "title": "Dashboard"
+      }
+     ],
+     "sha256": "02fee14957dfadba4431923c4e3a958ef2778be367e51c43f4f5bcd062344b2f",
+     "url": "https://codeburn.app/docs/dashboard",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "data-locations": {
+     "built": "55c2b4bd37b4bc5619c52db091e06ea2d8882561296f60501a5fda0eeefdce96",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-data-locations.md",
+       "title": "Data Locations"
+      }
+     ],
+     "sha256": "55c2b4bd37b4bc5619c52db091e06ea2d8882561296f60501a5fda0eeefdce96",
+     "url": "https://codeburn.app/docs/data-locations",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "desktop": {
+     "built": "0e40d5070e24cdc6fb3befaba4a06369ac78e6214908a1a455f1f91134ea05c4",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-desktop.md",
+       "title": "Desktop App"
+      },
+      {
+       "path": "codeburn/general/codeburn-desktop-2.md",
+       "title": "Desktop App: Estimated Figures"
+      }
+     ],
+     "sha256": "0e40d5070e24cdc6fb3befaba4a06369ac78e6214908a1a455f1f91134ea05c4",
+     "url": "https://codeburn.app/docs/desktop",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "device-sharing": {
+     "built": "8ac5e0cf6e5ba6f405662a23feea099f7c5a710ad57610fd2718f518ff502558",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-device-sharing.md",
+       "title": "Device Sharing"
+      }
+     ],
+     "sha256": "8ac5e0cf6e5ba6f405662a23feea099f7c5a710ad57610fd2718f518ff502558",
+     "url": "https://codeburn.app/docs/device-sharing",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "environment": {
+     "built": "8b110bed49e80b4fb2f6c5a9a3ed30ce5e86b34105ae6ba6fcf59d92f2982a5c",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-environment.md",
+       "title": "Environment Variables"
+      },
+      {
+       "path": "codeburn/general/codeburn-environment-2.md",
+       "title": "Environment Variables: Integrations"
+      }
+     ],
+     "sha256": "8b110bed49e80b4fb2f6c5a9a3ed30ce5e86b34105ae6ba6fcf59d92f2982a5c",
+     "url": "https://codeburn.app/docs/environment",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "estimated-costs": {
+     "built": "42f67e446176a64f3aa9ae8454c61e88fa98183419788e0f27f04b8a0108de67",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-estimated-costs.md",
+       "title": "Estimated Costs (~)"
+      }
+     ],
+     "sha256": "42f67e446176a64f3aa9ae8454c61e88fa98183419788e0f27f04b8a0108de67",
+     "url": "https://codeburn.app/docs/estimated-costs",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "experimental": {
+     "built": "2210b3fcdf38519335090bf334b9e29c670f04075fb5d6d485b81d63fb27fd6e",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-experimental.md",
+       "title": "Experimental"
+      }
+     ],
+     "sha256": "2210b3fcdf38519335090bf334b9e29c670f04075fb5d6d485b81d63fb27fd6e",
+     "url": "https://codeburn.app/docs/experimental",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "filtering": {
+     "built": "1b0600a864948a1b281c72d644a593cff3791d9977a6ab652ec8c6720a900ef8",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-filtering.md",
+       "title": "Filtering"
+      }
+     ],
+     "sha256": "1b0600a864948a1b281c72d644a593cff3791d9977a6ab652ec8c6720a900ef8",
+     "url": "https://codeburn.app/docs/filtering",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "getting-started": {
+     "built": "16d8fa0ffdc2e4f3b92c9c1fc7e3fbbbb6c477ea13275e5bb861de850a4cbeae",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-getting-started.md",
+       "title": "Getting Started"
+      }
+     ],
+     "sha256": "16d8fa0ffdc2e4f3b92c9c1fc7e3fbbbb6c477ea13275e5bb861de850a4cbeae",
+     "url": "https://codeburn.app/docs/getting-started",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "gnome": {
+     "built": "5fb595b736b00a72892489e86bb088e79cacdcca78536610c9f0b350a5c5ac95",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-gnome.md",
+       "title": "GNOME Extension"
+      }
+     ],
+     "sha256": "5fb595b736b00a72892489e86bb088e79cacdcca78536610c9f0b350a5c5ac95",
+     "url": "https://codeburn.app/docs/gnome",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "guard": {
+     "built": "26fb17c3e0208ecb309d072a1a0b3e8950d90382861661a949fee2c36d7d03b6",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-guard.md",
+       "title": "Guard"
+      }
+     ],
+     "sha256": "26fb17c3e0208ecb309d072a1a0b3e8950d90382861661a949fee2c36d7d03b6",
+     "url": "https://codeburn.app/docs/guard",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "index": {
+     "built": "b07b17fc90b5a9a11ed71d71a26f04515005213118630f47164a7fa0236f73dc",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-index.md",
+       "title": "Overview"
+      }
+     ],
+     "sha256": "b07b17fc90b5a9a11ed71d71a26f04515005213118630f47164a7fa0236f73dc",
+     "url": "https://codeburn.app/docs",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "installation": {
+     "built": "b4d621b849bd832428e5c2fda02eeecb742ec1f5abd3114ae99d336dac2cf702",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-installation.md",
+       "title": "Installation"
+      }
+     ],
+     "sha256": "b4d621b849bd832428e5c2fda02eeecb742ec1f5abd3114ae99d336dac2cf702",
+     "url": "https://codeburn.app/docs/installation",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "json-output": {
+     "built": "d4d9f71d0841c03597d571bf831666e0534ffe6cf6d965e3b1e152a9c1fc486d",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-json-output.md",
+       "title": "JSON Output"
+      }
+     ],
+     "sha256": "d4d9f71d0841c03597d571bf831666e0534ffe6cf6d965e3b1e152a9c1fc486d",
+     "url": "https://codeburn.app/docs/json-output",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "mcp": {
+     "built": "21d749746c399acffa59b4cafd5dca9886c6b270e370f6ccaf3f3426744de835",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-mcp.md",
+       "title": "MCP Server"
+      }
+     ],
+     "sha256": "21d749746c399acffa59b4cafd5dca9886c6b270e370f6ccaf3f3426744de835",
+     "url": "https://codeburn.app/docs/mcp",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "menubar": {
+     "built": "ddd7c7274ec10d36b3f71b304bd4f04d44f332b431a455d105b00040f6c64c2a",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-menubar.md",
+       "title": "Menu Bar"
+      },
+      {
+       "path": "codeburn/general/codeburn-menubar-2.md",
+       "title": "Menu Bar: Settings"
+      }
+     ],
+     "sha256": "ddd7c7274ec10d36b3f71b304bd4f04d44f332b431a455d105b00040f6c64c2a",
+     "url": "https://codeburn.app/docs/menubar",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "model-aliases": {
+     "built": "5704aab5bdffb94a41b64a32875db151ad3ed39563bcc812885db00ef262b29d",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-model-aliases.md",
+       "title": "Model Aliases"
+      }
+     ],
+     "sha256": "5704aab5bdffb94a41b64a32875db151ad3ed39563bcc812885db00ef262b29d",
+     "url": "https://codeburn.app/docs/model-aliases",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "models": {
+     "built": "0701b99261f9a95dd9120cc6afec6b0162a90a3f84a13dca8fdb4f04bafb2549",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-models.md",
+       "title": "Models"
+      }
+     ],
+     "sha256": "0701b99261f9a95dd9120cc6afec6b0162a90a3f84a13dca8fdb4f04bafb2549",
+     "url": "https://codeburn.app/docs/models",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "optimize": {
+     "built": "52445f3eb566e2edf047f040b6fa7844c920466b39afd5bb37b8686c80f1821b",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-optimize.md",
+       "title": "Optimize"
+      }
+     ],
+     "sha256": "52445f3eb566e2edf047f040b6fa7844c920466b39afd5bb37b8686c80f1821b",
+     "url": "https://codeburn.app/docs/optimize",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "plans": {
+     "built": "65d2b21faae6db3b42751fb0a1ba29874acd306c0ec05fe02290d1b01ea49b97",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-plans.md",
+       "title": "Plans & Currency"
+      }
+     ],
+     "sha256": "65d2b21faae6db3b42751fb0a1ba29874acd306c0ec05fe02290d1b01ea49b97",
+     "url": "https://codeburn.app/docs/plans",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "privacy": {
+     "built": "5a1d47980a8504c80d99876b25b55dffbc0d27e4529ee8a2c8f5f9d59b086e66",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-privacy.md",
+       "title": "Privacy & Telemetry"
+      }
+     ],
+     "sha256": "5a1d47980a8504c80d99876b25b55dffbc0d27e4529ee8a2c8f5f9d59b086e66",
+     "url": "https://codeburn.app/docs/privacy",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "projects": {
+     "built": "fd414ca9e70873b00321c99c936f49cf52063c7206a7ce6a4b2765211c187f55",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-projects.md",
+       "title": "Projects"
+      }
+     ],
+     "sha256": "fd414ca9e70873b00321c99c936f49cf52063c7206a7ce6a4b2765211c187f55",
+     "url": "https://codeburn.app/docs/projects",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "provider-notes": {
+     "built": "d5420a509acb1ae8df46805f5dc7212a200245a7652ecc8c61f203dc7c63e352",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-provider-notes.md",
+       "title": "Provider Notes"
+      },
+      {
+       "path": "codeburn/general/codeburn-provider-notes-2.md",
+       "title": "Provider Notes: KiloCode"
+      }
+     ],
+     "sha256": "d5420a509acb1ae8df46805f5dc7212a200245a7652ecc8c61f203dc7c63e352",
+     "url": "https://codeburn.app/docs/provider-notes",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "providers": {
+     "built": "ec0956a9da0c6267a9be26ce0cd0025519f42c08e5650291d4b2c50443e9685e",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-providers.md",
+       "title": "Supported Tools"
+      }
+     ],
+     "sha256": "ec0956a9da0c6267a9be26ce0cd0025519f42c08e5650291d4b2c50443e9685e",
+     "url": "https://codeburn.app/docs/providers",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "proxy-pricing": {
+     "built": "95f21f90473584fe035c6818968ced214d94955baffa27c1172f5bde9707b222",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-proxy-pricing.md",
+       "title": "Local & Proxy Pricing"
+      }
+     ],
+     "sha256": "95f21f90473584fe035c6818968ced214d94955baffa27c1172f5bde9707b222",
+     "url": "https://codeburn.app/docs/proxy-pricing",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "quickstart": {
+     "built": "54d0cd4f118a196f824a117c60785555f1d6c1e97d656434e991e40caa8692bb",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-quickstart.md",
+       "title": "Quickstart"
+      }
+     ],
+     "sha256": "54d0cd4f118a196f824a117c60785555f1d6c1e97d656434e991e40caa8692bb",
+     "url": "https://codeburn.app/docs/quickstart",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "quotas": {
+     "built": "be1e7dea765eaac13b06b468a11f84629bab064a2edf7ee8f3694ddd081d2cff",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-quotas.md",
+       "title": "Quotas"
+      },
+      {
+       "path": "codeburn/general/codeburn-quotas-2.md",
+       "title": "Quotas: Peak and off-peak hours"
+      }
+     ],
+     "sha256": "be1e7dea765eaac13b06b468a11f84629bab064a2edf7ee8f3694ddd081d2cff",
+     "url": "https://codeburn.app/docs/quotas",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "reports": {
+     "built": "5e0b91f9c7b0c0f2eea3528d8cd25ff47003cb13fae0c1e723598f5b75b8984a",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-reports.md",
+       "title": "Reports"
+      }
+     ],
+     "sha256": "5e0b91f9c7b0c0f2eea3528d8cd25ff47003cb13fae0c1e723598f5b75b8984a",
+     "url": "https://codeburn.app/docs/reports",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "sessions": {
+     "built": "2bc5ec63f4ceb67f068b107c437fb6a097f01745e052f017ff5d99162c65ded1",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-sessions.md",
+       "title": "Sessions & Pull Requests"
+      },
+      {
+       "path": "codeburn/general/codeburn-sessions-2.md",
+       "title": "Sessions & Pull Requests: Session drawer"
+      },
+      {
+       "path": "codeburn/general/codeburn-sessions-3.md",
+       "title": "Sessions & Pull Requests: Worth a look"
+      },
+      {
+       "path": "codeburn/general/codeburn-sessions-4.md",
+       "title": "Sessions & Pull Requests: Pull requests"
+      },
+      {
+       "path": "codeburn/general/codeburn-sessions-5.md",
+       "title": "Sessions & Pull Requests: How pull requests are detected"
+      }
+     ],
+     "sha256": "2bc5ec63f4ceb67f068b107c437fb6a097f01745e052f017ff5d99162c65ded1",
+     "url": "https://codeburn.app/docs/sessions",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "status-export": {
+     "built": "b8d53aae7df3808da32aa2a5e5f4e09a11e54bd1d46823ffac404635c0e8e875",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-status-export.md",
+       "title": "Status & Export"
+      }
+     ],
+     "sha256": "b8d53aae7df3808da32aa2a5e5f4e09a11e54bd1d46823ffac404635c0e8e875",
+     "url": "https://codeburn.app/docs/status-export",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "sync": {
+     "built": "b20c2ce224c15496661012b8e36c6b60fd1535709706dc8a40d95b691a5c43c2",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-sync.md",
+       "title": "Sync"
+      }
+     ],
+     "sha256": "b20c2ce224c15496661012b8e36c6b60fd1535709706dc8a40d95b691a5c43c2",
+     "url": "https://codeburn.app/docs/sync",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "updates": {
+     "built": "7c25770f8ba6e2ee0b11644af13d5b9a1e8e59a8a5b3e3e1cfb3d13a62006fb9",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-updates.md",
+       "title": "Updates"
+      }
+     ],
+     "sha256": "7c25770f8ba6e2ee0b11644af13d5b9a1e8e59a8a5b3e3e1cfb3d13a62006fb9",
+     "url": "https://codeburn.app/docs/updates",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "vscode": {
+     "built": "0482ea68d71293ee236beb12cce602231b1fb74fdd2c57ab419b474e100f3fe5",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-vscode.md",
+       "title": "VS Code Extension"
+      },
+      {
+       "path": "codeburn/general/codeburn-vscode-2.md",
+       "title": "VS Code Extension: Privacy"
+      }
+     ],
+     "sha256": "0482ea68d71293ee236beb12cce602231b1fb74fdd2c57ab419b474e100f3fe5",
+     "url": "https://codeburn.app/docs/vscode",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "web": {
+     "built": "0ea8b8a15d1e6485e20af6cb1a4787f68b07c7e787bbf6f40d2530eb6e0c3bb5",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-web.md",
+       "title": "Web Dashboard"
+      }
+     ],
+     "sha256": "0ea8b8a15d1e6485e20af6cb1a4787f68b07c7e787bbf6f40d2530eb6e0c3bb5",
+     "url": "https://codeburn.app/docs/web",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    },
+    "yield": {
+     "built": "e726265813cdb52ae215b85abfaa8903577f729b79ea9bfa248872b3f3ac4d97",
+     "outputs": [
+      {
+       "path": "codeburn/general/codeburn-yield.md",
+       "title": "Yield"
+      }
+     ],
+     "sha256": "e726265813cdb52ae215b85abfaa8903577f729b79ea9bfa248872b3f3ac4d97",
+     "url": "https://codeburn.app/docs/yield",
+     "version": "codeburn.app/docs snapshot 2026-10-12"
+    }
+   },
+   "version": "codeburn.app/docs snapshot 2026-10-12"
+  },
   "gitlab": {
    "head": "",
    "pages": {
