@@ -272,6 +272,34 @@
         "^/learn/"
       ],
       "version_label": "code.visualstudio.com snapshot"
+    },
+    {
+      "name": "codeburn",
+      "type": "local_snapshot",
+      "base_url": "https://codeburn.app/docs",
+      "version_label": "codeburn.app/docs snapshot",
+      "snapshot_date": "2026-10-12"
+    },
+    {
+      "name": "codeburn-repo",
+      "type": "github_docs",
+      "repo": "https://github.com/getagentseal/codeburn.git",
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "SUPPORT.md",
+        "CODE_OF_CONDUCT.md",
+        "docs/"
+      ]
+    },
+    {
+      "name": "codeburn-site",
+      "type": "local_snapshot",
+      "base_url": "https://codeburn.app",
+      "version_label": "codeburn.app non-docs snapshot",
+      "snapshot_date": "2026-10-12"
     }
   ]
 }
