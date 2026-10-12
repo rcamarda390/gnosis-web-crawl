@@ -343,7 +343,23 @@ def fetch_sphinx(src, so):
     return {"version": f"{label} {TODAY}"}, pages, errs
 
 
-ADAPTERS = {"llms": fetch_llms, "github_docs": fetch_git, "pypi_readme": fetch_pypi, "sphinx_html": fetch_sphinx}
+def fetch_snapshot(src, so):
+    """Committed pre-scraped markdown in snapshots/<name>/<slug>.md (site not fetchable from CI). slug 'index' -> base_url."""
+    d = f"{ROOT}/snapshots/{src['name']}"
+    pages = {}
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.endswith(".md"):
+            slug = f[:-3]
+            u = src["base_url"] if slug == "index" else f"{src['base_url'].rstrip('/')}/{slug}"
+            with open(f"{d}/{f}", encoding="utf-8") as fh:
+                pages[slug] = (u, clean(fh.read()))
+    if not pages:
+        raise RuntimeError(f"no snapshot pages in {d}")
+    return {"version": f"{src['version_label']} {src.get('snapshot_date', TODAY)}"}, pages, []
+
+
+ADAPTERS = {"llms": fetch_llms, "github_docs": fetch_git, "pypi_readme": fetch_pypi, "sphinx_html": fetch_sphinx,
+            "local_snapshot": fetch_snapshot}
 
 
 # ---------- state ----------

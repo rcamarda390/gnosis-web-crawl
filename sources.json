@@ -272,6 +272,13 @@
         "^/learn/"
       ],
       "version_label": "code.visualstudio.com snapshot"
+    },
+    {
+      "name": "codeburn",
+      "type": "local_snapshot",
+      "base_url": "https://codeburn.app/docs",
+      "version_label": "codeburn.app/docs snapshot",
+      "snapshot_date": "2026-10-12"
     }
   ]
 }
