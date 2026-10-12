@@ -5,9 +5,9 @@ description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp mark
 
 # doc-vault-sync
 
-Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
+Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. Firecrawl is needed only to refresh the committed codeburn snapshots (see Refresh a snapshot source).
 
-## Sources (14 subjects, 14 entries)
+## Sources (16 subjects, 18 entries; vscode-docs is in sources.json, llms, code.visualstudio.com/llms.txt, and not described below)
 
 ```
 gnosis-mcp      github_docs  nicholasglazer/gnosis-mcp  all markdown: README, CHANGELOG, CLAUDE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, llms-install, docs/, agents/, skills/ (gnosismcp.com/doc/docs renders the same docs/ files, has no .md endpoint, and its version lags, so the site is not crawled)
@@ -24,6 +24,9 @@ aws-cli         llms         docs.aws.amazon.com/cli/latest/userguide/llms.txt (
 aws-cli-controltower sphinx_html reference/controltower command pages (29 pages: index + 28 commands)
 python          sphinx_html  docs.python.org/3 tutorial, cmdline, reference index, 30 stdlib pages (body ends at div.clearer, no pager)
 git             sphinx_html  git-scm.com/docs 30 command and concept pages (body_re: div#main up to footer)
+codeburn        local_snapshot codeburn.app/docs, 40 pages, committed in snapshots/codeburn/ (site blocked from CI egress and the sandbox). Excludes /docs/sponsors, translated /<lang>/docs copies. Copied by agents from Firecrawl output, not re-verified page by page
+codeburn-site   local_snapshot codeburn.app non-docs content: /blog (index + 4 posts), /compare, /compare/ccusage, /telemetry, /agent, 4 landing pages (ai-coding-cost-tracker, claude-code-cost-tracker, cursor-usage, codex-usage), 13 files in snapshots/codeburn-site/. Slug "--" = "/". Excludes /, /teams, /media, /sponsor, /changelog (repo CHANGELOG covers it)
+codeburn-repo   github_docs  getagentseal/codeburn  README, CHANGELOG, CONTRIBUTING, SECURITY, SUPPORT, CODE_OF_CONDUCT, docs/ (80 files incl. docs/providers and docs/design). Different page set from the site: 32 site pages have no repo equivalent
 ```
 
 ## Loading into gnosis (verified in gnosis-mcp 0.17.5 source)
@@ -38,6 +41,7 @@ Keep the full vault/ tree on the host. Ingest is incremental: unchanged files (s
 
 ```
 sources.json          what to crawl (edit this to add or scope a source)
+snapshots/<source>/   COMMITTED pre-scraped markdown for local_snapshot sources. <slug>.md, slug index = base_url, "--" in slug = "/"
 scripts/sync.py       plan | sync | build | all
 scripts/validate.py   gnosis checks, must pass before merge (DVS_PARTIAL=1 for partial vaults)
 scripts/configure.py  workflow inputs -> sources.json edits (new site, widen)
@@ -105,9 +109,26 @@ pypi_readme  sha256 of README + package version
 
 ## Add a source
 
-Easiest: workflow inputs new_name, new_type, new_target (scripts/configure.py edits sources.json, PR saves it). By hand: add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown). Run plan, then all, then validate.
+Easiest: workflow inputs new_name, new_type, new_target (scripts/configure.py edits sources.json, PR saves it). By hand: add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown), local_snapshot (reads snapshots/<name>/*.md; needs base_url, version_label, snapshot_date; not available as workflow new_type). Run plan, then all, then validate.
+
+## Refresh a snapshot source (codeburn, codeburn-site)
+
+No live fetch: sync reads the committed files, so a refresh means re-scraping into snapshots/<name>/ first.
+
+```
+1. firecrawl_map https://codeburn.app  -> URL list
+2. firecrawl_scrape each page, ONE at a time with a few seconds between calls (parallel scrapes hit the req/min limit), formats markdown, onlyMainContent true
+3. write snapshots/<name>/<slug>.md verbatim: no frontmatter, drop nav, footer, CTA, sponsor and promo blocks
+4. bump snapshot_date in sources.json
+5. python3 scripts/sync.py all --full --source codeburn,codeburn-site,codeburn-repo
+6. DVS_PARTIAL=1 python3 scripts/validate.py
+```
+
+codeburn-repo needs no scrape: github_docs, skipped when HEAD sha is unchanged.
 
 ## Needs verification
+
+- codeburn and codeburn-site snapshots (53 pages) were copied by agents and not diffed against a re-scrape. Overlap with codeburn-repo content is expected (duplicate topics in search).
 
 - GitLab 18.11.11-ee docs source (git tag v18.11.11-ee or instance /help).
 - Airflow sphinx_html adapter: ran live (2 pages). verified_against says Needs verification because the stable page title carried no version. Code blocks carry no language tag.
