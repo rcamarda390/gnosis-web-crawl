@@ -347,13 +347,13 @@ def fetch_sphinx(src, so):
 
 
 def fetch_snapshot(src, so):
-    """Committed pre-scraped markdown in snapshots/<name>/<slug>.md (site not fetchable from CI). slug 'index' -> base_url."""
+    """Committed pre-scraped markdown in snapshots/<name>/<slug>.md (site not fetchable from CI). slug 'index' -> base_url, '--' in slug -> '/'."""
     d = f"{ROOT}/snapshots/{src['name']}"
     pages = {}
     for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
         if f.endswith(".md"):
             slug = f[:-3]
-            u = src["base_url"] if slug == "index" else f"{src['base_url'].rstrip('/')}/{slug}"
+            u = src["base_url"] if slug == "index" else f"{src['base_url'].rstrip('/')}/{slug.replace('--', '/')}"
             with open(f"{d}/{f}", encoding="utf-8") as fh:
                 pages[slug] = (u, clean(fh.read()))
     if not pages:
