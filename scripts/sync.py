@@ -60,6 +60,9 @@ def clean(text):
     text = strip_comments(text)
     text = "\n".join(l.rstrip() for l in text.split("\n"))
     text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+    lines = text.rstrip("\n").split("\n")
+    if lines[-1].startswith("```") and sum(l.startswith("```") for l in lines) % 2:
+        text = "\n".join(lines[:-1]) + "\n"  # stray closing fence at EOF in the source
     if meta.get("title") and not re.match(r"#\s", text):
         text = f"# {meta['title']}\n\n{text}"
     return one_h1(text)

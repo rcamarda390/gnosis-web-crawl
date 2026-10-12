@@ -26628,6 +26628,1808 @@
    },
    "version": "codeburn.app/docs snapshot 2026-10-12"
   },
+  "codeburn-repo": {
+   "head": "3ebcfb1cefbed0343f3125769a39368aa1f48b48",
+   "pages": {
+    "CHANGELOG": {
+     "built": "2c4abb9c02c104c2ba8b778bc31d5b3fbe1759392ba90d93614967407b9dc555",
+     "outputs": [
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog.md",
+       "title": "Changelog"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-2.md",
+       "title": "Changelog: Added (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-3.md",
+       "title": "Changelog: Fixed (money)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-4.md",
+       "title": "Changelog: Fixed"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-5.md",
+       "title": "Changelog: Added (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-6.md",
+       "title": "Changelog: Added (cont. 3)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-7.md",
+       "title": "Changelog: Added (cont. 4)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-8.md",
+       "title": "Changelog: Added (cont. 6)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-9.md",
+       "title": "Changelog: Added (cont. 8)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-10.md",
+       "title": "Changelog: Added (cont. 10)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-11.md",
+       "title": "Changelog: Added (macOS)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-12.md",
+       "title": "Changelog: Added (macOS) (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-13.md",
+       "title": "Changelog: Added (macOS) (cont. 4)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-14.md",
+       "title": "Changelog: Added (Windows)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-15.md",
+       "title": "Changelog: Changed (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-16.md",
+       "title": "Changelog: Changed (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-17.md",
+       "title": "Changelog: Changed (cont. 4)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-18.md",
+       "title": "Changelog: Changed (cont. 6)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-19.md",
+       "title": "Changelog: Changed (cont. 8)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-20.md",
+       "title": "Changelog: Fixed (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-21.md",
+       "title": "Changelog: Fixed (cont. 4)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-22.md",
+       "title": "Changelog: Fixed (cont. 6)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-23.md",
+       "title": "Changelog: Fixed (cont. 8)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-24.md",
+       "title": "Changelog: Fixed (cont. 11)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-25.md",
+       "title": "Changelog: Fixed (cont. 13)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-26.md",
+       "title": "Changelog: Fixed (cont. 16)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-27.md",
+       "title": "Changelog: Fixed (cont. 18)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-28.md",
+       "title": "Changelog: Fixed (cont. 20)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-29.md",
+       "title": "Changelog: Fixed (cont. 23)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-30.md",
+       "title": "Changelog: Fixed (cont. 25)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-31.md",
+       "title": "Changelog: Fixed (cont. 27)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-32.md",
+       "title": "Changelog: Fixed (cont. 30)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-33.md",
+       "title": "Changelog: Fixed (menubar) (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-34.md",
+       "title": "Changelog: Fixed (menubar) (cont. 3)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-35.md",
+       "title": "Changelog: Fixed (menubar) (cont. 5)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-36.md",
+       "title": "Changelog: Fixed (menubar) (cont. 7)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-37.md",
+       "title": "Changelog: Internal (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-38.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-39.md",
+       "title": "Changelog: Added (macOS)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-40.md",
+       "title": "Changelog: Added (Windows)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-41.md",
+       "title": "Changelog: Fixed"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-42.md",
+       "title": "Changelog: Fixed (menubar)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-43.md",
+       "title": "Changelog: Fixed (menubar) (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-44.md",
+       "title": "Changelog: Internal"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-45.md",
+       "title": "Changelog: Internal (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-46.md",
+       "title": "Changelog: Added (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-47.md",
+       "title": "Changelog: Fixed (desktop)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-48.md",
+       "title": "Changelog: Fixed (TUI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-49.md",
+       "title": "Changelog: Added (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-50.md",
+       "title": "Changelog: Fixed (TUI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-51.md",
+       "title": "Changelog: Added (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-52.md",
+       "title": "Changelog: Added (cont. 3)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-53.md",
+       "title": "Changelog: Added (Windows)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-54.md",
+       "title": "Changelog: Added (Windows) (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-55.md",
+       "title": "Changelog: Added (CLI) (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-56.md",
+       "title": "Changelog: Added (Desktop & Menubar) (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-57.md",
+       "title": "Changelog: Changed (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-58.md",
+       "title": "Changelog: Changed (cont. 5)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-59.md",
+       "title": "Changelog: Changed (cont. 7)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-60.md",
+       "title": "Changelog: Changed (cont. 9)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-61.md",
+       "title": "Changelog: Changed (cont. 11)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-62.md",
+       "title": "Changelog: Changed (Linux packaging)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-63.md",
+       "title": "Changelog: Fixed (Desktop & Menubar) (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-64.md",
+       "title": "Changelog: Fixed (Desktop & Menubar) (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-65.md",
+       "title": "Changelog: Fixed"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-66.md",
+       "title": "Changelog: Fixed (cont. 3)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-67.md",
+       "title": "Changelog: Fixed (cont. 5)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-68.md",
+       "title": "Changelog: Fixed (cont. 6)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-69.md",
+       "title": "Changelog: Fixed (cont. 8)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-70.md",
+       "title": "Changelog: Fixed (cont. 11)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-71.md",
+       "title": "Changelog: Fixed (cont. 14)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-72.md",
+       "title": "Changelog: Fixed (cont. 16)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-73.md",
+       "title": "Changelog: Fixed (cont. 18)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-74.md",
+       "title": "Changelog: Fixed (cont. 20)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-75.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-76.md",
+       "title": "Changelog: Fixed (CLI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-77.md",
+       "title": "Changelog: Fixed (CLI) (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-78.md",
+       "title": "Changelog: Fixed (CLI) (cont. 4)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-79.md",
+       "title": "Changelog: Accuracy"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-80.md",
+       "title": "Changelog: Menubar"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-81.md",
+       "title": "Changelog: Fixed (CLI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-82.md",
+       "title": "Changelog: Added (CLI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-83.md",
+       "title": "Changelog: Fixed (CLI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-84.md",
+       "title": "Changelog: Fixed (CLI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-85.md",
+       "title": "Changelog: Fixed (CLI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-86.md",
+       "title": "Changelog: Added (CLI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-87.md",
+       "title": "Changelog: Fixed (CLI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-88.md",
+       "title": "Changelog: Added (CLI)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-89.md",
+       "title": "Changelog: Fixed (macOS menubar)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-90.md",
+       "title": "Changelog: 0.9.5 - 2026-05-01"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-91.md",
+       "title": "Changelog: 0.9.3 - 2026-04-28"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-92.md",
+       "title": "Changelog: 0.9.0 - 2026-04-24"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-93.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-94.md",
+       "title": "Changelog: 0.8.5 - 2026-04-21"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-95.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-96.md",
+       "title": "Changelog: 0.7.2 - 2026-04-17"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-97.md",
+       "title": "Changelog: 0.7.0 - 2026-04-16"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-98.md",
+       "title": "Changelog: 0.6.0 - 2026-04-16"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-99.md",
+       "title": "Changelog: 0.4.4 - 2026-04-15"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-changelog-100.md",
+       "title": "Changelog: 0.2.0 - 2026-04-14"
+      }
+     ],
+     "sha256": "2c4abb9c02c104c2ba8b778bc31d5b3fbe1759392ba90d93614967407b9dc555",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/CHANGELOG.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "CODE_OF_CONDUCT": {
+     "built": "000a3ed358f1a20e1f455d5bbba8c39d0d116fb1e3d4d6147fe71ad6930f3e8f",
+     "outputs": [
+      {
+       "path": "codeburn-repo/general/codeburn-repo-code-of-conduct.md",
+       "title": "Contributor Covenant Code of Conduct"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-code-of-conduct-2.md",
+       "title": "Contributor Covenant Code of Conduct: Enforcement Guidelines"
+      }
+     ],
+     "sha256": "000a3ed358f1a20e1f455d5bbba8c39d0d116fb1e3d4d6147fe71ad6930f3e8f",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/CODE_OF_CONDUCT.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "CONTRIBUTING": {
+     "built": "165a7aec25c0c5ed3fec88d48007edb0d2a7b6e002b9c40ead0b6281bc79dd24",
+     "outputs": [
+      {
+       "path": "codeburn-repo/general/codeburn-repo-contributing.md",
+       "title": "Contributing to CodeBurn"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-contributing-2.md",
+       "title": "Contributing to CodeBurn: Tests"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-contributing-3.md",
+       "title": "Contributing to CodeBurn: Adding a New Provider"
+      }
+     ],
+     "sha256": "165a7aec25c0c5ed3fec88d48007edb0d2a7b6e002b9c40ead0b6281bc79dd24",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/CONTRIBUTING.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "README": {
+     "built": "5398e7e20b506cedb13e01ba5c3ee7a54b14349bfa68b49cc60dc0f7ab8bd8fe",
+     "outputs": [
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme.md",
+       "title": "codeburn-repo README"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-2.md",
+       "title": "codeburn-repo README: The problem"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-3.md",
+       "title": "codeburn-repo README: Stay ahead"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-4.md",
+       "title": "codeburn-repo README: Works with 42 tools (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-5.md",
+       "title": "codeburn-repo README: Works with 42 tools (cont. 3)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-6.md",
+       "title": "codeburn-repo README: Works with 42 tools (cont. 5)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-7.md",
+       "title": "codeburn-repo README: Built in the open (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-8.md",
+       "title": "codeburn-repo README: The manual"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-9.md",
+       "title": "codeburn-repo README: Questions (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-10.md",
+       "title": "codeburn-repo README: Questions (cont. 3)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-11.md",
+       "title": "codeburn-repo README: Questions (cont. 5)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-12.md",
+       "title": "codeburn-repo README: Questions (cont. 7)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-13.md",
+       "title": "codeburn-repo README: Questions (cont. 9)"
+      },
+      {
+       "path": "codeburn-repo/general/codeburn-repo-readme-14.md",
+       "title": "codeburn-repo README: Telemetry (cont. 2)"
+      }
+     ],
+     "sha256": "5398e7e20b506cedb13e01ba5c3ee7a54b14349bfa68b49cc60dc0f7ab8bd8fe",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/README.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "SECURITY": {
+     "built": "fb30f12ddb9d827bf1a0363a0de744208e2d4883b2e69b271ef9b2154379688d",
+     "outputs": [
+      {
+       "path": "codeburn-repo/general/codeburn-repo-security.md",
+       "title": "Security Policy"
+      }
+     ],
+     "sha256": "fb30f12ddb9d827bf1a0363a0de744208e2d4883b2e69b271ef9b2154379688d",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/SECURITY.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "SUPPORT": {
+     "built": "2c603ca314a54a8e43abe0af24d8c0122f8a4dcb0bb6c285d8f826beca19b3a2",
+     "outputs": [
+      {
+       "path": "codeburn-repo/general/codeburn-repo-support.md",
+       "title": "Support"
+      }
+     ],
+     "sha256": "2c603ca314a54a8e43abe0af24d8c0122f8a4dcb0bb6c285d8f826beca19b3a2",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/SUPPORT.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/README": {
+     "built": "fc6fa1e769cfce4dce5f15d54713e5cafe99f74dad0780a9ed01051a4d7f7842",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-readme.md",
+       "title": "Docs index"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-readme-2.md",
+       "title": "Docs index: docs/providers/"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-readme-3.md",
+       "title": "Docs index: docs/release-acceptance/"
+      }
+     ],
+     "sha256": "fc6fa1e769cfce4dce5f15d54713e5cafe99f74dad0780a9ed01051a4d7f7842",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/README.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/architecture": {
+     "built": "133238d358f46d845a53d74f4aad991f13eb9eba8d5f76983a8272f9322963be",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-architecture.md",
+       "title": "CodeBurn Architecture"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-architecture-2.md",
+       "title": "CodeBurn Architecture: Parallel Cold Parse"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-architecture-3.md",
+       "title": "CodeBurn Architecture: Cache Layers"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-architecture-4.md",
+       "title": "CodeBurn Architecture: WSL roots (Windows)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-architecture-5.md",
+       "title": "CodeBurn Architecture: Model rows and billing routes (src/models.ts)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-architecture-6.md",
+       "title": "CodeBurn Architecture: Windows Menubar (windows/)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-architecture-7.md",
+       "title": "CodeBurn Architecture: Tests"
+      }
+     ],
+     "sha256": "133238d358f46d845a53d74f4aad991f13eb9eba8d5f76983a8272f9322963be",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/architecture.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/by-branch": {
+     "built": "a7c244a05f56c16434aabcca91a8c072883d1f11def6cc666c4f8703552de90b",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-by-branch.md",
+       "title": "Spend by branch and worktree"
+      }
+     ],
+     "sha256": "a7c244a05f56c16434aabcca91a8c072883d1f11def6cc666c4f8703552de90b",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/by-branch.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/cli": {
+     "built": "960d5d92d6715b633a410217cda1e2f50086b2d768d25265c547e3e3057363fc",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-cli.md",
+       "title": "Command reference"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-cli-2.md",
+       "title": "Command reference: Command reference (continued 2)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-cli-3.md",
+       "title": "Command reference: Your month at a glance"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-cli-4.md",
+       "title": "Command reference: Filtering"
+      }
+     ],
+     "sha256": "960d5d92d6715b633a410217cda1e2f50086b2d768d25265c547e3e3057363fc",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/cli.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/compare-cohorts": {
+     "built": "cc273aaa4350b11c5326615b36a7d7bcd0a9b50257df6ba3e4b8e1f47c6d2cc5",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-compare-cohorts.md",
+       "title": "Cohort model comparison (Compare \u2192 Cohorts)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-compare-cohorts-2.md",
+       "title": "Cohort model comparison (Compare \u2192 Cohorts): Selection and the volume band"
+      }
+     ],
+     "sha256": "cc273aaa4350b11c5326615b36a7d7bcd0a9b50257df6ba3e4b8e1f47c6d2cc5",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/compare-cohorts.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/compare-periods": {
+     "built": "31750a0f4dc7cd2e9211a630e94a6605c27b147db008a516ebebcc2cf7f1f522",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-compare-periods.md",
+       "title": "Compare periods"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-compare-periods-2.md",
+       "title": "Compare periods: Reading the report (cont. 1)"
+      }
+     ],
+     "sha256": "31750a0f4dc7cd2e9211a630e94a6605c27b147db008a516ebebcc2cf7f1f522",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/compare-periods.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/configuration": {
+     "built": "47d2617b2ea2e5c05e5323c9706d28fd0681ac2dc81c6a4a73fb3931049e75dd",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-configuration.md",
+       "title": "Configuration"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-configuration-2.md",
+       "title": "Configuration: Environment variables"
+      }
+     ],
+     "sha256": "47d2617b2ea2e5c05e5323c9706d28fd0681ac2dc81c6a4a73fb3931049e75dd",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/configuration.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/design/capacity-dock": {
+     "built": "d7f010c39686aa5c21cf24403cf0f9aee95b928fb730cab3960433ff6e5ba4d0",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-capacity-dock.md",
+       "title": "Capacity Dock"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-capacity-dock-2.md",
+       "title": "Capacity Dock: Resting"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-capacity-dock-3.md",
+       "title": "Capacity Dock: Detail bubble"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-capacity-dock-4.md",
+       "title": "Capacity Dock: Placement and window behavior"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-capacity-dock-5.md",
+       "title": "Capacity Dock: Visual contract (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-capacity-dock-6.md",
+       "title": "Capacity Dock: Verification and acceptance"
+      }
+     ],
+     "sha256": "d7f010c39686aa5c21cf24403cf0f9aee95b928fb730cab3960433ff6e5ba4d0",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/design/capacity-dock.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/design/codeburn-desktop": {
+     "built": "4c8fe1bfc7820e06d758804bd20ddd7c6745b568d6dc0dfdcd790369157a6071",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop.md",
+       "title": "CodeBurn Desktop \u2014 Design Spec"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop-2.md",
+       "title": "CodeBurn Desktop \u2014 Design Spec: 4. Data contract (the menubar pattern, generalized)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop-3.md",
+       "title": "CodeBurn Desktop \u2014 Design Spec: 6. Section specs (what each renders)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop-4.md",
+       "title": "CodeBurn Desktop \u2014 Design Spec: 10. Risks / open items"
+      }
+     ],
+     "sha256": "4c8fe1bfc7820e06d758804bd20ddd7c6745b568d6dc0dfdcd790369157a6071",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/design/codeburn-desktop.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/design/codeburn-desktop-plan": {
+     "built": "4def3cd4e00c6cdd48e4c8f81726d4fe8037a13c14a3c31501a8436873580682",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop-plan.md",
+       "title": "CodeBurn Desktop Implementation Plan"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop-plan-2.md",
+       "title": "CodeBurn Desktop Implementation Plan: CLI data contract (what main spawns)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop-plan-3.md",
+       "title": "CodeBurn Desktop Implementation Plan: File Structure"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop-plan-4.md",
+       "title": "CodeBurn Desktop Implementation Plan: Task 0 \u2014 Scaffold + shell (BLOCKS ALL) \u00b7 Opus 4.8 (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop-plan-5.md",
+       "title": "CodeBurn Desktop Implementation Plan: Task 1a \u2014 CLI spend --format flow-json (model\u00d7project matrix) \u00b7 Codex 5.6-high"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop-plan-6.md",
+       "title": "CodeBurn Desktop Implementation Plan: Tasks 2\u20137 \u2014 the six sections"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-desktop-plan-7.md",
+       "title": "CodeBurn Desktop Implementation Plan: Task 8 \u2014 Integration + states + docs \u00b7 Opus 4.8"
+      }
+     ],
+     "sha256": "4def3cd4e00c6cdd48e4c8f81726d4fe8037a13c14a3c31501a8436873580682",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/design/codeburn-desktop-plan.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/design/codeburn-mcp": {
+     "built": "f00a0d4e077fafe2389ac28ec83c04cbcb84fcd31ff259a0dd94a74f249f2d6e",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp.md",
+       "title": "CodeBurn MCP Server \u2014 Design Spec"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-2.md",
+       "title": "CodeBurn MCP Server \u2014 Design Spec: Dependencies & build"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-3.md",
+       "title": "CodeBurn MCP Server \u2014 Design Spec: 6. Privacy / Redaction"
+      }
+     ],
+     "sha256": "f00a0d4e077fafe2389ac28ec83c04cbcb84fcd31ff259a0dd94a74f249f2d6e",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/design/codeburn-mcp.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/design/codeburn-mcp-plan": {
+     "built": "468f97989c77487bc49df90f104a53a4693a509b0a14a96447e91db1a9161f9a",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-plan.md",
+       "title": "CodeBurn MCP Server \u2014 Implementation Plan"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-plan-2.md",
+       "title": "CodeBurn MCP Server \u2014 Implementation Plan: Task 2: Move buildPeriodData into a shared module"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-plan-3.md",
+       "title": "CodeBurn MCP Server \u2014 Implementation Plan: Task 3: Extract buildMenubarPayloadForRange (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-plan-4.md",
+       "title": "CodeBurn MCP Server \u2014 Implementation Plan: Task 4: Project-name redaction"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-plan-5.md",
+       "title": "CodeBurn MCP Server \u2014 Implementation Plan: Task 5: Markdown table renderers (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-plan-6.md",
+       "title": "CodeBurn MCP Server \u2014 Implementation Plan: Task 5: Markdown table renderers (cont. 3)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-plan-7.md",
+       "title": "CodeBurn MCP Server \u2014 Implementation Plan: Task 6: MCP server (tools, schemas, handlers, coalescing) (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-plan-8.md",
+       "title": "CodeBurn MCP Server \u2014 Implementation Plan: Task 6: MCP server (tools, schemas, handlers, coalescing) (cont. 3)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-plan-9.md",
+       "title": "CodeBurn MCP Server \u2014 Implementation Plan: Task 6: MCP server (tools, schemas, handlers, coalescing) (cont. 4)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-codeburn-mcp-plan-10.md",
+       "title": "CodeBurn MCP Server \u2014 Implementation Plan: Self-Review"
+      }
+     ],
+     "sha256": "468f97989c77487bc49df90f104a53a4693a509b0a14a96447e91db1a9161f9a",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/design/codeburn-mcp-plan.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/design/desktop-data-lifecycle": {
+     "built": "2fc4253c6d9de5862ddac152aea864193ded659881a80c406642a955660c01c2",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-desktop-data-lifecycle.md",
+       "title": "Desktop data lifecycle"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-desktop-data-lifecycle-2.md",
+       "title": "Desktop data lifecycle: Plans and Menu Bar capability contract"
+      }
+     ],
+     "sha256": "2fc4253c6d9de5862ddac152aea864193ded659881a80c406642a955660c01c2",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/design/desktop-data-lifecycle.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/design/perf-cache-fix": {
+     "built": "d11ec921772a6076f51469137dfe80c536d2ced000f3d97f78080443d4fa9dd6",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-perf-cache-fix.md",
+       "title": "Spec: fast-path snapshot for codeburn status --format menubar-json"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-perf-cache-fix-2.md",
+       "title": "Spec: fast-path snapshot for codeburn status --format menubar-json: Debounce design decision"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-perf-cache-fix-3.md",
+       "title": "Spec: fast-path snapshot for codeburn status --format menubar-json: Scope"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-design-perf-cache-fix-4.md",
+       "title": "Spec: fast-path snapshot for codeburn status --format menubar-json: Reconciliation with the resident serve --stdio proce"
+      }
+     ],
+     "sha256": "d11ec921772a6076f51469137dfe80c536d2ced000f3d97f78080443d4fa9dd6",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/design/perf-cache-fix.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/drill-through": {
+     "built": "6a02b03d1830b3f4651cc4a2df16c455042a4d43098f0ab02b0691195b6d78ca",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-drill-through.md",
+       "title": "Drill-through: from aggregates to the sessions behind them"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-drill-through-2.md",
+       "title": "Drill-through: from aggregates to the sessions behind them: Data path"
+      }
+     ],
+     "sha256": "6a02b03d1830b3f4651cc4a2df16c455042a4d43098f0ab02b0691195b6d78ca",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/drill-through.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/guard": {
+     "built": "a30c8cd1c6a61e0982ada7a04d8b15f157497e40bc25e5d386fcf4fa8515ae89",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-guard.md",
+       "title": "Guard your budget"
+      }
+     ],
+     "sha256": "a30c8cd1c6a61e0982ada7a04d8b15f157497e40bc25e5d386fcf4fa8515ae89",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/guard.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/how-it-works": {
+     "built": "4238cd74de052aa0d6165d95343df45cd4141f95156558df889599f69a6733f9",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-how-it-works.md",
+       "title": "How CodeBurn reads your data"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-how-it-works-2.md",
+       "title": "How CodeBurn reads your data: Per-tool data locations and parsing"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-how-it-works-3.md",
+       "title": "How CodeBurn reads your data: Per-tool data locations and parsing (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-how-it-works-4.md",
+       "title": "How CodeBurn reads your data: Per-tool data locations and parsing (cont. 4)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-how-it-works-5.md",
+       "title": "How CodeBurn reads your data: Reading the dashboard"
+      }
+     ],
+     "sha256": "4238cd74de052aa0d6165d95343df45cd4141f95156558df889599f69a6733f9",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/how-it-works.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/mcp": {
+     "built": "46e0ac6a7a9b0a79ea92aab7e45d2ed7734b33e4dc17d2b51858f2fd66f1abae",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-mcp.md",
+       "title": "CodeBurn in your agent (MCP)"
+      }
+     ],
+     "sha256": "46e0ac6a7a9b0a79ea92aab7e45d2ed7734b33e4dc17d2b51858f2fd66f1abae",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/mcp.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/menubar": {
+     "built": "81c8d2a8817cdc442aeb68733d343f52951b3653b45a551dbcf9a9d3ff3f35bf",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-menubar.md",
+       "title": "Menu bar, tray, and Capacity Dock"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-menubar-2.md",
+       "title": "Menu bar, tray, and Capacity Dock: Windows"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-menubar-3.md",
+       "title": "Menu bar, tray, and Capacity Dock: WSL"
+      }
+     ],
+     "sha256": "81c8d2a8817cdc442aeb68733d343f52951b3653b45a551dbcf9a9d3ff3f35bf",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/menubar.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/optimize": {
+     "built": "61d43377ce7d7224fc9bd3d18eb47f0f0d10dd723bd3c957175ffed365d197d3",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-optimize.md",
+       "title": "optimize"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-optimize-2.md",
+       "title": "optimize: After you apply"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-optimize-3.md",
+       "title": "optimize: Claude Code session population"
+      }
+     ],
+     "sha256": "61d43377ce7d7224fc9bd3d18eb47f0f0d10dd723bd3c957175ffed365d197d3",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/optimize.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/plans-and-quota": {
+     "built": "9233efc9cb595fb09470196d62fe40709f15a870595df5e8aa93a24996f9daea",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-plans-and-quota.md",
+       "title": "Plans and provider quota"
+      }
+     ],
+     "sha256": "9233efc9cb595fb09470196d62fe40709f15a870595df5e8aa93a24996f9daea",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/plans-and-quota.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/NEW_PROVIDER": {
+     "built": "9af9a1e51796b891e29c3e6763f29066549ceb981f1e26222aa137d07d1376b4",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-new-provider.md",
+       "title": "New provider checklist"
+      }
+     ],
+     "sha256": "9af9a1e51796b891e29c3e6763f29066549ceb981f1e26222aa137d07d1376b4",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/NEW_PROVIDER.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/README": {
+     "built": "8f127f64111b9d9ff02f28e8ac6d163389013c3e17c121640ae09c6056feb989",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-readme.md",
+       "title": "Provider Docs"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-readme-2.md",
+       "title": "Provider Docs: Lazy (loaded on first call)"
+      }
+     ],
+     "sha256": "8f127f64111b9d9ff02f28e8ac6d163389013c3e17c121640ae09c6056feb989",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/README.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/amp": {
+     "built": "612f077eeae1dcc3dd9f4e5611b3e61e41870b05581a94f19a0f396cf0a8ed49",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-amp.md",
+       "title": "Amp"
+      }
+     ],
+     "sha256": "612f077eeae1dcc3dd9f4e5611b3e61e41870b05581a94f19a0f396cf0a8ed49",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/amp.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/antigravity": {
+     "built": "ad2b841c9b52b15fb7ae97353bbc161ecd2f1beebe49aad1d0c623bf64901970",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-antigravity.md",
+       "title": "Antigravity"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-antigravity-2.md",
+       "title": "Antigravity: Storage format"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-antigravity-3.md",
+       "title": "Antigravity: Accuracy (cont. 1)"
+      }
+     ],
+     "sha256": "ad2b841c9b52b15fb7ae97353bbc161ecd2f1beebe49aad1d0c623bf64901970",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/antigravity.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/claude": {
+     "built": "6ed61082e9d42b5dbeda99d7f4980006b25d77252e40c29a1532c027710d7878",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-claude.md",
+       "title": "Claude"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-claude-2.md",
+       "title": "Claude: Pricing"
+      }
+     ],
+     "sha256": "6ed61082e9d42b5dbeda99d7f4980006b25d77252e40c29a1532c027710d7878",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/claude.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/cline": {
+     "built": "aaddaed89f00f06df1b84a6958f4e8f5fa54d1f2e368c3bea98994f419dae205",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-cline.md",
+       "title": "Cline"
+      }
+     ],
+     "sha256": "aaddaed89f00f06df1b84a6958f4e8f5fa54d1f2e368c3bea98994f419dae205",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/cline.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/cline-cli": {
+     "built": "3f092afd3ea5e83930dbefe9210a79b9de413e36baa6fae9f97838f4eb0cee06",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-cline-cli.md",
+       "title": "Cline CLI"
+      }
+     ],
+     "sha256": "3f092afd3ea5e83930dbefe9210a79b9de413e36baa6fae9f97838f4eb0cee06",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/cline-cli.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/codebuff": {
+     "built": "3ffa3e60fa42d8080999cfacd8e5216af6f4d1863b18fcec4a9c25b8ea543b97",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-codebuff.md",
+       "title": "Codebuff"
+      }
+     ],
+     "sha256": "3ffa3e60fa42d8080999cfacd8e5216af6f4d1863b18fcec4a9c25b8ea543b97",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/codebuff.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/codewhale": {
+     "built": "8d6d1f7df050ebdcfaf542c6e895d6d6e86ffa086586dbf18bc82a5418c8610d",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-codewhale.md",
+       "title": "CodeWhale"
+      }
+     ],
+     "sha256": "8d6d1f7df050ebdcfaf542c6e895d6d6e86ffa086586dbf18bc82a5418c8610d",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/codewhale.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/codex": {
+     "built": "01c172832119ec1a58ef791f4b815969ba4e2793ed4839ef906a472cdb7ce3bc",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-codex.md",
+       "title": "Codex"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-codex-2.md",
+       "title": "Codex: Deduplication"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-codex-3.md",
+       "title": "Codex: Seat-based plans (Plus, Pro, Team)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-codex-4.md",
+       "title": "Codex: plan_type cannot distinguish Business from Enterprise"
+      }
+     ],
+     "sha256": "01c172832119ec1a58ef791f4b815969ba4e2793ed4839ef906a472cdb7ce3bc",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/codex.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/command-code": {
+     "built": "8fd21f62490ecbe1ad65017784519217b3433c51276acfc6df14a573fabcbdcb",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-command-code.md",
+       "title": "Command Code"
+      }
+     ],
+     "sha256": "8fd21f62490ecbe1ad65017784519217b3433c51276acfc6df14a573fabcbdcb",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/command-code.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/copilot": {
+     "built": "d9e72464a9c7131e22f51d086f3335a46e12bb1b066f94179fea00e65e497653",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-copilot.md",
+       "title": "Copilot"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-copilot-2.md",
+       "title": "Copilot: VS Code agent host (Copilot CLI engine) (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-copilot-3.md",
+       "title": "Copilot: Session store (CLI / GitHub desktop app)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-copilot-4.md",
+       "title": "Copilot: Session store (CLI / GitHub desktop app) (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-copilot-5.md",
+       "title": "Copilot: Session store (CLI / GitHub desktop app) (cont. 4)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-copilot-6.md",
+       "title": "Copilot: JetBrains IDEs (IntelliJ, PyCharm, \u2026)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-copilot-7.md",
+       "title": "Copilot: JetBrains IDEs (IntelliJ, PyCharm, \u2026) (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-copilot-8.md",
+       "title": "Copilot: Live quota (Copilot subscription) (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-copilot-9.md",
+       "title": "Copilot: GitHub Enterprise Cloud hosts (*.ghe.com)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-copilot-10.md",
+       "title": "Copilot: Sharp edges"
+      }
+     ],
+     "sha256": "d9e72464a9c7131e22f51d086f3335a46e12bb1b066f94179fea00e65e497653",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/copilot.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/crush": {
+     "built": "71de0022779bd0d2e5dc3f60109fcedf5f385109a4a0c5e442d16c9596f92688",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-crush.md",
+       "title": "Crush"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-crush-2.md",
+       "title": "Crush: When fixing a bug here"
+      }
+     ],
+     "sha256": "71de0022779bd0d2e5dc3f60109fcedf5f385109a4a0c5e442d16c9596f92688",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/crush.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/cursor": {
+     "built": "d92e8158fbb87ada30af2c96a1228ec936f88ec50ac8a2f2fa906039f7d112c0",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-cursor.md",
+       "title": "Cursor"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-cursor-2.md",
+       "title": "Cursor: Importing Cursor's own usage export (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-cursor-3.md",
+       "title": "Cursor: Automatic sync (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-cursor-4.md",
+       "title": "Cursor: When fixing a bug here"
+      }
+     ],
+     "sha256": "d92e8158fbb87ada30af2c96a1228ec936f88ec50ac8a2f2fa906039f7d112c0",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/cursor.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/cursor-agent": {
+     "built": "efbc1fecc61f557ef724692444520f8f1232adfdf6f1083790a523db67803bb8",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-cursor-agent.md",
+       "title": "Cursor Agent"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-cursor-agent-2.md",
+       "title": "Cursor Agent: When fixing a bug here"
+      }
+     ],
+     "sha256": "efbc1fecc61f557ef724692444520f8f1232adfdf6f1083790a523db67803bb8",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/cursor-agent.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/devin": {
+     "built": "c806bb4c4618888a46b42608f8d461c9c1715ba1f47391786cca29057585b8f3",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-devin.md",
+       "title": "Devin"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-devin-2.md",
+       "title": "Devin: Pricing"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-devin-3.md",
+       "title": "Devin: Quirks"
+      }
+     ],
+     "sha256": "c806bb4c4618888a46b42608f8d461c9c1715ba1f47391786cca29057585b8f3",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/devin.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/droid": {
+     "built": "2b0984216e957635f24462eea40e582694e4cbcb2881cba2ccfdc6a1816ca832",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-droid.md",
+       "title": "Droid"
+      }
+     ],
+     "sha256": "2b0984216e957635f24462eea40e582694e4cbcb2881cba2ccfdc6a1816ca832",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/droid.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/dsh": {
+     "built": "53e96bf874473be5950d31944e0e585d9c91f556c4f01db5c606b420fdc3bb01",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-dsh.md",
+       "title": "DeepSeek Harness (dsh)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-dsh-2.md",
+       "title": "DeepSeek Harness (dsh): Quirks"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-dsh-3.md",
+       "title": "DeepSeek Harness (dsh): When fixing a bug here"
+      }
+     ],
+     "sha256": "53e96bf874473be5950d31944e0e585d9c91f556c4f01db5c606b420fdc3bb01",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/dsh.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/forge": {
+     "built": "7d9ebe1d93103de357cb6e172fd233ad48ea7d2e60bbb4a5180cd53923eeea5d",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-forge.md",
+       "title": "Forge"
+      }
+     ],
+     "sha256": "7d9ebe1d93103de357cb6e172fd233ad48ea7d2e60bbb4a5180cd53923eeea5d",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/forge.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/gemini": {
+     "built": "1d94a10532853d9f254d79357964fe1971c5aa6c0e4ec545b889edb6c23d2260",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-gemini.md",
+       "title": "Gemini"
+      }
+     ],
+     "sha256": "1d94a10532853d9f254d79357964fe1971c5aa6c0e4ec545b889edb6c23d2260",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/gemini.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/goose": {
+     "built": "e3c485f84f4c4343cc84481673e4533bc5303611310f5f607c23e22c913801a7",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-goose.md",
+       "title": "Goose"
+      }
+     ],
+     "sha256": "e3c485f84f4c4343cc84481673e4533bc5303611310f5f607c23e22c913801a7",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/goose.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/grok": {
+     "built": "74133f7663d336333a18aeb96dc7453c3338605230b23213f2ae9c6fe663e95d",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-grok.md",
+       "title": "Grok Build"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-grok-2.md",
+       "title": "Grok Build: Quirks"
+      }
+     ],
+     "sha256": "74133f7663d336333a18aeb96dc7453c3338605230b23213f2ae9c6fe663e95d",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/grok.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/grokbot": {
+     "built": "fee139688d8a98068b7c64b693061bb685dd824a2332673eaca19c1405baa61f",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-grokbot.md",
+       "title": "Grok Bot"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-grokbot-2.md",
+       "title": "Grok Bot: Pricing"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-grokbot-3.md",
+       "title": "Grok Bot: Quirks"
+      }
+     ],
+     "sha256": "fee139688d8a98068b7c64b693061bb685dd824a2332673eaca19c1405baa61f",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/grokbot.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/hermes": {
+     "built": "ff99902b36ccf19b14f09cd33a19aea6b4452e997ff5521d4eb3d07b6d957bcd",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-hermes.md",
+       "title": "Hermes Agent"
+      }
+     ],
+     "sha256": "ff99902b36ccf19b14f09cd33a19aea6b4452e997ff5521d4eb3d07b6d957bcd",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/hermes.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/ibm-bob": {
+     "built": "26186e9b4ae5657130f2f7c5e247bcf4ce6330950b8fcf1a73cc8b7f9c4d3113",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-ibm-bob.md",
+       "title": "IBM Bob"
+      }
+     ],
+     "sha256": "26186e9b4ae5657130f2f7c5e247bcf4ce6330950b8fcf1a73cc8b7f9c4d3113",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/ibm-bob.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/kilo-code": {
+     "built": "4be489c227b5318af477e35a19992c1068e5fa74c72307f4aa427d08e520c40a",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-kilo-code.md",
+       "title": "KiloCode"
+      }
+     ],
+     "sha256": "4be489c227b5318af477e35a19992c1068e5fa74c72307f4aa427d08e520c40a",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/kilo-code.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/kimi": {
+     "built": "a5b02f2aa1bc4394c080c66040bba9ad8d605c2b3eee5c706f1b23dd1160e18e",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-kimi.md",
+       "title": "Kimi"
+      }
+     ],
+     "sha256": "a5b02f2aa1bc4394c080c66040bba9ad8d605c2b3eee5c706f1b23dd1160e18e",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/kimi.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/kimicode": {
+     "built": "52d702d2cb1b70c4f2e7b622559d31578f340ddb1e7e036e154c2df914c51058",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-kimicode.md",
+       "title": "Kimi Code"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-kimicode-2.md",
+       "title": "Kimi Code: Subagent accounting (verified at source)"
+      }
+     ],
+     "sha256": "52d702d2cb1b70c4f2e7b622559d31578f340ddb1e7e036e154c2df914c51058",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/kimicode.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/kiro": {
+     "built": "dee363e02bc6ba52479928fa319e71c710d5cd2ae587c1391a9ef10b7ba38364",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-kiro.md",
+       "title": "Kiro"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-kiro-2.md",
+       "title": "Kiro: Quirks"
+      }
+     ],
+     "sha256": "dee363e02bc6ba52479928fa319e71c710d5cd2ae587c1391a9ef10b7ba38364",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/kiro.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/lingtai-tui": {
+     "built": "206adbd51b81ba4a85665a5f5daadb7f9352c003b8842a0da9d55abe73dd8e51",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-lingtai-tui.md",
+       "title": "LingTai TUI"
+      }
+     ],
+     "sha256": "206adbd51b81ba4a85665a5f5daadb7f9352c003b8842a0da9d55abe73dd8e51",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/lingtai-tui.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/mistral-vibe": {
+     "built": "7032ea04d30af63b9a23b30112b23f822dca752ff7332330215166e221152dd3",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-mistral-vibe.md",
+       "title": "Mistral Vibe"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-mistral-vibe-2.md",
+       "title": "Mistral Vibe: Quirks"
+      }
+     ],
+     "sha256": "7032ea04d30af63b9a23b30112b23f822dca752ff7332330215166e221152dd3",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/mistral-vibe.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/mux": {
+     "built": "fbf1fc092f8ca04da28f98b9c4c10196272b65a36aa1468b0a543731da7e725d",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-mux.md",
+       "title": "Mux"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-mux-2.md",
+       "title": "Mux: Quirks"
+      }
+     ],
+     "sha256": "fbf1fc092f8ca04da28f98b9c4c10196272b65a36aa1468b0a543731da7e725d",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/mux.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/omp": {
+     "built": "d855c5231233f26e256926c84e06a02a5495cac717544b300e0f8f7ba4155617",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-omp.md",
+       "title": "OMP"
+      }
+     ],
+     "sha256": "d855c5231233f26e256926c84e06a02a5495cac717544b300e0f8f7ba4155617",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/omp.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/open-design": {
+     "built": "376ee78209ac7968740937fe02cb26719ad2a6c6cf27e6a114779c600c870d17",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-open-design.md",
+       "title": "Open Design"
+      }
+     ],
+     "sha256": "376ee78209ac7968740937fe02cb26719ad2a6c6cf27e6a114779c600c870d17",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/open-design.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/openclaude": {
+     "built": "12a2955731f6ff5ac0051900e7463f52f44632879515ff19617f4ef88d1c514b",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-openclaude.md",
+       "title": "OpenClaude"
+      }
+     ],
+     "sha256": "12a2955731f6ff5ac0051900e7463f52f44632879515ff19617f4ef88d1c514b",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/openclaude.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/openclaw": {
+     "built": "1482b5434118a1760bec87bf404c67417984deb1750da114a547a8d636cd6140",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-openclaw.md",
+       "title": "OpenClaw"
+      }
+     ],
+     "sha256": "1482b5434118a1760bec87bf404c67417984deb1750da114a547a8d636cd6140",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/openclaw.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/opencode": {
+     "built": "3edb104ca454f428b2dc79dc7fa8ff1c094e0999a5a9d8ef698d81008a564f30",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-opencode.md",
+       "title": "OpenCode"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-opencode-2.md",
+       "title": "OpenCode: Quirks"
+      }
+     ],
+     "sha256": "3edb104ca454f428b2dc79dc7fa8ff1c094e0999a5a9d8ef698d81008a564f30",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/opencode.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/pi": {
+     "built": "f4f5bed217cf6073574fa211afde50ac08aec94f8c3965e8852d4f0b535dacca",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-pi.md",
+       "title": "Pi"
+      }
+     ],
+     "sha256": "f4f5bed217cf6073574fa211afde50ac08aec94f8c3965e8852d4f0b535dacca",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/pi.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/quickdesk": {
+     "built": "3e07b012ff8d988e6c0866f202d87525947a733c0dc5bb90bddb0ffe11c9993a",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-quickdesk.md",
+       "title": "Quick Desktop"
+      }
+     ],
+     "sha256": "3e07b012ff8d988e6c0866f202d87525947a733c0dc5bb90bddb0ffe11c9993a",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/quickdesk.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/qwen": {
+     "built": "31fc580ef1a41d81f1997c83811636e2224baf60f831cef94472ae1e46172a2e",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-qwen.md",
+       "title": "Qwen"
+      }
+     ],
+     "sha256": "31fc580ef1a41d81f1997c83811636e2224baf60f831cef94472ae1e46172a2e",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/qwen.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/vercel-gateway": {
+     "built": "e05bd89095b1fe97cb39b9960ad517c398532bf4b6b5392d01385c5bf75fffdc",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-vercel-gateway.md",
+       "title": "Vercel AI Gateway"
+      }
+     ],
+     "sha256": "e05bd89095b1fe97cb39b9960ad517c398532bf4b6b5392d01385c5bf75fffdc",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/vercel-gateway.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/vscode-cline-parser": {
+     "built": "126c188dffabff5eff059aef22333ef8b0ed4d23db25d2093a08c810cb9dfa59",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-vscode-cline-parser.md",
+       "title": "vscode-cline-parser (Shared Helper)"
+      }
+     ],
+     "sha256": "126c188dffabff5eff059aef22333ef8b0ed4d23db25d2093a08c810cb9dfa59",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/vscode-cline-parser.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/warp": {
+     "built": "c1ca9c203c2057f1f2967931fb4901ae9d76be88f0f4e1698f968727c3b4648a",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-warp.md",
+       "title": "Warp"
+      }
+     ],
+     "sha256": "c1ca9c203c2057f1f2967931fb4901ae9d76be88f0f4e1698f968727c3b4648a",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/warp.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/zcode": {
+     "built": "306fc6812994a5d786e23c0c62fe8a16a89dd05245daefff4bb9edf68e4261e6",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-zcode.md",
+       "title": "ZCode"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-zcode-2.md",
+       "title": "ZCode: Plan quota (live)"
+      }
+     ],
+     "sha256": "306fc6812994a5d786e23c0c62fe8a16a89dd05245daefff4bb9edf68e4261e6",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/zcode.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/zed": {
+     "built": "ede89d3b7fa992494ad52bb6162679df5fa517d6df2811c1cdcb42d3d537c808",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-zed.md",
+       "title": "Zed"
+      }
+     ],
+     "sha256": "ede89d3b7fa992494ad52bb6162679df5fa517d6df2811c1cdcb42d3d537c808",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/zed.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/providers/zerostack": {
+     "built": "bbf147689c45ba01702db12a89784cb9c144d1caaa23cb6bebd5b7dfa5020bf8",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-providers-zerostack.md",
+       "title": "Zerostack"
+      }
+     ],
+     "sha256": "bbf147689c45ba01702db12a89784cb9c144d1caaa23cb6bebd5b7dfa5020bf8",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/zerostack.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/release-acceptance/AGENT-RUNBOOK": {
+     "built": "ee12cd1d6916860aa03cfb2d8673d51e10abafa8e540854234b72770f87bfd53",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-release-acceptance-agent-runbook.md",
+       "title": "Release-acceptance agent runbook"
+      }
+     ],
+     "sha256": "ee12cd1d6916860aa03cfb2d8673d51e10abafa8e540854234b72770f87bfd53",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/release-acceptance/AGENT-RUNBOOK.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/release-acceptance/README": {
+     "built": "4306bf65a4a9d9fdddef79634709defb496842dd7ac1cc4cfd8b2186cd558d9e",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-release-acceptance-readme.md",
+       "title": "CodeBurn release acceptance"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-release-acceptance-readme-2.md",
+       "title": "CodeBurn release acceptance: Privacy and safety"
+      }
+     ],
+     "sha256": "4306bf65a4a9d9fdddef79634709defb496842dd7ac1cc4cfd8b2186cd558d9e",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/release-acceptance/README.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/sync/DEVELOPER": {
+     "built": "12dfe439cfc2a0e7bcc30cfe34cf973bdcd144fa3142f0e249c51f68ee0c82b8",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-sync-developer.md",
+       "title": "Sync \u2014 Developer Documentation"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-sync-developer-2.md",
+       "title": "Sync \u2014 Developer Documentation: Span identity (deterministic)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-sync-developer-3.md",
+       "title": "Sync \u2014 Developer Documentation: Span attributes (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-sync-developer-4.md",
+       "title": "Sync \u2014 Developer Documentation: Testing"
+      }
+     ],
+     "sha256": "12dfe439cfc2a0e7bcc30cfe34cf973bdcd144fa3142f0e249c51f68ee0c82b8",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/sync/DEVELOPER.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/sync/README": {
+     "built": "f6d923a29bd6157e1bd10a9085af6ef85b2378ec0a902c1a668fc04a82349a0b",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-sync-readme.md",
+       "title": "codeburn sync"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-sync-readme-2.md",
+       "title": "codeburn sync: What Gets Sent (cont. 1)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-sync-readme-3.md",
+       "title": "codeburn sync: Git attribution (opt-in: --attribution) (cont. 2)"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-sync-readme-4.md",
+       "title": "codeburn sync: FAQ (cont. 1)"
+      }
+     ],
+     "sha256": "f6d923a29bd6157e1bd10a9085af6ef85b2378ec0a902c1a668fc04a82349a0b",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/sync/README.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/vscode": {
+     "built": "ddacfb877f26b20983627409babc33ad0e867f840bdbcf6c172471dcc4a3ddbc",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-vscode.md",
+       "title": "VS Code extension"
+      },
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-vscode-2.md",
+       "title": "VS Code extension: Building and testing"
+      }
+     ],
+     "sha256": "ddacfb877f26b20983627409babc33ad0e867f840bdbcf6c172471dcc4a3ddbc",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/vscode.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/web": {
+     "built": "ac119047714410a265fccb1128a16b80477c459a688b4e7678a356b02fc6e42e",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-web.md",
+       "title": "Browser dashboard"
+      }
+     ],
+     "sha256": "ac119047714410a265fccb1128a16b80477c459a688b4e7678a356b02fc6e42e",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/web.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    },
+    "docs/yield": {
+     "built": "798d1c279d40e6adeb113ef7181d0dc17f016a004ad4973bc3bb410db06fb383",
+     "outputs": [
+      {
+       "path": "codeburn-repo/docs/codeburn-repo-docs-yield.md",
+       "title": "Track what shipped"
+      }
+     ],
+     "sha256": "798d1c279d40e6adeb113ef7181d0dc17f016a004ad4973bc3bb410db06fb383",
+     "url": "https://github.com/getagentseal/codeburn/blob/HEAD/docs/yield.md",
+     "version": "codeburn@3ebcfb1 (2026-10-11)"
+    }
+   },
+   "version": "codeburn@3ebcfb1 (2026-10-11)"
+  },
   "gitlab": {
    "head": "",
    "pages": {
