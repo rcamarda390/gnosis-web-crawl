@@ -8,3 +8,6 @@
 {"q": "headroom proxy compress claude code", "expect": "by-subject/headroom/docs/"}
 {"q": "archify authoring cookbook", "expect": "archify-docs-authoring-cookbook"}
 {"q": "gnosis ingest prune stale", "expect": "gnosis-mcp-readme"}
+{"q": "docker container stop signal timeout", "expect": "docker-cli-container-stop"}
+{"q": "docker container ls filter status running", "expect": "docker-cli-container-ls"}
+{"q": "docker container exec environment variables", "expect": "docker-cli-container-exec"}

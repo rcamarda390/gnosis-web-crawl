@@ -7,7 +7,7 @@ description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp mark
 
 Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
 
-## Sources (14 subjects, 14 entries)
+## Sources (15 subjects, 15 entries)
 
 ```
 gnosis-mcp      github_docs  nicholasglazer/gnosis-mcp  all markdown: README, CHANGELOG, CLAUDE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, llms-install, docs/, agents/, skills/ (gnosismcp.com/doc/docs renders the same docs/ files, has no .md endpoint, and its version lags, so the site is not crawled)
@@ -24,6 +24,7 @@ aws-cli         llms         docs.aws.amazon.com/cli/latest/userguide/llms.txt (
 aws-cli-controltower sphinx_html reference/controltower command pages (29 pages: index + 28 commands)
 python          sphinx_html  docs.python.org/3 tutorial, cmdline, reference index, 30 stdlib pages (body ends at div.clearer, no pager)
 git             sphinx_html  git-scm.com/docs 30 command and concept pages (body_re: div#main up to footer)
+docker-cli      local_snapshot docs.docker.com/reference/cli/docker  PARTIAL: 18 pages in snapshots/docker-cli/ (container core commands + container parent). Firecrawl-scraped 2026-10-19; site unreachable from CI. Remaining ~38 pages (container rm/run/start/stats/top/unpause/update/wait, image, network, volume, system) pending
 ```
 
 ## Loading into gnosis (verified in gnosis-mcp 0.17.5 source)
@@ -44,6 +45,7 @@ scripts/configure.py  workflow inputs -> sources.json edits (new site, widen)
 state/manifest.json   per page sha256, source version, output files
 state/last-run.md     human report, becomes PR body
 raw/<source>/         cleaned source markdown. GITIGNORED, regenerated every run
+snapshots/<name>/     committed pre-scraped markdown for local_snapshot sources (codeburn, codeburn-site, docker-cli). One file per page, slug "--" = "/", "index" = base_url
 vault/                gnosis input. GITIGNORED, shipped as the workflow artifact "vault". Run: gnosis-mcp ingest ./vault/ --prune
 tests/selfcheck.py    offline test of change detection
 ```
