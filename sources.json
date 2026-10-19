@@ -300,6 +300,13 @@
       "base_url": "https://codeburn.app",
       "version_label": "codeburn.app non-docs snapshot",
       "snapshot_date": "2026-10-12"
+    },
+    {
+      "name": "docker-cli",
+      "type": "local_snapshot",
+      "base_url": "https://docs.docker.com/reference/cli/docker",
+      "version_label": "docs.docker.com CLI reference snapshot",
+      "snapshot_date": "2026-10-19"
     }
   ]
 }
