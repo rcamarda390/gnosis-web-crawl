@@ -300,6 +300,15 @@
       "base_url": "https://codeburn.app",
       "version_label": "codeburn.app non-docs snapshot",
       "snapshot_date": "2026-10-12"
+    },
+    {
+      "name": "gnosis-mcp-blog",
+      "type": "sphinx_html",
+      "pages": [
+        "https://teru.sh/blog/gnosis-mcp-docs-in-60ms/"
+      ],
+      "body_re": "<article[^>]*>(.*?)</article>",
+      "version_label": "teru.sh blog snapshot"
     }
   ]
 }
