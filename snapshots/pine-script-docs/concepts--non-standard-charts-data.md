@@ -21,7 +21,12 @@ This script requests the close value of Heikin-Ashi bars and plots them on top o
  
 
 ```
-Pine Script®Copied//@version=6indicator("HA Close", "", true)haTicker = ticker.heikinashi(syminfo.tickerid)haClose = request.security(haTicker, timeframe.period, close)plot(haClose, "HA Close", color.black, 3)
+//@version=6
+indicator("HA Close", "", true)
+haTicker = ticker.heikinashi(syminfo.tickerid)
+haClose = request.security(haTicker, timeframe.period, close)
+plot(haClose, "HA Close", color.black, 3)
+
 ```
 
  
@@ -35,7 +40,13 @@ If you wanted to omit values for extended hours in the last example, an intermed
  
 
 ```
-Pine Script®Copied//@version=6indicator("HA Close", "", true)regularSessionTicker = ticker.new(syminfo.prefix, syminfo.ticker, session.regular)haTicker = ticker.heikinashi(regularSessionTicker)haClose = request.security(haTicker, timeframe.period, close, gaps = barmerge.gaps_on)plot(haClose, "HA Close", color.black, 3, plot.style_linebr)
+//@version=6
+indicator("HA Close", "", true)
+regularSessionTicker = ticker.new(syminfo.prefix, syminfo.ticker, session.regular)
+haTicker = ticker.heikinashi(regularSessionTicker)
+haClose = request.security(haTicker, timeframe.period, close, gaps = barmerge.gaps_on)
+plot(haClose, "HA Close", color.black, 3, plot.style_linebr)
+
 ```
 
  
@@ -51,7 +62,16 @@ This script plots Heikin-Ashi candles under the chart:
  
 
 ```
-Pine Script®Copied//@version=6indicator("Heikin-Ashi candles")CANDLE_GREEN = #26A69ACANDLE_RED   = #EF5350haTicker = ticker.heikinashi(syminfo.tickerid)[haO, haH, haL, haC] = request.security(haTicker, timeframe.period, [open, high, low, close])candleColor = haC >= haO ? CANDLE_GREEN : CANDLE_REDplotcandle(haO, haH, haL, haC, color = candleColor)
+//@version=6
+indicator("Heikin-Ashi candles")
+CANDLE_GREEN = #26A69A
+CANDLE_RED   = #EF5350
+
+haTicker = ticker.heikinashi(syminfo.tickerid)
+[haO, haH, haL, haC] = request.security(haTicker, timeframe.period, [open, high, low, close])
+candleColor = haC >= haO ? CANDLE_GREEN : CANDLE_RED
+plotcandle(haO, haH, haL, haC, color = candleColor)
+
 ```
 
  
@@ -65,7 +85,12 @@ Note that:
 Renko bars only plot price movements, without taking time or volume into consideration. They look like bricks stacked in adjacent columns. A new brick is only drawn after the price passes the top or bottom by a predetermined amount. The [ticker.renko()](https://www.tradingview.com/pine-script-reference/v6/#fun_ticker%7Bdot%7Drenko) function creates a ticker id which can be used with [request.security()](https://www.tradingview.com/pine-script-reference/v6/#fun_request%7Bdot%7Dsecurity) to fetch Renko values, but there is no Pine Script function to draw Renko bars on the chart: 
 
 ```
-Pine Script®Copied//@version=6indicator("", "", true)renkoTicker = ticker.renko(syminfo.tickerid, "ATR", 10)renkoLow = request.security(renkoTicker, timeframe.period, low)plot(renkoLow)
+//@version=6
+indicator("", "", true)
+renkoTicker = ticker.renko(syminfo.tickerid, "ATR", 10)
+renkoLow = request.security(renkoTicker, timeframe.period, low)
+plot(renkoLow)
+
 ```
 
  
@@ -75,7 +100,12 @@ Pine Script®Copied//@version=6indicator("", "", true)renkoTicker = ticker.r
 The Line Break chart type displays a series of vertical boxes that are based on price changes. The [ticker.linebreak()](https://www.tradingview.com/pine-script-reference/v6/#fun_ticker%7Bdot%7Dlinebreak) function creates a ticker id which can be used with [request.security()](https://www.tradingview.com/pine-script-reference/v6/#fun_request%7Bdot%7Dsecurity) to fetch “Line Break” values, but there is no Pine Script function to draw such bars on the chart: 
 
 ```
-Pine Script®Copied//@version=6indicator("", "", true)lineBreakTicker = ticker.linebreak(syminfo.tickerid, 3)lineBreakClose = request.security(lineBreakTicker, timeframe.period, close)plot(lineBreakClose)
+//@version=6
+indicator("", "", true)
+lineBreakTicker = ticker.linebreak(syminfo.tickerid, 3)
+lineBreakClose = request.security(lineBreakTicker, timeframe.period, close)
+plot(lineBreakClose)
+
 ```
 
  
@@ -85,7 +115,12 @@ Pine Script®Copied//@version=6indicator("", "", true)lineBreakTicker = tick
 Kagi charts are made of a continuous line that changes directions. The direction changes when the price changes beyond a predetermined amount. The [ticker.kagi()](https://www.tradingview.com/pine-script-reference/v6/#fun_ticker%7Bdot%7Dkagi) function creates a ticker id which can be used with [request.security()](https://www.tradingview.com/pine-script-reference/v6/#fun_request%7Bdot%7Dsecurity) to fetch “Kagi” values, but there is no Pine Script function to draw such bars on the chart: 
 
 ```
-Pine Script®Copied//@version=6indicator("", "", true)kagiBreakTicker = ticker.linebreak(syminfo.tickerid, 3)kagiBreakClose = request.security(kagiBreakTicker, timeframe.period, close)plot(kagiBreakClose)
+//@version=6
+indicator("", "", true)
+kagiBreakTicker = ticker.linebreak(syminfo.tickerid, 3)
+kagiBreakClose = request.security(kagiBreakTicker, timeframe.period, close)
+plot(kagiBreakClose)
+
 ```
 
  
@@ -95,7 +130,13 @@ Pine Script®Copied//@version=6indicator("", "", true)kagiBreakTicker = tick
 Point and Figure (PnF) charts only plot price movements, without taking time into consideration. A column of X’s is plotted as the price rises, and O’s are plotted when price drops. The [ticker.pointfigure()](https://www.tradingview.com/pine-script-reference/v6/#fun_ticker%7Bdot%7Dpointfigure) function creates a ticker id which can be used with [request.security()](https://www.tradingview.com/pine-script-reference/v6/#fun_request%7Bdot%7Dsecurity) to fetch “PnF” values, but there is no Pine Script function to draw such bars on the chart. Every column of X’s or O’s is represented with four numbers. You may think of them as synthetic OHLC PnF values: 
 
 ```
-Pine Script®Copied//@version=6indicator("", "", true)pnfTicker = ticker.pointfigure(syminfo.tickerid, "hl", "ATR", 14, 3)[pnfO, pnfC] = request.security(pnfTicker, timeframe.period, [open, close], barmerge.gaps_on)plot(pnfO, "PnF Open", color.green, 4, plot.style_linebr)plot(pnfC, "PnF Close", color.red, 4, plot.style_linebr)
+//@version=6
+indicator("", "", true)
+pnfTicker = ticker.pointfigure(syminfo.tickerid, "hl", "ATR", 14, 3)
+[pnfO, pnfC] = request.security(pnfTicker, timeframe.period, [open, close], barmerge.gaps_on)
+plot(pnfO, "PnF Open", color.green, 4, plot.style_linebr)
+plot(pnfC, "PnF Close", color.red, 4, plot.style_linebr)
+
 ```
 
   

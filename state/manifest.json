@@ -34445,7 +34445,7 @@
      "version": "TradingView Pine Script v6 user manual snapshot 2026-10-26"
     },
     "concepts--chart-information": {
-     "built": "ddb0f7c0ed386f63badfc73fa78161050da3583ff8499b67ec15baf144f2f397",
+     "built": "e024146caeae3d42266b94f3c8392ea6ddcde1360146d85c82a83b45f362ec90",
      "outputs": [
       {
        "path": "pine-script-docs/general/pine-script-docs-concepts-chart-information.md",
@@ -34528,7 +34528,7 @@
        "title": "Chart information: On this page["
       }
      ],
-     "sha256": "ddb0f7c0ed386f63badfc73fa78161050da3583ff8499b67ec15baf144f2f397",
+     "sha256": "e024146caeae3d42266b94f3c8392ea6ddcde1360146d85c82a83b45f362ec90",
      "url": "https://www.tradingview.com/pine-script-docs/concepts/chart-information",
      "version": "TradingView Pine Script v6 user manual snapshot 2026-10-26"
     },
@@ -34645,7 +34645,7 @@
      "version": "TradingView Pine Script v6 user manual snapshot 2026-10-26"
     },
     "concepts--non-standard-charts-data": {
-     "built": "0b5832353511a7ee64e805b815c7ae85d2702246f035bf1e17e6f906d9c3b4b1",
+     "built": "e49237f2f10ec1f87f4e98c39cfff193bffcb200dc994a22b64106f6aecaa301",
      "outputs": [
       {
        "path": "pine-script-docs/general/pine-script-docs-concepts-non-standard-charts-data.md",
@@ -34660,7 +34660,7 @@
        "title": "Non-standard charts data: \u200bticker.pointfigure()\u200b"
       }
      ],
-     "sha256": "0b5832353511a7ee64e805b815c7ae85d2702246f035bf1e17e6f906d9c3b4b1",
+     "sha256": "e49237f2f10ec1f87f4e98c39cfff193bffcb200dc994a22b64106f6aecaa301",
      "url": "https://www.tradingview.com/pine-script-docs/concepts/non-standard-charts-data",
      "version": "TradingView Pine Script v6 user manual snapshot 2026-10-26"
     },
@@ -37241,14 +37241,14 @@
      "version": "TradingView Pine Script v6 user manual snapshot 2026-10-26"
     },
     "language--identifiers": {
-     "built": "315f7c5044dc1cd45d57212c3abde72d66d91eeb40cf8ef9c68c654fbadf3fe6",
+     "built": "33196a81066bcb01bb5f5d1d852fa56ff79116c18c461d03c7d45d196ad2fbee",
      "outputs": [
       {
        "path": "pine-script-docs/general/pine-script-docs-language-identifiers.md",
        "title": "Identifiers"
       }
      ],
-     "sha256": "315f7c5044dc1cd45d57212c3abde72d66d91eeb40cf8ef9c68c654fbadf3fe6",
+     "sha256": "33196a81066bcb01bb5f5d1d852fa56ff79116c18c461d03c7d45d196ad2fbee",
      "url": "https://www.tradingview.com/pine-script-docs/language/identifiers",
      "version": "TradingView Pine Script v6 user manual snapshot 2026-10-26"
     },

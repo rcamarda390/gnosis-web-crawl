@@ -8,7 +8,15 @@ Identifiers are names used for user-defined variables and functions:
 Here are some examples: 
 
 ```
-Pine Script®CopiedmyVar_myVarmy123VarfunctionNameMAX_LENmax_lenmaxLen3barsDown  // NOT VALID!
+myVar
+_myVar
+my123Var
+functionName
+MAX_LEN
+max_len
+maxLen
+3barsDown  // NOT VALID!
+
 ```
 
  
@@ -16,7 +24,12 @@ Pine Script®CopiedmyVar_myVarmy123VarfunctionNameMAX_LENmax_lenmaxLen3barsDown�
 The Pine Script® [Style Guide](/pine-script-docs/writing/style-guide/) recommends using uppercase SNAKE_CASE for constants, and camelCase for other identifiers: 
 
 ```
-Pine Script®CopiedGREEN_COLOR = #4CAF50MAX_LOOKBACK = 100int fastLength = 7// Returns 1 if the argument is `true`, 0 if it is `false` or `na`.zeroOne(boolValue) => boolValue ? 1 : 0
+GREEN_COLOR = #4CAF50
+MAX_LOOKBACK = 100
+int fastLength = 7
+// Returns 1 if the argument is `true`, 0 if it is `false` or `na`.
+zeroOne(boolValue) => boolValue ? 1 : 0
+
 ```
 
   

@@ -60,7 +60,24 @@ The following example uses the prices and volume of current and previous bars on
  
 
 ```
-Pine Script®Copied//@version=6indicator("Price and volume variables demo", overlay = true, behind_chart = false)//@variable The 10-bar moving average of the `close` series.float ma = ta.sma(close, 10)//@variable Is `true` if the current volume is greater than the previous bar's volume, and `false` otherwise. bool risingVolume = volume > volume[1]//@variable Is `true` if the current price is greater than the closing price of the previous bar, and `false` otherwise. bool risingPrice = close > close[1]//@variable Is `true` if the current price is above the current `ma` value, and `false` otherwise. bool closeAboveMA = close > ma// Plot the `ma` series on the chart. plot(ma, "10-bar MA", linewidth = 3)// Highlight the background in green when all three conditions are true.bgcolor(risingVolume and risingPrice and closeAboveMA ? #4caf5080 : na, title = "Condition highlight")
+//@version=6
+indicator("Price and volume variables demo", overlay = true, behind_chart = false)
+
+//@variable The 10-bar moving average of the `close` series.
+float ma = ta.sma(close, 10)
+
+//@variable Is `true` if the current volume is greater than the previous bar's volume, and `false` otherwise. 
+bool risingVolume = volume > volume[1]
+//@variable Is `true` if the current price is greater than the closing price of the previous bar, and `false` otherwise. 
+bool risingPrice = close > close[1]
+//@variable Is `true` if the current price is above the current `ma` value, and `false` otherwise. 
+bool closeAboveMA = close > ma
+
+// Plot the `ma` series on the chart. 
+plot(ma, "10-bar MA", linewidth = 3)
+// Highlight the background in green when all three conditions are true.
+bgcolor(risingVolume and risingPrice and closeAboveMA ? #4caf5080 : na, title = "Condition highlight")
+
 ```
 
  
@@ -80,7 +97,34 @@ For example, the following script uses the [timeframe.period](https://www.tradin
  
 
 ```
-Pine Script®Copied//@version=6indicator("`timeframe.period` demo", overlay = true, behind_chart = false)//@variable The previous bar's closing UNIX timestamp.int prevCloseTime = time_close(timeframe = timeframe.period, timeframe_bars_back = 1)//@variable The current bar's opening UNIX timestamp.int currOpenTime = time(timeframe = timeframe.period)//@variable The number of seconds elapsed between the `prevCloseTime` and `currOpenTime` timestamps.int timeDiff = (currOpenTime - prevCloseTime) / 1000//@variable The approximate span of the time difference in bars.int gapBarLength = int(timeDiff / timeframe.in_seconds(timeframe.period))//@variable Is `true` if the difference is greater than zero.bool hasGap = timeDiff > 0//@variable The number of bars since the `hasGap` value was last `true`. int barsSinceLastGap = ta.barssince(hasGap)// If a time gap occurs, display the gap in minutes, the current timeframe, and the bars since the previous gap// in a label at the current bar's high.if hasGap    label.new(        bar_index, high,         text = str.format(            "{0}-minute gap (~{1} bars) on ''{2}'' timeframe\nBars since previous gap: {3}",             timeDiff / 60, gapBarLength, timeframe.period, barsSinceLastGap[1] + 1        )    )
+//@version=6
+indicator("`timeframe.period` demo", overlay = true, behind_chart = false)
+
+//@variable The previous bar's closing UNIX timestamp.
+int prevCloseTime = time_close(timeframe = timeframe.period, timeframe_bars_back = 1)
+//@variable The current bar's opening UNIX timestamp.
+int currOpenTime = time(timeframe = timeframe.period)
+
+//@variable The number of seconds elapsed between the `prevCloseTime` and `currOpenTime` timestamps.
+int timeDiff = (currOpenTime - prevCloseTime) / 1000
+//@variable The approximate span of the time difference in bars.
+int gapBarLength = int(timeDiff / timeframe.in_seconds(timeframe.period))
+//@variable Is `true` if the difference is greater than zero.
+bool hasGap = timeDiff > 0
+//@variable The number of bars since the `hasGap` value was last `true`. 
+int barsSinceLastGap = ta.barssince(hasGap)
+
+// If a time gap occurs, display the gap in minutes, the current timeframe, and the bars since the previous gap
+// in a label at the current bar's high.
+if hasGap
+    label.new(
+        bar_index, high, 
+        text = str.format(
+            "{0}-minute gap (~{1} bars) on ''{2}'' timeframe\nBars since previous gap: {3}", 
+            timeDiff / 60, gapBarLength, timeframe.period, barsSinceLastGap[1] + 1
+        )
+    )
+
 ```
 
  
@@ -105,7 +149,29 @@ The example below uses these variables to construct a custom representation of t
  
 
 ```
-Pine Script®Copied//@version=6indicator("Timeframe multiplier and unit variables demo", overlay = true, behind_chart = false)//@variable References a single-cell `table` object that displays the chart's timeframe in the top-right corner.var table displayTable = table.new(position.top_right, 1, 1, color.blue)if barstate.isfirst    //@variable A string that describes the unit of the chart's timeframe.    string unitsStr = switch        timeframe.isticks   => "tick"        timeframe.isseconds => "second"        timeframe.isminutes => "minute"        timeframe.isdaily   => "day"        timeframe.isweekly  => "week"        => "month"    //@variable A formatted string that contains the timeframe's multiplier and unit descriptor.    string displayStr = str.format(        "Chart timeframe: {0,number,#} {1}{2}",         timeframe.multiplier, unitsStr, timeframe.multiplier > 1 ? "s" : ""    )    // Initialize the table's cell to display the text from the `displayStr` value.     displayTable.cell(0, 0, displayStr, text_color = color.white, text_size = 24)
+//@version=6
+indicator("Timeframe multiplier and unit variables demo", overlay = true, behind_chart = false)
+
+//@variable References a single-cell `table` object that displays the chart's timeframe in the top-right corner.
+var table displayTable = table.new(position.top_right, 1, 1, color.blue)
+
+if barstate.isfirst
+    //@variable A string that describes the unit of the chart's timeframe.
+    string unitsStr = switch
+        timeframe.isticks   => "tick"
+        timeframe.isseconds => "second"
+        timeframe.isminutes => "minute"
+        timeframe.isdaily   => "day"
+        timeframe.isweekly  => "week"
+        => "month"
+    //@variable A formatted string that contains the timeframe's multiplier and unit descriptor.
+    string displayStr = str.format(
+        "Chart timeframe: {0,number,#} {1}{2}", 
+        timeframe.multiplier, unitsStr, timeframe.multiplier > 1 ? "s" : ""
+    )
+    // Initialize the table's cell to display the text from the `displayStr` value. 
+    displayTable.cell(0, 0, displayStr, text_color = color.white, text_size = 24)
+
 ```
 
  
@@ -138,7 +204,55 @@ The following example demonstrates the behavior of these variables. The script b
  
 
 ```
-Pine Script®Copied//@version=6indicator("`syminfo.session` and `session.*` demo", format = format.volume)// Create inputs for highlighting the first or last bar in a given session type.string firstLastInput  = input.string("First", "Highlight", ["First", "Last"], inline = "0")string regularExtendInput = input.string(    "Regular Session", "Bar In ", ["Regular Session", "Extended/Overnight Hours"], inline = "0")// Raise an error if the current chart does not use an "Extended" or "24 hour" session.if not (syminfo.session == session.extended or syminfo.session == "24h")    runtime.error("Open an intraday chart with an 'Extended' or '24 hour' session to use this script.")// Declare persistent variables to store the total volume for regular, pre-market, post-market, and overnight hours.var float regularTotal    = 0.0var float premarketTotal  = 0.0var float postmarketTotal = 0.0var float overnightTotal  = 0.0// For each session, accumulate the current session's total and reset the previous session's total to 0.if session.ismarket    regularTotal += volume    premarketTotal := 0.0else if session.ispremarket    premarketTotal += volume    postmarketTotal := 0.0    overnightTotal := 0.0else if session.ispostmarket    postmarketTotal += volume    regularTotal := 0.0else    overnightTotal += volume    postmarketTotal := 0.0//@variable Is `true` for the first or last bar in the specified session type, and `false` for all others. bool highlightBar = if firstLastInput == "First"    regularExtendInput == "Regular Session" ? session.isfirstbar_regular : session.isfirstbarelse    regularExtendInput == "Regular Session" ? session.islastbar_regular : session.islastbar// Plot the total volume for each session. plot(regularTotal    == 0 ? na : regularTotal,    "Regular total volume",     #ff623b, style = plot.style_areabr)plot(premarketTotal  == 0 ? na : premarketTotal,  "Pre-market total volume",  #ff9800, style = plot.style_areabr)plot(postmarketTotal == 0 ? na : postmarketTotal, "Post-market total volume", #2962ff, style = plot.style_areabr)plot(overnightTotal  == 0 ? na : overnightTotal,  "Overnight total volume",   #d500f9, style = plot.style_areabr)// Highlight the background of the specified first/last bar in gray.bgcolor(highlightBar ? #787b8680 : na, title = "First/Last bar highlight")
+//@version=6
+indicator("`syminfo.session` and `session.*` demo", format = format.volume)
+
+// Create inputs for highlighting the first or last bar in a given session type.
+string firstLastInput  = input.string("First", "Highlight", ["First", "Last"], inline = "0")
+string regularExtendInput = input.string(
+    "Regular Session", "Bar In ", ["Regular Session", "Extended/Overnight Hours"], inline = "0"
+)
+
+// Raise an error if the current chart does not use an "Extended" or "24 hour" session.
+if not (syminfo.session == session.extended or syminfo.session == "24h")
+    runtime.error("Open an intraday chart with an 'Extended' or '24 hour' session to use this script.")
+
+// Declare persistent variables to store the total volume for regular, pre-market, post-market, and overnight hours.
+var float regularTotal    = 0.0
+var float premarketTotal  = 0.0
+var float postmarketTotal = 0.0
+var float overnightTotal  = 0.0
+
+// For each session, accumulate the current session's total and reset the previous session's total to 0.
+if session.ismarket
+    regularTotal += volume
+    premarketTotal := 0.0
+else if session.ispremarket
+    premarketTotal += volume
+    postmarketTotal := 0.0
+    overnightTotal := 0.0
+else if session.ispostmarket
+    postmarketTotal += volume
+    regularTotal := 0.0
+else
+    overnightTotal += volume
+    postmarketTotal := 0.0
+
+//@variable Is `true` for the first or last bar in the specified session type, and `false` for all others. 
+bool highlightBar = if firstLastInput == "First"
+    regularExtendInput == "Regular Session" ? session.isfirstbar_regular : session.isfirstbar
+else
+    regularExtendInput == "Regular Session" ? session.islastbar_regular : session.islastbar
+
+// Plot the total volume for each session. 
+plot(regularTotal    == 0 ? na : regularTotal,    "Regular total volume",     #ff623b, style = plot.style_areabr)
+plot(premarketTotal  == 0 ? na : premarketTotal,  "Pre-market total volume",  #ff9800, style = plot.style_areabr)
+plot(postmarketTotal == 0 ? na : postmarketTotal, "Post-market total volume", #2962ff, style = plot.style_areabr)
+plot(overnightTotal  == 0 ? na : overnightTotal,  "Overnight total volume",   #d500f9, style = plot.style_areabr)
+
+// Highlight the background of the specified first/last bar in gray.
+bgcolor(highlightBar ? #787b8680 : na, title = "First/Last bar highlight")
+
 ```
 
  
@@ -196,7 +310,27 @@ The example script below displays a [table](/pine-script-docs/visuals/tables/) c
  
 
 ```
-Pine Script®Copied//@version=6indicator("`syminfo.*` variables demo", overlay = true, behind_chart = false)if barstate.isfirst    //@variable References a `table` object that displays symbol and instrument information on the chart.    table displayTable = table.new(position.middle_right, 2, 9, border_color = chart.fg_color, border_width = 1)    //@variable References an array of "string" titles for the table's first column.    array<string> titles = array.from(        "Ticker ID", "Symbol", "Prefix", "Type", "Description", "ISIN",         "Currency", "Tick size", "Point value"    )    //@variable References an array of "string" representations of `syminfo.*` values for the second column.    array<string> values = array.from(        syminfo.tickerid, syminfo.ticker, syminfo.prefix, syminfo.type, syminfo.description, syminfo.isin,         syminfo.currency, str.tostring(syminfo.mintick), str.tostring(syminfo.pointvalue)    )    // Loop through the arrays and populate the rows with the corresponding `titles` and `values` elements.     for i = 0 to 8        displayTable.cell(0, i, titles.get(i), text_color = chart.fg_color)        displayTable.cell(1, i, values.get(i), text_color = chart.fg_color)
+//@version=6
+indicator("`syminfo.*` variables demo", overlay = true, behind_chart = false)
+
+if barstate.isfirst
+    //@variable References a `table` object that displays symbol and instrument information on the chart.
+    table displayTable = table.new(position.middle_right, 2, 9, border_color = chart.fg_color, border_width = 1)
+    //@variable References an array of "string" titles for the table's first column.
+    array<string> titles = array.from(
+        "Ticker ID", "Symbol", "Prefix", "Type", "Description", "ISIN", 
+        "Currency", "Tick size", "Point value"
+    )
+    //@variable References an array of "string" representations of `syminfo.*` values for the second column.
+    array<string> values = array.from(
+        syminfo.tickerid, syminfo.ticker, syminfo.prefix, syminfo.type, syminfo.description, syminfo.isin, 
+        syminfo.currency, str.tostring(syminfo.mintick), str.tostring(syminfo.pointvalue)
+    )
+    // Loop through the arrays and populate the rows with the corresponding `titles` and `values` elements. 
+    for i = 0 to 8
+        displayTable.cell(0, i, titles.get(i), text_color = chart.fg_color)
+        displayTable.cell(1, i, values.get(i), text_color = chart.fg_color)
+
 ```
 
  
@@ -227,7 +361,36 @@ The following example calculates a volume-weighted average price (VWAP) over per
  
 
 ```
-Pine Script®Copied//@version=6indicator("`*bar_index` and `barstate.*` demo", overlay = true, behind_chart = false)//@variable The total number of bars in each VWAP calculation.int periodInput = input.int(100, "VWAP period", 2)//@variable Is `true` once every `periodInput` bars, starting from bar 0, and `false` otherwise. bool resetVWAP = bar_index % periodInput == 0//@variable The VWAP for the current period. The calculation resets each time the specified number of bars elapses.float vwap = ta.vwap(hlc3, resetVWAP)// This `if` structure's scope executes on the last bar.// The condition `bar_index == last_bar_index` is equivalent to `barstate.islast`.if bar_index == last_bar_index    //@variable References a single-cell table that displays bar and period information in the top-right corner.    var table infoTable = table.new(position.top_right, 1, 1)    //@variable The initial total bars if the last bar is historical, and one less than the total otherwise.    var int historicalBars = barstate.ishistory ? bar_index + 1 : bar_index    //@variable A formatted string containing bar and VWAP period information.    string displayText = str.format(        "Historical bars: {0}\nRealtime bars: {1}\nVWAP period: {2} bars\nComplete periods on chart: {3}",         historicalBars, bar_index + 1 - historicalBars, periodInput, int(bar_index / periodInput)    )    // Display the text from the `displayText` string in the table's cell.    infoTable.cell(0, 0, displayText, text_color = #000000, bgcolor = #2196f3)// Plot the `vwap` series and highlight the background on each calculation reset.plot(vwap, "Periodic VWAP", linewidth = 3)bgcolor(resetVWAP ? #ff98004d : na, title = "VWAP reset highlight")
+//@version=6
+indicator("`*bar_index` and `barstate.*` demo", overlay = true, behind_chart = false)
+
+//@variable The total number of bars in each VWAP calculation.
+int periodInput = input.int(100, "VWAP period", 2)
+
+//@variable Is `true` once every `periodInput` bars, starting from bar 0, and `false` otherwise. 
+bool resetVWAP = bar_index % periodInput == 0
+//@variable The VWAP for the current period. The calculation resets each time the specified number of bars elapses.
+float vwap = ta.vwap(hlc3, resetVWAP)
+
+// This `if` structure's scope executes on the last bar.
+// The condition `bar_index == last_bar_index` is equivalent to `barstate.islast`.
+if bar_index == last_bar_index
+    //@variable References a single-cell table that displays bar and period information in the top-right corner.
+    var table infoTable = table.new(position.top_right, 1, 1)
+    //@variable The initial total bars if the last bar is historical, and one less than the total otherwise.
+    var int historicalBars = barstate.ishistory ? bar_index + 1 : bar_index
+    //@variable A formatted string containing bar and VWAP period information.
+    string displayText = str.format(
+        "Historical bars: {0}\nRealtime bars: {1}\nVWAP period: {2} bars\nComplete periods on chart: {3}", 
+        historicalBars, bar_index + 1 - historicalBars, periodInput, int(bar_index / periodInput)
+    )
+    // Display the text from the `displayText` string in the table's cell.
+    infoTable.cell(0, 0, displayText, text_color = #000000, bgcolor = #2196f3)
+
+// Plot the `vwap` series and highlight the background on each calculation reset.
+plot(vwap, "Periodic VWAP", linewidth = 3)
+bgcolor(resetVWAP ? #ff98004d : na, title = "VWAP reset highlight")
+
 ```
 
  
@@ -262,7 +425,30 @@ These chart.is_* variables are typically useful when a script’s logic must res
  
 
 ```
-Pine Script®Copied//@version=6strategy("`chart.is_standard` demo", overlay = true, behind_chart = false)// Calculate two moving averages for the cross signal.float ma1 = ta.sma(close, 10)float ma2 = ta.sma(close, 20)if chart.is_standard    // This logic executes only on standard charts, preventing misleading trade data on non-standard charts.     // Close any short position and open a new long position if the first MA crosses over the second MA.    if ta.crossover(ma1, ma2)        strategy.entry("Buy", strategy.long)    // Close any long position and open a new short position if the first MA crosses under the second MA.    if ta.crossunder(ma1, ma2)        strategy.entry("Sell", strategy.short)// Plot the moving averages on the chart.plot(ma1, "Fast MA", color.orange, 2)plot(ma2, "Slow MA", color.blue, 3)// Color the background translucent red if the chart is not a standard type.bgcolor(not chart.is_standard ? color.new(color.red, 60) : na, title = "Non-standard chart highlight")
+//@version=6
+strategy("`chart.is_standard` demo", overlay = true, behind_chart = false)
+
+// Calculate two moving averages for the cross signal.
+float ma1 = ta.sma(close, 10)
+float ma2 = ta.sma(close, 20)
+
+if chart.is_standard
+    // This logic executes only on standard charts, preventing misleading trade data on non-standard charts. 
+
+    // Close any short position and open a new long position if the first MA crosses over the second MA.
+    if ta.crossover(ma1, ma2)
+        strategy.entry("Buy", strategy.long)
+    // Close any long position and open a new short position if the first MA crosses under the second MA.
+    if ta.crossunder(ma1, ma2)
+        strategy.entry("Sell", strategy.short)
+
+// Plot the moving averages on the chart.
+plot(ma1, "Fast MA", color.orange, 2)
+plot(ma2, "Slow MA", color.blue, 3)
+
+// Color the background translucent red if the chart is not a standard type.
+bgcolor(not chart.is_standard ? color.new(color.red, 60) : na, title = "Non-standard chart highlight")
+
 ```
 
  
@@ -279,7 +465,22 @@ The following script creates a single-cell [table](/pine-script-docs/visuals/tab
  
 
 ```
-Pine Script®Copied//@version=6indicator("`chart.bg_color` and `chart.fg_color` demo")if barstate.isfirst    //@variable The color from the midpoint of a gradient using the chart's background and foreground colors.    color middleColor = color.from_gradient(0.5, 0, 1, chart.bg_color, chart.fg_color)    //@variable References a table with `chart.fg_color` as the background color and `middleColor` as the frame color.    table displayTable = table.new(position.middle_center, 1, 1, chart.fg_color, middleColor, 2)    //@variable Is `true` if the chart's foreground color is `#0f0f0f`, indicating a light background.    bool isLight = chart.fg_color == #0f0f0f    //@variable A string indicating whether the chart's background is considered light or dark.    string displayText = "The chart's background is considered " + (isLight ? "light." : "dark.")    // Initialize the table's cell to display the string's text colored using the chart's background color.     displayTable.cell(0, 0, displayText, text_color = chart.bg_color, text_size = 30)
+//@version=6
+indicator("`chart.bg_color` and `chart.fg_color` demo")
+
+if barstate.isfirst
+    //@variable The color from the midpoint of a gradient using the chart's background and foreground colors.
+    color middleColor = color.from_gradient(0.5, 0, 1, chart.bg_color, chart.fg_color)
+    //@variable References a table with `chart.fg_color` as the background color and `middleColor` as the frame color.
+    table displayTable = table.new(position.middle_center, 1, 1, chart.fg_color, middleColor, 2)
+
+    //@variable Is `true` if the chart's foreground color is `#0f0f0f`, indicating a light background.
+    bool isLight = chart.fg_color == #0f0f0f
+    //@variable A string indicating whether the chart's background is considered light or dark.
+    string displayText = "The chart's background is considered " + (isLight ? "light." : "dark.")
+    // Initialize the table's cell to display the string's text colored using the chart's background color. 
+    displayTable.cell(0, 0, displayText, text_color = chart.bg_color, text_size = 30)
+
 ```
 
 
