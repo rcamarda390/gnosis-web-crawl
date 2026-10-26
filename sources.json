@@ -300,6 +300,13 @@
       "base_url": "https://codeburn.app",
       "version_label": "codeburn.app non-docs snapshot",
       "snapshot_date": "2026-10-12"
+    },
+    {
+      "name": "pine-script-docs",
+      "type": "local_snapshot",
+      "base_url": "https://www.tradingview.com/pine-script-docs",
+      "version_label": "TradingView Pine Script v6 user manual snapshot",
+      "snapshot_date": "2026-10-26"
     }
   ]
 }
