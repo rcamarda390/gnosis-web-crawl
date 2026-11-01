@@ -11,3 +11,7 @@
 {"q": "docker container stop signal timeout", "expect": "docker-cli-container-stop"}
 {"q": "docker container ls filter status running", "expect": "docker-cli-container-ls"}
 {"q": "docker container exec environment variables", "expect": "docker-cli-container-exec"}
+{"q": "docker network create driver subnet", "expect": "docker-cli-network-create"}
+{"q": "docker volume prune unused local volumes", "expect": "docker-cli-volume-prune"}
+{"q": "docker image pull digest platform", "expect": "docker-cli-image-pull"}
+{"q": "docker system df disk usage", "expect": "docker-cli-system-df"}

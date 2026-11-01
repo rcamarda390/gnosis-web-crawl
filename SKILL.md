@@ -24,7 +24,7 @@ aws-cli         llms         docs.aws.amazon.com/cli/latest/userguide/llms.txt (
 aws-cli-controltower sphinx_html reference/controltower command pages (29 pages: index + 28 commands)
 python          sphinx_html  docs.python.org/3 tutorial, cmdline, reference index, 30 stdlib pages (body ends at div.clearer, no pager)
 git             sphinx_html  git-scm.com/docs 30 command and concept pages (body_re: div#main up to footer)
-docker-cli      local_snapshot docs.docker.com/reference/cli/docker  PARTIAL: 18 pages in snapshots/docker-cli/ (container core commands + container parent). Firecrawl-scraped 2026-10-19; site unreachable from CI. Remaining ~39 pages (container rm/restart/run/start/stats/top/unpause/update/wait, image, network, volume, system) pending
+docker-cli      local_snapshot docs.docker.com/reference/cli/docker  snapshots/docker-cli/: 57 pages (container, image, network, volume, system command groups and their parent pages), Firecrawl-scraped 2026-10-19. Site unreachable from CI. Not converted: system events, compose, buildx, builder, context, mcp, model, scout, desktop, dhi, pass, offload, swarm, plugin and other groups
 ```
 
 ## Loading into gnosis (verified in gnosis-mcp 0.17.5 source)
