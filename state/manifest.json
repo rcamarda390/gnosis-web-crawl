@@ -1,5 +1,1937 @@
 {
  "sources": {
+  "3commas-api": {
+   "changed": "2026-11-25",
+   "checked": "2026-11-25",
+   "head": "",
+   "pages": {
+    "index": {
+     "built": "be5cd142b959264df94a106311bf7a24b8b845046fc12596c1d0532c5b059f47",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-index.md",
+       "title": "3Commas API Documentation"
+      }
+     ],
+     "sha256": "be5cd142b959264df94a106311bf7a24b8b845046fc12596c1d0532c5b059f47",
+     "url": "https://trade.3commas.io/docs",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp": {
+     "built": "52e5325265ae70d9f548848aa9ad8630c8fed113200168d19f8e3ebc33aa85c4",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp.md",
+       "title": "3commas-api mcp"
+      }
+     ],
+     "sha256": "52e5325265ae70d9f548848aa9ad8630c8fed113200168d19f8e3ebc33aa85c4",
+     "url": "https://trade.3commas.io/docs/mcp",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--changelog": {
+     "built": "312942d8bc1bda1856c3a68ea3f3b793dd5f4316a99936ca41790cf3ef081649",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-changelog.md",
+       "title": "3commas-api mcp--changelog"
+      }
+     ],
+     "sha256": "312942d8bc1bda1856c3a68ea3f3b793dd5f4316a99936ca41790cf3ef081649",
+     "url": "https://trade.3commas.io/docs/mcp/changelog",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--connections": {
+     "built": "c8b6ad1455a03fc71ac75a9743f463a679fba49fc1be0035362830fcc724a347",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-connections.md",
+       "title": "3commas-api mcp--connections"
+      }
+     ],
+     "sha256": "c8b6ad1455a03fc71ac75a9743f463a679fba49fc1be0035362830fcc724a347",
+     "url": "https://trade.3commas.io/docs/mcp/connections",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools": {
+     "built": "b7913729f05e7e98282f2ba6af9e1c6d2ce198500b3fb664af79d381c2ec8650",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools.md",
+       "title": "MCP Tools"
+      }
+     ],
+     "sha256": "b7913729f05e7e98282f2ba6af9e1c6d2ce198500b3fb664af79d381c2ec8650",
+     "url": "https://trade.3commas.io/docs/mcp/tools",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--cancel_strategy": {
+     "built": "9302faf99ddaf1cce53ac9f49fab2a2cb512b70ee2f6b36f0326bae78dad9162",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-cancel-strategy.md",
+       "title": "3commas-api mcp--tools--cancel_strategy"
+      }
+     ],
+     "sha256": "9302faf99ddaf1cce53ac9f49fab2a2cb512b70ee2f6b36f0326bae78dad9162",
+     "url": "https://trade.3commas.io/docs/mcp/tools/cancel_strategy",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--close_all_dca_bot_positions": {
+     "built": "0d6e5ed31b6b7c7f9c1aa7f4b6fa47151da79eee987218394cdda02fe242e999",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-close-all-dca-bot-positions.md",
+       "title": "3commas-api mcp--tools--close_all_dca_bot_positions"
+      }
+     ],
+     "sha256": "0d6e5ed31b6b7c7f9c1aa7f4b6fa47151da79eee987218394cdda02fe242e999",
+     "url": "https://trade.3commas.io/docs/mcp/tools/close_all_dca_bot_positions",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--close_all_grid_bot_positions": {
+     "built": "936cf99e015f86576fe7f0756d096c5c64438510715f593459a4ca914d38e674",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-close-all-grid-bot-positions.md",
+       "title": "3commas-api mcp--tools--close_all_grid_bot_positions"
+      }
+     ],
+     "sha256": "936cf99e015f86576fe7f0756d096c5c64438510715f593459a4ca914d38e674",
+     "url": "https://trade.3commas.io/docs/mcp/tools/close_all_grid_bot_positions",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--close_all_signal_bot_positions": {
+     "built": "8125834aa014fca73bb0c7128f7f1fce3a6df2cd897ba9296b53616152cd3d87",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-close-all-signal-bot-positions.md",
+       "title": "3commas-api mcp--tools--close_all_signal_bot_positions"
+      }
+     ],
+     "sha256": "8125834aa014fca73bb0c7128f7f1fce3a6df2cd897ba9296b53616152cd3d87",
+     "url": "https://trade.3commas.io/docs/mcp/tools/close_all_signal_bot_positions",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--close_strategy_market": {
+     "built": "c0055098d35fce411ae316da34759f6ad5724a30790cedce2ecbe3b067d9bd40",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-close-strategy-market.md",
+       "title": "3commas-api mcp--tools--close_strategy_market"
+      }
+     ],
+     "sha256": "c0055098d35fce411ae316da34759f6ad5724a30790cedce2ecbe3b067d9bd40",
+     "url": "https://trade.3commas.io/docs/mcp/tools/close_strategy_market",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--create_api_profile": {
+     "built": "de528e0cca0a0a30a7bf1619e81827837a8b8bf12f24537ed6f1584f58a8a9f1",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-create-api-profile.md",
+       "title": "3commas-api mcp--tools--create_api_profile"
+      }
+     ],
+     "sha256": "de528e0cca0a0a30a7bf1619e81827837a8b8bf12f24537ed6f1584f58a8a9f1",
+     "url": "https://trade.3commas.io/docs/mcp/tools/create_api_profile",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--create_dca_bot": {
+     "built": "f20567d73a6e200c2ce3a7ca074997eb5f2f6be6c9b6e4aba0980d2c8a81c8eb",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-create-dca-bot.md",
+       "title": "3commas-api mcp--tools--create_dca_bot"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-create-dca-bot-2.md",
+       "title": "3commas-api mcp--tools--create_dca_bot: 3commas-api mcp--tools--create_dca_bot (continued 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-create-dca-bot-3.md",
+       "title": "3commas-api mcp--tools--create_dca_bot: 3commas-api mcp--tools--create_dca_bot (continued 2)"
+      }
+     ],
+     "sha256": "f20567d73a6e200c2ce3a7ca074997eb5f2f6be6c9b6e4aba0980d2c8a81c8eb",
+     "url": "https://trade.3commas.io/docs/mcp/tools/create_dca_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--create_grid_bot": {
+     "built": "cfd0fca0da9bb24a990c3dcef879acb47d13113794fb6ada95dcfb37ed1af5b4",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-create-grid-bot.md",
+       "title": "3commas-api mcp--tools--create_grid_bot"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-create-grid-bot-2.md",
+       "title": "3commas-api mcp--tools--create_grid_bot: 3commas-api mcp--tools--create_grid_bot (continued 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-create-grid-bot-3.md",
+       "title": "3commas-api mcp--tools--create_grid_bot: 3commas-api mcp--tools--create_grid_bot (continued 2)"
+      }
+     ],
+     "sha256": "cfd0fca0da9bb24a990c3dcef879acb47d13113794fb6ada95dcfb37ed1af5b4",
+     "url": "https://trade.3commas.io/docs/mcp/tools/create_grid_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--create_signal_bot": {
+     "built": "9b83a7d4f5e764d6e2829db0562d1b3363a7457ef15be92685682abb53ce42d5",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-create-signal-bot.md",
+       "title": "3commas-api mcp--tools--create_signal_bot"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-create-signal-bot-2.md",
+       "title": "3commas-api mcp--tools--create_signal_bot: 3commas-api mcp--tools--create_signal_bot (continued 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-create-signal-bot-3.md",
+       "title": "3commas-api mcp--tools--create_signal_bot: 3commas-api mcp--tools--create_signal_bot (continued 2)"
+      }
+     ],
+     "sha256": "9b83a7d4f5e764d6e2829db0562d1b3363a7457ef15be92685682abb53ce42d5",
+     "url": "https://trade.3commas.io/docs/mcp/tools/create_signal_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--delete_api_profile": {
+     "built": "c9a87584fe2eb4be849982411fcd52d61592216257813e683dcd48ab037d402e",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-delete-api-profile.md",
+       "title": "3commas-api mcp--tools--delete_api_profile"
+      }
+     ],
+     "sha256": "c9a87584fe2eb4be849982411fcd52d61592216257813e683dcd48ab037d402e",
+     "url": "https://trade.3commas.io/docs/mcp/tools/delete_api_profile",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--delete_dca_bot": {
+     "built": "7554ed19f0dc6daa195d67da9734193a1b87a34b06677b8e3e24259797fc9bf5",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-delete-dca-bot.md",
+       "title": "3commas-api mcp--tools--delete_dca_bot"
+      }
+     ],
+     "sha256": "7554ed19f0dc6daa195d67da9734193a1b87a34b06677b8e3e24259797fc9bf5",
+     "url": "https://trade.3commas.io/docs/mcp/tools/delete_dca_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--delete_grid_bot": {
+     "built": "c5291c66514303bb930ee17142efb1b7844426ee3aaf5d5de7b28c842beadbb9",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-delete-grid-bot.md",
+       "title": "3commas-api mcp--tools--delete_grid_bot"
+      }
+     ],
+     "sha256": "c5291c66514303bb930ee17142efb1b7844426ee3aaf5d5de7b28c842beadbb9",
+     "url": "https://trade.3commas.io/docs/mcp/tools/delete_grid_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--delete_signal_bot": {
+     "built": "41eeae8a5769934dfc3501dca7b0fc110279579338e0a5d8b6473aefbbaeacdc",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-delete-signal-bot.md",
+       "title": "3commas-api mcp--tools--delete_signal_bot"
+      }
+     ],
+     "sha256": "41eeae8a5769934dfc3501dca7b0fc110279579338e0a5d8b6473aefbbaeacdc",
+     "url": "https://trade.3commas.io/docs/mcp/tools/delete_signal_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--edit_api_profile": {
+     "built": "a61f9b5c06249da41f5c53236bb065568c6d564091a0efbce22327d3b670c6ac",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-api-profile.md",
+       "title": "3commas-api mcp--tools--edit_api_profile"
+      }
+     ],
+     "sha256": "a61f9b5c06249da41f5c53236bb065568c6d564091a0efbce22327d3b670c6ac",
+     "url": "https://trade.3commas.io/docs/mcp/tools/edit_api_profile",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--edit_dca_bot": {
+     "built": "0a32ea7c4b13a6d10115db7307e2e9a3be90624cc5b41803ac71b02a5044eb9b",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-dca-bot.md",
+       "title": "3commas-api mcp--tools--edit_dca_bot"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-dca-bot-2.md",
+       "title": "3commas-api mcp--tools--edit_dca_bot: 3commas-api mcp--tools--edit_dca_bot (continued 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-dca-bot-3.md",
+       "title": "3commas-api mcp--tools--edit_dca_bot: 3commas-api mcp--tools--edit_dca_bot (continued 2)"
+      }
+     ],
+     "sha256": "0a32ea7c4b13a6d10115db7307e2e9a3be90624cc5b41803ac71b02a5044eb9b",
+     "url": "https://trade.3commas.io/docs/mcp/tools/edit_dca_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--edit_grid_bot": {
+     "built": "77503554ac740dac02a4944ace3966cf9edb40c30ff1d057ddcd8df8a59da8dd",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-grid-bot.md",
+       "title": "3commas-api mcp--tools--edit_grid_bot"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-grid-bot-2.md",
+       "title": "3commas-api mcp--tools--edit_grid_bot: 3commas-api mcp--tools--edit_grid_bot (continued 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-grid-bot-3.md",
+       "title": "3commas-api mcp--tools--edit_grid_bot: 3commas-api mcp--tools--edit_grid_bot (continued 2)"
+      }
+     ],
+     "sha256": "77503554ac740dac02a4944ace3966cf9edb40c30ff1d057ddcd8df8a59da8dd",
+     "url": "https://trade.3commas.io/docs/mcp/tools/edit_grid_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--edit_signal_bot": {
+     "built": "06acb720b1515e67a404d92b9a9a999dcc1e82d5626efe888dd2374f6becd321",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-signal-bot.md",
+       "title": "3commas-api mcp--tools--edit_signal_bot"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-signal-bot-2.md",
+       "title": "3commas-api mcp--tools--edit_signal_bot: 3commas-api mcp--tools--edit_signal_bot (continued 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-signal-bot-3.md",
+       "title": "3commas-api mcp--tools--edit_signal_bot: 3commas-api mcp--tools--edit_signal_bot (continued 2)"
+      }
+     ],
+     "sha256": "06acb720b1515e67a404d92b9a9a999dcc1e82d5626efe888dd2374f6becd321",
+     "url": "https://trade.3commas.io/docs/mcp/tools/edit_signal_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--edit_trade_strategy": {
+     "built": "d94e984a6f5fb0345eee1b24464b705c8a06e90764b8a838d9718dcf17014379",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-trade-strategy.md",
+       "title": "3commas-api mcp--tools--edit_trade_strategy"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-trade-strategy-2.md",
+       "title": "3commas-api mcp--tools--edit_trade_strategy: 3commas-api mcp--tools--edit_trade_strategy (continued 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-edit-trade-strategy-3.md",
+       "title": "3commas-api mcp--tools--edit_trade_strategy: 3commas-api mcp--tools--edit_trade_strategy (continued 2)"
+      }
+     ],
+     "sha256": "d94e984a6f5fb0345eee1b24464b705c8a06e90764b8a838d9718dcf17014379",
+     "url": "https://trade.3commas.io/docs/mcp/tools/edit_trade_strategy",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--export_strategies_history": {
+     "built": "26cbb69e6b8e4e68c846dd65a05c6fb2ae826377df50ef9228b5fd5f418ebfee",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-export-strategies-history.md",
+       "title": "3commas-api mcp--tools--export_strategies_history"
+      }
+     ],
+     "sha256": "26cbb69e6b8e4e68c846dd65a05c6fb2ae826377df50ef9228b5fd5f418ebfee",
+     "url": "https://trade.3commas.io/docs/mcp/tools/export_strategies_history",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--export_strategy_orders_history": {
+     "built": "1346f74bc3f7a7bed2648da5bf4934731de167206ff5acb64d72ac075e745b9a",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-export-strategy-orders-history.md",
+       "title": "3commas-api mcp--tools--export_strategy_orders_history"
+      }
+     ],
+     "sha256": "1346f74bc3f7a7bed2648da5bf4934731de167206ff5acb64d72ac075e745b9a",
+     "url": "https://trade.3commas.io/docs/mcp/tools/export_strategy_orders_history",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_api_profiles": {
+     "built": "7c1b83a4b09c89f8c3e88ea9683d1622be99cf148b2469ee94fe0f2401a48af1",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-api-profiles.md",
+       "title": "3commas-api mcp--tools--get_api_profiles"
+      }
+     ],
+     "sha256": "7c1b83a4b09c89f8c3e88ea9683d1622be99cf148b2469ee94fe0f2401a48af1",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_api_profiles",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_dca_bot": {
+     "built": "93249fab1597ebda2106808550c438e410573866f0350914adf532ba0000b83a",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-dca-bot.md",
+       "title": "3commas-api mcp--tools--get_dca_bot"
+      }
+     ],
+     "sha256": "93249fab1597ebda2106808550c438e410573866f0350914adf532ba0000b83a",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_dca_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_dca_bot_positions": {
+     "built": "de40ea6546d8c7886488fae2384dde9f3cfbf04000bd121c32469d4a8c7880ce",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-dca-bot-positions.md",
+       "title": "3commas-api mcp--tools--get_dca_bot_positions"
+      }
+     ],
+     "sha256": "de40ea6546d8c7886488fae2384dde9f3cfbf04000bd121c32469d4a8c7880ce",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_dca_bot_positions",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_dca_bot_positions_history": {
+     "built": "533198f8d3fce870d8162193aa07a86b81802e503db2976a468cf126e62ac862",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-dca-bot-positions-history.md",
+       "title": "3commas-api mcp--tools--get_dca_bot_positions_history"
+      }
+     ],
+     "sha256": "533198f8d3fce870d8162193aa07a86b81802e503db2976a468cf126e62ac862",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_dca_bot_positions_history",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_dca_bots": {
+     "built": "8c811dfbaf6c7dd875a7194596c3ec482da2c9650ba4bd55a5c6da8b5ea6c9a3",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-dca-bots.md",
+       "title": "3commas-api mcp--tools--get_dca_bots"
+      }
+     ],
+     "sha256": "8c811dfbaf6c7dd875a7194596c3ec482da2c9650ba4bd55a5c6da8b5ea6c9a3",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_dca_bots",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_exchange_families": {
+     "built": "9f2e797a1e8d912843d2f02347754c82b7b92c82d9e25f1f33b75cf62ea18674",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-exchange-families.md",
+       "title": "3commas-api mcp--tools--get_exchange_families"
+      }
+     ],
+     "sha256": "9f2e797a1e8d912843d2f02347754c82b7b92c82d9e25f1f33b75cf62ea18674",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_exchange_families",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_exchange_markets": {
+     "built": "0d4502b36f8192a0be3fb15b811fe84b2e2a04c61b6475cd67e315500b1a0359",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-exchange-markets.md",
+       "title": "3commas-api mcp--tools--get_exchange_markets"
+      }
+     ],
+     "sha256": "0d4502b36f8192a0be3fb15b811fe84b2e2a04c61b6475cd67e315500b1a0359",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_exchange_markets",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_grid_bot": {
+     "built": "cb3c1e37a51446b86b2b8c0b79945fa13a25ae6966a2ec220a6f0da46cdabd16",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-grid-bot.md",
+       "title": "3commas-api mcp--tools--get_grid_bot"
+      }
+     ],
+     "sha256": "cb3c1e37a51446b86b2b8c0b79945fa13a25ae6966a2ec220a6f0da46cdabd16",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_grid_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_grid_bot_alerts": {
+     "built": "02121e0f76abcc75626fd633e99f30d860bbec5163690d3a28fc5ee6312fdee0",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-grid-bot-alerts.md",
+       "title": "3commas-api mcp--tools--get_grid_bot_alerts"
+      }
+     ],
+     "sha256": "02121e0f76abcc75626fd633e99f30d860bbec5163690d3a28fc5ee6312fdee0",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_grid_bot_alerts",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_grid_bot_logs": {
+     "built": "f490e322859d9e9892dff88aea21f1905723cb2af23c35d48f23f102fbe4c530",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-grid-bot-logs.md",
+       "title": "3commas-api mcp--tools--get_grid_bot_logs"
+      }
+     ],
+     "sha256": "f490e322859d9e9892dff88aea21f1905723cb2af23c35d48f23f102fbe4c530",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_grid_bot_logs",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_grid_bot_positions": {
+     "built": "11e1ff3ae20a767f57df407f2351b17fa931c70e847e17702b337dc05e340e5a",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-grid-bot-positions.md",
+       "title": "3commas-api mcp--tools--get_grid_bot_positions"
+      }
+     ],
+     "sha256": "11e1ff3ae20a767f57df407f2351b17fa931c70e847e17702b337dc05e340e5a",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_grid_bot_positions",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_grid_bot_positions_history": {
+     "built": "648904b195b315e90ef3cc30517b02268294e3c3ba2df1eb07dd8c0bb17adf8b",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-grid-bot-positions-history.md",
+       "title": "3commas-api mcp--tools--get_grid_bot_positions_history"
+      }
+     ],
+     "sha256": "648904b195b315e90ef3cc30517b02268294e3c3ba2df1eb07dd8c0bb17adf8b",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_grid_bot_positions_history",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_grid_bots": {
+     "built": "3a4a9a8df8af5cea9862eea1fb01070369bddcde9901392185690672ba94acb7",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-grid-bots.md",
+       "title": "3commas-api mcp--tools--get_grid_bots"
+      }
+     ],
+     "sha256": "3a4a9a8df8af5cea9862eea1fb01070369bddcde9901392185690672ba94acb7",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_grid_bots",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_live_strategies": {
+     "built": "51f465bdc45ff36fa3d2e362dd60942e405b660bcc13931c8b8ead956161d46d",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-live-strategies.md",
+       "title": "3commas-api mcp--tools--get_live_strategies"
+      }
+     ],
+     "sha256": "51f465bdc45ff36fa3d2e362dd60942e405b660bcc13931c8b8ead956161d46d",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_live_strategies",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_signal_bot": {
+     "built": "9b47bb62c77862f12416ab6b156c3846b33c867fdd36b666ccc8c4c70b072a2a",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-signal-bot.md",
+       "title": "3commas-api mcp--tools--get_signal_bot"
+      }
+     ],
+     "sha256": "9b47bb62c77862f12416ab6b156c3846b33c867fdd36b666ccc8c4c70b072a2a",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_signal_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_signal_bot_alerts": {
+     "built": "701d0085273dd9411d2d093c2fcb8715909633be2b94c5fddc47ad62ef2cbea7",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-signal-bot-alerts.md",
+       "title": "3commas-api mcp--tools--get_signal_bot_alerts"
+      }
+     ],
+     "sha256": "701d0085273dd9411d2d093c2fcb8715909633be2b94c5fddc47ad62ef2cbea7",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_signal_bot_alerts",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_signal_bot_logs": {
+     "built": "4b227569b80bf97e77b19e0c94a71d9ee1f8c97e541c399490c4b30f6becf372",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-signal-bot-logs.md",
+       "title": "3commas-api mcp--tools--get_signal_bot_logs"
+      }
+     ],
+     "sha256": "4b227569b80bf97e77b19e0c94a71d9ee1f8c97e541c399490c4b30f6becf372",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_signal_bot_logs",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_signal_bot_positions": {
+     "built": "42d8c66d0b59b23225ac7f62d056e9271973bba2ceb558e3d5935e1b55bd6363",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-signal-bot-positions.md",
+       "title": "3commas-api mcp--tools--get_signal_bot_positions"
+      }
+     ],
+     "sha256": "42d8c66d0b59b23225ac7f62d056e9271973bba2ceb558e3d5935e1b55bd6363",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_signal_bot_positions",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_signal_bot_positions_history": {
+     "built": "651555719c09fd41fda4baac4ce3d174e27fcc594d78ad8d359f91ed8bb24d60",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-signal-bot-positions-history.md",
+       "title": "3commas-api mcp--tools--get_signal_bot_positions_history"
+      }
+     ],
+     "sha256": "651555719c09fd41fda4baac4ce3d174e27fcc594d78ad8d359f91ed8bb24d60",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_signal_bot_positions_history",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_signal_bot_stats": {
+     "built": "d7e4b276130264436133205cb328fd0c5e7ed2baef44c26c83e9d2cc1a257249",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-signal-bot-stats.md",
+       "title": "3commas-api mcp--tools--get_signal_bot_stats"
+      }
+     ],
+     "sha256": "d7e4b276130264436133205cb328fd0c5e7ed2baef44c26c83e9d2cc1a257249",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_signal_bot_stats",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_signal_bots": {
+     "built": "dbbd94fb0d5fb2cf62c4beaa0074c56dbb8d5cdc85d667d55c10c7b4f2ddd124",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-signal-bots.md",
+       "title": "3commas-api mcp--tools--get_signal_bots"
+      }
+     ],
+     "sha256": "dbbd94fb0d5fb2cf62c4beaa0074c56dbb8d5cdc85d667d55c10c7b4f2ddd124",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_signal_bots",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_strategies_history": {
+     "built": "afc7656084c5cd49018fadc174f36aebf10b70a04c7f5c4cea3d8f17ad1ac55f",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-strategies-history.md",
+       "title": "3commas-api mcp--tools--get_strategies_history"
+      }
+     ],
+     "sha256": "afc7656084c5cd49018fadc174f36aebf10b70a04c7f5c4cea3d8f17ad1ac55f",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_strategies_history",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_strategy": {
+     "built": "368d3747cee3ada20790e3da5f36200c9c581304738cd14efd701c6be740603d",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-strategy.md",
+       "title": "3commas-api mcp--tools--get_strategy"
+      }
+     ],
+     "sha256": "368d3747cee3ada20790e3da5f36200c9c581304738cd14efd701c6be740603d",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_strategy",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_strategy_orders_history": {
+     "built": "2fff1c340dcdee2c0dcdf3a6276e6a6a53bf8631580491d0882060fa2abeaa93",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-strategy-orders-history.md",
+       "title": "3commas-api mcp--tools--get_strategy_orders_history"
+      }
+     ],
+     "sha256": "2fff1c340dcdee2c0dcdf3a6276e6a6a53bf8631580491d0882060fa2abeaa93",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_strategy_orders_history",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_strategy_scale_data": {
+     "built": "00a66b184712a4e44393dc06dbee19994d37ef40a84b9c8653ff838d42f2fa34",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-strategy-scale-data.md",
+       "title": "3commas-api mcp--tools--get_strategy_scale_data"
+      }
+     ],
+     "sha256": "00a66b184712a4e44393dc06dbee19994d37ef40a84b9c8653ff838d42f2fa34",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_strategy_scale_data",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--get_supported_exchanges": {
+     "built": "8021ab83916c119e6e9602405641c9dd4f940196e5bbf3222bec9e010dc197bf",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-get-supported-exchanges.md",
+       "title": "3commas-api mcp--tools--get_supported_exchanges"
+      }
+     ],
+     "sha256": "8021ab83916c119e6e9602405641c9dd4f940196e5bbf3222bec9e010dc197bf",
+     "url": "https://trade.3commas.io/docs/mcp/tools/get_supported_exchanges",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--place_strategy_market_enter": {
+     "built": "65037f59736c865488bac26296b3e0d1e4ba8fd9efd34e185ad2e4f694bc5176",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-place-strategy-market-enter.md",
+       "title": "3commas-api mcp--tools--place_strategy_market_enter"
+      }
+     ],
+     "sha256": "65037f59736c865488bac26296b3e0d1e4ba8fd9efd34e185ad2e4f694bc5176",
+     "url": "https://trade.3commas.io/docs/mcp/tools/place_strategy_market_enter",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--place_strategy_swing": {
+     "built": "d2378483213a481f4223f40c3a98aa8bffdf7c4a7334d98db023263b19d836b2",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-place-strategy-swing.md",
+       "title": "3commas-api mcp--tools--place_strategy_swing"
+      }
+     ],
+     "sha256": "d2378483213a481f4223f40c3a98aa8bffdf7c4a7334d98db023263b19d836b2",
+     "url": "https://trade.3commas.io/docs/mcp/tools/place_strategy_swing",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--place_strategy_trade": {
+     "built": "a84331781060716922a193f6aae384a857d9f51b41cbf0ebeb61881f14deefd8",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-place-strategy-trade.md",
+       "title": "3commas-api mcp--tools--place_strategy_trade"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-place-strategy-trade-2.md",
+       "title": "3commas-api mcp--tools--place_strategy_trade: 3commas-api mcp--tools--place_strategy_trade (continued 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-place-strategy-trade-3.md",
+       "title": "3commas-api mcp--tools--place_strategy_trade: 3commas-api mcp--tools--place_strategy_trade (continued 2)"
+      }
+     ],
+     "sha256": "a84331781060716922a193f6aae384a857d9f51b41cbf0ebeb61881f14deefd8",
+     "url": "https://trade.3commas.io/docs/mcp/tools/place_strategy_trade",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--restart_grid_bot": {
+     "built": "fab8b094d04de7eed3356b81bebf42a6fb3010f929d4db0761f1fee69fa43d3c",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-restart-grid-bot.md",
+       "title": "3commas-api mcp--tools--restart_grid_bot"
+      }
+     ],
+     "sha256": "fab8b094d04de7eed3356b81bebf42a6fb3010f929d4db0761f1fee69fa43d3c",
+     "url": "https://trade.3commas.io/docs/mcp/tools/restart_grid_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--scale_strategy_position": {
+     "built": "579f6558c8d772bf7b9205d078d625b09e1919b25803e16da367203199af53a6",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-scale-strategy-position.md",
+       "title": "3commas-api mcp--tools--scale_strategy_position"
+      }
+     ],
+     "sha256": "579f6558c8d772bf7b9205d078d625b09e1919b25803e16da367203199af53a6",
+     "url": "https://trade.3commas.io/docs/mcp/tools/scale_strategy_position",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--start_signal_bot": {
+     "built": "2b9c052d776f2a0a3d1a72d0303996ba6bba16321b12c24efdd177af3cd1fead",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-start-signal-bot.md",
+       "title": "3commas-api mcp--tools--start_signal_bot"
+      }
+     ],
+     "sha256": "2b9c052d776f2a0a3d1a72d0303996ba6bba16321b12c24efdd177af3cd1fead",
+     "url": "https://trade.3commas.io/docs/mcp/tools/start_signal_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--stop_grid_bot": {
+     "built": "77fee1da1b7722efd37593a1b54f8f7d8e0ee16b60803acb86fafbbce059b048",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-stop-grid-bot.md",
+       "title": "3commas-api mcp--tools--stop_grid_bot"
+      }
+     ],
+     "sha256": "77fee1da1b7722efd37593a1b54f8f7d8e0ee16b60803acb86fafbbce059b048",
+     "url": "https://trade.3commas.io/docs/mcp/tools/stop_grid_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--stop_signal_bot": {
+     "built": "9785d23a26d7cf8eca71ecd0bc6865b70b0ec9269f614ddfcf48afae7e6141eb",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-stop-signal-bot.md",
+       "title": "3commas-api mcp--tools--stop_signal_bot"
+      }
+     ],
+     "sha256": "9785d23a26d7cf8eca71ecd0bc6865b70b0ec9269f614ddfcf48afae7e6141eb",
+     "url": "https://trade.3commas.io/docs/mcp/tools/stop_signal_bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "mcp--tools--switch_dca_bot_pause": {
+     "built": "5b2a184fbf8f55e3ae85e1b7e5b0dfc4b000b7c781010ced1275aeeecb01cee0",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-mcp-tools-switch-dca-bot-pause.md",
+       "title": "3commas-api mcp--tools--switch_dca_bot_pause"
+      }
+     ],
+     "sha256": "5b2a184fbf8f55e3ae85e1b7e5b0dfc4b000b7c781010ced1275aeeecb01cee0",
+     "url": "https://trade.3commas.io/docs/mcp/tools/switch_dca_bot_pause",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api": {
+     "built": "966d16d8107e7b5077f3cd78eff6227281e32b5c7b9883c19eff6ab9a4fea712",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api.md",
+       "title": "3commas-api rest-api"
+      }
+     ],
+     "sha256": "966d16d8107e7b5077f3cd78eff6227281e32b5c7b9883c19eff6ab9a4fea712",
+     "url": "https://trade.3commas.io/docs/rest-api",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--api-profiles": {
+     "built": "424f23d90eedc74ac5273d271f1c83c12af38f23b15c7a2df28bae13db443ecc",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-api-profiles.md",
+       "title": "API Profiles"
+      }
+     ],
+     "sha256": "424f23d90eedc74ac5273d271f1c83c12af38f23b15c7a2df28bae13db443ecc",
+     "url": "https://trade.3commas.io/docs/rest-api/api-profiles",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--auth": {
+     "built": "bc7c6713dde711ba15073684dd6f4ac41feea0a64012bf483ba947b7732e8a70",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-auth.md",
+       "title": "3commas-api rest-api--auth"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-auth-2.md",
+       "title": "3commas-api rest-api--auth: Implementation Examples"
+      }
+     ],
+     "sha256": "bc7c6713dde711ba15073684dd6f4ac41feea0a64012bf483ba947b7732e8a70",
+     "url": "https://trade.3commas.io/docs/rest-api/auth",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--changelog": {
+     "built": "94f9a7697dd6f743d3854190a412601debe08610366bf3f7fe60c3d3c54202af",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-changelog.md",
+       "title": "3commas-api rest-api--changelog"
+      }
+     ],
+     "sha256": "94f9a7697dd6f743d3854190a412601debe08610366bf3f7fe60c3d3c54202af",
+     "url": "https://trade.3commas.io/docs/rest-api/changelog",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--close-all-positions-of-dca-bot": {
+     "built": "fd22c698315a01e876ef687d9411375fc0b1254e860a6b94764d31ff805b4186",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-close-all-positions-of-dca-bot.md",
+       "title": "3commas-api rest-api--close-all-positions-of-dca-bot"
+      }
+     ],
+     "sha256": "fd22c698315a01e876ef687d9411375fc0b1254e860a6b94764d31ff805b4186",
+     "url": "https://trade.3commas.io/docs/rest-api/close-all-positions-of-dca-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--close-all-positions-of-grid-bot": {
+     "built": "a02ddabe01d9bee8fbae065abf3b7c7b1615e60c85651a4e6741b514bce4e904",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-close-all-positions-of-grid-bot.md",
+       "title": "3commas-api rest-api--close-all-positions-of-grid-bot"
+      }
+     ],
+     "sha256": "a02ddabe01d9bee8fbae065abf3b7c7b1615e60c85651a4e6741b514bce4e904",
+     "url": "https://trade.3commas.io/docs/rest-api/close-all-positions-of-grid-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--close-all-positions-of-signal-bot": {
+     "built": "64e474eeff8c5399268c062b3f3dedf519d86f735c706b4b518dd0fda686182e",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-close-all-positions-of-signal-bot.md",
+       "title": "3commas-api rest-api--close-all-positions-of-signal-bot"
+      }
+     ],
+     "sha256": "64e474eeff8c5399268c062b3f3dedf519d86f735c706b4b518dd0fda686182e",
+     "url": "https://trade.3commas.io/docs/rest-api/close-all-positions-of-signal-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--dca-bot": {
+     "built": "7c5364f161e17104b8f198a20c6378d5d618a6684b0bfd278dbe91052e88963f",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-dca-bot.md",
+       "title": "3commas-api rest-api--dca-bot"
+      }
+     ],
+     "sha256": "7c5364f161e17104b8f198a20c6378d5d618a6684b0bfd278dbe91052e88963f",
+     "url": "https://trade.3commas.io/docs/rest-api/dca-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--delete-dca-bot": {
+     "built": "7e4caf90f61c48f4d08236078bb08dd6cb9acd0dbe5852e30fbcebfe09cbbeff",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-delete-dca-bot.md",
+       "title": "3commas-api rest-api--delete-dca-bot"
+      }
+     ],
+     "sha256": "7e4caf90f61c48f4d08236078bb08dd6cb9acd0dbe5852e30fbcebfe09cbbeff",
+     "url": "https://trade.3commas.io/docs/rest-api/delete-dca-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--delete-grid-bot": {
+     "built": "1d1a69db2aaff0bdded48157a4401882cd19995a5851fd1086ecdcd770595888",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-delete-grid-bot.md",
+       "title": "3commas-api rest-api--delete-grid-bot"
+      }
+     ],
+     "sha256": "1d1a69db2aaff0bdded48157a4401882cd19995a5851fd1086ecdcd770595888",
+     "url": "https://trade.3commas.io/docs/rest-api/delete-grid-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--delete-signal-bot": {
+     "built": "04b16a1d7281c2970013ab3a248f11405e404ab08036b7184e28bae32ff4bce8",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-delete-signal-bot.md",
+       "title": "3commas-api rest-api--delete-signal-bot"
+      }
+     ],
+     "sha256": "04b16a1d7281c2970013ab3a248f11405e404ab08036b7184e28bae32ff4bce8",
+     "url": "https://trade.3commas.io/docs/rest-api/delete-signal-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--delete-strategies-id-cancel": {
+     "built": "031a9253a0fa702c48a42518e6dce02e0179baa8454d7b4e705b6ac59c7eaac2",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-delete-strategies-id-cancel.md",
+       "title": "3commas-api rest-api--delete-strategies-id-cancel"
+      }
+     ],
+     "sha256": "031a9253a0fa702c48a42518e6dce02e0179baa8454d7b4e705b6ac59c7eaac2",
+     "url": "https://trade.3commas.io/docs/rest-api/delete-strategies-id-cancel",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--delete-strategies-id-market-close": {
+     "built": "1d47aa69a80a17801ebab98410685a090b4e1b018612da63267622144d5333e5",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-delete-strategies-id-market-close.md",
+       "title": "3commas-api rest-api--delete-strategies-id-market-close"
+      }
+     ],
+     "sha256": "1d47aa69a80a17801ebab98410685a090b4e1b018612da63267622144d5333e5",
+     "url": "https://trade.3commas.io/docs/rest-api/delete-strategies-id-market-close",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-api-profiles": {
+     "built": "dbdb17fc6aa5ec54daeaf453465e97b524d89f172ff4aa6b3b2443c2443e5a6b",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-api-profiles.md",
+       "title": "3commas-api rest-api--get-api-profiles"
+      }
+     ],
+     "sha256": "dbdb17fc6aa5ec54daeaf453465e97b524d89f172ff4aa6b3b2443c2443e5a6b",
+     "url": "https://trade.3commas.io/docs/rest-api/get-api-profiles",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-daily-stats-of-signal-bot": {
+     "built": "be277734bdc025d97d63a86dab017f49efc4f3a305f093d60e5b92c192504e37",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-daily-stats-of-signal-bot.md",
+       "title": "3commas-api rest-api--get-daily-stats-of-signal-bot"
+      }
+     ],
+     "sha256": "be277734bdc025d97d63a86dab017f49efc4f3a305f093d60e5b92c192504e37",
+     "url": "https://trade.3commas.io/docs/rest-api/get-daily-stats-of-signal-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-dca-bot": {
+     "built": "91ccbc49ec5ead72b85c246b62539f90d81687956cf774ef2c8c8867eebcbbc2",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-dca-bot.md",
+       "title": "3commas-api rest-api--get-dca-bot"
+      }
+     ],
+     "sha256": "91ccbc49ec5ead72b85c246b62539f90d81687956cf774ef2c8c8867eebcbbc2",
+     "url": "https://trade.3commas.io/docs/rest-api/get-dca-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-dca-bots": {
+     "built": "434523b618edce3778e90b0b8dfd7df85fd5f3405dd098c08bdcc61f3b8ca15d",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-dca-bots.md",
+       "title": "3commas-api rest-api--get-dca-bots"
+      }
+     ],
+     "sha256": "434523b618edce3778e90b0b8dfd7df85fd5f3405dd098c08bdcc61f3b8ca15d",
+     "url": "https://trade.3commas.io/docs/rest-api/get-dca-bots",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-exchange-families": {
+     "built": "8b3091540d33d0d6be04ab4c81a85bacbe7370223f0442a631f714fbb88fe9ac",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-exchange-families.md",
+       "title": "3commas-api rest-api--get-exchange-families"
+      }
+     ],
+     "sha256": "8b3091540d33d0d6be04ab4c81a85bacbe7370223f0442a631f714fbb88fe9ac",
+     "url": "https://trade.3commas.io/docs/rest-api/get-exchange-families",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-exchanges": {
+     "built": "7184d2e01b602076901b7ddbef0ea121c9d3cc1d3399717c9f874e7b2836dc3a",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-exchanges.md",
+       "title": "3commas-api rest-api--get-exchanges"
+      }
+     ],
+     "sha256": "7184d2e01b602076901b7ddbef0ea121c9d3cc1d3399717c9f874e7b2836dc3a",
+     "url": "https://trade.3commas.io/docs/rest-api/get-exchanges",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-grid-bot": {
+     "built": "86453b2f874c1424333ccbe405eb30e940f533506b6af585bc2f8a2a07d79b5b",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-grid-bot.md",
+       "title": "3commas-api rest-api--get-grid-bot"
+      }
+     ],
+     "sha256": "86453b2f874c1424333ccbe405eb30e940f533506b6af585bc2f8a2a07d79b5b",
+     "url": "https://trade.3commas.io/docs/rest-api/get-grid-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-grid-bot-alerts": {
+     "built": "c66a3d63cf14aaa30f83e8cfa501391ff2bb3954b38127a0ee3b64e37d9f928b",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-grid-bot-alerts.md",
+       "title": "3commas-api rest-api--get-grid-bot-alerts"
+      }
+     ],
+     "sha256": "c66a3d63cf14aaa30f83e8cfa501391ff2bb3954b38127a0ee3b64e37d9f928b",
+     "url": "https://trade.3commas.io/docs/rest-api/get-grid-bot-alerts",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-grid-bots": {
+     "built": "7ae2805d949ad6e43d366bd1c6f83fdc2decb44735f1f5485e15f24d424d995d",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-grid-bots.md",
+       "title": "3commas-api rest-api--get-grid-bots"
+      }
+     ],
+     "sha256": "7ae2805d949ad6e43d366bd1c6f83fdc2decb44735f1f5485e15f24d424d995d",
+     "url": "https://trade.3commas.io/docs/rest-api/get-grid-bots",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-history-strategies": {
+     "built": "2d3f18833103dd74c2eb72810bcde3c58b09dc6bfdbce73bb99c00bb44728b71",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-history-strategies.md",
+       "title": "3commas-api rest-api--get-history-strategies"
+      }
+     ],
+     "sha256": "2d3f18833103dd74c2eb72810bcde3c58b09dc6bfdbce73bb99c00bb44728b71",
+     "url": "https://trade.3commas.io/docs/rest-api/get-history-strategies",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-live-positions-of-dca-bot": {
+     "built": "15031b990f3d9b042ee8f973e65911536025d5bc148c2fd09b8e795091002545",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-live-positions-of-dca-bot.md",
+       "title": "3commas-api rest-api--get-live-positions-of-dca-bot"
+      }
+     ],
+     "sha256": "15031b990f3d9b042ee8f973e65911536025d5bc148c2fd09b8e795091002545",
+     "url": "https://trade.3commas.io/docs/rest-api/get-live-positions-of-dca-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-live-positions-of-grid-bot": {
+     "built": "79f2939292a700a966819e55599a4a6e7d117ff0b641f377095a6ca30f6c1c17",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-live-positions-of-grid-bot.md",
+       "title": "3commas-api rest-api--get-live-positions-of-grid-bot"
+      }
+     ],
+     "sha256": "79f2939292a700a966819e55599a4a6e7d117ff0b641f377095a6ca30f6c1c17",
+     "url": "https://trade.3commas.io/docs/rest-api/get-live-positions-of-grid-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-live-positions-of-signal-bot": {
+     "built": "e89753ba9bed26cf4b903e2af0d6f04173b4a9f8163366ca4035add39d0c860f",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-live-positions-of-signal-bot.md",
+       "title": "3commas-api rest-api--get-live-positions-of-signal-bot"
+      }
+     ],
+     "sha256": "e89753ba9bed26cf4b903e2af0d6f04173b4a9f8163366ca4035add39d0c860f",
+     "url": "https://trade.3commas.io/docs/rest-api/get-live-positions-of-signal-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-markets": {
+     "built": "1f9e6116071bb64a274694994f2b22f8cf8351e6c13d8e61f2257e7dcef548f3",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-markets.md",
+       "title": "3commas-api rest-api--get-markets"
+      }
+     ],
+     "sha256": "1f9e6116071bb64a274694994f2b22f8cf8351e6c13d8e61f2257e7dcef548f3",
+     "url": "https://trade.3commas.io/docs/rest-api/get-markets",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-position-history-of-dca-bot": {
+     "built": "0f9e6cf0d37da55829d3920acdce18e9bf72b4767fb7998979f3eb588e941305",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-position-history-of-dca-bot.md",
+       "title": "3commas-api rest-api--get-position-history-of-dca-bot"
+      }
+     ],
+     "sha256": "0f9e6cf0d37da55829d3920acdce18e9bf72b4767fb7998979f3eb588e941305",
+     "url": "https://trade.3commas.io/docs/rest-api/get-position-history-of-dca-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-position-history-of-grid-bot": {
+     "built": "a13e9bba1627ead854b39e7562fd3fd5cb589fb9fb39b49b155ffeed425aafb6",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-position-history-of-grid-bot.md",
+       "title": "3commas-api rest-api--get-position-history-of-grid-bot"
+      }
+     ],
+     "sha256": "a13e9bba1627ead854b39e7562fd3fd5cb589fb9fb39b49b155ffeed425aafb6",
+     "url": "https://trade.3commas.io/docs/rest-api/get-position-history-of-grid-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-position-history-of-signal-bot": {
+     "built": "1d63bc176b44e10bcd5fbbd644d911f634435e85a3115d9e18ea4dca69aa91e0",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-position-history-of-signal-bot.md",
+       "title": "3commas-api rest-api--get-position-history-of-signal-bot"
+      }
+     ],
+     "sha256": "1d63bc176b44e10bcd5fbbd644d911f634435e85a3115d9e18ea4dca69aa91e0",
+     "url": "https://trade.3commas.io/docs/rest-api/get-position-history-of-signal-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-signal-bot": {
+     "built": "3c9c90eb25272bc8eefd5797e1ba5fae90d4071b96bb4323ca4ff563a803d496",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-signal-bot.md",
+       "title": "3commas-api rest-api--get-signal-bot"
+      }
+     ],
+     "sha256": "3c9c90eb25272bc8eefd5797e1ba5fae90d4071b96bb4323ca4ff563a803d496",
+     "url": "https://trade.3commas.io/docs/rest-api/get-signal-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-signal-bot-alerts": {
+     "built": "4b8e9fad37c560817328f248f97a0273322ea53a262d4aab0154154c67240589",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-signal-bot-alerts.md",
+       "title": "3commas-api rest-api--get-signal-bot-alerts"
+      }
+     ],
+     "sha256": "4b8e9fad37c560817328f248f97a0273322ea53a262d4aab0154154c67240589",
+     "url": "https://trade.3commas.io/docs/rest-api/get-signal-bot-alerts",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-signal-bots": {
+     "built": "1a7131fa0bc108952c440d9466d35cbcfc981b22d6a766c6173d244042dfbbe0",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-signal-bots.md",
+       "title": "3commas-api rest-api--get-signal-bots"
+      }
+     ],
+     "sha256": "1a7131fa0bc108952c440d9466d35cbcfc981b22d6a766c6173d244042dfbbe0",
+     "url": "https://trade.3commas.io/docs/rest-api/get-signal-bots",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-signal-logs-of-grid-bot": {
+     "built": "011f0ba5fe31a17c51daa703fb7a47189b85a490bf56f25e0111c217d9e084af",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-signal-logs-of-grid-bot.md",
+       "title": "3commas-api rest-api--get-signal-logs-of-grid-bot"
+      }
+     ],
+     "sha256": "011f0ba5fe31a17c51daa703fb7a47189b85a490bf56f25e0111c217d9e084af",
+     "url": "https://trade.3commas.io/docs/rest-api/get-signal-logs-of-grid-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-signal-logs-of-signal-bot": {
+     "built": "55e3775b4aa249ef81966e68d34bab21d26edf7501d6682b41cfc996005a9b93",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-signal-logs-of-signal-bot.md",
+       "title": "3commas-api rest-api--get-signal-logs-of-signal-bot"
+      }
+     ],
+     "sha256": "55e3775b4aa249ef81966e68d34bab21d26edf7501d6682b41cfc996005a9b93",
+     "url": "https://trade.3commas.io/docs/rest-api/get-signal-logs-of-signal-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-strategies-history": {
+     "built": "8b793c46b270dc79688872588f0d65dcdaa7e407b933d38eb1a0ea0067aedcc1",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-strategies-history.md",
+       "title": "3commas-api rest-api--get-strategies-history"
+      }
+     ],
+     "sha256": "8b793c46b270dc79688872588f0d65dcdaa7e407b933d38eb1a0ea0067aedcc1",
+     "url": "https://trade.3commas.io/docs/rest-api/get-strategies-history",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-strategies-id": {
+     "built": "d422a9bb098cd8bfddda8754a526d28d7947abd375dbac9e8e026527a463aa18",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-strategies-id.md",
+       "title": "3commas-api rest-api--get-strategies-id"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-strategies-id-2.md",
+       "title": "3commas-api rest-api--get-strategies-id: Responses (cont. 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-strategies-id-3.md",
+       "title": "3commas-api rest-api--get-strategies-id: Responses (cont. 3)"
+      }
+     ],
+     "sha256": "d422a9bb098cd8bfddda8754a526d28d7947abd375dbac9e8e026527a463aa18",
+     "url": "https://trade.3commas.io/docs/rest-api/get-strategies-id",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-strategies-id-scale": {
+     "built": "db7fb652ba47a6354f9a17a7918712a3d037ddb94803aabaa9f8fa94e2d452cf",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-strategies-id-scale.md",
+       "title": "3commas-api rest-api--get-strategies-id-scale"
+      }
+     ],
+     "sha256": "db7fb652ba47a6354f9a17a7918712a3d037ddb94803aabaa9f8fa94e2d452cf",
+     "url": "https://trade.3commas.io/docs/rest-api/get-strategies-id-scale",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--get-strategies-live": {
+     "built": "95539f23efd6c7f572808c096b364f1886e68e469b27caf10d5eb01db63e17bc",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-get-strategies-live.md",
+       "title": "3commas-api rest-api--get-strategies-live"
+      }
+     ],
+     "sha256": "95539f23efd6c7f572808c096b364f1886e68e469b27caf10d5eb01db63e17bc",
+     "url": "https://trade.3commas.io/docs/rest-api/get-strategies-live",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--grid-bot": {
+     "built": "a95e364b373f369c7499a5038730ef09fb51d0d712c4b8817e4ee579f110832a",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-grid-bot.md",
+       "title": "3commas-api rest-api--grid-bot"
+      }
+     ],
+     "sha256": "a95e364b373f369c7499a5038730ef09fb51d0d712c4b8817e4ee579f110832a",
+     "url": "https://trade.3commas.io/docs/rest-api/grid-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--market-data": {
+     "built": "1a55893a762cb19c486acaf054f1569185ff2b850f85063b8e12e3d32a236edb",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-market-data.md",
+       "title": "Market Data"
+      }
+     ],
+     "sha256": "1a55893a762cb19c486acaf054f1569185ff2b850f85063b8e12e3d32a236edb",
+     "url": "https://trade.3commas.io/docs/rest-api/market-data",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--patch-dca-bot-edit": {
+     "built": "cfdb07c25d9522cf82410f7c5afdb74fb5011277c41674ec1ebce9b34e9e4484",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-dca-bot-edit.md",
+       "title": "3commas-api rest-api--patch-dca-bot-edit"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-dca-bot-edit-2.md",
+       "title": "3commas-api rest-api--patch-dca-bot-edit: Bodyrequired (cont. 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-dca-bot-edit-3.md",
+       "title": "3commas-api rest-api--patch-dca-bot-edit: Responses"
+      }
+     ],
+     "sha256": "cfdb07c25d9522cf82410f7c5afdb74fb5011277c41674ec1ebce9b34e9e4484",
+     "url": "https://trade.3commas.io/docs/rest-api/patch-dca-bot-edit",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--patch-grid-bot-edit": {
+     "built": "54031822612e4399e54117cc501d5bc0804ec8fe79ca177662399fd8dcb7059a",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-grid-bot-edit.md",
+       "title": "3commas-api rest-api--patch-grid-bot-edit"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-grid-bot-edit-2.md",
+       "title": "3commas-api rest-api--patch-grid-bot-edit: Bodyrequired (cont. 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-grid-bot-edit-3.md",
+       "title": "3commas-api rest-api--patch-grid-bot-edit: Responses (cont. 1)"
+      }
+     ],
+     "sha256": "54031822612e4399e54117cc501d5bc0804ec8fe79ca177662399fd8dcb7059a",
+     "url": "https://trade.3commas.io/docs/rest-api/patch-grid-bot-edit",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--patch-signal-bot-edit": {
+     "built": "ef1cdf9f49ddad60338809be3a2a69b80e261caf814361cdf49100ca1d726543",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-signal-bot-edit.md",
+       "title": "3commas-api rest-api--patch-signal-bot-edit"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-signal-bot-edit-2.md",
+       "title": "3commas-api rest-api--patch-signal-bot-edit: Bodyrequired (cont. 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-signal-bot-edit-3.md",
+       "title": "3commas-api rest-api--patch-signal-bot-edit: Bodyrequired (cont. 3)"
+      }
+     ],
+     "sha256": "ef1cdf9f49ddad60338809be3a2a69b80e261caf814361cdf49100ca1d726543",
+     "url": "https://trade.3commas.io/docs/rest-api/patch-signal-bot-edit",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--patch-strategies-trade": {
+     "built": "9b6d8d805e409ae455a87c3c7582883a00d3040d7b5438541ba8460c56527247",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-strategies-trade.md",
+       "title": "3commas-api rest-api--patch-strategies-trade"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-patch-strategies-trade-2.md",
+       "title": "3commas-api rest-api--patch-strategies-trade: Responses"
+      }
+     ],
+     "sha256": "9b6d8d805e409ae455a87c3c7582883a00d3040d7b5438541ba8460c56527247",
+     "url": "https://trade.3commas.io/docs/rest-api/patch-strategies-trade",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--post-api-profile-create": {
+     "built": "bad0663756fbd854b9f9f9c165ac38ca76ca8ba1b8f081310ab64b6485a640e4",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-api-profile-create.md",
+       "title": "3commas-api rest-api--post-api-profile-create"
+      }
+     ],
+     "sha256": "bad0663756fbd854b9f9f9c165ac38ca76ca8ba1b8f081310ab64b6485a640e4",
+     "url": "https://trade.3commas.io/docs/rest-api/post-api-profile-create",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--post-api-profile-delete": {
+     "built": "36e39959d5de5a6b484868d3fb7e16f0c6624823285da9f5ab6e22de3d4b384a",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-api-profile-delete.md",
+       "title": "3commas-api rest-api--post-api-profile-delete"
+      }
+     ],
+     "sha256": "36e39959d5de5a6b484868d3fb7e16f0c6624823285da9f5ab6e22de3d4b384a",
+     "url": "https://trade.3commas.io/docs/rest-api/post-api-profile-delete",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--post-api-profile-edit": {
+     "built": "8c774eb5eaf0a1898be103de95e5adce86d9255a0d9db6ce6e84ed86beb9dd5c",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-api-profile-edit.md",
+       "title": "3commas-api rest-api--post-api-profile-edit"
+      }
+     ],
+     "sha256": "8c774eb5eaf0a1898be103de95e5adce86d9255a0d9db6ce6e84ed86beb9dd5c",
+     "url": "https://trade.3commas.io/docs/rest-api/post-api-profile-edit",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--post-dca-bot-create": {
+     "built": "584b8ba7be4e192670a87cb43ecc4dc623f994b19376bccdd5248fec70f3e7a0",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-dca-bot-create.md",
+       "title": "3commas-api rest-api--post-dca-bot-create"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-dca-bot-create-2.md",
+       "title": "3commas-api rest-api--post-dca-bot-create: Bodyrequired (cont. 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-dca-bot-create-3.md",
+       "title": "3commas-api rest-api--post-dca-bot-create: Responses"
+      }
+     ],
+     "sha256": "584b8ba7be4e192670a87cb43ecc4dc623f994b19376bccdd5248fec70f3e7a0",
+     "url": "https://trade.3commas.io/docs/rest-api/post-dca-bot-create",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--post-grid-bot-create": {
+     "built": "78f758ed1c394f17815eb34db615690437b4790aa404453d0793f3514ca2d9a2",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-grid-bot-create.md",
+       "title": "3commas-api rest-api--post-grid-bot-create"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-grid-bot-create-2.md",
+       "title": "3commas-api rest-api--post-grid-bot-create: Bodyrequired (cont. 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-grid-bot-create-3.md",
+       "title": "3commas-api rest-api--post-grid-bot-create: Responses (cont. 1)"
+      }
+     ],
+     "sha256": "78f758ed1c394f17815eb34db615690437b4790aa404453d0793f3514ca2d9a2",
+     "url": "https://trade.3commas.io/docs/rest-api/post-grid-bot-create",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--post-signal-bot-create": {
+     "built": "224b73a7ce15a44cee97e066227b895dbca57b2a3f2382cf0cadb4aac7f248d6",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-signal-bot-create.md",
+       "title": "3commas-api rest-api--post-signal-bot-create"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-signal-bot-create-2.md",
+       "title": "3commas-api rest-api--post-signal-bot-create: Bodyrequired (cont. 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-signal-bot-create-3.md",
+       "title": "3commas-api rest-api--post-signal-bot-create: Bodyrequired (cont. 3)"
+      }
+     ],
+     "sha256": "224b73a7ce15a44cee97e066227b895dbca57b2a3f2382cf0cadb4aac7f248d6",
+     "url": "https://trade.3commas.io/docs/rest-api/post-signal-bot-create",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--post-strategies-id-scale": {
+     "built": "3bf0813983b720e2a9e63e8516e697b01795c64d9275e197bf3e8a8e7a5942a7",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-strategies-id-scale.md",
+       "title": "3commas-api rest-api--post-strategies-id-scale"
+      }
+     ],
+     "sha256": "3bf0813983b720e2a9e63e8516e697b01795c64d9275e197bf3e8a8e7a5942a7",
+     "url": "https://trade.3commas.io/docs/rest-api/post-strategies-id-scale",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--post-strategies-id-swing": {
+     "built": "d27f818cd599f28cd36791b5a995f9c9635074f539db595373935a7fa4eae704",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-strategies-id-swing.md",
+       "title": "3commas-api rest-api--post-strategies-id-swing"
+      }
+     ],
+     "sha256": "d27f818cd599f28cd36791b5a995f9c9635074f539db595373935a7fa4eae704",
+     "url": "https://trade.3commas.io/docs/rest-api/post-strategies-id-swing",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--post-strategies-trade": {
+     "built": "500c8cdf8917e10cb602671948de1e64a0d56abd604ce85dcf7ad98a442b6269",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-strategies-trade.md",
+       "title": "3commas-api rest-api--post-strategies-trade"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-strategies-trade-2.md",
+       "title": "3commas-api rest-api--post-strategies-trade: Bodyrequired (cont. 1)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-post-strategies-trade-3.md",
+       "title": "3commas-api rest-api--post-strategies-trade: Responses (cont. 1)"
+      }
+     ],
+     "sha256": "500c8cdf8917e10cb602671948de1e64a0d56abd604ce85dcf7ad98a442b6269",
+     "url": "https://trade.3commas.io/docs/rest-api/post-strategies-trade",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--put-strategies-id-market-enter": {
+     "built": "81495c7ee3b866f24195bda6d9299b26f0dd6e20314e9b12bac7f40071fcaebc",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-put-strategies-id-market-enter.md",
+       "title": "3commas-api rest-api--put-strategies-id-market-enter"
+      }
+     ],
+     "sha256": "81495c7ee3b866f24195bda6d9299b26f0dd6e20314e9b12bac7f40071fcaebc",
+     "url": "https://trade.3commas.io/docs/rest-api/put-strategies-id-market-enter",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--rate_limits": {
+     "built": "f849ee75373ffda627b1e6fb1398e806df18e08404f6b12ef9b3d662d741f4bc",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-rate-limits.md",
+       "title": "3commas-api rest-api--rate_limits"
+      }
+     ],
+     "sha256": "f849ee75373ffda627b1e6fb1398e806df18e08404f6b12ef9b3d662d741f4bc",
+     "url": "https://trade.3commas.io/docs/rest-api/rate_limits",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--restart-grid-bot": {
+     "built": "265d89d3e83505c19c59d4d5c41bccea2edac5b5e0cdd0183ddb138399ee673b",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-restart-grid-bot.md",
+       "title": "3commas-api rest-api--restart-grid-bot"
+      }
+     ],
+     "sha256": "265d89d3e83505c19c59d4d5c41bccea2edac5b5e0cdd0183ddb138399ee673b",
+     "url": "https://trade.3commas.io/docs/rest-api/restart-grid-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--apiprofile": {
+     "built": "3dd5f72a1a51b55fb3491fc88c4805bcd40b71f2742518c8b08d1309dccf472a",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-apiprofile.md",
+       "title": "3commas-api rest-api--schemas--apiprofile"
+      }
+     ],
+     "sha256": "3dd5f72a1a51b55fb3491fc88c4805bcd40b71f2742518c8b08d1309dccf472a",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/apiprofile",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--dcabot": {
+     "built": "c569438669e824826a8f2a715791fe5c810446aae7a55b99a957ecd67deeb470",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-dcabot.md",
+       "title": "3commas-api rest-api--schemas--dcabot"
+      }
+     ],
+     "sha256": "c569438669e824826a8f2a715791fe5c810446aae7a55b99a957ecd67deeb470",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/dcabot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--editclassicstrategy": {
+     "built": "34407f9d790cace9009dbf3b2846226f2f11117c90b04ea84ecc1fd87f2c8399",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-editclassicstrategy.md",
+       "title": "3commas-api rest-api--schemas--editclassicstrategy"
+      }
+     ],
+     "sha256": "34407f9d790cace9009dbf3b2846226f2f11117c90b04ea84ecc1fd87f2c8399",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/editclassicstrategy",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--editdcastrategy": {
+     "built": "6a056d145e979c757a5c010463e5027225076f7fd0ebc9689eb837366e86887b",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-editdcastrategy.md",
+       "title": "3commas-api rest-api--schemas--editdcastrategy"
+      }
+     ],
+     "sha256": "6a056d145e979c757a5c010463e5027225076f7fd0ebc9689eb837366e86887b",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/editdcastrategy",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--entryordertypesettings": {
+     "built": "e5b90f196f05785c0076d2cbfb84d5740a6dfad7641f00e539876724190ad952",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-entryordertypesettings.md",
+       "title": "3commas-api rest-api--schemas--entryordertypesettings"
+      }
+     ],
+     "sha256": "e5b90f196f05785c0076d2cbfb84d5740a6dfad7641f00e539876724190ad952",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/entryordertypesettings",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--exchange": {
+     "built": "936347fc281f5a33d82831ff4471cd07640c9df91032607d8d1998e6df4ca288",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-exchange.md",
+       "title": "Exchange (REST)"
+      }
+     ],
+     "sha256": "936347fc281f5a33d82831ff4471cd07640c9df91032607d8d1998e6df4ca288",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/exchange",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--exitordertypesettings": {
+     "built": "2e2e5434b47d9b0a088cf3176c815e7f39ff8bd06e393d5330c6e6f37f3ad9de",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-exitordertypesettings.md",
+       "title": "3commas-api rest-api--schemas--exitordertypesettings"
+      }
+     ],
+     "sha256": "2e2e5434b47d9b0a088cf3176c815e7f39ff8bd06e393d5330c6e6f37f3ad9de",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/exitordertypesettings",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--gridbot": {
+     "built": "3a6e3a11b450600879a79cf2ca3c276a7092d55c703aa3bc4d6e0ff4b40b39cd",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-gridbot.md",
+       "title": "3commas-api rest-api--schemas--gridbot"
+      }
+     ],
+     "sha256": "3a6e3a11b450600879a79cf2ca3c276a7092d55c703aa3bc4d6e0ff4b40b39cd",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/gridbot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--market": {
+     "built": "c243cc4df653f6844e85eafd5c8284a842aca1671bd4cd228093aa0ccc9fac33",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-market.md",
+       "title": "3commas-api rest-api--schemas--market"
+      }
+     ],
+     "sha256": "c243cc4df653f6844e85eafd5c8284a842aca1671bd4cd228093aa0ccc9fac33",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/market",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--newstrategy": {
+     "built": "19f23913e91a65cf5d4045354f5916aadfb3b820903aca75756d7bd080b296c8",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-newstrategy.md",
+       "title": "3commas-api rest-api--schemas--newstrategy"
+      }
+     ],
+     "sha256": "19f23913e91a65cf5d4045354f5916aadfb3b820903aca75756d7bd080b296c8",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/newstrategy",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--order": {
+     "built": "14412cacb4c432a3825ba46c1510c6f63a2ad90c62fa2a5bb31897aab90fb87b",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-order.md",
+       "title": "3commas-api rest-api--schemas--order"
+      }
+     ],
+     "sha256": "14412cacb4c432a3825ba46c1510c6f63a2ad90c62fa2a5bb31897aab90fb87b",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/order",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--profilestrategy": {
+     "built": "3a8083b6a0141ffdf5ba276bf5d90511d63a084d4235616c1c9fe5ca40eb5a9a",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-profilestrategy.md",
+       "title": "3commas-api rest-api--schemas--profilestrategy"
+      }
+     ],
+     "sha256": "3a8083b6a0141ffdf5ba276bf5d90511d63a084d4235616c1c9fe5ca40eb5a9a",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/profilestrategy",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--signalbot": {
+     "built": "67d628b8148c98c06d53cbc9cd3f5039be8db4dca5e2dcfcee628099ffa393bc",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-signalbot.md",
+       "title": "3commas-api rest-api--schemas--signalbot"
+      }
+     ],
+     "sha256": "67d628b8148c98c06d53cbc9cd3f5039be8db4dca5e2dcfcee628099ffa393bc",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/signalbot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--strategy": {
+     "built": "626aa0900140f6d42da234d7bb164b7113cee6779315c7545609bc11a9c3c5f6",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-strategy.md",
+       "title": "3commas-api rest-api--schemas--strategy"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-strategy-2.md",
+       "title": "3commas-api rest-api--schemas--strategy: 3commas-api rest-api--schemas--strategy (continued 2)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-strategy-3.md",
+       "title": "3commas-api rest-api--schemas--strategy: 3commas-api rest-api--schemas--strategy (continued 4)"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-strategy-4.md",
+       "title": "3commas-api rest-api--schemas--strategy: 3commas-api rest-api--schemas--strategy (continued 5)"
+      }
+     ],
+     "sha256": "626aa0900140f6d42da234d7bb164b7113cee6779315c7545609bc11a9c3c5f6",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/strategy",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--upsertapiprofile": {
+     "built": "49f0e6df3fd9117df9ee0fda1f28fd5d09197bc74878ecf5b979327e618ab1d0",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-upsertapiprofile.md",
+       "title": "3commas-api rest-api--schemas--upsertapiprofile"
+      }
+     ],
+     "sha256": "49f0e6df3fd9117df9ee0fda1f28fd5d09197bc74878ecf5b979327e618ab1d0",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/upsertapiprofile",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--upsertdcabot": {
+     "built": "b36ba753e2fd276b93d22deb30145985d2ab8ce064b4a0bd220a1b062d809293",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-upsertdcabot.md",
+       "title": "3commas-api rest-api--schemas--upsertdcabot"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-upsertdcabot-2.md",
+       "title": "3commas-api rest-api--schemas--upsertdcabot: 3commas-api rest-api--schemas--upsertdcabot (continued 2)"
+      }
+     ],
+     "sha256": "b36ba753e2fd276b93d22deb30145985d2ab8ce064b4a0bd220a1b062d809293",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/upsertdcabot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--upsertgridbot": {
+     "built": "1255b89af2f66b6937f08b7eddb6e9861cfca3c4bb9b62c201081a626c7a6891",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-upsertgridbot.md",
+       "title": "3commas-api rest-api--schemas--upsertgridbot"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-upsertgridbot-2.md",
+       "title": "3commas-api rest-api--schemas--upsertgridbot: 3commas-api rest-api--schemas--upsertgridbot (continued 2)"
+      }
+     ],
+     "sha256": "1255b89af2f66b6937f08b7eddb6e9861cfca3c4bb9b62c201081a626c7a6891",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/upsertgridbot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--schemas--upsertsignalbot": {
+     "built": "15e61bd7e65bf78fe38ae366b7390807d38e25df3e03bff272df3e4c53f616df",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-upsertsignalbot.md",
+       "title": "3commas-api rest-api--schemas--upsertsignalbot"
+      },
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-schemas-upsertsignalbot-2.md",
+       "title": "3commas-api rest-api--schemas--upsertsignalbot: 3commas-api rest-api--schemas--upsertsignalbot (continued 2)"
+      }
+     ],
+     "sha256": "15e61bd7e65bf78fe38ae366b7390807d38e25df3e03bff272df3e4c53f616df",
+     "url": "https://trade.3commas.io/docs/rest-api/schemas/upsertsignalbot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--signal-bot": {
+     "built": "a103b5107df7eb80be28f2470afc4e6156f833559a34015a6746a24cc808eb52",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-signal-bot.md",
+       "title": "3commas-api rest-api--signal-bot"
+      }
+     ],
+     "sha256": "a103b5107df7eb80be28f2470afc4e6156f833559a34015a6746a24cc808eb52",
+     "url": "https://trade.3commas.io/docs/rest-api/signal-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--start-signal-bot": {
+     "built": "bf3f99ab9c30ef43003cbcc03f34e805fe7a56f44934268d5c0ea11d2dc14010",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-start-signal-bot.md",
+       "title": "3commas-api rest-api--start-signal-bot"
+      }
+     ],
+     "sha256": "bf3f99ab9c30ef43003cbcc03f34e805fe7a56f44934268d5c0ea11d2dc14010",
+     "url": "https://trade.3commas.io/docs/rest-api/start-signal-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--stop-grid-bot": {
+     "built": "e0d45e60eaa3715be00c93ee9010f496ed0116a5c37344c4ac01bf2b957a7cec",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-stop-grid-bot.md",
+       "title": "3commas-api rest-api--stop-grid-bot"
+      }
+     ],
+     "sha256": "e0d45e60eaa3715be00c93ee9010f496ed0116a5c37344c4ac01bf2b957a7cec",
+     "url": "https://trade.3commas.io/docs/rest-api/stop-grid-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--stop-signal-bot": {
+     "built": "d966e52d891134285c917f6fc99c0d25418203795c5c17533039e8bf52310403",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-stop-signal-bot.md",
+       "title": "3commas-api rest-api--stop-signal-bot"
+      }
+     ],
+     "sha256": "d966e52d891134285c917f6fc99c0d25418203795c5c17533039e8bf52310403",
+     "url": "https://trade.3commas.io/docs/rest-api/stop-signal-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--strategy": {
+     "built": "b4469ffc72783c47d0bd0771c242b62fe911d783efd522b73af8ee409d336b36",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-strategy.md",
+       "title": "Strategy"
+      }
+     ],
+     "sha256": "b4469ffc72783c47d0bd0771c242b62fe911d783efd522b73af8ee409d336b36",
+     "url": "https://trade.3commas.io/docs/rest-api/strategy",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    },
+    "rest-api--switch-pause-of-dca-bot": {
+     "built": "d66acc3b3b9fb5b3d01cae3b01f4d5406fd3cb27b0a62456f3260a537c520495",
+     "outputs": [
+      {
+       "path": "3commas-api/general/3commas-api-rest-api-switch-pause-of-dca-bot.md",
+       "title": "3commas-api rest-api--switch-pause-of-dca-bot"
+      }
+     ],
+     "sha256": "d66acc3b3b9fb5b3d01cae3b01f4d5406fd3cb27b0a62456f3260a537c520495",
+     "url": "https://trade.3commas.io/docs/rest-api/switch-pause-of-dca-bot",
+     "version": "trade.3commas.io/docs snapshot 2026-11-25"
+    }
+   },
+   "version": "trade.3commas.io/docs snapshot 2026-11-25"
+  },
+  "3commas-help-api": {
+   "changed": "2026-11-25",
+   "checked": "2026-11-25",
+   "head": "",
+   "pages": {
+    "articles--16281060-positions-tab-overview-signal-bot-api": {
+     "built": "c12d7e0333120b821f23a7163da61939ef5c2618bb93ce7c5917c6bb96e48ab7",
+     "outputs": [
+      {
+       "path": "3commas-help-api/general/3commas-help-api-articles-16281060-positions-tab-overview-signal-bot-api.md",
+       "title": "Positions Tab Overview (Signal Bot, API)"
+      }
+     ],
+     "sha256": "c12d7e0333120b821f23a7163da61939ef5c2618bb93ce7c5917c6bb96e48ab7",
+     "url": "https://help.3commas.io/en/articles/16281060-positions-tab-overview-signal-bot-api",
+     "version": "help.3commas.io API articles snapshot 2026-11-25"
+    },
+    "articles--16281062-my-api-is-disconnected": {
+     "built": "fb048d975d8525a9e8db2f9b22ded5c6c2efc9b83745e70feb0f1032734263d5",
+     "outputs": [
+      {
+       "path": "3commas-help-api/general/3commas-help-api-articles-16281062-my-api-is-disconnected.md",
+       "title": "My API Is Disconnected"
+      }
+     ],
+     "sha256": "fb048d975d8525a9e8db2f9b22ded5c6c2efc9b83745e70feb0f1032734263d5",
+     "url": "https://help.3commas.io/en/articles/16281062-my-api-is-disconnected",
+     "version": "help.3commas.io API articles snapshot 2026-11-25"
+    },
+    "articles--16281063-api-key-error": {
+     "built": "3e094d5e4915abdc975ec0c9dd833a4a0b07b165de3ab85e56af70fb368f8f77",
+     "outputs": [
+      {
+       "path": "3commas-help-api/general/3commas-help-api-articles-16281063-api-key-error.md",
+       "title": "\"API Key\" Error"
+      }
+     ],
+     "sha256": "3e094d5e4915abdc975ec0c9dd833a4a0b07b165de3ab85e56af70fb368f8f77",
+     "url": "https://help.3commas.io/en/articles/16281063-api-key-error",
+     "version": "help.3commas.io API articles snapshot 2026-11-25"
+    },
+    "articles--16281105-what-to-do-if-your-api-key-expires": {
+     "built": "2a3f980e9dac40301e5bd4e065d28035833e4d9dfd88c4e9f97f2b0ee641dfec",
+     "outputs": [
+      {
+       "path": "3commas-help-api/general/3commas-help-api-articles-16281105-what-to-do-if-your-api-key-expires.md",
+       "title": "What to do if your API key expires"
+      }
+     ],
+     "sha256": "2a3f980e9dac40301e5bd4e065d28035833e4d9dfd88c4e9f97f2b0ee641dfec",
+     "url": "https://help.3commas.io/en/articles/16281105-what-to-do-if-your-api-key-expires",
+     "version": "help.3commas.io API articles snapshot 2026-11-25"
+    },
+    "articles--16281186-create-and-connect-api-keys": {
+     "built": "05f4a474c71cb9beaab2bc99691303c45cbfb0222ff3dc022b842b2bf0b0a02c",
+     "outputs": [
+      {
+       "path": "3commas-help-api/general/3commas-help-api-articles-16281186-create-and-connect-api-keys.md",
+       "title": "Create and Connect API Keys"
+      },
+      {
+       "path": "3commas-help-api/general/3commas-help-api-articles-16281186-create-and-connect-api-keys-2.md",
+       "title": "Create and Connect API Keys: Kucoin"
+      }
+     ],
+     "sha256": "05f4a474c71cb9beaab2bc99691303c45cbfb0222ff3dc022b842b2bf0b0a02c",
+     "url": "https://help.3commas.io/en/articles/16281186-create-and-connect-api-keys",
+     "version": "help.3commas.io API articles snapshot 2026-11-25"
+    }
+   },
+   "version": "help.3commas.io API articles snapshot 2026-11-25"
+  },
   "agentmemory": {
    "changed": "2026-11-25",
    "checked": "2026-11-25",

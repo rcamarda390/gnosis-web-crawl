@@ -316,6 +316,20 @@
       "snapshot_date": "2026-10-26"
     },
     {
+      "name": "3commas-api",
+      "type": "local_snapshot",
+      "base_url": "https://trade.3commas.io/docs",
+      "version_label": "trade.3commas.io/docs snapshot",
+      "snapshot_date": "2026-11-25"
+    },
+    {
+      "name": "3commas-help-api",
+      "type": "local_snapshot",
+      "base_url": "https://help.3commas.io/en",
+      "version_label": "help.3commas.io API articles snapshot",
+      "snapshot_date": "2026-11-25"
+    },
+    {
       "name": "coinbase-advanced-trade",
       "type": "local_snapshot",
       "base_url": "https://docs.cdp.coinbase.com",
