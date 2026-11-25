@@ -262,7 +262,7 @@ class Sphinx(html.parser.HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.out, self.skip, self.pre, self.href, self.lists, self.h1 = [], 0, False, [], [], 0
+        self.out, self.skip, self.pre, self.href, self.lists, self.h1 = [], 0, False, [], [], 0  # pre: False or opening-fence index
         self.head = self.cell = False
 
     def handle_starttag(self, tag, a):
@@ -277,7 +277,7 @@ class Sphinx(html.parser.HTMLParser):
             # sphinx emits h1 for nested sections too: keep the first, demote the rest
             self.out.append(f"\n\n{'#' * (2 if tag == 'h1' and self.h1 > 1 else int(tag[1]))} ")
         elif tag == "pre":
-            self.pre = True
+            self.pre = len(self.out)  # index of the opening fence, sized at </pre>
             self.out.append("\n\n```\n")
         elif tag in ("ul", "ol"):
             self.lists.append(tag)
@@ -302,8 +302,12 @@ class Sphinx(html.parser.HTMLParser):
             self.skip -= 1
             return
         if tag == "pre":
+            # code that holds its own fences (airflow doc_md docstrings) needs a longer outer fence
+            body = "".join(self.out[self.pre + 1:])
+            fence = "`" * max([3] + [len(r) + 1 for r in re.findall(r"(?m)^\s*(`{3,})", body)])
+            self.out[self.pre] = f"\n\n{fence}\n"
             self.pre = False
-            self.out.append("\n```\n\n")
+            self.out.append(f"\n{fence}\n\n")
         elif tag in ("ul", "ol") and self.lists:
             self.lists.pop()
         elif tag in ("td", "th"):
@@ -319,7 +323,7 @@ class Sphinx(html.parser.HTMLParser):
     def handle_data(self, d):
         if self.skip:
             return
-        self.out.append(d if self.pre else re.sub(r"\s+", " ", d))
+        self.out.append(d if self.pre is not False else re.sub(r"\s+", " ", d))
 
     def text(self):
         t = "".join(self.out)

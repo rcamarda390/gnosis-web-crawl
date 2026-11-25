@@ -175,6 +175,14 @@ sp.feed('<section><h1>T<a class="headerlink" href="#t">x</a></h1><p>use <code>fo
         '<section><h1>S</h1><div class="highlight"><pre>a = 1</pre></div></section></section>')
 md = sp.text()
 assert "# T" in md and "## S" in md and "`foo`" not in md and "```\na = 1" in md, md
+# 8b. <pre> holding its own ``` fences (airflow doc_md docstring) gets a longer outer fence; later "# comment" stays code
+sp = sync.Sphinx()
+sp.feed('<section><h1>T</h1><pre>t1.doc_md = """\n#### Doc\n```bash\ndate\n```\n"""</pre><p>mid</p><pre># c\nx = 1</pre></section>')
+md = sync.clean(sp.text())
+assert "````\nt1.doc_md" in md and "\n```bash\ndate\n```\n" in md, md
+assert [o for *_, o in sync.fenced(md.split("\n"))][-1:] == [False] and "\n# c\n" in md and "## c" not in md, md
+for h, b in sync.split_fence(md, __import__("re").compile(r"^## ")):
+    assert [o for *_, o in sync.fenced(b.split("\n"))][-1:] in ([], [False]), b
 # 9. extra H1s outside fences become H2, fenced "# comment" lines untouched
 t = sync.clean("# A\n\n# B\n\n```bash\n# c\n```\n")
 assert "\n# B" not in t and t.startswith("# A") and "## B" in t and "\n# c\n" in t, t
