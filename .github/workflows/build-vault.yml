@@ -30,6 +30,8 @@ jobs:
             done; return 1; }
           while taken "gnosis-vault-$VAULT-$d.$n"; do n=$((n+1)); [ "$n" -le 99 ] || { echo "over 99 builds today?"; exit 1; }; done
           echo "v=$d.$n" >> "$GITHUB_OUTPUT"
+      - name: checks
+        run: python3 tests/selfcheck.py && python3 tests/vaultcheck.py
       - name: build
         env:
           VAULT: ${{ inputs.vault }}
