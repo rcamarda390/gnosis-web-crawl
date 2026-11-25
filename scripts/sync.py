@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""doc-vault-sync: fetch -> hash -> split -> gnosis vault. stdlib only.
+"""doc-vault-sync: fetch -> hash -> split -> library/<subject>/ (committed). stdlib only.
+Vaults are assembled from the library by scripts/build_vault.py.
 
 usage: sync.py {plan|sync|build|all} [--source NAME[,NAME...]] [--full]
   plan   fetch + diff, write nothing
   sync   fetch + diff, write raw/ and state/manifest.json, delete removed pages
-  build  split changed raw pages into vault/ files, regenerate indexes
+  build  split changed raw pages into library/ files, regenerate subject indexes and _subject.json
   all    sync then build
-  --full rebuild every page, not only changed ones (CI: vault/ and raw/ are gitignored)
+  --full refetch and rebuild every page, not only changed ones (raw/ is gitignored)
 """
 import datetime, hashlib, html.parser, json, os, re, shutil, subprocess, sys, tempfile, time
 import urllib.error, urllib.parse, urllib.request
 
 ROOT = os.environ.get("DVS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = os.environ.get("DVS_CONFIG") or f"{ROOT}/sources.json"
-STATE, RAW, VROOT = f"{ROOT}/state/manifest.json", f"{ROOT}/raw", f"{ROOT}/vault"
-VAULT = f"{VROOT}/by-subject"
+STATE, RAW, LIB = f"{ROOT}/state/manifest.json", f"{ROOT}/raw", f"{ROOT}/library"
+# library/<subject>/... holds what a vault holds under by-subject/<subject>/...; links inside use the vault-root form
 TODAY = datetime.date.today().isoformat()
 MAX = 4200    # soft target per FILE (chars)
 CHUNK = 2000  # gnosis default chunk size: every H2 section stays at or under this
@@ -416,25 +417,28 @@ def rm(path):
     if os.path.exists(path):
         os.remove(path)
         d = os.path.dirname(path)
-        while d.startswith(VROOT) and d != VROOT and not os.listdir(d):
+        while d.startswith(LIB) and d != LIB and not os.listdir(d):
             os.rmdir(d)
             d = os.path.dirname(d)
 
 
 # ---------- sync ----------
 def sync(dry, only=None, full=False):
-    """full: refetch every source and rebuild every page (vault/ and raw/ are not in git, so CI starts empty)."""
+    """full: refetch every source and rebuild every page (raw/ is not in git, so CI starts with it empty)."""
     st, rep = load_state(), {}
     for src in sources(only):
         name = src["name"]
         so = st["sources"].setdefault(name, {"pages": {}})
+        refill = not full and so["pages"] and not os.path.isdir(f"{LIB}/{name}")  # library folder gone or never built: rebuild this source
         try:
-            meta, pages, errs = ADAPTERS[src["type"]](src, {} if full else so)
+            meta, pages, errs = ADAPTERS[src["type"]](src, {} if full or refill else so)
         except Exception as e:
             rep[name] = {"error": str(e)}
             continue
         if pages is None:
             rep[name] = {"unchanged": meta["version"]}
+            if not dry:
+                so["checked"] = TODAY
             continue
         salt = meta.get("salt", "")
         h = {k: sha(salt + t) for k, (_, t) in pages.items()}
@@ -455,17 +459,22 @@ def sync(dry, only=None, full=False):
             old[k] = {"url": pages[k][0], "sha256": h[k], "built": "", "version": meta["version"],
                       "outputs": o.get("outputs", [])}
         for k in h:  # full: unchanged pages get raw rewritten and a rebuild, manifest entry otherwise kept (no churn)
-            if full and k not in add and k not in chg:
+            if (full or refill) and k not in add and k not in chg:
                 write(f"{RAW}/{name}/{k}.md", pages[k][1])
                 old[k]["built"] = ""
         for k in rem:
             for o in old[k].get("outputs", []):
-                rm(f"{VAULT}/{o['path']}")
+                rm(f"{LIB}/{o['path']}")
+                st.setdefault("dead", {})[f"by-subject/{o['path']}"] = old[k]["url"]  # inbound links fixed after build
             if k.casefold() not in {x.casefold() for x in h}:  # case-only rename (readme -> README) is one file on Windows and macOS
                 rm(f"{RAW}/{name}/{k}.md")
             del old[k]
-        so["version"], so["head"] = meta["version"], meta.get("head", "")
+        so["version"], so["head"], so["checked"] = meta["version"], meta.get("head", ""), TODAY
+        if add or chg or rem or not so.get("changed"):  # first record = first seen
+            so["changed"] = TODAY
         save_state(st)
+    if not dry:
+        save_state(st)  # unchanged sources only set "checked"; persist it
     return rep
 
 
@@ -675,7 +684,7 @@ def write_page(name, key, p, text):
         content = (fm(t, cat, [name], p["url"], p["version"], task, [f"by-subject/{name}/{cat}/{names[j]}.md" for j in sorted({0, i - 1, i + 1}) if 0 <= j < len(names) and j != i])
                    + f"# {title}\n\n{meta}\n\n" + body)
         rel = f"{name}/{cat}/{names[i]}.md"
-        write(f"{VAULT}/{rel}", content)
+        write(f"{LIB}/{rel}", content)
         outs.append({"path": rel, "title": t})
     return outs
 
@@ -726,21 +735,46 @@ def build(only=None):
             keep = {o["path"] for o in outs}
             for o in p["outputs"]:
                 if o["path"] not in keep:
-                    rm(f"{VAULT}/{o['path']}")
+                    rm(f"{LIB}/{o['path']}")
+                    st.setdefault("dead", {})[f"by-subject/{o['path']}"] = p["url"]
             p["outputs"], p["built"] = outs, p["sha256"]
             built[name] = built.get(name, 0) + 1
             todo.append(p)
     lm = link_map(st)  # after the loop: every page's outputs are known
     for p in todo:
         for o in p["outputs"]:
-            f = f"{VAULT}/{o['path']}"
+            f = f"{LIB}/{o['path']}"
             with open(f, encoding="utf-8") as fh:
                 t = fh.read()
             head, sep, body = t.partition("\n---\n\n")
             write(f, head + sep + rewrite_links(body, p["url"], lm))
+    if st.get("dead"):
+        fix_dead_links(st.pop("dead"))
     save_state(st)
     write_indexes(st, only)
     return built
+
+
+def fix_dead_links(dead):
+    """Unchanged pages keep links to outputs that sync/build just deleted. Point them at the source URL instead.
+    A path that exists again (case-only rename, slug collision, rebuilt chunk) is live, not dead."""
+    dead = {k: v for k, v in dead.items() if not os.path.exists(f"{LIB}/{k[len('by-subject/'):]}")}
+    if not dead:
+        return
+    def one(m):
+        label, href = m.groups()
+        url = dead.get(href.split("#")[0])
+        return f"[{label}]({url})" if url else m.group(0)
+    for d, _, fs in os.walk(LIB):
+        for fn in fs:
+            if not fn.endswith(".md"):
+                continue
+            f = os.path.join(d, fn)
+            with open(f, encoding="utf-8") as fh:
+                t = fh.read()
+            new = "\n".join(l if inside else LINK.sub(one, l) for l, inside, _ in fenced(t.split("\n")))
+            if new != t:
+                write(f, new)
 
 
 INDEX_MAX = 4096  # chars per index file; authoring rules cap index files at 4 KB
@@ -762,13 +796,13 @@ def write_index(path, title, cat, tags, url, ver, task, lines):
     for k, sh in enumerate(shards):
         fn = "index.md" if k == 0 else f"index-{k + 1}.md"
         t = title if k == 0 else f"{title} (part {k + 1})"
-        nav = [f"- [{title} part {k + 2}](by-subject/{os.path.relpath(d, VAULT)}/index-{k + 2}.md)"] if k + 1 < len(shards) else []  # chain: next shard only, so no file outgrows the cap
+        nav = [f"- [{title} part {k + 2}](by-subject/{os.path.relpath(d, LIB)}/index-{k + 2}.md)"] if k + 1 < len(shards) else []  # chain: next shard only, so no file outgrows the cap
         body = f"# {t}\n\n" + "\n".join(sh + nav) + "\n"
         write(f"{d}/{fn}", fm(t, cat, tags, url, ver, task, []) + body)
 
 
 def write_indexes(st, only=None):
-    subjects = []
+    """Subject and category indexes plus _subject.json. The vault root index is per vault (build_vault.py)."""
     for src in sources(only):
         name, so = src["name"], st["sources"].get(src["name"], {"pages": {}})
         url = src.get("index") or src.get("repo") or f"https://pypi.org/project/{src.get('package', '')}/"
@@ -779,22 +813,25 @@ def write_indexes(st, only=None):
                 cats.setdefault(o["path"].split("/")[1], []).append(o)
         for cat, outs in cats.items():
             lines = [f"- [{o['title']}](by-subject/{o['path']})" for o in sorted(outs, key=lambda o: o["path"])]
-            write_index(f"{VAULT}/{name}/{cat}/index.md", f"{name} / {cat} index", cat, [name, "index"], url, ver,
+            write_index(f"{LIB}/{name}/{cat}/index.md", f"{name} / {cat} index", cat, [name, "index"], url, ver,
                         f"Find the right {name} {cat} page.", lines)
-        d = f"{VAULT}/{name}"
+        d = f"{LIB}/{name}"
         if os.path.isdir(d):  # drop index files of categories that no longer exist
             for c in os.listdir(d):
                 if os.path.isdir(f"{d}/{c}") and c not in cats:
                     rm(f"{d}/{c}/index.md")
         if cats:
             lines = [f"- [{c}](by-subject/{name}/{c}/index.md): {len(o)} files" for c, o in sorted(cats.items())]
-            write_index(f"{VAULT}/{name}/index.md", f"{name} index", name, [name, "index"], url, ver,
+            write_index(f"{LIB}/{name}/index.md", f"{name} index", name, [name, "index"], url, ver,
                         f"Find the right {name} topic.", lines)
-            subjects.append((name, sum(len(o) for o in cats.values()), ver))
-    if subjects and not only:  # a partial run must not overwrite the root index with fewer subjects
-        lines = [f"- [{n}](by-subject/{n}/index.md): {c} files, {v}" for n, c, v in subjects]
-        write_index(f"{VROOT}/index.md", "Documentation vault index", "root", ["index"], "n/a", TODAY,
-                    "Pick the subject folder for a question.", lines)
+            files = sum(f.endswith(".md") for _, _, fs in os.walk(d) for f in fs)
+            snap = src["type"] == "local_snapshot"
+            meta = {"name": name, "type": src["type"], "source_url": src.get("base_url") if snap else url,
+                    "source_version": ver, "capture": "snapshot" if snap else "crawled",
+                    "snapshot_date": src.get("snapshot_date") if snap else None,
+                    "last_checked": so.get("checked"), "last_changed": so.get("changed"),
+                    "pages": len(so["pages"]), "files": files}
+            write(f"{d}/_subject.json", json.dumps(meta, indent=1) + "\n")  # never shipped: build_vault copies .md only
 
 
 # ---------- report ----------

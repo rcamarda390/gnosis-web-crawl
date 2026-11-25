@@ -1,13 +1,52 @@
 ---
 name: doc-vault-sync
-description: Crawl docs sites, GitHub repos, PyPI READMEs into a gnosis-mcp markdown vault. Detect which source pages changed since last run and rebuild only those. Use when asked to update, re-crawl, add, or check the doc vault.
+description: Crawl docs sites, GitHub repos, PyPI READMEs into a committed markdown library, then build named gnosis-mcp vaults (worklab, homelab, ...) from recipes as versioned zip artifacts. Use when asked to add or re-crawl a site, add a library subject to a vault, build or deploy a gnosis vault, or check the doc library.
 ---
 
 # doc-vault-sync
 
-Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. No Firecrawl needed.
+Repo: rcamarda390/gnosis-web-crawl (private). Stdlib python only. Spec: docs/spec/gnosis-library-and-vaults.md.
 
-## Sources (15 subjects, 15 entries)
+Two activities:
+
+```
+crawl  sources.json -> library/<subject>/ (committed, one folder per source)        workflow docs-sync, PR
+build  gnosis-vaults/<vault>/recipe.md + library/ -> gnosis-vault-<vault>-<V>.zip  workflow build-vault, artifact 30 days
+```
+
+A recipe is the only way a subject enters a vault. worklab = strict allowlist. homelab = "- all".
+
+## Agent flows
+
+Ask one question at a time, recommended option first, plus room for a typed answer. Confirm before every workflow trigger or PR. Never commit without the user's OK. Works from a cloud session: no local tools needed. Trigger workflows with the GitHub MCP actions_run_trigger tool (cloud) or gh workflow run (homelab).
+
+1. Add sites to the library. Ask for URL(s). Pick or ask the type (llms if the site serves /llms.txt, github_docs for a repo, sphinx_html for explicit page URLs). Ask a kebab-case name. Ask "add to which vaults? blank = library only, decide later" (list gnosis-vaults/*; never suggest worklab unless the user names it). Show the summary, get an OK, then trigger docs-sync on main once per site: new_name, new_type, new_target, add_to_vaults. Report the PR link. Hand-captured sites (Firecrawl) go into snapshots/<name>/ by PR, with a local_snapshot entry in sources.json.
+2. Assign library subjects to vaults later. Show subjects in library/ that each recipe lacks. Ask which to add or remove. Edit gnosis-vaults/<vault>/recipe.md (lines "- <subject>" under "## Subjects") on a branch, and open a PR after an OK. No crawl.
+3. Build a vault. Ask which vault (list gnosis-vaults/*). Get an OK. Trigger build-vault with vault=<name>. When the run finishes, give the artifact download link from the run summary (artifact gnosis-vault-<name>-YYYY.MM.DD.N.zip) and the deploy steps below.
+4. Refresh subjects. Trigger docs-sync with sources=<names> (or all). Report the PR.
+5. New vault. Create gnosis-vaults/<name>/recipe.md (# <name>, Purpose line, ## Subjects list) by PR after an OK.
+
+## Deploy a vault (print for the user, never run)
+
+Homelab: container gnosis-mcp, C:/projects/vault mounted at /docs. The zip has index.md and by-subject/ at its root.
+
+```powershell
+Copy-Item -Recurse C:\projects\vault "C:\projects\vault.bak-$(Get-Date -Format yyyyMMdd-HHmm)"
+Get-ChildItem C:\projects\vault -Force | Remove-Item -Recurse -Force
+Expand-Archive -Path "$HOME\Downloads\gnosis-vault-<vault>-<V>.zip" -DestinationPath C:\projects\vault
+```
+
+```bash
+MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp diff /docs
+```
+
+```bash
+MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp ingest /docs --embed
+```
+
+--prune (drops DB documents whose file is not under /docs) and --wipe (empties the whole DB) only with the user's explicit OK. After ingest, get_graph_stats total_docs should match the build report's ingested count, give or take one. Back up hand-written files in C:/projects/vault (for example by-subject/homelab/) before emptying it: they are not in the library.
+
+## Sources (20 entries)
 
 ```
 gnosis-mcp      github_docs  nicholasglazer/gnosis-mcp  all markdown: README, CHANGELOG, CLAUDE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, llms-install, docs/, agents/, skills/ (gnosismcp.com/doc/docs renders the same docs/ files, has no .md endpoint, and its version lags, so the site is not crawled)
@@ -25,29 +64,34 @@ aws-cli-controltower sphinx_html reference/controltower command pages (29 pages:
 python          sphinx_html  docs.python.org/3 tutorial, cmdline, reference index, 30 stdlib pages (body ends at div.clearer, no pager)
 git             sphinx_html  git-scm.com/docs 30 command and concept pages (body_re: div#main up to footer)
 docker-cli      local_snapshot docs.docker.com/reference/cli/docker  snapshots/docker-cli/: 57 pages (container, image, network, volume, system command groups and their parent pages), Firecrawl-scraped 2026-10-19. Site unreachable from CI. Not converted: system events, compose, buildx, builder, context, mcp, model, scout, desktop, dhi, pass, offload, swarm, plugin and other groups
+vscode-docs     llms         code.visualstudio.com/llms.txt
+codeburn        local_snapshot codeburn.app/docs  snapshots/codeburn/ (2026-10-12)
+codeburn-repo   github_docs  getagentseal/codeburn  README, CHANGELOG, CONTRIBUTING, SECURITY, SUPPORT, CODE_OF_CONDUCT, docs/
+codeburn-site   local_snapshot codeburn.app non-docs pages  snapshots/codeburn-site/ (2026-10-12)
+pine-script-docs local_snapshot tradingview.com/pine-script-docs  snapshots/pine-script-docs/: Pine Script v6 user manual (2026-10-26)
 ```
 
-## Loading into gnosis (verified in gnosis-mcp 0.17.5 source)
+## Loading into gnosis (verified in gnosis-mcp 0.17.5 source and a real ingest, 2026-11-25)
 
-```
-gnosis-mcp ingest ./vault/ --prune
-```
-
-Keep the full vault/ tree on the host. Ingest is incremental: unchanged files (same content hash) are skipped, new and changed files are added or replaced, nothing is removed. Pages dropped from a source are deleted from vault/ by sync, so ingest needs --prune to remove their chunks from the DB. Preview with gnosis-mcp diff ./vault/ and gnosis-mcp prune ./vault/ --dry-run. Path is the document identity, so renames leave stale chunks until pruned.
+gnosis-mcp ingest walks the root at any depth for .md .txt .ipynb .toml .csv .json (plus .rst/.pdf when installed). Document identity = path relative to the ingest root, so the zip has no wrapper folder. Nothing is skipped by name: a vault ships .md files only (build_vault.py copies .md only, validate.py errors on anything else). Files under 50 chars are skipped. Unchanged content hash = skipped, so a new vault version re-ingests only changed files. Link targets are stored verbatim: links are vault-root paths (by-subject/...) or absolute URLs.
 
 ## Layout
 
 ```
-sources.json          what to crawl (edit this to add or scope a source)
-scripts/sync.py       plan | sync | build | all
-scripts/validate.py   gnosis checks, must pass before merge (DVS_PARTIAL=1 for partial vaults)
-scripts/configure.py  workflow inputs -> sources.json edits (new site, widen)
-state/manifest.json   per page sha256, source version, output files
-state/last-run.md     human report, becomes PR body
-raw/<source>/         cleaned source markdown. GITIGNORED, regenerated every run
-snapshots/<name>/     committed pre-scraped markdown for local_snapshot sources (codeburn, codeburn-site, docker-cli). One file per page, slug "--" = "/", "index" = base_url
-vault/                gnosis input. GITIGNORED, shipped as the workflow artifact "vault". Run: gnosis-mcp ingest ./vault/ --prune
-tests/selfcheck.py    offline test of change detection
+sources.json            what to crawl
+library/<subject>/      committed converted markdown + _subject.json (source_url, source_version, capture, snapshot_date, last_checked, last_changed, pages, files). Links use the vault-root form by-subject/<subject>/...
+gnosis-vaults/<vault>/  recipe.md only (purpose + ## Subjects list, or "- all")
+scripts/sync.py         plan | sync | build | all  -> library/
+scripts/build_vault.py  <vault> [--version V] [--commit SHA] -> build/<vault>/, build/<vault>.report.md, build/gnosis-vault-<vault>-<V>.zip. "_all" = every subject, validation only, no zip
+scripts/validate.py     gnosis checks on DVS_VAULT (default build/_all). Must pass before merge
+scripts/configure.py    workflow inputs -> sources.json and recipe edits (new site, widen, add_to_vaults)
+state/manifest.json     per page sha256, source version, output files; per source checked/changed dates
+state/last-run.md       crawl report, becomes the PR body
+snapshots/<name>/       committed hand-captured markdown for local_snapshot sources. One file per page, slug "--" = "/", "index" = base_url
+raw/                    GITIGNORED scratch, regenerated
+build/                  GITIGNORED vault builds
+tests/selfcheck.py      offline: change detection, removed-page links, refill
+tests/vaultcheck.py     offline: build_vault, zip layout, recipe edits
 ```
 
 ## Commands
@@ -55,37 +99,33 @@ tests/selfcheck.py    offline test of change detection
 ```bash
 python3 scripts/sync.py plan
 python3 scripts/sync.py all --source gitlab
-python3 scripts/validate.py
-python3 tests/selfcheck.py
-GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting ./vault/ into that DB
+python3 scripts/build_vault.py _all && python3 scripts/validate.py
+python3 scripts/build_vault.py worklab
+python3 tests/selfcheck.py && python3 tests/vaultcheck.py
+GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting a built vault into that DB
 ```
 
-## Replay loop
+## Workflows (manual only, Actions, Run workflow)
 
-1. Run plan. Read added / changed / removed / errors.
-2. Run all. Rebuilds only changed pages. Add --full to rebuild every page.
-3. Run validate. Must print "All checks passed." Errors: structure, fences, wikilinks, bold, file over 8192 chars (unless it holds one unsplittable block over 2000 chars). Warnings: file over 6500, H2 or code block over 2000, leftover inline backticks.
-4. Manual-only GitHub Action (cron removed 2026-10-07): configure, sync all, validate, upload artifact (90 days), open a PR if anything changed. The PR holds state/manifest.json, state/last-run.md and any sources.json change: its diff is the change report.
-5. Download the artifact, carry it to the gnosis host, ingest with --prune.
-
-Actions, docs-sync, Run workflow (manual only, no cron). Inputs:
+docs-sync (crawl into the library). Run on main: it opens a PR with library/, state/, sources.json and recipe changes. Branch runs only crawl and validate. Inputs:
 
 ```
-sources     existing names, comma separated, or "all". Required unless new_name is set
-new_name    crawl a NEW site (kebab-case). Needs new_type and new_target
-new_type    llms | github_docs | sphinx_html
-new_target  llms: index URL. github_docs: repo URL. sphinx_html: space-separated page URLs
-widen       crawl DEEPER into the one source in sources. Space-separated: page URLs (llms, sphinx_html), repo path prefixes (github_docs), ^regex (llms that already has include)
-full        rebuild every page of the selected sources. Default false: only new or changed pages are built
+sources        existing names, comma separated, or "all". Required unless new_name is set
+new_name       crawl a NEW site (kebab-case). Needs new_type and new_target
+new_type       llms | github_docs | sphinx_html
+new_target     llms: index URL. github_docs: repo URL. sphinx_html: space-separated page URLs
+widen          crawl DEEPER into the one source in sources. Space-separated: page URLs (llms, sphinx_html), repo path prefixes (github_docs), ^regex (llms that already has include)
+add_to_vaults  add the new or named source(s) to these recipes, comma separated. Blank = library only. Unknown vault fails before crawling
+full           refetch and rebuild every page of the selected sources
 ```
 
-Refresh = sources only. Unchanged pages (same hash as state/manifest.json) are not rebuilt and not in the artifact. github_docs sources with the same HEAD sha are skipped outright. Run on main: the PR then carries state/manifest.json, state/last-run.md and any sources.json change from new_name or widen. Branch runs only upload the artifact and do not save the config change.
+Builds are incremental: the library and manifest are committed, so only new or changed pages are rebuilt. A source whose library folder is missing is rebuilt automatically. Links from unchanged pages to removed pages are pointed at the source URL. Validation builds every subject as one vault (build/_all) and checks that every recipe still builds (a failing recipe warns).
 
-Artifact is vault (sources all) or vault-<names>. A selective artifact is PARTIAL: ingest it WITHOUT --prune (a partial vault under --prune deletes every other subject). Validate runs with DVS_PARTIAL=1 for selective runs: links to pages that are in the manifest but not in the artifact are accepted. For --prune: run sources=all, full=true, then ingest the whole vault. Locally: python3 scripts/sync.py all --full --source gnosis-mcp,git (comma list ok).
+build-vault (one vault -> zip). Input vault = folder name under gnosis-vaults/. Version YYYY.MM.DD.N (UTC date, N = 1 + that day's earlier builds of the vault). Uploads the zip file itself (archive: false, so the download is not a zip inside a zip), kept 30 days. The run summary holds the download link, the build report and the deploy steps.
 
-Links between crawled pages are rewritten at build to vault-root-relative paths (gnosis keys links on the stored path); links to pages not in the vault become absolute URLs. Index files shard into index.md, index-2.md, ... under 4 KB. relates_to is a YAML list of vault-root paths.
+Links between crawled pages are rewritten at build to vault-root paths (gnosis keys links on the stored path); links to pages not in the library become absolute URLs, and build_vault.py turns links into subjects outside the vault into URLs. Index files shard into index.md, index-2.md, ... under 4 KB. relates_to is a YAML list of vault-root paths.
 
-vault/ and raw/ are never committed. Build cleanup in sync.py, outside code fences only: strip_boilerplate() drops in-page TOC lists and headings, Mintlify footer, horizontal rules, hugo shortcodes, JSX wrapper tags (callout text, Note/Warning labels and tab or accordion titles are kept), badge and image-only lines; plain() removes bold and inline backticks. Whole-line patterns only, inline HTML survives. History blocks are kept: they carry version notes.
+Build cleanup in sync.py, outside code fences only: strip_boilerplate() drops in-page TOC lists and headings, Mintlify footer, horizontal rules, hugo shortcodes, JSX wrapper tags (callout text, Note/Warning labels and tab or accordion titles are kept), badge and image-only lines; plain() removes bold and inline backticks. Whole-line patterns only, inline HTML survives. History blocks are kept: they carry version notes.
 
 ## Change detection
 
@@ -101,13 +141,14 @@ pypi_readme  sha256 of README + package version
 - gitlab entry is docs.gitlab.com latest, NOT 18.11.11-ee. Label says so. Do not relabel.
 - Fetch failure never deletes a page. Index returning empty aborts that source.
 - More than 50 percent of pages vanishing blocks removal.
-- Output path derives from URL or repo path, never title. Updates overwrite.
+- Output path derives from URL or repo path, never title. Updates overwrite. No dates or versions in paths.
+- library/ is committed; build/ and zips never are. A vault ships .md files only.
 - No frontmatter in raw/. Frontmatter added at build.
 - Do not invent facts. Unknown = write "Needs verification".
 
 ## Add a source
 
-Easiest: workflow inputs new_name, new_type, new_target (scripts/configure.py edits sources.json, PR saves it). By hand: add entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown). Run plan, then all, then validate.
+Agent flow 1, or workflow inputs new_name, new_type, new_target (+ add_to_vaults). By hand: add an entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown), local_snapshot (snapshots/<name>/). Run plan, then all, then build _all and validate.
 
 ## Needs verification
 

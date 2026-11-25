@@ -1,0 +1,78 @@
+name: build-vault
+on:
+  workflow_dispatch:
+    inputs:
+      vault:
+        description: "Vault to build: a folder name under gnosis-vaults/ (worklab, homelab, ...)"
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: version
+        id: ver
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VAULT: ${{ inputs.vault }}
+        run: |
+          case "$VAULT" in ""|_*|*[!a-z0-9-]*) echo "vault must be a kebab-case folder under gnosis-vaults/"; exit 1;; esac
+          [ -f "gnosis-vaults/$VAULT/recipe.md" ] || { echo "no gnosis-vaults/$VAULT/recipe.md"; exit 1; }
+          d="$(date -u +%Y.%m.%d)"; n=1
+          taken() {  # archive: false names the artifact after the file; accept the name with or without .zip
+            for x in "$1" "$1.zip"; do
+              c="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$x" --jq .total_count)" || { echo "artifact lookup failed" >&2; exit 1; }
+              [ "$c" != "0" ] && return 0
+            done; return 1; }
+          while taken "gnosis-vault-$VAULT-$d.$n"; do n=$((n+1)); [ "$n" -le 99 ] || { echo "over 99 builds today?"; exit 1; }; done
+          echo "v=$d.$n" >> "$GITHUB_OUTPUT"
+      - name: build
+        env:
+          VAULT: ${{ inputs.vault }}
+          V: ${{ steps.ver.outputs.v }}
+        run: python3 scripts/build_vault.py "$VAULT" --version "$V" --commit "$GITHUB_SHA"
+      - name: validate
+        env:
+          DVS_VAULT: build/${{ inputs.vault }}
+        run: python3 scripts/validate.py
+      - name: upload zip
+        id: up
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/gnosis-vault-${{ inputs.vault }}-${{ steps.ver.outputs.v }}.zip
+          archive: false
+          retention-days: 30
+      - name: summary
+        env:
+          VAULT: ${{ inputs.vault }}
+          V: ${{ steps.ver.outputs.v }}
+          URL: ${{ steps.up.outputs.artifact-url }}
+        run: |
+          {
+            echo "## Download: [gnosis-vault-$VAULT-$V.zip]($URL) (expires in 30 days)"
+            echo
+            cat "build/$VAULT.report.md"
+            echo
+            echo "## Deploy (homelab: C:/projects/vault is mounted at /docs)"
+            echo
+            echo '1. Back up, empty, unzip (PowerShell):'
+            echo
+            echo '```powershell'
+            echo 'Copy-Item -Recurse C:\projects\vault "C:\projects\vault.bak-$(Get-Date -Format yyyyMMdd-HHmm)"'
+            echo 'Get-ChildItem C:\projects\vault -Force | Remove-Item -Recurse -Force'
+            echo "Expand-Archive -Path \"\$HOME\\Downloads\\gnosis-vault-$VAULT-$V.zip\" -DestinationPath C:\\projects\\vault"
+            echo '```'
+            echo
+            echo '2. Preview, then ingest (no --prune):'
+            echo
+            echo '```bash'
+            echo 'MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp diff /docs'
+            echo 'MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp ingest /docs --embed'
+            echo '```'
+            echo
+            echo '3. Only with explicit OK: add --prune to drop chunks of pages no longer in the vault. Then compare get_graph_stats total_docs with the file count above.'
+          } >> "$GITHUB_STEP_SUMMARY"
