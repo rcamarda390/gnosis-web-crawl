@@ -22,8 +22,12 @@ on:
         description: "Crawl DEEPER into the one source named in 'sources'. Space-separated: page URLs (llms, sphinx_html), repo path prefixes (github_docs), ^regex (llms with include). Saved by the PR."
         required: false
         default: ""
+      add_to_vaults:
+        description: "Also add the new or named source(s) to these vault recipes, comma separated (e.g. homelab or worklab,homelab). Blank = library only. Saved by the PR."
+        required: false
+        default: ""
       full:
-        description: "Rebuild every page of the selected sources, not only new or changed ones. Needed before ingest --prune."
+        description: "Refetch and rebuild every page of the selected sources. Required for the first library population (library/ empty)."
         type: boolean
         default: false
 permissions:
@@ -43,6 +47,7 @@ jobs:
           NEW_TYPE: ${{ inputs.new_type }}
           NEW_TARGET: ${{ inputs.new_target }}
           WIDEN: ${{ inputs.widen }}
+          ADD_TO_VAULTS: ${{ inputs.add_to_vaults }}
         run: |
           if [ -z "$SOURCES$NEW_NAME" ]; then echo "set 'sources' (names or all) or new_name"; exit 1; fi
           src="$(python3 scripts/configure.py)"
@@ -56,22 +61,15 @@ jobs:
           [ "$FULL" = "true" ] && args+=(--full)
           [ -n "$SRC" ] && args+=(--source "$SRC")
           python3 scripts/sync.py all "${args[@]}"
-      - name: validate
-        env:
-          SRC: ${{ steps.cfg.outputs.src }}
-          FULL: ${{ inputs.full }}
+      - name: validate (every library subject, as one vault)
         run: |
-          if [ "$FULL" != "true" ] || [ -n "$SRC" ]; then export DVS_PARTIAL=1; fi
+          python3 scripts/build_vault.py _all
           python3 scripts/validate.py
-      - name: upload vault
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ steps.cfg.outputs.src && format('vault-{0}', steps.cfg.outputs.src) || 'vault' }}
-          path: vault/
-          if-no-files-found: ignore
-          retention-days: 90
-      - name: open PR (manifest, report, sources.json)
-        if: github.ref == 'refs/heads/main'   # branch runs only upload the artifact
+          for v in gnosis-vaults/*/; do  # a recipe naming a subject that failed to crawl warns, it does not block the library PR
+            python3 scripts/build_vault.py "$(basename "$v")" > /dev/null || echo "::warning::recipe $(basename "$v") does not build"
+          done
+      - name: open PR (library, manifest, report, sources.json, recipes)
+        if: github.ref == 'refs/heads/main'   # branch runs only crawl and validate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -81,6 +79,6 @@ jobs:
           git config user.email "actions@github.com"
           git checkout -b "$b"
           git add -A
-          git commit -m "docs sync $(date +%F)"
+          git commit -q -m "library sync $(date +%F)"
           git push -u origin "$b"
-          gh pr create --title "docs sync $(date +%F)" --body-file state/last-run.md
+          gh pr create --title "library sync $(date +%F)" --body-file state/last-run.md

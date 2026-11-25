@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Validate the vault for gnosis-mcp. Exit 1 on errors, warnings never fail."""
+"""Validate a built vault for gnosis-mcp. Exit 1 on errors, warnings never fail.
+DVS_VAULT selects the tree (default build/_all = every library subject, from build_vault.py _all)."""
 import glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sync import fenced  # one fence rule for build and validate
 
 ROOT = os.environ.get("DVS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VAULT = f"{ROOT}/vault"
+VAULT = os.environ.get("DVS_VAULT") or f"{ROOT}/build/_all"
 FIELDS = ["title", "category", "audience", "tags", "source_url", "last_reviewed",
           "verified_against", "task", "relates_to"]
 MAX_FILE, HARD_FILE, CHUNK = 6500, 8192, 2000  # project soft cap warns, runaway cap errors; gnosis default chunk size
 
+if not os.path.isfile(f"{VAULT}/index.md"):
+    sys.exit(f"validate: {VAULT}/index.md missing. Build first: python3 scripts/build_vault.py _all")
 files = sorted(glob.glob(f"{VAULT}/**/*.md", recursive=True))
 INDEX = re.compile(r"index(-\d+)?\.md")  # index.md and its shards index-2.md ...
 content = [p for p in files if not INDEX.fullmatch(os.path.basename(p))]
@@ -30,6 +33,12 @@ slugs |= {os.path.basename(k)[:-3] for k in KNOWN}
 def outside_fences(text):
     return "\n".join(l for l, inside, _ in fenced(text.split("\n")) if not inside)
 
+
+# gnosis ingests .json/.txt/.csv/... and _ or dot files too: a vault ships markdown only
+for d, _, fs in os.walk(VAULT):
+    for fn in fs:
+        if not fn.endswith(".md") or fn.startswith(("_", ".")):
+            errors.append(f"{os.path.relpath(os.path.join(d, fn), VAULT)}: not shippable (vault holds .md files only, no _ or dot files)")
 
 for n in sorted({n for n in names if names.count(n) > 1}):
     errors.append(f"duplicate basename: {n}")

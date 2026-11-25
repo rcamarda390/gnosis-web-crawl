@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Assemble one gnosis vault from library/ by its recipe, then zip it. stdlib only, no network.
+
+usage: build_vault.py <vault> [--version V] [--commit SHA] [--out DIR]
+  <vault>    folder name under gnosis-vaults/ (its recipe.md lists library subjects, or "- all").
+             "_all" = every library subject, built for validation only, never zipped.
+  --version  default YYYY.MM.DD.0 (local build). CI passes YYYY.MM.DD.N.
+  --commit   default: git rev-parse HEAD, else "unknown".
+  --out      default build/
+
+Output: <out>/<vault>/ (index.md + by-subject/<subject>/...), <out>/<vault>.report.md,
+        <out>/gnosis-vault-<vault>-<V>.zip with index.md and by-subject/ at the zip root.
+"""
+import datetime, json, os, re, shutil, subprocess, sys, zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sync import LIB, LINK, ROOT, STATE, fenced, fm  # one library path, link and fence rule for both scripts
+
+RECIPES = f"{ROOT}/gnosis-vaults"
+MIN_CHARS = 50  # gnosis skips files whose stripped text is under 50 chars
+
+
+def die(msg):
+    sys.exit(f"build_vault: {msg}")
+
+
+def library_subjects():
+    return sorted(d for d in os.listdir(LIB) if os.path.isdir(f"{LIB}/{d}") and not d.startswith((".", "_"))) if os.path.isdir(LIB) else []
+
+
+def read_recipe(name):
+    """Lines '- <subject>' under '## Subjects', up to the next heading. '- all' = every library subject."""
+    path = f"{RECIPES}/{name}/recipe.md"
+    if not os.path.isfile(path):
+        die(f"no recipe at gnosis-vaults/{name}/recipe.md")
+    subs, inside = [], False
+    for line in open(path, encoding="utf-8"):
+        if line.startswith("#"):
+            inside = line.strip().lower() == "## subjects"
+            continue
+        m = re.match(r"\s*-\s+(\S+)\s*$", line)
+        if inside and m:
+            subs.append(m.group(1))
+    return subs
+
+
+def resolve(name):
+    have = library_subjects()
+    subs = ["all"] if name == "_all" else read_recipe(name)
+    if not subs:
+        die(f"recipe {name} lists no subjects")
+    if "all" in subs:
+        return have
+    missing = [s for s in subs if s not in have]
+    if missing:
+        die(f"recipe {name}: not in library/: {', '.join(missing)}")
+    return sorted(dict.fromkeys(subs))
+
+
+def page_urls():
+    """by-subject/<output path> -> source page URL, from the manifest."""
+    try:
+        st = json.load(open(STATE))
+    except FileNotFoundError:
+        return {}
+    return {f"by-subject/{o['path']}": p["url"] for so in st["sources"].values()
+            for p in so["pages"].values() for o in p.get("outputs", [])}
+
+
+def externalize(text, keep, urls):
+    """Links into subjects outside this vault -> source URL (label only if unknown); relates_to entries outside -> dropped."""
+    n = [0]
+    def outside(href):
+        m = re.match(r"by-subject/([^/]+)/", href)
+        return m and m.group(1) not in keep
+
+    def one(m):
+        label, href = m.groups()
+        if not outside(href):
+            return m.group(0)
+        n[0] += 1
+        url = urls.get(href.split("#")[0])
+        return f"[{label}]({url})" if url else label
+
+    head, sep, body = text.partition("\n---\n\n") if text.startswith("---\n") else ("", "", text)
+    if sep:
+        head = "\n".join(l for l in head.split("\n") if not (re.match(r"\s+-\s+by-subject/", l) and outside(l.split("- ", 1)[1].strip())))
+    body = "\n".join(l if inside else LINK.sub(one, l) for l, inside, _ in fenced(body.split("\n")))
+    return head + sep + body, n[0]
+
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0].startswith("-"):
+        die(__doc__)
+    name = args[0]
+    opt = lambda k, d: args[args.index(k) + 1] if k in args else d
+    if name != "_all" and not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
+        die(f"vault name '{name}' must be kebab-case")
+    version = opt("--version", datetime.datetime.now(datetime.timezone.utc).strftime("%Y.%m.%d") + ".0")
+    if not re.fullmatch(r"\d{4}\.\d{2}\.\d{2}\.\d+", version):
+        die(f"version '{version}' must be YYYY.MM.DD.N")
+    commit = opt("--commit", None)
+    if not commit:
+        r = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True)
+        commit = r.stdout.strip() or "unknown"
+    out = os.path.abspath(opt("--out", f"{ROOT}/build"))
+
+    subs = resolve(name)
+    keep, urls = set(subs), page_urls()
+    dest = f"{out}/{name}"
+    shutil.rmtree(dest, ignore_errors=True)
+    files, ext_links = {}, 0
+    for s in subs:
+        for d, dirs, fs in os.walk(f"{LIB}/{s}"):
+            dirs[:] = sorted(x for x in dirs if not x.startswith((".", "_")))
+            for fn in sorted(fs):
+                if not fn.endswith(".md") or fn.startswith((".", "_")):
+                    continue  # gnosis ingests .json/.txt too: _subject.json and friends must never ship
+                rel = os.path.relpath(os.path.join(d, fn), LIB)
+                text, n = externalize(open(os.path.join(d, fn), encoding="utf-8").read(), keep, urls)
+                ext_links += n
+                target = f"{dest}/by-subject/{rel}"
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                with open(target, "w", encoding="utf-8") as f:
+                    f.write(text)
+                files[s] = files.get(s, 0) + 1
+
+    def meta(s):
+        try:
+            return json.load(open(f"{LIB}/{s}/_subject.json"))
+        except (FileNotFoundError, ValueError):
+            return {}
+
+    total = sum(files.values()) + 1  # + root index
+    head = f"> Vault: {name} · Version: {version} · Built from: {commit} · Subjects: {len(subs)} · Files: {total}"
+    lines = [f"- [{s}](by-subject/{s}/index.md): {files.get(s, 0)} files, {meta(s).get('source_version', 'unknown')}" for s in subs]
+    title = f"gnosis vault {name} {version}"
+    index = (fm(title, "root", ["index", f"vault-{name}"], "n/a", version, "Pick the subject folder for a question.", [])
+             + f"# {title}\n\n{head}\n\n" + "\n".join(lines) + "\n")
+    os.makedirs(dest, exist_ok=True)
+    with open(f"{dest}/index.md", "w", encoding="utf-8") as f:
+        f.write(index)
+
+    ingest = sum(1 for d, _, fs in os.walk(dest) for fn in fs
+                 if len(open(os.path.join(d, fn), encoding="utf-8").read().strip()) >= MIN_CHARS)
+    zname = f"gnosis-vault-{name}-{version}.zip"
+    report = [f"# Vault build: {name} {version}", "", f"- Commit: {commit}", f"- Subjects: {len(subs)}",
+              f"- Markdown files: {total} (gnosis ingests {ingest}; compare with get_graph_stats total_docs)",
+              f"- Links to subjects outside this vault turned into URLs: {ext_links}"]
+    report += ["" if name.startswith("_") else f"- Zip: {zname}", "", "| Subject | Files | Source version |", "| --- | --- | --- |"]
+    report += [f"| {s} | {files.get(s, 0)} | {meta(s).get('source_version', 'unknown')} |" for s in subs]
+    with open(f"{out}/{name}.report.md", "w", encoding="utf-8") as f:
+        f.write("\n".join(report) + "\n")
+
+    if not name.startswith("_"):
+        with zipfile.ZipFile(f"{out}/{zname}", "w", zipfile.ZIP_DEFLATED) as z:
+            for d, _, fs in sorted(os.walk(dest)):
+                for fn in sorted(fs):
+                    p = os.path.join(d, fn)
+                    z.write(p, os.path.relpath(p, dest).replace(os.sep, "/"))  # no wrapper folder: index.md at zip root
+    print("\n".join(report))
+
+
+if __name__ == "__main__":
+    main()

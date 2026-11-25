@@ -53,12 +53,16 @@ def cycle():
 
 def vault_files():
     return {os.path.relpath(os.path.join(d, f), tmp): open(os.path.join(d, f)).read()
-            for d, _, fs in os.walk(f"{tmp}/vault") for f in fs}
+            for d, _, fs in os.walk(f"{tmp}/library") for f in fs}
 
 
 def validate():
-    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(sync.__file__), "validate.py")], capture_output=True, text=True)
-    assert r.returncode == 0, r.stdout + r.stderr
+    """library -> build/_all (every subject as one vault) -> validate.py"""
+    here = os.path.dirname(sync.__file__)
+    for s in ("build_vault.py", "validate.py"):
+        r = subprocess.run([sys.executable, os.path.join(here, s)] + (["_all", "--commit", "test"] if s == "build_vault.py" else []),
+                           capture_output=True, text=True)
+        assert r.returncode == 0, s + "\n" + r.stdout + r.stderr
 
 
 # 1. first run adds everything, chunks the big page, validates
@@ -67,8 +71,8 @@ assert sorted(rep["added"]) == ["a", "guide/b", "guide/c"], rep
 assert not rep["changed"] and not rep["removed"] and not rep["errors"], rep
 v1 = vault_files()
 assert sum(1 for k in v1 if "fake-guide-c" in k) > 1, "big page should split"
-assert "Documentation Index" not in v1["vault/by-subject/fake/guide/fake-guide-b.md"], "index noise stripped"
-assert "# Page A" in v1["vault/by-subject/fake/general/fake-a.md"], "title from frontmatter becomes H1"
+assert "Documentation Index" not in v1["library/fake/guide/fake-guide-b.md"], "index noise stripped"
+assert "# Page A" in v1["library/fake/general/fake-a.md"], "title from frontmatter becomes H1"
 validate()
 
 # 2. no change -> nothing detected, nothing rewritten
@@ -81,13 +85,13 @@ SITE["/guide/b.md"] += "\nNew paragraph added to the page.\n"
 rep, built = cycle()
 assert rep["changed"] == ["guide/b"] and built == {"fake": 1}, (rep, built)
 v3 = vault_files()
-assert [k for k in v3 if v3[k] != v1.get(k) and "index" not in k] == ["vault/by-subject/fake/guide/fake-guide-b.md"]
+assert [k for k in v3 if v3[k] != v1.get(k) and "index" not in k] == ["library/fake/guide/fake-guide-b.md"]
 
 # 4. page fails (500): kept, error reported, NOT removed
 FAIL.add("/a.md")
 rep, _ = cycle()
 assert not rep["removed"] and rep["errors"], rep
-assert "vault/by-subject/fake/general/fake-a.md" in vault_files()
+assert "library/fake/general/fake-a.md" in vault_files()
 FAIL.clear()
 
 # 5. page dropped from index -> outputs deleted
@@ -97,14 +101,40 @@ assert rep["removed"] == ["guide/c"], rep
 assert not [k for k in vault_files() if "fake-guide-c" in k]
 validate()
 
+# 5a. removed page with an inbound link from an UNCHANGED page: incremental run points the link at the source URL
+SITE["/x.md"] = "# X\n\nX links to [see y](y.md) and has enough body text to keep.\n"
+SITE["/y.md"] = "# Y\n\nY is the target page and has enough body text to keep.\n"
+cycle()
+assert "(by-subject/fake/general/fake-y.md)" in vault_files()["library/fake/general/fake-x.md"]
+del SITE["/y.md"]
+rep, _ = cycle()
+assert rep["removed"] == ["y"] and not rep["changed"], rep
+assert f"[see y]({base}/y.md)" in vault_files()["library/fake/general/fake-x.md"], vault_files()["library/fake/general/fake-x.md"]
+assert "dead" not in json.load(open(f"{tmp}/state/manifest.json")), "dead-link map consumed by build"
+validate()
+del SITE["/x.md"]
+cycle()
+
+# 5a2. _subject.json: metadata beside the subject, dates set, never shipped in a vault
+meta = json.load(open(f"{tmp}/library/fake/_subject.json"))
+assert meta["capture"] == "crawled" and meta["last_checked"] == sync.TODAY and meta["files"] > 0, meta
+assert not [f for d, _, fs in os.walk(f"{tmp}/build/_all") for f in fs if not f.endswith(".md")]
+
 # 5b. full mode: vault/ and raw/ wiped (CI checkout) -> full rebuild is identical, report shows no changes, manifest untouched
 before, man = vault_files(), open(f"{tmp}/state/manifest.json").read()
-shutil.rmtree(f"{tmp}/vault"); shutil.rmtree(f"{tmp}/raw")
+shutil.rmtree(f"{tmp}/library"); shutil.rmtree(f"{tmp}/raw")
 rep = sync.sync(False, full=True)["fake"]
 sync.build()
 assert not (rep["added"] or rep["changed"] or rep["removed"]), rep
 assert vault_files() == before and open(f"{tmp}/state/manifest.json").read() == man
 validate()
+
+# 5b2. library folder missing, incremental run (no --full): source is refilled, not left empty
+shutil.rmtree(f"{tmp}/library"); shutil.rmtree(f"{tmp}/raw")
+rep = sync.sync(False)["fake"]
+sync.build()
+assert not (rep["added"] or rep["changed"] or rep["removed"]), rep
+assert vault_files() == before
 
 # 5c. case-only key rename (readme -> README): raw file of the old key is not deleted, it is the new key's file on Windows and macOS
 SITE["/guide/Zed.md"] = "# Zed\n\nCase rename body text that is long enough to keep.\n"
