@@ -529,6 +529,18 @@
      "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html",
      "version": "airflow.apache.org stable Needs verification 2026-11-25"
     },
+    "apache-airflow/stable/authoring-and-scheduling/connections": {
+     "built": "cc1a82c71e7dea1ce877157d43c13f8f603d909cb97dc9311c0a043ddda44344",
+     "outputs": [
+      {
+       "path": "airflow/apache-airflow/airflow-apache-airflow-stable-authoring-and-scheduling-connections.md",
+       "title": "Connections & Hooks"
+      }
+     ],
+     "sha256": "cc1a82c71e7dea1ce877157d43c13f8f603d909cb97dc9311c0a043ddda44344",
+     "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/connections.html",
+     "version": "airflow.apache.org stable Needs verification 2026-11-25"
+    },
     "apache-airflow/stable/authoring-and-scheduling/timetable": {
      "built": "7f4290a08c217c4dc4dff48083c92d9bfca3d918c59130f5fbff610980a968b7",
      "outputs": [
