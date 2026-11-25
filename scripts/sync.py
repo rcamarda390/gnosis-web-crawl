@@ -690,6 +690,9 @@ def write_page(name, key, p, text):
     chunks = pack([x for x in flat if x[0] or x[1].strip()])
     base, cat = outname(name, key)
     names = [base if i == 0 else f"{base}-{i + 1}" for i in range(len(chunks))]
+    skip = {i for i, ch in enumerate(chunks) if len("\n".join(btext(h, b) for h, b in ch).strip() + "\n") + len(title) < 48}
+    names = [n for i, n in enumerate(names) if i not in skip]  # relates_to must only name files that get written
+    chunks = [ch for i, ch in enumerate(chunks) if i not in skip]
     outs = []
     for i, ch in enumerate(chunks):
         heading = re.sub(r"^#+\s*", "", ch[0][0]) if ch[0][0] else f"part {i + 1}"

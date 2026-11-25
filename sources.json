@@ -328,6 +328,13 @@
       "base_url": "https://help.3commas.io/en",
       "version_label": "help.3commas.io API articles snapshot",
       "snapshot_date": "2026-11-25"
+    },
+    {
+      "name": "coinbase-advanced-trade",
+      "type": "local_snapshot",
+      "base_url": "https://docs.cdp.coinbase.com",
+      "version_label": "docs.cdp.coinbase.com Advanced Trade snapshot",
+      "snapshot_date": "2026-11-25"
     }
   ]
 }

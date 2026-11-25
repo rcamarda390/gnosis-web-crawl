@@ -1,37 +1,37 @@
 # docs sync 2026-11-25
 
-## 3commas-api
-- changed: 128
-  - mcp--changelog
-  - mcp--connections
-  - mcp--tools--cancel_strategy
-  - mcp--tools--close_all_dca_bot_positions
-  - mcp--tools--close_all_grid_bot_positions
-  - mcp--tools--close_all_signal_bot_positions
-  - mcp--tools--close_strategy_market
-  - mcp--tools--create_api_profile
-  - mcp--tools--create_dca_bot
-  - mcp--tools--create_grid_bot
-  - mcp--tools--create_signal_bot
-  - mcp--tools--delete_api_profile
-  - mcp--tools--delete_dca_bot
-  - mcp--tools--delete_grid_bot
-  - mcp--tools--delete_signal_bot
-  - mcp--tools--edit_api_profile
-  - mcp--tools--edit_dca_bot
-  - mcp--tools--edit_grid_bot
-  - mcp--tools--edit_signal_bot
-  - mcp--tools--edit_trade_strategy
-  - mcp--tools--export_strategies_history
-  - mcp--tools--export_strategy_orders_history
-  - mcp--tools--get_api_profiles
-  - mcp--tools--get_dca_bot
-  - mcp--tools--get_dca_bot_positions
-  - mcp--tools--get_dca_bot_positions_history
-  - mcp--tools--get_dca_bots
-  - mcp--tools--get_exchange_families
-  - mcp--tools--get_exchange_markets
-  - mcp--tools--get_grid_bot
-  - ... +98 more
-- pages rebuilt: 128
+## coinbase-advanced-trade
+- added: 89
+  - api-reference--advanced-trade-api--rest-api--accounts--get-account
+  - api-reference--advanced-trade-api--rest-api--accounts--list-accounts
+  - api-reference--advanced-trade-api--rest-api--convert--commit-convert-trade
+  - api-reference--advanced-trade-api--rest-api--convert--create-convert-quote
+  - api-reference--advanced-trade-api--rest-api--convert--get-convert-trade
+  - api-reference--advanced-trade-api--rest-api--data-api--get-api-key-permissions
+  - api-reference--advanced-trade-api--rest-api--fees--get-transaction-summary
+  - api-reference--advanced-trade-api--rest-api--futures--cancel-pending-futures-sweep
+  - api-reference--advanced-trade-api--rest-api--futures--get-current-margin-window
+  - api-reference--advanced-trade-api--rest-api--futures--get-futures-balance-summary
+  - api-reference--advanced-trade-api--rest-api--futures--get-futures-position
+  - api-reference--advanced-trade-api--rest-api--futures--get-intraday-margin-setting
+  - api-reference--advanced-trade-api--rest-api--futures--list-futures-positions
+  - api-reference--advanced-trade-api--rest-api--futures--list-futures-sweeps
+  - api-reference--advanced-trade-api--rest-api--futures--schedule-futures-sweep
+  - api-reference--advanced-trade-api--rest-api--futures--set-intraday-margin-settings
+  - api-reference--advanced-trade-api--rest-api--introduction
+  - api-reference--advanced-trade-api--rest-api--orders--cancel-order
+  - api-reference--advanced-trade-api--rest-api--orders--close-position
+  - api-reference--advanced-trade-api--rest-api--orders--create-order
+  - api-reference--advanced-trade-api--rest-api--orders--edit-order
+  - api-reference--advanced-trade-api--rest-api--orders--edit-order-preview
+  - api-reference--advanced-trade-api--rest-api--orders--get-order
+  - api-reference--advanced-trade-api--rest-api--orders--list-fills
+  - api-reference--advanced-trade-api--rest-api--orders--list-orders
+  - api-reference--advanced-trade-api--rest-api--orders--preview-orders
+  - api-reference--advanced-trade-api--rest-api--payment-methods--get-payment-method
+  - api-reference--advanced-trade-api--rest-api--payment-methods--list-payment-methods
+  - api-reference--advanced-trade-api--rest-api--perpetuals--allocate-portfolio
+  - api-reference--advanced-trade-api--rest-api--perpetuals--get-perpetuals-portfolio-summary
+  - ... +59 more
+- pages rebuilt: 89
 
