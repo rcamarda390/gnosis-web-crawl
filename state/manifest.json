@@ -28300,6 +28300,1418 @@
    },
    "version": "codeburn.app non-docs snapshot 2026-10-12"
   },
+  "coinbase-advanced-trade": {
+   "changed": "2026-11-25",
+   "checked": "2026-11-25",
+   "head": "",
+   "pages": {
+    "api-reference--advanced-trade-api--rest-api--accounts--get-account": {
+     "built": "a6ae31b315a208ec33c6d94dbe9f8c76ba6ac3c12668633b9beabf7c7704c263",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-accounts-get-account.md",
+       "title": "Get Account"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-accounts-get-account-2.md",
+       "title": "Get Account: OpenAPI"
+      }
+     ],
+     "sha256": "a6ae31b315a208ec33c6d94dbe9f8c76ba6ac3c12668633b9beabf7c7704c263",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/accounts/get-account",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--accounts--list-accounts": {
+     "built": "1fa150055570131c4ceb876aa044d5757054abc34306c6c6b85d27b6091e09dc",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-accounts-list-accounts.md",
+       "title": "List Accounts"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-accounts-list-accounts-2.md",
+       "title": "List Accounts: OpenAPI"
+      }
+     ],
+     "sha256": "1fa150055570131c4ceb876aa044d5757054abc34306c6c6b85d27b6091e09dc",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/accounts/list-accounts",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--convert--commit-convert-trade": {
+     "built": "840c5461e67e05c9784dd01c1ae914aef5b07aec2361c3dd72ce9705b84eada2",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-convert-commit-convert-trade.md",
+       "title": "Commit Convert Trade"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-convert-commit-convert-trade-2.md",
+       "title": "Commit Convert Trade: OpenAPI"
+      }
+     ],
+     "sha256": "840c5461e67e05c9784dd01c1ae914aef5b07aec2361c3dd72ce9705b84eada2",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/commit-convert-trade",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--convert--create-convert-quote": {
+     "built": "c5d0b81b9562290592731f689c413fccaba56b29e0b92c890e194540e11b6c65",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-convert-create-convert-quote.md",
+       "title": "Create Convert Quote"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-convert-create-convert-quote-2.md",
+       "title": "Create Convert Quote: OpenAPI"
+      }
+     ],
+     "sha256": "c5d0b81b9562290592731f689c413fccaba56b29e0b92c890e194540e11b6c65",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/create-convert-quote",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--convert--get-convert-trade": {
+     "built": "042e192e12d699ff2fd8ee34423a5b82045ec71dd74d5ffb0c7c0753c539b67c",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-convert-get-convert-trade.md",
+       "title": "Get Convert Trade"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-convert-get-convert-trade-2.md",
+       "title": "Get Convert Trade: OpenAPI"
+      }
+     ],
+     "sha256": "042e192e12d699ff2fd8ee34423a5b82045ec71dd74d5ffb0c7c0753c539b67c",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/convert/get-convert-trade",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--data-api--get-api-key-permissions": {
+     "built": "6233611dc029ac777104db15eb0c3d2cfa213c930963f53a3afa198129118aeb",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-data-api-get-api-key-permissions.md",
+       "title": "Get API Key Permissions"
+      }
+     ],
+     "sha256": "6233611dc029ac777104db15eb0c3d2cfa213c930963f53a3afa198129118aeb",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/data-api/get-api-key-permissions",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--fees--get-transaction-summary": {
+     "built": "cd045ed6dc17d5b1c7f896859215e187bd504231b5f4562a4e889e177d4602c3",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-fees-get-transaction-summary.md",
+       "title": "Get Transaction Summary"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-fees-get-transaction-summary-2.md",
+       "title": "Get Transaction Summary: OpenAPI"
+      }
+     ],
+     "sha256": "cd045ed6dc17d5b1c7f896859215e187bd504231b5f4562a4e889e177d4602c3",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/fees/get-transaction-summary",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--futures--cancel-pending-futures-sweep": {
+     "built": "4b34635a3776fd1f93a1e46bbc0b552eff95c5d8912336e3eb3a14485e2b7e22",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-futures-cancel-pending-futures-sweep.md",
+       "title": "Cancel Pending US Derivatives Sweep"
+      }
+     ],
+     "sha256": "4b34635a3776fd1f93a1e46bbc0b552eff95c5d8912336e3eb3a14485e2b7e22",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/cancel-pending-futures-sweep",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--futures--get-current-margin-window": {
+     "built": "655198309727d9c0154661f109b61e691518993a88396f6947df38eeb7a68436",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-futures-get-current-margin-window.md",
+       "title": "Get Current Margin Window"
+      }
+     ],
+     "sha256": "655198309727d9c0154661f109b61e691518993a88396f6947df38eeb7a68436",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-current-margin-window",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--futures--get-futures-balance-summary": {
+     "built": "c18c364717a2ad8af862698f395f96e43354f7db069f30788585a2a0d5a513f8",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-futures-get-futures-balance-summary.md",
+       "title": "Get US Derivatives Balance Summary"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-futures-get-futures-balance-summary-2.md",
+       "title": "Get US Derivatives Balance Summary: OpenAPI"
+      }
+     ],
+     "sha256": "c18c364717a2ad8af862698f395f96e43354f7db069f30788585a2a0d5a513f8",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-futures-balance-summary",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--futures--get-futures-position": {
+     "built": "ec380738e5c6b5259cf55e33db0620af999d7e0ae44dd1429319b0cc557d8d49",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-futures-get-futures-position.md",
+       "title": "Get US Derivatives Position"
+      }
+     ],
+     "sha256": "ec380738e5c6b5259cf55e33db0620af999d7e0ae44dd1429319b0cc557d8d49",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-futures-position",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--futures--get-intraday-margin-setting": {
+     "built": "c8064bf3937922affcd8fb76f992fb12b3a7a7cb92e26c8e6c0985cd76159dc5",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-futures-get-intraday-margin-setting.md",
+       "title": "Get Intraday Margin Setting"
+      }
+     ],
+     "sha256": "c8064bf3937922affcd8fb76f992fb12b3a7a7cb92e26c8e6c0985cd76159dc5",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/get-intraday-margin-setting",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--futures--list-futures-positions": {
+     "built": "becb5df8a3db8330d51aa143042b767bc550d231b2981659e991fe5d81be46cf",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-futures-list-futures-positions.md",
+       "title": "List US Derivatives Positions"
+      }
+     ],
+     "sha256": "becb5df8a3db8330d51aa143042b767bc550d231b2981659e991fe5d81be46cf",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/list-futures-positions",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--futures--list-futures-sweeps": {
+     "built": "23aeade2c5b3ca2c8b4ba36bbe881420eb58cf904a97a2593d1f3641657a4b28",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-futures-list-futures-sweeps.md",
+       "title": "List US Derivatives Sweeps"
+      }
+     ],
+     "sha256": "23aeade2c5b3ca2c8b4ba36bbe881420eb58cf904a97a2593d1f3641657a4b28",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/list-futures-sweeps",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--futures--schedule-futures-sweep": {
+     "built": "4e02dcb7a83160f80ec403b41673d9c40298db2c36d88e39eef9e8b17b4aad15",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-futures-schedule-futures-sweep.md",
+       "title": "Schedule US Derivatives Sweep"
+      }
+     ],
+     "sha256": "4e02dcb7a83160f80ec403b41673d9c40298db2c36d88e39eef9e8b17b4aad15",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/schedule-futures-sweep",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--futures--set-intraday-margin-settings": {
+     "built": "e8d44007c2227a1879bf63ab3d8f27a833f97ab1a7fac7498efbab93cb762b2d",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-futures-set-intraday-margin-settings.md",
+       "title": "Set Intraday Margin Setting"
+      }
+     ],
+     "sha256": "e8d44007c2227a1879bf63ab3d8f27a833f97ab1a7fac7498efbab93cb762b2d",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/futures/set-intraday-margin-settings",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--introduction": {
+     "built": "951033dceff234d1cd1492e389fa3ebd43e70fe47bef4bec65862aafc8a25a9f",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-introduction.md",
+       "title": "Coinbase Advanced Trade API"
+      }
+     ],
+     "sha256": "951033dceff234d1cd1492e389fa3ebd43e70fe47bef4bec65862aafc8a25a9f",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/introduction",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--orders--cancel-order": {
+     "built": "62ae2f5d7d3344809464fc80dd1621405ff860e3ec96691107815bb743511f68",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-cancel-order.md",
+       "title": "Cancel Orders"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-cancel-order-2.md",
+       "title": "Cancel Orders: OpenAPI"
+      }
+     ],
+     "sha256": "62ae2f5d7d3344809464fc80dd1621405ff860e3ec96691107815bb743511f68",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/cancel-order",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--orders--close-position": {
+     "built": "7d68590302e5c900bc7705dca13e066b590c7d26792c4a0fddda5cd7bba3d24e",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-close-position.md",
+       "title": "Close Position"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-close-position-2.md",
+       "title": "Close Position: OpenAPI"
+      }
+     ],
+     "sha256": "7d68590302e5c900bc7705dca13e066b590c7d26792c4a0fddda5cd7bba3d24e",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/close-position",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--orders--create-order": {
+     "built": "ff269dd70f030f05878aa008aaae44bd0533dcfa0ca0d9daa29843c1fee38c6a",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-create-order.md",
+       "title": "Create Order"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-create-order-2.md",
+       "title": "Create Order: OpenAPI"
+      }
+     ],
+     "sha256": "ff269dd70f030f05878aa008aaae44bd0533dcfa0ca0d9daa29843c1fee38c6a",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/create-order",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--orders--edit-order": {
+     "built": "5f6c2a0e20517756b21751003290282542593e98a7601db5b4fccd84f1e4ecd7",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-edit-order.md",
+       "title": "Edit Order"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-edit-order-2.md",
+       "title": "Edit Order: OpenAPI"
+      }
+     ],
+     "sha256": "5f6c2a0e20517756b21751003290282542593e98a7601db5b4fccd84f1e4ecd7",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/edit-order",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--orders--edit-order-preview": {
+     "built": "aa04a390f1b3bd8291d9b9ddb897fe0509d7a7108eb2b69350c85bd6593b23f1",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-edit-order-preview.md",
+       "title": "Edit Order Preview"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-edit-order-preview-2.md",
+       "title": "Edit Order Preview: OpenAPI"
+      }
+     ],
+     "sha256": "aa04a390f1b3bd8291d9b9ddb897fe0509d7a7108eb2b69350c85bd6593b23f1",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/edit-order-preview",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--orders--get-order": {
+     "built": "d7ee6b7612961aae481dc734b505d54327879f066898c1382b265296b367f8cb",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-get-order.md",
+       "title": "Get Order"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-get-order-2.md",
+       "title": "Get Order: OpenAPI"
+      }
+     ],
+     "sha256": "d7ee6b7612961aae481dc734b505d54327879f066898c1382b265296b367f8cb",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/get-order",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--orders--list-fills": {
+     "built": "d3d879433c9a1be49fe2bd65a57169652faffdcc5818a346644a02fa7a1a849c",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-list-fills.md",
+       "title": "List Fills"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-list-fills-2.md",
+       "title": "List Fills: OpenAPI"
+      }
+     ],
+     "sha256": "d3d879433c9a1be49fe2bd65a57169652faffdcc5818a346644a02fa7a1a849c",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/list-fills",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--orders--list-orders": {
+     "built": "5d645312cbf58ff5ae9a6d97d2897e50af4c8695ef4855e9cc2f61844e3543ae",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-list-orders.md",
+       "title": "List Orders"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-list-orders-2.md",
+       "title": "List Orders: OpenAPI"
+      }
+     ],
+     "sha256": "5d645312cbf58ff5ae9a6d97d2897e50af4c8695ef4855e9cc2f61844e3543ae",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/list-orders",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--orders--preview-orders": {
+     "built": "5799fdcfaceb565b334e090d9f7d1ff5329acb6521508b54f257ed129777f59a",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-orders-preview-orders-2.md",
+       "title": "Preview Order"
+      }
+     ],
+     "sha256": "5799fdcfaceb565b334e090d9f7d1ff5329acb6521508b54f257ed129777f59a",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/orders/preview-orders",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--payment-methods--get-payment-method": {
+     "built": "5f283421eb93a8922cc0640187c1e8d607eb7b84ef54c70ba2fbb28c42f7e7f7",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-payment-methods-get-payment-method.md",
+       "title": "Get Payment Method"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-payment-methods-get-payment-method-2.md",
+       "title": "Get Payment Method: OpenAPI"
+      }
+     ],
+     "sha256": "5f283421eb93a8922cc0640187c1e8d607eb7b84ef54c70ba2fbb28c42f7e7f7",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/payment-methods/get-payment-method",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--payment-methods--list-payment-methods": {
+     "built": "f31112eb66915e3cfe1f2a2ef2d1003f9877622618b7624978041e0011403046",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-payment-methods-list-payment-methods.md",
+       "title": "List Payment Methods"
+      }
+     ],
+     "sha256": "f31112eb66915e3cfe1f2a2ef2d1003f9877622618b7624978041e0011403046",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/payment-methods/list-payment-methods",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--perpetuals--allocate-portfolio": {
+     "built": "8fff0bb88e4886f9939af0f48546101404f97d0176463865120cd90737ee91f8",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-perpetuals-allocate-portfolio.md",
+       "title": "Allocate Portfolio"
+      }
+     ],
+     "sha256": "8fff0bb88e4886f9939af0f48546101404f97d0176463865120cd90737ee91f8",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/allocate-portfolio",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--perpetuals--get-perpetuals-portfolio-summary": {
+     "built": "bce040f94bb3cf3e4008b712bdbe955845c111547792f67ec99bc8bfcbb0141b",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-perpetuals-get-perpetuals-portfolio-summary.md",
+       "title": "Get Perpetuals Portfolio Summary"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-perpetuals-get-perpetuals-portfolio-summary-2.md",
+       "title": "Get Perpetuals Portfolio Summary: OpenAPI"
+      }
+     ],
+     "sha256": "bce040f94bb3cf3e4008b712bdbe955845c111547792f67ec99bc8bfcbb0141b",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-portfolio-summary",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--perpetuals--get-perpetuals-position": {
+     "built": "4771b5cf753e23ae75a5cac44068dee2bdd159eed19519066324de14d180078b",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-perpetuals-get-perpetuals-position.md",
+       "title": "Get Perpetuals Position"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-perpetuals-get-perpetuals-position-2.md",
+       "title": "Get Perpetuals Position: OpenAPI"
+      }
+     ],
+     "sha256": "4771b5cf753e23ae75a5cac44068dee2bdd159eed19519066324de14d180078b",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-perpetuals-position",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--perpetuals--get-portfolio-balances": {
+     "built": "bc32d974d073e4dd830de3bbce260c6b5e457b3116901dff1d3a01500cd8936d",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-perpetuals-get-portfolio-balances.md",
+       "title": "Get Portfolios Balances"
+      }
+     ],
+     "sha256": "bc32d974d073e4dd830de3bbce260c6b5e457b3116901dff1d3a01500cd8936d",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/get-portfolio-balances",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--perpetuals--list-perpetuals-positions": {
+     "built": "b394420211f7804509a975fb88f2c34e87f5e488ed9dd79f49fef16d5c640056",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-perpetuals-list-perpetuals-positions.md",
+       "title": "List Perpetuals Positions"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-perpetuals-list-perpetuals-positions-2.md",
+       "title": "List Perpetuals Positions: OpenAPI"
+      }
+     ],
+     "sha256": "b394420211f7804509a975fb88f2c34e87f5e488ed9dd79f49fef16d5c640056",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/list-perpetuals-positions",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--perpetuals--opt-in-or-out": {
+     "built": "1176fcb214c0644f6b6aab88ad8bc08f419997c50e2cb407df470fe668566ffe",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-perpetuals-opt-in-or-out.md",
+       "title": "Opt In or Out of Multi Asset Collateral"
+      }
+     ],
+     "sha256": "1176fcb214c0644f6b6aab88ad8bc08f419997c50e2cb407df470fe668566ffe",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/perpetuals/opt-in-or-out",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--portfolios--create-portfolio": {
+     "built": "1cef1aabdefeeb00f3465858295c34ed6ad566d87a6f085e22b617fdd48ffab1",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-portfolios-create-portfolio.md",
+       "title": "Create Portfolio"
+      }
+     ],
+     "sha256": "1cef1aabdefeeb00f3465858295c34ed6ad566d87a6f085e22b617fdd48ffab1",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/create-portfolio",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--portfolios--delete-portfolio": {
+     "built": "7c454829d5067f9407b12299aa1862f1c9c0822fbbbfbb14d292c8c0eddce8e6",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-portfolios-delete-portfolio.md",
+       "title": "Delete Portfolio"
+      }
+     ],
+     "sha256": "7c454829d5067f9407b12299aa1862f1c9c0822fbbbfbb14d292c8c0eddce8e6",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/delete-portfolio",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--portfolios--edit-portfolio": {
+     "built": "2d5b8c7dffdaf85bcaadefa91e3f3a9c59b83d75c8cd311070f1be4d7f275cc1",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-portfolios-edit-portfolio.md",
+       "title": "Edit Portfolio"
+      }
+     ],
+     "sha256": "2d5b8c7dffdaf85bcaadefa91e3f3a9c59b83d75c8cd311070f1be4d7f275cc1",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/edit-portfolio",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--portfolios--get-portfolio-breakdown": {
+     "built": "b2243cc0c1d39a47a741b8b9000432fdc810c4db747339aef207347a0d355289",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-portfolios-get-portfolio-breakdown.md",
+       "title": "Get Portfolio Breakdown"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-portfolios-get-portfolio-breakdown-2.md",
+       "title": "Get Portfolio Breakdown: OpenAPI"
+      }
+     ],
+     "sha256": "b2243cc0c1d39a47a741b8b9000432fdc810c4db747339aef207347a0d355289",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/get-portfolio-breakdown",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--portfolios--list-portfolios": {
+     "built": "162cff376fd3dd8b3f71d52f5a69d26ce85b0e3ce814b0d68e337e4c9ddaa873",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-portfolios-list-portfolios.md",
+       "title": "List Portfolios"
+      }
+     ],
+     "sha256": "162cff376fd3dd8b3f71d52f5a69d26ce85b0e3ce814b0d68e337e4c9ddaa873",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/list-portfolios",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--portfolios--move-portfolios-funds": {
+     "built": "f038bb973049add24f3bfca4457a1c5426c0af305ca550a660ff62b500a2a885",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-portfolios-move-portfolios-funds.md",
+       "title": "Move Portfolio Funds"
+      }
+     ],
+     "sha256": "f038bb973049add24f3bfca4457a1c5426c0af305ca550a660ff62b500a2a885",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/portfolios/move-portfolios-funds",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--products--get-best-bid-ask": {
+     "built": "314ba965a91f6858e56fbf681898754be82bfa8630f62264307af1a2d9f737bb",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-products-get-best-bid-ask.md",
+       "title": "Get Best Bid/Ask"
+      }
+     ],
+     "sha256": "314ba965a91f6858e56fbf681898754be82bfa8630f62264307af1a2d9f737bb",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-best-bid-ask",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--products--get-market-trades": {
+     "built": "8562dcb2a1df13102f0105c15585ba06765d668392df9f8287b286b8638e0834",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-products-get-market-trades.md",
+       "title": "Get Market Trades"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-products-get-market-trades-2.md",
+       "title": "Get Market Trades: OpenAPI"
+      }
+     ],
+     "sha256": "8562dcb2a1df13102f0105c15585ba06765d668392df9f8287b286b8638e0834",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-market-trades",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--products--get-product": {
+     "built": "0d7c07a733fa00329936cb514cdbc7f47fccefb48552c925c104dd91fefd45a0",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-products-get-product.md",
+       "title": "Get Product"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-products-get-product-2.md",
+       "title": "Get Product: OpenAPI"
+      }
+     ],
+     "sha256": "0d7c07a733fa00329936cb514cdbc7f47fccefb48552c925c104dd91fefd45a0",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-product",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--products--get-product-book": {
+     "built": "30950c734f820595e61ea0f13e165cabc527c6b8f2d0845adb8e179ff02e8f4e",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-products-get-product-book.md",
+       "title": "Get Product Book"
+      }
+     ],
+     "sha256": "30950c734f820595e61ea0f13e165cabc527c6b8f2d0845adb8e179ff02e8f4e",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-product-book",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--products--get-product-candles": {
+     "built": "bcc8aad12a74210b506c36de0ef631f67db0e49364f04392568687e8eec150a5",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-products-get-product-candles.md",
+       "title": "Get Product Candles"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-products-get-product-candles-2.md",
+       "title": "Get Product Candles: OpenAPI"
+      }
+     ],
+     "sha256": "bcc8aad12a74210b506c36de0ef631f67db0e49364f04392568687e8eec150a5",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/get-product-candles",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--products--list-products": {
+     "built": "e2847ce376a8cac2c613a94b627db6456daae4810d80beae52d1313ce9386bf9",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-products-list-products.md",
+       "title": "List Products"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-products-list-products-2.md",
+       "title": "List Products: OpenAPI"
+      }
+     ],
+     "sha256": "e2847ce376a8cac2c613a94b627db6456daae4810d80beae52d1313ce9386bf9",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/products/list-products",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--public--get-public-market-trades": {
+     "built": "5d35e2a942ee67580b9f5c8b50f162312ae8d2e5481643eec31709ec125dc9bb",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-public-get-public-market-trades.md",
+       "title": "Get Public Market Trades"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-public-get-public-market-trades-2.md",
+       "title": "Get Public Market Trades: OpenAPI"
+      }
+     ],
+     "sha256": "5d35e2a942ee67580b9f5c8b50f162312ae8d2e5481643eec31709ec125dc9bb",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-market-trades",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--public--get-public-product": {
+     "built": "2c09365bd766d022224f56bae8e0dae43831aa63c9e0d2967e7dc0f6e0ff609e",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-public-get-public-product.md",
+       "title": "Get Public Product"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-public-get-public-product-2.md",
+       "title": "Get Public Product: OpenAPI"
+      }
+     ],
+     "sha256": "2c09365bd766d022224f56bae8e0dae43831aa63c9e0d2967e7dc0f6e0ff609e",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--public--get-public-product-book": {
+     "built": "a57aa4be8f4077084d2a24b2b64988787435ffdc9d7cb347de7f553600eb5430",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-public-get-public-product-book.md",
+       "title": "Get Public Product Book"
+      }
+     ],
+     "sha256": "a57aa4be8f4077084d2a24b2b64988787435ffdc9d7cb347de7f553600eb5430",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product-book",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--public--get-public-product-candles": {
+     "built": "31056ab8ac4cb6a684224cad7c3e17e4ddd65215efbbb867e86f9017a182a1d6",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-public-get-public-product-candles.md",
+       "title": "Get Public Product Candles"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-public-get-public-product-candles-2.md",
+       "title": "Get Public Product Candles: OpenAPI"
+      }
+     ],
+     "sha256": "31056ab8ac4cb6a684224cad7c3e17e4ddd65215efbbb867e86f9017a182a1d6",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-public-product-candles",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--public--get-server-time": {
+     "built": "3d808a09c457f9e19e1a861a956f542beb2da76c19ba830ff7fc5cdb5a0dee19",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-public-get-server-time.md",
+       "title": "Get Server Time"
+      }
+     ],
+     "sha256": "3d808a09c457f9e19e1a861a956f542beb2da76c19ba830ff7fc5cdb5a0dee19",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/get-server-time",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--rest-api--public--list-public-products": {
+     "built": "2129a1e5649b9b75dca2a84b85a9a22dcbf231ddf74c8232249690082d2904a2",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-public-list-public-products.md",
+       "title": "List Public Products"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-rest-api-public-list-public-products-2.md",
+       "title": "List Public Products: OpenAPI"
+      }
+     ],
+     "sha256": "2129a1e5649b9b75dca2a84b85a9a22dcbf231ddf74c8232249690082d2904a2",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/rest-api/public/list-public-products",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--websocket--candles": {
+     "built": "6f2e43a2f3ed6900739115ed6eb176fbb18140bda663117d27ad93a4583b1ff0",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-candles.md",
+       "title": "Candles"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-candles-2.md",
+       "title": "Candles: AsyncAPI"
+      }
+     ],
+     "sha256": "6f2e43a2f3ed6900739115ed6eb176fbb18140bda663117d27ad93a4583b1ff0",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/websocket/candles",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--websocket--futures-balance-summary": {
+     "built": "22c9a2d5f692fc97c6860b7fe3e0f48b30cbf5530ee9554e15fdfb4a5110adb6",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-futures-balance-summary.md",
+       "title": "Futures balance summary"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-futures-balance-summary-2.md",
+       "title": "Futures balance summary: AsyncAPI"
+      }
+     ],
+     "sha256": "22c9a2d5f692fc97c6860b7fe3e0f48b30cbf5530ee9554e15fdfb4a5110adb6",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/websocket/futures-balance-summary",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--websocket--heartbeats": {
+     "built": "a007f9075cf8954b4b68960ed43af604653cf069c151b85190f4bf4d227974f2",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-heartbeats.md",
+       "title": "Heartbeats"
+      }
+     ],
+     "sha256": "a007f9075cf8954b4b68960ed43af604653cf069c151b85190f4bf4d227974f2",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/websocket/heartbeats",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--websocket--level2": {
+     "built": "9d09a87161ef70c2339b7c6d9f0563e8e1b7d48aba327e2c3437050a2f25e2d9",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-level2.md",
+       "title": "Level 2 order book"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-level2-2.md",
+       "title": "Level 2 order book: AsyncAPI"
+      }
+     ],
+     "sha256": "9d09a87161ef70c2339b7c6d9f0563e8e1b7d48aba327e2c3437050a2f25e2d9",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/websocket/level2",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--websocket--market-trades": {
+     "built": "80a55c481d4fa2c12359dc4315496861a9b9de70e70661d94e7615e5c740c503",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-market-trades.md",
+       "title": "Market trades"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-market-trades-2.md",
+       "title": "Market trades: AsyncAPI"
+      }
+     ],
+     "sha256": "80a55c481d4fa2c12359dc4315496861a9b9de70e70661d94e7615e5c740c503",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/websocket/market-trades",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--websocket--product-status": {
+     "built": "621fe0e09ca5bf1f958028222bd9e68c2e8f3ba5e1d540e3eeecdad97f4364de",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-product-status.md",
+       "title": "Product status"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-product-status-2.md",
+       "title": "Product status: AsyncAPI"
+      }
+     ],
+     "sha256": "621fe0e09ca5bf1f958028222bd9e68c2e8f3ba5e1d540e3eeecdad97f4364de",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/websocket/product-status",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--websocket--ticker": {
+     "built": "90caadc961c8eb463d952240e3c7b31a679e7458d0f365641d69166f040ef1cd",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-ticker.md",
+       "title": "Ticker"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-ticker-2.md",
+       "title": "Ticker: AsyncAPI"
+      }
+     ],
+     "sha256": "90caadc961c8eb463d952240e3c7b31a679e7458d0f365641d69166f040ef1cd",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/websocket/ticker",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--websocket--ticker-batch": {
+     "built": "cd9b3ead558c1b66cb42c82b1fc058c64a3f62b6f58af138c38eca925e9c1093",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-ticker-batch.md",
+       "title": "Ticker (batched)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-ticker-batch-2.md",
+       "title": "Ticker (batched): AsyncAPI"
+      }
+     ],
+     "sha256": "cd9b3ead558c1b66cb42c82b1fc058c64a3f62b6f58af138c38eca925e9c1093",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/websocket/ticker-batch",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "api-reference--advanced-trade-api--websocket--user": {
+     "built": "d45ec96067339d1b0f1a39bdda951d7ed92f45320e2fede36b75bd7b2ac26f60",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-user.md",
+       "title": "User orders and positions"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-api-reference-advanced-trade-api-websocket-user-2.md",
+       "title": "User orders and positions: AsyncAPI"
+      }
+     ],
+     "sha256": "d45ec96067339d1b0f1a39bdda951d7ed92f45320e2fede36b75bd7b2ac26f60",
+     "url": "https://docs.cdp.coinbase.com/api-reference/advanced-trade-api/websocket/user",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--faq": {
+     "built": "3aacaa191cae0a088e0cbfdf36b334639e01714b004c97ad6fbf716ff614ed9d",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-faq.md",
+       "title": "Advanced Trade API FAQ"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-faq-2.md",
+       "title": "Advanced Trade API FAQ: Advanced Trade API FAQ (continued 2)"
+      }
+     ],
+     "sha256": "3aacaa191cae0a088e0cbfdf36b334639e01714b004c97ad6fbf716ff614ed9d",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/faq",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--derivatives--deribit-partners": {
+     "built": "27ac1a5152e201dc16a18ec137ed721765cd36d288777158285f085db74d9276",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-deribit-partners.md",
+       "title": "Deribit Registered Partners \u2014 Migration Guide"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-deribit-partners-2.md",
+       "title": "Deribit Registered Partners \u2014 Migration Guide: OAuth2 - Private Access Sequence"
+      }
+     ],
+     "sha256": "27ac1a5152e201dc16a18ec137ed721765cd36d288777158285f085db74d9276",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/deribit-partners",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--derivatives--intx-partners": {
+     "built": "93506dc17e4ff56d2cabbbbe34768a60cf772cee9b26abd6b6018b5db5839ce9",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-intx-partners.md",
+       "title": "INTX Retail API Partners \u2014 Migration Guide"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-intx-partners-2.md",
+       "title": "INTX Retail API Partners \u2014 Migration Guide: OAuth2 - Private Access Sequence"
+      }
+     ],
+     "sha256": "93506dc17e4ff56d2cabbbbe34768a60cf772cee9b26abd6b6018b5db5839ce9",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/intx-partners",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--derivatives--isolated-positions": {
+     "built": "bd94eb7e403d8be9ff1248419b59fb77c73d36f326fb8918c354007c98238625",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-isolated-positions.md",
+       "title": "Isolated Positions API Guide"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-isolated-positions-2.md",
+       "title": "Isolated Positions API Guide: 1.2 Two flags: routing versus visibility (cont. 1)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-isolated-positions-3.md",
+       "title": "Isolated Positions API Guide: 1.3 Slots are recycled and IDs are reused"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-isolated-positions-4.md",
+       "title": "Isolated Positions API Guide: 2.1 Authenticate and subscribe (cont. 1)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-isolated-positions-5.md",
+       "title": "Isolated Positions API Guide: 2.4 Place an isolated order"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-isolated-positions-6.md",
+       "title": "Isolated Positions API Guide: 2.8 Cancel isolated orders"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-isolated-positions-7.md",
+       "title": "Isolated Positions API Guide: 2.10 Read positions, open orders, and history"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-isolated-positions-8.md",
+       "title": "Isolated Positions API Guide: 3.1 Production startup sequence"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-isolated-positions-9.md",
+       "title": "Isolated Positions API Guide: What to read next"
+      }
+     ],
+     "sha256": "bd94eb7e403d8be9ff1248419b59fb77c73d36f326fb8918c354007c98238625",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/isolated-positions",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--derivatives--overview": {
+     "built": "6830d97dbbe18338f63ccac314a32ad9a8bdad81cdf5e75457c5cdce62a43ccc",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-overview.md",
+       "title": "Global Derivatives Overview"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-overview-2.md",
+       "title": "Global Derivatives Overview: What happened at migration"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-overview-3.md",
+       "title": "Global Derivatives Overview: Migration checklist"
+      }
+     ],
+     "sha256": "6830d97dbbe18338f63ccac314a32ad9a8bdad81cdf5e75457c5cdce62a43ccc",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/overview",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--derivatives--technical": {
+     "built": "67b3348025a33653bb9b2fbf03f5ad924bdb46d7d053ff40747f6bc2c5a37bf1",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-technical.md",
+       "title": "Technical Migration Guide"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-technical-2.md",
+       "title": "Technical Migration Guide: Auth example"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-derivatives-technical-3.md",
+       "title": "Technical Migration Guide: Endpoint mapping"
+      }
+     ],
+     "sha256": "67b3348025a33653bb9b2fbf03f5ad924bdb46d7d053ff40747f6bc2c5a37bf1",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/derivatives/technical",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--futures": {
+     "built": "4636ed9a086d11d4203d3dfb71df1033abafa5637ee53d1f5ea412bf64df42cd",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-futures.md",
+       "title": "Advanced Trade US Derivatives"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-futures-2.md",
+       "title": "Advanced Trade US Derivatives: Margin Ratio Calculation"
+      }
+     ],
+     "sha256": "4636ed9a086d11d4203d3dfb71df1033abafa5637ee53d1f5ea412bf64df42cd",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/futures",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--oauth-access": {
+     "built": "69b73c7084da859403872fc796e55b22288d54277fb66f0cfd5cb4871a1fd020",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-oauth-access.md",
+       "title": "OAuth Portfolio Access"
+      }
+     ],
+     "sha256": "69b73c7084da859403872fc796e55b22288d54277fb66f0cfd5cb4871a1fd020",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/oauth-access",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--orders": {
+     "built": "e364c9126160df78c94a6699ccdb3ade685ede9fce92f7caf4f5a3e6322c8494",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-orders.md",
+       "title": "Advanced API Order Management"
+      }
+     ],
+     "sha256": "e364c9126160df78c94a6699ccdb3ade685ede9fce92f7caf4f5a3e6322c8494",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/orders",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--perpetual": {
+     "built": "84b0174fc7ac131b25ea2a661376c541ecf4bfb7ca14841227a896d83c563170",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-perpetual.md",
+       "title": "Advanced Trade INTX Perpetuals \u2014 Retired"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-perpetual-2.md",
+       "title": "Advanced Trade INTX Perpetuals \u2014 Retired: Quick Start"
+      }
+     ],
+     "sha256": "84b0174fc7ac131b25ea2a661376c541ecf4bfb7ca14841227a896d83c563170",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/perpetual",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--portfolios": {
+     "built": "64be42011a022d67b674961edb0261f5cc0692cedc74717b5c35fec7a67238d3",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-portfolios.md",
+       "title": "Advanced Trade Portfolios"
+      }
+     ],
+     "sha256": "64be42011a022d67b674961edb0261f5cc0692cedc74717b5c35fec7a67238d3",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/portfolios",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--sdk-rest-api": {
+     "built": "acd11c2b8f57b977fabfaa596285eeb3882b3344b38edf1031d49e3f5a2f9efa",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-sdk-rest-api.md",
+       "title": "Make Your First Trade with the REST SDK"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-sdk-rest-api-2.md",
+       "title": "Make Your First Trade with the REST SDK: Placing a Market Order"
+      }
+     ],
+     "sha256": "acd11c2b8f57b977fabfaa596285eeb3882b3344b38edf1031d49e3f5a2f9efa",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/sdk-rest-api",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--sdk-websocket": {
+     "built": "c9ff2fcef9f098b138952cc0f0624aab53b6f3680b6386a29ad22ad47c4a7bd3",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-sdk-websocket.md",
+       "title": "Listen for Order Updates with the WebSocket SDK"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-sdk-websocket-2.md",
+       "title": "Listen for Order Updates with the WebSocket SDK: Running the Client for 10 Seconds"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-sdk-websocket-3.md",
+       "title": "Listen for Order Updates with the WebSocket SDK: Subscribing to the User Channel"
+      }
+     ],
+     "sha256": "c9ff2fcef9f098b138952cc0f0624aab53b6f3680b6386a29ad22ad47c4a7bd3",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/sdk-websocket",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--guides--websocket": {
+     "built": "c3ea53f6d8250ead59aad2bfd8946e1c636b9d44e866d454384380f8137ec901",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-websocket.md",
+       "title": "Advanced Trade WebSockets. Setup, Authentication, and Subscriptions"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-websocket-2.md",
+       "title": "Advanced Trade WebSockets. Setup, Authentication, and Subscriptions: Example: Connecting Without Authentication (Market "
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-websocket-3.md",
+       "title": "Advanced Trade WebSockets. Setup, Authentication, and Subscriptions: Example: Generating a JWT in Python"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-websocket-4.md",
+       "title": "Advanced Trade WebSockets. Setup, Authentication, and Subscriptions: 4. WebSocket Channels Overview"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-guides-websocket-5.md",
+       "title": "Advanced Trade WebSockets. Setup, Authentication, and Subscriptions: 5. Conclusion"
+      }
+     ],
+     "sha256": "c3ea53f6d8250ead59aad2bfd8946e1c636b9d44e866d454384380f8137ec901",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/guides/websocket",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--overview": {
+     "built": "55ac809a2b8f9b05bd3babe57042a2396f7d616141d11bce1bb4844ec9845324",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-overview.md",
+       "title": "Welcome to Advanced Trade API"
+      }
+     ],
+     "sha256": "55ac809a2b8f9b05bd3babe57042a2396f7d616141d11bce1bb4844ec9845324",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/overview",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--postman-files": {
+     "built": "9cf8139362f75b203f534f37aa5e4aa6a047208652493ab08bab1c40182c7417",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-postman-files.md",
+       "title": "Advanced Trade Postman Files"
+      }
+     ],
+     "sha256": "9cf8139362f75b203f534f37aa5e4aa6a047208652493ab08bab1c40182c7417",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/postman-files",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--rest-api": {
+     "built": "ed0b29fc01cdb771e6b3a05db08cb37b199ce64058b72af474e0802259831e04",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-rest-api.md",
+       "title": "Advanced Trade REST Endpoints"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-rest-api-2.md",
+       "title": "Advanced Trade REST Endpoints: Advanced Trade REST Endpoints (continued 2)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-rest-api-3.md",
+       "title": "Advanced Trade REST Endpoints: Advanced Trade REST Endpoints (continued 4)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-rest-api-4.md",
+       "title": "Advanced Trade REST Endpoints: Advanced Trade REST Endpoints (continued 6)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-rest-api-5.md",
+       "title": "Advanced Trade REST Endpoints: Advanced Trade REST Endpoints (continued 8)"
+      }
+     ],
+     "sha256": "ed0b29fc01cdb771e6b3a05db08cb37b199ce64058b72af474e0802259831e04",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-api",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--rest-scopes": {
+     "built": "988302d7ea8a60867f6c3ad8fa8002128acb136820d734399d0457876b4049a7",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-rest-scopes.md",
+       "title": "Advanced Trade Scope & Permissions"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-rest-scopes-2.md",
+       "title": "Advanced Trade Scope & Permissions: Advanced Trade Scope & Permissions (continued 2)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-rest-scopes-3.md",
+       "title": "Advanced Trade Scope & Permissions: Advanced Trade Scope & Permissions (continued 4)"
+      }
+     ],
+     "sha256": "988302d7ea8a60867f6c3ad8fa8002128acb136820d734399d0457876b4049a7",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/rest-scopes",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--sandbox": {
+     "built": "caf6662b3b6d585a364d4797b711b5fcf8e6ddb40bc534806d9d8872b9cce08c",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-sandbox.md",
+       "title": "Advanced Trade API Sandbox"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-sandbox-2.md",
+       "title": "Advanced Trade API Sandbox: Endpoints (cont. 1)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-sandbox-3.md",
+       "title": "Advanced Trade API Sandbox: Endpoints (cont. 3)"
+      }
+     ],
+     "sha256": "caf6662b3b6d585a364d4797b711b5fcf8e6ddb40bc534806d9d8872b9cce08c",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sandbox",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--sdk": {
+     "built": "8bb349dfa06159415a66268ca89faf78b8f70385e27dabc6c9816c192de3985d",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-sdk.md",
+       "title": "Python SDK Overview"
+      }
+     ],
+     "sha256": "8bb349dfa06159415a66268ca89faf78b8f70385e27dabc6c9816c192de3985d",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/sdk",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--websocket--websocket-authentication": {
+     "built": "cdebbce4d769b99cb7e1bfa239ccf769c97fd769dd84df35504f312c2883fcb6",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-authentication.md",
+       "title": "Advanced Trade WebSocket Authentication"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-authentication-2.md",
+       "title": "Advanced Trade WebSocket Authentication: Code samples (cont. 1)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-authentication-3.md",
+       "title": "Advanced Trade WebSocket Authentication: Code samples (cont. 3)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-authentication-4.md",
+       "title": "Advanced Trade WebSocket Authentication: Code samples (cont. 5)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-authentication-5.md",
+       "title": "Advanced Trade WebSocket Authentication: Code samples (cont. 7)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-authentication-6.md",
+       "title": "Advanced Trade WebSocket Authentication: Code samples (cont. 9)"
+      }
+     ],
+     "sha256": "cdebbce4d769b99cb7e1bfa239ccf769c97fd769dd84df35504f312c2883fcb6",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-authentication",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--websocket--websocket-endpoints": {
+     "built": "253ddcb2d57fc217e542f6cd607752a205ac3d4a89ff48250fdf9a82b7faf91b",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-endpoints.md",
+       "title": "Advanced Trade WebSocket Endpoints"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-endpoints-2.md",
+       "title": "Advanced Trade WebSocket Endpoints: Advanced Trade WebSocket Endpoints (continued 2)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-endpoints-3.md",
+       "title": "Advanced Trade WebSocket Endpoints: Advanced Trade WebSocket Endpoints (continued 4)"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-endpoints-4.md",
+       "title": "Advanced Trade WebSocket Endpoints: Advanced Trade WebSocket Endpoints (continued 6)"
+      }
+     ],
+     "sha256": "253ddcb2d57fc217e542f6cd607752a205ac3d4a89ff48250fdf9a82b7faf91b",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-endpoints",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--websocket--websocket-overview": {
+     "built": "dd3e8b4cc50b9349d328a29aaf306b1edbbda0c4f9689ec9a4f654c7bb9b2600",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-overview.md",
+       "title": "Advanced Trade WebSocket Overview"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-overview-2.md",
+       "title": "Advanced Trade WebSocket Overview: Websocket Code Samples"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-overview-3.md",
+       "title": "Advanced Trade WebSocket Overview: Websocket Code Samples (cont. 2)"
+      }
+     ],
+     "sha256": "dd3e8b4cc50b9349d328a29aaf306b1edbbda0c4f9689ec9a4f654c7bb9b2600",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-overview",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "coinbase-app--advanced-trade-apis--websocket--websocket-rate-limits": {
+     "built": "567011ef685091684efcfef58feacd71bea15acc0a968fcad777070467a13b90",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-coinbase-app-advanced-trade-apis-websocket-websocket-rate-limits.md",
+       "title": "Advanced Trade WebSocket Rate Limits"
+      }
+     ],
+     "sha256": "567011ef685091684efcfef58feacd71bea15acc0a968fcad777070467a13b90",
+     "url": "https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/websocket/websocket-rate-limits",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "sdks--advanced-trade--go": {
+     "built": "551dbc003276fa6c0b0dadcb11a5eb5e702d2657460657f86963d8924af78c4c",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-sdks-advanced-trade-go.md",
+       "title": "Advanced Trade Go SDK README"
+      }
+     ],
+     "sha256": "551dbc003276fa6c0b0dadcb11a5eb5e702d2657460657f86963d8924af78c4c",
+     "url": "https://docs.cdp.coinbase.com/sdks/advanced-trade/go",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "sdks--advanced-trade--java": {
+     "built": "6da3302915fd5361126639709d40fbb692bd9cf736498dbb96374463cdfeb589",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-sdks-advanced-trade-java.md",
+       "title": "Coinbase Advanced Trade Java SDK README"
+      }
+     ],
+     "sha256": "6da3302915fd5361126639709d40fbb692bd9cf736498dbb96374463cdfeb589",
+     "url": "https://docs.cdp.coinbase.com/sdks/advanced-trade/java",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "sdks--advanced-trade--python": {
+     "built": "d25eb6d480c626a031544be3d29940090b3fbf5c3fdd9588d57c2c3fd8454abb",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-sdks-advanced-trade-python.md",
+       "title": "Coinbase Advanced API Python SDK"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-sdks-advanced-trade-python-2.md",
+       "title": "Coinbase Advanced API Python SDK: Custom Response Objects"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-sdks-advanced-trade-python-3.md",
+       "title": "Coinbase Advanced API Python SDK: WebSocket User API Client"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-sdks-advanced-trade-python-4.md",
+       "title": "Coinbase Advanced API Python SDK: Catching WebSocket Exceptions"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-sdks-advanced-trade-python-5.md",
+       "title": "Coinbase Advanced API Python SDK: WebSocket Response Types"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-sdks-advanced-trade-python-6.md",
+       "title": "Coinbase Advanced API Python SDK: Global Derivatives WebSocket Client"
+      },
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-sdks-advanced-trade-python-7.md",
+       "title": "Coinbase Advanced API Python SDK: Authentication"
+      }
+     ],
+     "sha256": "d25eb6d480c626a031544be3d29940090b3fbf5c3fdd9588d57c2c3fd8454abb",
+     "url": "https://docs.cdp.coinbase.com/sdks/advanced-trade/python",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    },
+    "sdks--advanced-trade--typescript": {
+     "built": "781b458d060cdb5b5170ad4bd30aeebb05fce2892315631ea06dba577a1c09f3",
+     "outputs": [
+      {
+       "path": "coinbase-advanced-trade/general/coinbase-advanced-trade-sdks-advanced-trade-typescript.md",
+       "title": "Coinbase Advanced API TypeScript SDK"
+      }
+     ],
+     "sha256": "781b458d060cdb5b5170ad4bd30aeebb05fce2892315631ea06dba577a1c09f3",
+     "url": "https://docs.cdp.coinbase.com/sdks/advanced-trade/typescript",
+     "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+    }
+   },
+   "version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25"
+  },
   "docker-cli": {
    "changed": "2026-11-25",
    "checked": "2026-11-25",

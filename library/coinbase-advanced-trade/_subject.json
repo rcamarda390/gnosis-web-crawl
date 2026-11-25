@@ -1,0 +1,12 @@
+{
+ "name": "coinbase-advanced-trade",
+ "type": "local_snapshot",
+ "source_url": "https://docs.cdp.coinbase.com",
+ "source_version": "docs.cdp.coinbase.com Advanced Trade snapshot 2026-11-25",
+ "capture": "snapshot",
+ "snapshot_date": "2026-11-25",
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 89,
+ "files": 185
+}
