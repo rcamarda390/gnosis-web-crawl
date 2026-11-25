@@ -353,6 +353,9 @@ def fetch_sphinx(src, so):
             h = None
             errs.append((url_key(u), f"{u}: {e}"))
             continue
+        if h is None:
+            errs.append((url_key(u), f"{u}: 404 not found (page moved? update its URL in sources.json)"))
+            continue
         m = re.search(src.get("body_re", r'<div class="body"[^>]*>(.*?)(?:<div class="pager"|<div class="clearer")'), h or "", re.S)
         if not m:
             errs.append((url_key(u), f"{u}: no div.body/div.pager found"))
