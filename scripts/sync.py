@@ -23,8 +23,26 @@ RETRY = float(os.environ.get("DVS_RETRY", "1"))
 
 
 # ---------- http / cleaning ----------
+def get_tinyfish(url):
+    """text via TinyFish Fetch, or None on 404. The agent proxy adds the API key (network secret)."""
+    # ponytail: one URL per call, no retry. TinyFish allows 150 URLs/min per key, so DELAY must stay >= 0.4s.
+    body = json.dumps({"urls": [url], "format": "markdown"}).encode()
+    req = urllib.request.Request("https://api.fetch.tinyfish.ai", data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=150) as r:
+        res = json.loads(r.read())
+    if res["results"]:
+        return res["results"][0]["text"]
+    err = res["errors"][0]["error"] if res["errors"] else "no result"
+    if err == "page_not_found":
+        return None
+    raise RuntimeError(f"tinyfish {url}: {err}")
+
+
 def get(url):
     """text, or None on 404. Raises after 3 tries on anything else."""
+    if os.environ.get("DVS_FETCHER") == "tinyfish":
+        return get_tinyfish(url)
     for i in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "doc-vault-sync/1"})

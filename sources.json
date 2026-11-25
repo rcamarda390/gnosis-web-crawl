@@ -307,6 +307,13 @@
       "base_url": "https://docs.docker.com/reference/cli/docker",
       "version_label": "docs.docker.com CLI reference snapshot",
       "snapshot_date": "2026-10-19"
+    },
+    {
+      "name": "pine-script-docs",
+      "type": "local_snapshot",
+      "base_url": "https://www.tradingview.com/pine-script-docs",
+      "version_label": "TradingView Pine Script v6 user manual snapshot",
+      "snapshot_date": "2026-10-26"
     }
   ]
 }
