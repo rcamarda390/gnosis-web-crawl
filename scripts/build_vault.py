@@ -53,6 +53,8 @@ def resolve(name):
     if not subs:
         die(f"recipe {name} lists no subjects")
     if "all" in subs:
+        if not have:  # fresh checkout before the library is populated: never ship an index-only vault
+            die("library/ has no subjects (none with _subject.json). Populate it first: docs-sync sources=all full=true")
         return have
     missing = [s for s in subs if s not in have]
     if missing:

@@ -80,6 +80,13 @@ assert run("build_vault.py", "home").returncode == 0 and sorted(os.listdir(f"{ou
 assert re.search(r"gnosis-vault-home-\d{4}\.\d\d\.\d\d\.0\.zip", " ".join(os.listdir(out))), "local build version ends in .0"
 assert run("build_vault.py", "_all").returncode == 0 and not [f for f in os.listdir(out) if f.startswith("gnosis-vault-_all")]
 
+# 4b. empty library: "all" recipe and _all fail instead of producing an index-only vault
+empty = tempfile.mkdtemp()
+os.makedirs(f"{empty}/gnosis-vaults/home"); open(f"{empty}/gnosis-vaults/home/recipe.md", "w").write("# home\n\n## Subjects\n\n- all\n")
+for v in ("home", "_all"):
+    r = run("build_vault.py", v, env={"DVS_ROOT": empty})
+    assert r.returncode != 0 and "no subjects" in r.stderr, r.stderr
+
 # 5. errors: unknown subject, missing recipe, bad version
 assert run("build_vault.py", "bad").returncode != 0
 assert run("build_vault.py", "nosuch").returncode != 0
