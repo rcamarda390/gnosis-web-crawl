@@ -120,7 +120,7 @@ meta = json.load(open(f"{tmp}/library/fake/_subject.json"))
 assert meta["capture"] == "crawled" and meta["last_checked"] == sync.TODAY and meta["files"] > 0, meta
 assert not [f for d, _, fs in os.walk(f"{tmp}/build/_all") for f in fs if not f.endswith(".md")]
 
-# 5b. full mode: vault/ and raw/ wiped (CI checkout) -> full rebuild is identical, report shows no changes, manifest untouched
+# 5b. full mode: library/ and raw/ wiped -> full rebuild is identical, report shows no changes, manifest untouched
 before, man = vault_files(), open(f"{tmp}/state/manifest.json").read()
 shutil.rmtree(f"{tmp}/library"); shutil.rmtree(f"{tmp}/raw")
 rep = sync.sync(False, full=True)["fake"]
