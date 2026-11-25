@@ -92,7 +92,8 @@ Written by sync.py for every source it touches, from manifest data plus sources.
 - Manifest: per source, add checked (set on every successful fetch) and changed (set when added, changed or removed is non-empty).
 - After build, write library/<name>/_subject.json for each source in the run.
 - link_map and rewrite_links: unchanged. Cross-subject links stay in by-subject/ form inside the library, and build_vault.py fixes the ones that leave a vault.
-- No --full needed in CI any more. The library and manifest are committed, so incremental builds are correct between runs. --full stays as an option.
+- Inbound links to removed pages. Today build() rewrites links only on rebuilt pages, so an unchanged page keeps a by-subject/ link to an output that sync() just deleted, and validate.py fails ("link to non-existent vault file"). Fix: before sync() deletes a removed page, record {by-subject/<output path>: page url} for each of its outputs. After build(), scan every library .md file outside code fences and replace links to those paths with the recorded URL. Same rule for outputs dropped when a rebuilt page produces fewer chunks. Added pages need nothing: unchanged pages keep the absolute URL, which is valid.
+- No --full needed in CI any more. With the library and manifest committed, plus the inbound-link fix above, incremental builds stay valid between runs. --full stays as an option. The acceptance tests include a page removal (section 12).
 - Docstring and usage text: vault/ becomes library/.
 
 ## 4. Vault recipes and build
@@ -268,6 +269,8 @@ tests/vaultcheck.py (offline, temp dir via DVS_ROOT): a fixture library of 3 sub
 - The zip root holds index.md and by-subject/.
 - The version string format is correct.
 - An unknown subject in the recipe exits non-zero.
+
+tests/selfcheck.py addition: two pages where A links to B. Run sync and build, remove B upstream, run incrementally (no --full). Assert A now links to B's URL and validate.py passes.
 
 ## 13. Open questions
 
