@@ -1,0 +1,12 @@
+{
+ "name": "git",
+ "type": "sphinx_html",
+ "source_url": "https://pypi.org/project//",
+ "source_version": "git-scm.com docs Needs verification 2026-11-25",
+ "capture": "crawled",
+ "snapshot_date": null,
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 30,
+ "files": 332
+}

@@ -1,0 +1,81 @@
+---
+title: "json — JSON encoder and decoder: Character Encodings"
+category: 3
+audience: agent
+tags: ["python"]
+source_url: https://docs.python.org/3/library/json.html
+last_reviewed: 2026-11-25
+verified_against: "docs.python.org 3 3.15.2 2026-11-25"
+task: "Use json — JSON encoder and decoder: Character Encodings."
+relates_to:
+  - by-subject/python/3/python-3-library-json.md
+  - by-subject/python/3/python-3-library-json-8.md
+  - by-subject/python/3/python-3-library-json-10.md
+---
+
+# json — JSON encoder and decoder
+
+> Source: https://docs.python.org/3/library/json.html · Verified against: docs.python.org 3 3.15.2 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use json — JSON encoder and decoder: Character Encodings.
+
+## Character Encodings
+
+The RFC requires that JSON be represented using either UTF-8, UTF-16, or UTF-32, with UTF-8 being the recommended default for maximum interoperability.
+
+As permitted, though not required, by the RFC, this module’s serializer sets ensure_ascii=True by default, thus escaping the output so that the resulting strings only contain printable ASCII characters.
+
+Other than the ensure_ascii parameter, this module is defined strictly in terms of conversion between Python objects and [Unicode strings](https://docs.python.org/3/builtins/stdtypes.html#str), and thus does not otherwise directly address the issue of character encodings.
+
+The RFC prohibits adding a byte order mark (BOM) to the start of a JSON text, and this module’s serializer does not add a BOM to its output. The RFC permits, but does not require, JSON deserializers to ignore an initial BOM in their input. This module’s deserializer raises a [ValueError](https://docs.python.org/3/builtins/exceptions.html#ValueError) when an initial BOM is present.
+
+The RFC does not explicitly forbid JSON strings which contain byte sequences that don’t correspond to valid Unicode characters (e.g. unpaired UTF-16 surrogates), but it does note that they may cause interoperability problems. By default, this module accepts and outputs (when present in the original [str](https://docs.python.org/3/builtins/stdtypes.html#str)) code points for such sequences.
+
+## Infinite and NaN Number Values
+
+The RFC does not permit the representation of infinite or NaN number values. Despite that, by default, this module accepts and outputs Infinity, -Infinity, and NaN as if they were valid JSON number literal values:
+
+```
+>>> # Neither of these calls raises an exception, but the results are not valid JSON
+>>> json.dumps(float('-inf'))
+'-Infinity'
+>>> json.dumps(float('nan'))
+'NaN'
+>>> # Same when deserializing
+>>> json.loads('-Infinity')
+-inf
+>>> json.loads('NaN')
+nan
+
+```
+
+In the serializer, the allow_nan parameter can be used to alter this behavior. In the deserializer, the parse_constant parameter can be used to alter this behavior.
+
+## Repeated Names Within an Object
+
+The RFC specifies that the names within a JSON object should be unique, but does not mandate how repeated names in JSON objects should be handled. By default, this module does not raise an exception; instead, it ignores all but the last name-value pair for a given name:
+
+```
+>>> weird_json = '{"x": 1, "x": 2, "x": 3}'
+>>> json.loads(weird_json)
+{'x': 3}
+
+```
+
+The object_pairs_hook parameter can be used to alter this behavior.
+
+## Top-level Non-Object, Non-Array Values
+
+The old version of JSON specified by the obsolete [RFC 4627](https://datatracker.ietf.org/doc/html/rfc4627.html) required that the top-level value of a JSON text must be either a JSON object or array (Python [dict](https://docs.python.org/3/builtins/stdtypes.html#dict) or [list](https://docs.python.org/3/builtins/stdtypes.html#list)), and could not be a JSON null, boolean, number, or string value. [RFC 7159](https://datatracker.ietf.org/doc/html/rfc7159.html) removed that restriction, and this module does not and has never implemented that restriction in either its serializer or its deserializer.
+
+Regardless, for maximum interoperability, you may wish to voluntarily adhere to the restriction yourself.
+
+## Implementation Limitations
+
+Some JSON deserializer implementations may set limits on:
+- the size of accepted JSON texts
+- the maximum level of nesting of JSON objects and arrays
+- the range and precision of JSON numbers
+- the content and maximum length of JSON strings
+
+This module does not impose any such limits beyond those of the relevant Python datatypes themselves or the Python interpreter itself.
+
+When serializing to JSON, beware any such limitations in applications that may consume your JSON. In particular, it is common for JSON numbers to be deserialized into IEEE 754 double precision numbers and thus subject to that representation’s range and precision limitations. This is especially relevant when serializing Python [int](https://docs.python.org/3/builtins/functions.html#int) values of extremely large magnitude, or when serializing instances of “exotic” numerical types such as [decimal.Decimal](by-subject/python/3/python-3-library-decimal.md).

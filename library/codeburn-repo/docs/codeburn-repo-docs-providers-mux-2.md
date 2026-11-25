@@ -1,0 +1,31 @@
+---
+title: "Mux: Quirks"
+category: docs
+audience: agent
+tags: ["codeburn-repo"]
+source_url: https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/mux.md
+last_reviewed: 2026-11-25
+verified_against: "codeburn@3ebcfb1 (2026-10-11)"
+task: "Use Mux: Quirks."
+relates_to:
+  - by-subject/codeburn-repo/docs/codeburn-repo-docs-providers-mux.md
+---
+
+# Mux
+
+> Source: https://github.com/getagentseal/codeburn/blob/HEAD/docs/providers/mux.md · Verified against: codeburn@3ebcfb1 (2026-10-11) · Last reviewed: 2026-11-25 · Task: Use Mux: Quirks.
+
+## Quirks
+
+- No double-counting with claude. Mux calls model APIs itself and stores usage under ~/.mux; it does not shell out to Claude Code or read ~/.claude.
+- Sub-agents. A spawned sub-agent is its own LLM-client session, but mux writes it to sessions/<workspaceId>/subagent-transcripts/<childTaskId>/chat.jsonl — *nested under the parent workspace*, not as a top-level sessions/<id> dir. discoverSessions walks these explicitly and attributes them to the parent's project; missing them undercounts real sessions substantially (sub-agent calls are routinely the majority of a session's turns). No double-count: the dedup key is derived from the <childTaskId> directory name, which is disjoint from every workspace id.
+- Reasoning vs. output decomposition. output = outputTokens − reasoningTokens assumes outputTokens is reasoning-inclusive, which holds for every record carrying outputTokenDetails (text + reasoning). A small fraction of Google gemini-3-*-preview records report reasoningTokens > outputTokens; for those the text component clamps to 0 (reasoning is still billed at the output rate). This matches mux's own displayUsage.ts and the token/cost effect is negligible.
+- Read only chat.jsonl. session-usage.json (pre-aggregated per model) and analytics/analytics.db (DuckDB, derived from chat.jsonl) describe the *same* usage; summing them would double-count.
+- No web-search field. Mux records no web-search/server-tool request count, so webSearchRequests is always 0.
+- Remote runtimes. Mux can run workspaces on SSH/Docker, but the desktop app is the LLM client and writes sessions/*/chat.jsonl on the machine running mux — so usage is captured locally regardless of where commands execute.
+
+## When fixing a bug here
+
+1. Confirm whether the bug is in discovery (sessions not picked up — discoverSessions/loadProjectMap) or parsing (createParser).
+2. metadata.usage is untyped upstream and its exact field set varies by provider family (anthropic/openai/google/xai/deepseek). Validate against a real chat.jsonl sample and cross-check the parsed per-model totals against the sibling session-usage.json byModel — they should match.
+3. Add a fixture-driven case to tests/providers/mux.test.ts. Do not mock the filesystem; write a temp ~/.mux layout like the existing tests.

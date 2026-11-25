@@ -1,0 +1,12 @@
+{
+ "name": "airflow",
+ "type": "sphinx_html",
+ "source_url": "https://pypi.org/project//",
+ "source_version": "airflow.apache.org stable Needs verification 2026-11-25",
+ "capture": "crawled",
+ "snapshot_date": null,
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 21,
+ "files": 118
+}

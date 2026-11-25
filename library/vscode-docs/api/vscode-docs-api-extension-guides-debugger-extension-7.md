@@ -1,0 +1,44 @@
+---
+title: "Debugger Extension: Publishing your debugger extension"
+category: api
+audience: agent
+tags: ["vscode-docs"]
+source_url: https://code.visualstudio.com/api/extension-guides/debugger-extension.md
+last_reviewed: 2026-11-25
+verified_against: "code.visualstudio.com snapshot 2026-11-25"
+task: "Use Debugger Extension: Publishing your debugger extension."
+relates_to:
+  - by-subject/vscode-docs/api/vscode-docs-api-extension-guides-debugger-extension.md
+  - by-subject/vscode-docs/api/vscode-docs-api-extension-guides-debugger-extension-6.md
+---
+
+# Debugger Extension
+
+> Source: https://code.visualstudio.com/api/extension-guides/debugger-extension.md · Verified against: code.visualstudio.com snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Debugger Extension: Publishing your debugger extension.
+
+## Publishing your debugger extension
+
+Once you have created your debugger extension you can publish it to the Marketplace:
+
+- Update the attributes in the package.json to reflect the naming and purpose of your debugger extension.
+- Upload to the Marketplace as described in [Publishing Extension](by-subject/vscode-docs/api/vscode-docs-api-working-with-extensions-publishing-extension.md).
+
+## Alternative approach to develop a debugger extension
+
+As we have seen, developing a debugger extension typically involves debugging both the extension and the debug adapter in two parallel sessions. As explained above VS Code supports this nicely but development could be easier if both the extension and the debug adapter would be one program that could be debugged in one debug session.
+
+This approach is in fact easily doable as long as your debug adapter is implemented in TypeScript/JavaScript. The basic idea is to run the debug adapter directly inside the extension and to make VS Code to connect to it instead of launching a new external debug adapter per session.
+
+For this VS Code provides extension API to control how a debug adapter is created and run. A DebugAdapterDescriptorFactory has a method createDebugAdapterDescriptor that is called by VS Code when a debug session starts and a debug adapter is needed. This method must return a descriptor object (DebugAdapterDescriptor) that describes how the debug adapter is run.
+
+Today VS Code supports three different ways for running a debug adapter and consequently offers three different descriptor types:
+
+## Alternative approach to develop a debugger extension (cont. 1)
+
+- DebugAdapterExecutable: this object describes a debug adapter as an external executable with a path and optional arguments and runtime. The executable must implement the Debug Adapter Protocol and communicate via stdin/stdout. This is VS Code's default mode of operation and VS Code uses this descriptor automatically with the corresponding values from the package.json if no DebugAdapterDescriptorFactory is explicitly registered.
+- DebugAdapterServer: this object describes a debug adapter running as a server that communicates via a specific local or remote port. A debug adapter implementation based on the [vscode-debugadapter](https://www.npmjs.com/package/vscode-debugadapter) npm module supports this server mode automatically.
+- DebugAdapterInlineImplementation: this object describes a debug adapter as a JavaScript or Typescript object that implements the vscode.DebugAdapter interface. A debug adapter implementation based on version 1.38-pre.4 or later of the [vscode-debugadapter](https://www.npmjs.com/package/vscode-debugadapter) npm module implements the interface automatically.
+
+Mock Debug shows examples for the [three types of DebugAdapterDescriptorFactories](https://github.com/microsoft/vscode-mock-debug/blob/668fa6f5db95dbb76825d4eb670ab0d305050c3b/src/extension.ts#L91-L150)  and how they are [registered for the 'mock' debug type](https://github.com/microsoft/vscode-mock-debug/blob/668fa6f5db95dbb76825d4eb670ab0d305050c3b/src/extension.ts#L50). The run mode to use can be selected by [setting the global variable runMode](https://github.com/microsoft/vscode-mock-debug/blob/668fa6f5db95dbb76825d4eb670ab0d305050c3b/src/extension.ts#L16) to one of the possible values external, server, or inline.
+
+For development, the inline and server modes are particularly useful because they allow for debugging extension and debug adapter within a single process.

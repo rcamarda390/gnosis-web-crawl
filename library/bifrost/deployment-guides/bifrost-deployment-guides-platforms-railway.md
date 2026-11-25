@@ -1,0 +1,110 @@
+---
+title: "Railway"
+category: deployment-guides
+audience: agent
+tags: ["bifrost"]
+source_url: https://docs.getbifrost.ai/deployment-guides/platforms/railway.md
+last_reviewed: 2026-11-25
+verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+task: "Use Railway."
+relates_to:
+  - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-platforms-railway-2.md
+---
+
+# Railway
+
+> Source: https://docs.getbifrost.ai/deployment-guides/platforms/railway.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Railway.
+
+> Deploy the Bifrost container as a Railway service
+
+Railway can run the public Bifrost image as a long-running service. The deployment below uses PostgreSQL so configuration and logs survive service replacement.
+
+> [!NOTE]
+>
+> Support level: Preview. This guide is not continuously exercised against a live Railway project.
+
+## Compatibility summary
+
+| Model | Compatibility | Constraint |
+| - | - | - |
+| Disposable one-replica evaluation | Compatible | Local data is not durable. |
+| One OSS replica with Railway volume and SQLite | Preview with permission check | SQLite is OSS-only. Railway mounts volumes as root; verify write access for container UID 1000. |
+| One replica with external PostgreSQL 16+ | Preview | Fits ephemeral replacement when configuration is supplied at startup. |
+| Multiple OSS DB-managed replicas | Not supported | OSS live configuration does not synchronize. |
+| Enterprise mesh | Unqualified | The guide does not verify required peer TCP+UDP addressing; use no compatibility claim. |
+
+Bifrost Enterprise requires PostgreSQL 16 or later for both stores and does not support the SQLite alternative on this page.
+
+## Step 1: Create and link a Railway project
+
+```bash theme={null}
+railway login
+railway init --name bifrost
+```
+
+## Step 2: Create the Bifrost service
+
+```bash theme={null}
+railway add \
+  --image docker.io/maximhq/bifrost:<BIFROST_VERSION> \
+  --variables 'APP_HOST=0.0.0.0' \
+  --variables 'APP_PORT=8080' \
+  --variables 'PORT=8080'
+```
+
+Create the file that Bifrost will load:
+
+```bash theme={null}
+cat > config.json <<'JSON'
+{
+  "$schema": "https://www.getbifrost.ai/schema",
+  "encryption_key": "env.BIFROST_ENCRYPTION_KEY",
+  "setup_token": "env.BIFROST_SETUP_TOKEN",
+  "client": {
+    "enforce_auth_on_inference": true
+  },
+  "config_store": {
+    "enabled": true,
+    "type": "postgres",
+    "config": {"host": "env.PG_HOST", "port": "5432", "user": "env.PG_USER", "password": "env.PG_PASSWORD", "db_name": "env.PG_DATABASE", "ssl_mode": "require"}
+  },
+  "logs_store": {
+    "enabled": true,
+    "type": "postgres",
+    "config": {"host": "env.PG_HOST", "port": "5432", "user": "env.PG_USER", "password": "env.PG_PASSWORD", "db_name": "env.PG_DATABASE", "ssl_mode": "require"}
+  }
+}
+JSON
+```
+
+## Step 3: Supply configuration and secrets
+
+```bash theme={null}
+export BIFROST_CONFIG_B64="$(base64 < config.json | tr -d '\n')"
+read -r -s -p 'PostgreSQL password: ' PG_PASSWORD; echo
+read -r -s -p 'Bifrost encryption key: ' BIFROST_ENCRYPTION_KEY; echo
+read -r -s -p 'Bifrost setup token: ' BIFROST_SETUP_TOKEN; echo
+
+printf '%s' "$BIFROST_CONFIG_B64" | railway variable set BIFROST_CONFIG_B64 --stdin
+railway variable set 'PG_HOST=<POSTGRES_HOST>'
+railway variable set 'PG_USER=<POSTGRES_USER>'
+printf '%s' "$PG_PASSWORD" | railway variable set PG_PASSWORD --stdin
+railway variable set 'PG_DATABASE=<POSTGRES_DATABASE>'
+printf '%s' "$BIFROST_ENCRYPTION_KEY" | railway variable set BIFROST_ENCRYPTION_KEY --stdin
+printf '%s' "$BIFROST_SETUP_TOKEN" | railway variable set BIFROST_SETUP_TOKEN --stdin
+```
+
+In the service settings, set the start command to:
+
+```text theme={null}
+/bin/sh -c 'printf "%s" "$BIFROST_CONFIG_B64" | base64 -d > /app/data/config.json && exec /app/docker-entrypoint.sh'
+```
+
+Set the health-check path to /health and deploy one replica. The configuration requires authentication on inference routes. If external access is needed, generate a public domain, use the configured setup token to [create the first admin account](https://docs.getbifrost.ai/quickstart/gateway/setting-up-auth.md), and [create a virtual key](https://docs.getbifrost.ai/features/governance/virtual-keys.md) before sending inference traffic or sharing the hostname with clients.
+
+## Step 4: Verify
+
+```bash theme={null}
+railway logs
+curl --fail --show-error https://<RAILWAY_HOSTNAME>/health
+```

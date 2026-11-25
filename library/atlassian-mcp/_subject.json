@@ -1,0 +1,12 @@
+{
+ "name": "atlassian-mcp",
+ "type": "llms",
+ "source_url": "https://mcp-atlassian.soomiles.com/llms.txt",
+ "source_version": "mcp-atlassian.soomiles.com snapshot 2026-11-25",
+ "capture": "crawled",
+ "snapshot_date": null,
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 27,
+ "files": 65
+}

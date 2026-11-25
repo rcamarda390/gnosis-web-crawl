@@ -1,0 +1,88 @@
+---
+title: "collections — Container datatypes: defaultdict Examples"
+category: 3
+audience: agent
+tags: ["python"]
+source_url: https://docs.python.org/3/library/collections.html
+last_reviewed: 2026-11-25
+verified_against: "docs.python.org 3 3.15.0 2026-10-12"
+task: "Use collections — Container datatypes: defaultdict Examples."
+relates_to:
+  - by-subject/python/3/python-3-library-collections.md
+  - by-subject/python/3/python-3-library-collections-9.md
+  - by-subject/python/3/python-3-library-collections-11.md
+---
+
+# collections — Container datatypes
+
+> Source: https://docs.python.org/3/library/collections.html · Verified against: docs.python.org 3 3.15.0 2026-10-12 · Last reviewed: 2026-11-25 · Task: Use collections — Container datatypes: defaultdict Examples.
+
+## defaultdict Examples
+
+Using [list](https://docs.python.org/3/builtins/stdtypes.html#list) as the default_factory, it is easy to group a sequence of key-value pairs into a dictionary of lists:
+
+```
+>>> s = [('yellow', 1), ('blue', 2), ('yellow', 3), ('blue', 4), ('red', 1)]
+>>> d = defaultdict(list)
+>>> for k, v in s:
+...     d[k].append(v)
+...
+>>> sorted(d.items())
+[('blue', [2, 4]), ('red', [1]), ('yellow', [1, 3])]
+
+```
+
+When each key is encountered for the first time, it is not already in the mapping; so an entry is automatically created using the default_factory function which returns an empty [list](https://docs.python.org/3/builtins/stdtypes.html#list). The [list.append()](https://docs.python.org/3/builtins/stdtypes.html#list.append) operation then attaches the value to the new list. When keys are encountered again, the look-up proceeds normally (returning the list for that key) and the list.append() operation adds another value to the list. This technique is simpler and faster than an equivalent technique using [dict.setdefault()](https://docs.python.org/3/builtins/stdtypes.html#dict.setdefault):
+
+```
+>>> d = {}
+>>> for k, v in s:
+...     d.setdefault(k, []).append(v)
+...
+>>> sorted(d.items())
+[('blue', [2, 4]), ('red', [1]), ('yellow', [1, 3])]
+
+```
+
+Setting the default_factory to [int](https://docs.python.org/3/builtins/functions.html#int) makes the defaultdict useful for counting (like a bag or multiset in other languages):
+
+```
+>>> s = 'mississippi'
+>>> d = defaultdict(int)
+>>> for k in s:
+...     d[k] += 1
+...
+>>> sorted(d.items())
+[('i', 4), ('m', 1), ('p', 2), ('s', 4)]
+
+```
+
+When a letter is first encountered, it is missing from the mapping, so the default_factory function calls [int()](https://docs.python.org/3/builtins/functions.html#int) to supply a default count of zero. The increment operation then builds up the count for each letter.
+
+## defaultdict Examples (cont. 1)
+
+The function [int()](https://docs.python.org/3/builtins/functions.html#int) which always returns zero is just a special case of constant functions. A faster and more flexible way to create constant functions is to use a lambda function which can supply any constant value (not just zero):
+
+```
+>>> def constant_factory(value):
+...     return lambda: value
+...
+>>> d = defaultdict(constant_factory('<missing>'))
+>>> d.update(name='John', action='ran')
+>>> '%(name)s %(action)s to %(object)s' % d
+'John ran to <missing>'
+
+```
+
+Setting the default_factory to [set](https://docs.python.org/3/builtins/stdtypes.html#set) makes the defaultdict useful for building a dictionary of sets:
+
+```
+>>> s = [('red', 1), ('blue', 2), ('red', 3), ('blue', 4), ('red', 1), ('blue', 4)]
+>>> d = defaultdict(set)
+>>> for k, v in s:
+...     d[k].add(v)
+...
+>>> sorted(d.items())
+[('blue', {2, 4}), ('red', {1, 3})]
+
+```

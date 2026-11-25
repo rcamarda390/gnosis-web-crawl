@@ -1,0 +1,12 @@
+{
+ "name": "gitlab",
+ "type": "llms",
+ "source_url": "https://docs.gitlab.com/llms.txt",
+ "source_version": "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-11-25",
+ "capture": "crawled",
+ "snapshot_date": null,
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 209,
+ "files": 885
+}

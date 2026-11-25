@@ -1,0 +1,12 @@
+{
+ "name": "codeburn-repo",
+ "type": "github_docs",
+ "source_url": "https://github.com/getagentseal/codeburn.git",
+ "source_version": "codeburn@29c1de8 (2026-11-23)",
+ "capture": "crawled",
+ "snapshot_date": null,
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 81,
+ "files": 315
+}

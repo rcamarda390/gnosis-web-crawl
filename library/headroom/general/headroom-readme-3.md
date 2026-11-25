@@ -1,0 +1,108 @@
+---
+title: "headroom README: Get started (60 seconds)"
+category: general
+audience: agent
+tags: ["headroom"]
+source_url: https://github.com/headroomlabs-ai/headroom/blob/HEAD/README.md
+last_reviewed: 2026-11-25
+verified_against: "headroom@d2014cb (2026-11-25)"
+task: "Use headroom README: Get started (60 seconds)."
+relates_to:
+  - by-subject/headroom/general/headroom-readme.md
+  - by-subject/headroom/general/headroom-readme-2.md
+  - by-subject/headroom/general/headroom-readme-4.md
+---
+
+# headroom README
+
+> Source: https://github.com/headroomlabs-ai/headroom/blob/HEAD/README.md · Verified against: headroom@d2014cb (2026-11-25) · Last reviewed: 2026-11-25 · Task: Use headroom README: Get started (60 seconds).
+
+## Get started (60 seconds)
+
+```bash
+# 1 — Install
+uv tool install --python 3.13 "headroom-ai[all]"  # CLI in a self-contained env
+pip install "headroom-ai[all]"                    # Python — ships the `headroom` CLI
+npm install headroom-ai                           # TypeScript SDK only — no CLI
+
+# 2 — Pick a mode
+headroom deploy                         # turnkey local deployment + agent config
+headroom wrap claude                    # wrap a coding agent
+headroom proxy --port 8787              # drop-in proxy, zero code changes
+# or: from headroom import compress     # inline library
+
+# 3 — Check it and watch the savings
+headroom doctor                         # health check — confirms routing works
+headroom perf
+headroom dashboard                      # live savings (proxy must be running)
+```
+
+## Reduce input tokens in your own app
+
+```python
+from headroom import compress
+from openai import OpenAI
+
+messages = [{"role": "user", "content": "Analyze these results"}]
+result = compress(messages, model="gpt-4o")
+
+client = OpenAI()
+response = client.chat.completions.create(model="gpt-4o", messages=result.messages)
+print(f"Saved {result.tokens_saved} tokens ({result.compression_ratio:.0%})")
+```
+
+Launch a wrapped agent session each time, so the setup runs. headroom wrap
+starts a local proxy and launches the agent configured to route through
+Headroom. Add --code-memory serena to also install
+[Serena](https://github.com/oraios/serena) for semantic code navigation (off
+by default). For Claude Code, Serena is registered for the wrapped project only
+(as a local-scope MCP server in ~/.claude.json); use --code-memory-scope user
+to make it available in every project. headroom unwrap removes either registration.
+
+headroom wrap ... is session-scoped: its proxy exits with the wrapped agent.
+For a proxy that survives reboots, use the turnkey headroom deploy command.
+Use headroom install apply when you need to choose a specific persistent
+service, scheduled task, Docker runtime, scope, or provider target; see the
+[persistent installs guide](https://docs.headroomlabs.ai/docs/persistent-installs).
+
+The headroom CLI ships only in the PyPI package. The npm headroom-ai package
+is the TypeScript SDK — a library you import
+(import { compress } from 'headroom-ai') — and provides no headroom command.
+
+## Proof: measured token savings
+
+Four scenarios built from real MCP server output formats, measured with the
+provider tokenizer and the shipped compress() at its default configuration.
+Seeded and offline, so you get the same numbers we did:
+
+```bash
+uv run python benchmarks/index_proof_table.py --seed 20260902
+```
+
+| Scenario | Before | After | Saved |
+|---|---:|---:|---:|
+| Code search (100 results) | 17,199 | 13,597 | 21% |
+| SRE incident debugging | 55,957 | 24,340 | 57% |
+| Codebase exploration | 58,801 | 33,895 | 42% |
+| GitHub issue triage | 46,067 | 32,429 | 30% |
+
+Savings scale with how repetitive the payload is. Repeated JSON arrays and log
+lines clear 90% in benchmarks/bench_latency.py; prose and already-dense output
+compress very little. Run headroom savings against your own traffic for the
+number that applies to you.
+
+Compression costs well under a millisecond — 0.21 ms p50 on a 10K-token JSON
+search result, 1.4 ms at 100K tokens — so it does not show up in agent latency.
+
+Accuracy. python -m headroom.evals suite --tier 1:
+
+| Benchmark | Category | N | Baseline | Headroom | Delta |
+|---|---|---:|---:|---:|---|
+| GSM8K | Math | 100 | 0.870 | 0.870 | ±0.000 |
+| TruthfulQA | Factual | 100 | 0.530 | 0.560 | +0.030 |
+| SQuAD v2 | QA | 100 | — | 97% | at 19% compression |
+| BFCL | Tools | 100 | — | 97% | at 32% compression |
+
+At N=100 a delta of ±0.03 falls inside the confidence interval, so TruthfulQA
+shows no detectable difference rather than an improvement.
+[Methodology →](https://docs.headroomlabs.ai/docs/benchmarks)
