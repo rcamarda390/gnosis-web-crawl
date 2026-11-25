@@ -18,6 +18,7 @@ relates_to:
 - [Asset-Aware Scheduling: Advanced asset scheduling with conditional expressions](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-authoring-and-scheduling-asset-scheduling-4.md)
 - [Asset-Aware Scheduling: Combining asset and time-based schedules](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-authoring-and-scheduling-asset-scheduling-5.md)
 - [Asset-Aware Scheduling](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-authoring-and-scheduling-asset-scheduling.md)
+- [Connections & Hooks](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-authoring-and-scheduling-connections.md)
 - [Timetables: CronTriggerTimetable](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-authoring-and-scheduling-timetable-2.md)
 - [Timetables: EventsTimetable](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-authoring-and-scheduling-timetable-3.md)
 - [Timetables: Differences between “trigger” and “data interval” timetables](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-authoring-and-scheduling-timetable-4.md)
@@ -31,5 +32,4 @@ relates_to:
 - [Best Practices: Using PythonVirtualenvOperator (cont. 2)](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-13.md)
 - [Best Practices: Using ExternalPythonOperator](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-14.md)
 - [Best Practices: Using ExternalPythonOperator (cont. 2)](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-15.md)
-- [Best Practices: Using DockerOperator or Kubernetes Pod Operator (cont. 1)](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-16.md)
 - [airflow / apache-airflow index part 2](by-subject/airflow/apache-airflow/index-2.md)

@@ -12,6 +12,7 @@ relates_to:
 
 # airflow / apache-airflow index (part 4)
 
+- [Tasks: Task Instance Heartbeat Timeout](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-tasks-8.md)
 - [Tasks](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-tasks.md)
 - [Variables](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-variables.md)
 - [XComs: Object Storage XCom Backend](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-xcoms-2.md)
@@ -35,5 +36,4 @@ relates_to:
 - [Public Interface for Airflow 3.0+: Auth managers](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-public-airflow-interface-6.md)
 - [Public Interface for Airflow 3.0+: What is not part of the Public Interface of Apache Airflow?](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-public-airflow-interface-7.md)
 - [Public Interface for Airflow 3.0+](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-public-airflow-interface.md)
-- [Quick Start: Start Airflow](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-start-2.md)
 - [airflow / apache-airflow index part 5](by-subject/airflow/apache-airflow/index-5.md)

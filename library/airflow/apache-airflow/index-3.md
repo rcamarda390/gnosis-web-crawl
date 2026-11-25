@@ -12,6 +12,7 @@ relates_to:
 
 # airflow / apache-airflow index (part 3)
 
+- [Executor: Remote Executors (cont. 1)](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-executor-2.md)
 - [Executor: Writing Dags and Tasks](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-executor-3.md)
 - [Executor: Workloads](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-executor-4.md)
 - [Executor: Optional Interface Methods to Implement](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-executor-5.md)
@@ -35,5 +36,4 @@ relates_to:
 - [Tasks: Rescheduling without using a retry](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-tasks-5.md)
 - [Tasks: Reusable policies](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-tasks-6.md)
 - [Tasks: Custom retry policies](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-tasks-7.md)
-- [Tasks: Task Instance Heartbeat Timeout](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-tasks-8.md)
 - [airflow / apache-airflow index part 4](by-subject/airflow/apache-airflow/index-4.md)

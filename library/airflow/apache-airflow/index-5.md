@@ -12,6 +12,7 @@ relates_to:
 
 # airflow / apache-airflow index (part 5)
 
+- [Quick Start: Start Airflow](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-start-2.md)
 - [Quick Start](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-start.md)
 - [Troubleshooting: Task stuck in running state](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-troubleshooting-2.md)
 - [Troubleshooting](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-troubleshooting.md)

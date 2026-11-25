@@ -12,6 +12,7 @@ relates_to:
 
 # airflow / apache-airflow index (part 2)
 
+- [Best Practices: Using DockerOperator or Kubernetes Pod Operator (cont. 1)](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-16.md)
 - [Best Practices: Using multiple Docker Images and Celery Queues](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-17.md)
 - [Best Practices: Top level Python Code](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-2.md)
 - [Best Practices: How to check if my code is “top-level” code](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-best-practices-3.md)
@@ -35,5 +36,4 @@ relates_to:
 - [Dags: TaskGroups](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-dags-8.md)
 - [Dags: TaskGroups (cont. 2)](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-dags-9.md)
 - [Dags](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-dags.md)
-- [Executor: Remote Executors (cont. 1)](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-core-concepts-executor-2.md)
 - [airflow / apache-airflow index part 3](by-subject/airflow/apache-airflow/index-3.md)
