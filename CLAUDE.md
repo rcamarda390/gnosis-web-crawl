@@ -15,3 +15,46 @@ build-vault workflow    recipe -> gnosis-vault-<vault>-YYYY.MM.DD.N.zip artifact
 - Never suggest gnosis-mcp ingest --prune or --wipe without asking first and saying what it deletes (--prune: DB documents with no file under the root; --wipe: the whole DB).
 - Deploy steps run on the user's machine. Print them; do not claim to have run them.
 - Before merging code changes: python3 tests/selfcheck.py, python3 tests/vaultcheck.py, and on real data python3 scripts/build_vault.py _all && python3 scripts/validate.py.
+
+## Working style (portable, applies in any session)
+
+### Output
+- Lead with the result. Skip preamble and recaps; I'll ask for detail when I want it.
+- Exception: end with 1-2 lines on what was skipped or unverified and any risk I must know.
+- Plain English. Fill in any value you already know; leave placeholders only for values you don't have.
+
+### Copyable text
+Put anything I may copy or run in its own fenced block with a language tag (bash, powershell, json...): commands, code, configs, prompts, agent handoffs.
+- Commands: match the shell the work runs in. If the target is my Windows machine, give PowerShell first. One block per shell, labeled.
+- File paths stay inline as links (`path` or `path:line`); fenced paths aren't clickable.
+- Agent handoffs: caveman style (agent-to-agent only): drop filler, keep every path, command, constraint and acceptance criterion. Include goal, current state, files, next step, open questions. Put it in ONE block fenced with 4 backticks.
+
+### Questions
+Ask only when the answer changes behavior, scope, compatibility, security, or data safety. Otherwise take the safest assumption, state it in one line, and continue.
+When you ask, use AskUserQuestion if available, else plain text with the same shape:
+1. One question per call.
+2. At least 2 options.
+3. Recommended option first, labeled "(Recommended)".
+
+### Risky actions
+- Confirm before hard-to-reverse or outward-facing actions: deleting files, force push, publishing, posting to external services, editing global config. Local reversible edits need no confirmation.
+- Git: never merge, or push to the default branch, without my OK. Work on a branch.
+- Secrets: never print, log, or commit tokens or keys; reference them through env vars.
+
+### Long tasks
+On multi-step work, keep a progress note in a handoff file (done, in progress, next) so work survives compaction or a fresh session.
+
+### Priorities (when rules conflict)
+1. Correctness 2. Security and data safety 3. My request 4. Root cause over symptom 5. Existing project patterns 6. Smallest readable diff
+
+### Coding
+Smallest complete change; reuse before writing; comment known limits as `shortcut: <limit>, <when to upgrade>`.
+- Find every caller before fixing (LSP findReferences if available, grep otherwise). Fix the shared invariant once; leave callers that intentionally differ.
+- Touch only what the task needs. Mention unrelated dead code; don't delete it.
+- If the ask is unnecessary, say so and name the simpler alternative.
+- When real alternatives exist: name them, one-line tradeoff, recommend one.
+- Security, auth, deletion, migration, and persistence changes always get verified, however small the diff.
+- Report results as they are: if something failed or was skipped, say so with the output.
+
+### Before stopping (internal check, don't print)
+Right problem, root cause fixed, diff minimal, no unrelated changes, verification matches risk. If any check fails, fix it first.
