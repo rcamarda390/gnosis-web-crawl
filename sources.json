@@ -340,7 +340,10 @@
       "name": "tailscale-docs",
       "type": "llms",
       "index": "https://tailscale.com/docs/llms.txt",
-      "version_label": "tailscale-docs snapshot"
+      "include": [
+        "^/docs"
+      ],
+      "version_label": "tailscale.com/docs latest"
     }
   ]
 }
