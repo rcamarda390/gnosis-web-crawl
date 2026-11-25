@@ -25860,6 +25860,804 @@
    },
    "version": "codeburn.app non-docs snapshot 2026-10-12"
   },
+  "docker-cli": {
+   "head": "",
+   "pages": {
+    "container": {
+     "built": "f1789dd478e22fd260fd8dcfb49e4d3eca7ac04d66f8407216cd7d1cb8d3232c",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container.md",
+       "title": "docker container"
+      }
+     ],
+     "sha256": "f1789dd478e22fd260fd8dcfb49e4d3eca7ac04d66f8407216cd7d1cb8d3232c",
+     "url": "https://docs.docker.com/reference/cli/docker/container",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--attach": {
+     "built": "fb703df9098b1b43efc43dfe34bf48d5b1e0ca81ace725d208bb37b46d169556",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-attach.md",
+       "title": "docker container attach"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-attach-2.md",
+       "title": "docker container attach: Override the detach sequence (--detach-keys)"
+      }
+     ],
+     "sha256": "fb703df9098b1b43efc43dfe34bf48d5b1e0ca81ace725d208bb37b46d169556",
+     "url": "https://docs.docker.com/reference/cli/docker/container/attach",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--commit": {
+     "built": "4dd814cb2cdd4edfc3737532b5c29d391f984fc34c714b1aa1430291d9a68516",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-commit.md",
+       "title": "docker container commit"
+      }
+     ],
+     "sha256": "4dd814cb2cdd4edfc3737532b5c29d391f984fc34c714b1aa1430291d9a68516",
+     "url": "https://docs.docker.com/reference/cli/docker/container/commit",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--cp": {
+     "built": "bcfbca0b5cddfc9bc1b63d8635162926fbd832f9557aadf74add8097368d512d",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-cp.md",
+       "title": "docker container cp"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-cp-2.md",
+       "title": "docker container cp: Examples"
+      }
+     ],
+     "sha256": "bcfbca0b5cddfc9bc1b63d8635162926fbd832f9557aadf74add8097368d512d",
+     "url": "https://docs.docker.com/reference/cli/docker/container/cp",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--create": {
+     "built": "656a6160b871cbf0aaf260e264a6feeef0e0339c562cad7f2ffba59d4ec11e4c",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-create.md",
+       "title": "docker container create"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-create-2.md",
+       "title": "docker container create: Options (cont. 1)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-create-3.md",
+       "title": "docker container create: Options (cont. 3)"
+      }
+     ],
+     "sha256": "656a6160b871cbf0aaf260e264a6feeef0e0339c562cad7f2ffba59d4ec11e4c",
+     "url": "https://docs.docker.com/reference/cli/docker/container/create",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--diff": {
+     "built": "af9baab819ec5f99a608775f29d5dc7c5da9631c23da24602c2ba30eb2f02ce9",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-diff.md",
+       "title": "docker container diff"
+      }
+     ],
+     "sha256": "af9baab819ec5f99a608775f29d5dc7c5da9631c23da24602c2ba30eb2f02ce9",
+     "url": "https://docs.docker.com/reference/cli/docker/container/diff",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--exec": {
+     "built": "17c2c9c69a3911e86f6c51b91c01c9d0ae757779c9d21bb2c6477cec53251cdd",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-exec.md",
+       "title": "docker container exec"
+      }
+     ],
+     "sha256": "17c2c9c69a3911e86f6c51b91c01c9d0ae757779c9d21bb2c6477cec53251cdd",
+     "url": "https://docs.docker.com/reference/cli/docker/container/exec",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--export": {
+     "built": "3b329942994ee5d3804b29f8b1acd30beb34ea8ade756f0da3347296314b9a81",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-export.md",
+       "title": "docker container export"
+      }
+     ],
+     "sha256": "3b329942994ee5d3804b29f8b1acd30beb34ea8ade756f0da3347296314b9a81",
+     "url": "https://docs.docker.com/reference/cli/docker/container/export",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--inspect": {
+     "built": "9ba0d472616acd5d98600554706739de6c3ba42f8055af1f61b7424044524247",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-inspect.md",
+       "title": "docker container inspect"
+      }
+     ],
+     "sha256": "9ba0d472616acd5d98600554706739de6c3ba42f8055af1f61b7424044524247",
+     "url": "https://docs.docker.com/reference/cli/docker/container/inspect",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--kill": {
+     "built": "f093fe122b1c72a3979c569652bb8f26956676bff7fb6413f4f8ff594a10127f",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-kill.md",
+       "title": "docker container kill"
+      }
+     ],
+     "sha256": "f093fe122b1c72a3979c569652bb8f26956676bff7fb6413f4f8ff594a10127f",
+     "url": "https://docs.docker.com/reference/cli/docker/container/kill",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--logs": {
+     "built": "cc3e9f06e7ae8a9b0d7a17d7589d04ab98549d27a89fde716b5b9a5893d2f86a",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-logs.md",
+       "title": "docker container logs"
+      }
+     ],
+     "sha256": "cc3e9f06e7ae8a9b0d7a17d7589d04ab98549d27a89fde716b5b9a5893d2f86a",
+     "url": "https://docs.docker.com/reference/cli/docker/container/logs",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--ls": {
+     "built": "89cde753fbd9b940dde6d7f379cd8939305a1eecca9f53b346fdeae6ac9a2e21",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-ls.md",
+       "title": "docker container ls"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-ls-2.md",
+       "title": "docker container ls: Filtering (--filter) (cont. 1)"
+      }
+     ],
+     "sha256": "89cde753fbd9b940dde6d7f379cd8939305a1eecca9f53b346fdeae6ac9a2e21",
+     "url": "https://docs.docker.com/reference/cli/docker/container/ls",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--pause": {
+     "built": "cdfc79159633840448c80a2a9eccb9dc559cb2dd40db4619fe1b54e8184ddbd2",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-pause.md",
+       "title": "docker container pause"
+      }
+     ],
+     "sha256": "cdfc79159633840448c80a2a9eccb9dc559cb2dd40db4619fe1b54e8184ddbd2",
+     "url": "https://docs.docker.com/reference/cli/docker/container/pause",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--port": {
+     "built": "4ae1938f2b5a78b949e2f72c871c3086f4e60efa6c11f18cb5fa2fc1e85701a6",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-port.md",
+       "title": "docker container port"
+      }
+     ],
+     "sha256": "4ae1938f2b5a78b949e2f72c871c3086f4e60efa6c11f18cb5fa2fc1e85701a6",
+     "url": "https://docs.docker.com/reference/cli/docker/container/port",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--prune": {
+     "built": "9c8de3de307b74c5c43b77a480ef65fa688bd657bcf501d83c4f80d97a9f4842",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-prune.md",
+       "title": "docker container prune"
+      }
+     ],
+     "sha256": "9c8de3de307b74c5c43b77a480ef65fa688bd657bcf501d83c4f80d97a9f4842",
+     "url": "https://docs.docker.com/reference/cli/docker/container/prune",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--rename": {
+     "built": "e757e695606f93ea115c6f906a1de4e768d19a51be102d345eedc211a43f4b80",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-rename.md",
+       "title": "docker container rename"
+      }
+     ],
+     "sha256": "e757e695606f93ea115c6f906a1de4e768d19a51be102d345eedc211a43f4b80",
+     "url": "https://docs.docker.com/reference/cli/docker/container/rename",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--restart": {
+     "built": "de51430c4b7903775826f7ace518310c7af082b20dc932294dc4887342d4adc5",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-restart.md",
+       "title": "docker container restart"
+      }
+     ],
+     "sha256": "de51430c4b7903775826f7ace518310c7af082b20dc932294dc4887342d4adc5",
+     "url": "https://docs.docker.com/reference/cli/docker/container/restart",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--rm": {
+     "built": "e620230d27931f5fc134867dc4ad9928fdae521efd495dd83d3b41754874bf8d",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-rm.md",
+       "title": "docker container rm"
+      }
+     ],
+     "sha256": "e620230d27931f5fc134867dc4ad9928fdae521efd495dd83d3b41754874bf8d",
+     "url": "https://docs.docker.com/reference/cli/docker/container/rm",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--run": {
+     "built": "74bf30cda86de7cbf2dc1ae39099dbd30f3dab934288a3dbc08c5fc43be152b0",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-run.md",
+       "title": "docker container run"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-2.md",
+       "title": "docker container run: Options (cont. 1)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-3.md",
+       "title": "docker container run: Options (cont. 3)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-4.md",
+       "title": "docker container run: PID settings (--pid)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-5.md",
+       "title": "docker container run: IPC settings (--ipc)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-6.md",
+       "title": "docker container run: Mount tmpfs (--tmpfs)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-7.md",
+       "title": "docker container run: Publish or expose port (-p, --expose)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-8.md",
+       "title": "docker container run: Set environment variables (-e, --env, --env-file)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-9.md",
+       "title": "docker container run: Connect a container to a network (--network)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-10.md",
+       "title": "docker container run: Mount volumes from container (--volumes-from)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-11.md",
+       "title": "docker container run: Add host device to container (--device)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-12.md",
+       "title": "docker container run: Add host device to container (--device) (cont. 2)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-13.md",
+       "title": "docker container run: Allocate a pseudo-TTY (-t, --tty)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-14.md",
+       "title": "docker container run: Restart policies (--restart)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-15.md",
+       "title": "docker container run: Clean up (--rm)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-16.md",
+       "title": "docker container run: Set ulimits in container (--ulimit)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-17.md",
+       "title": "docker container run: Set umask for the container (--umask)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-18.md",
+       "title": "docker container run: Optional security options (--security-opt) (cont. 1)"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-run-19.md",
+       "title": "docker container run: Specify hard limits on memory available to containers (-m, --memory)"
+      }
+     ],
+     "sha256": "74bf30cda86de7cbf2dc1ae39099dbd30f3dab934288a3dbc08c5fc43be152b0",
+     "url": "https://docs.docker.com/reference/cli/docker/container/run",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--start": {
+     "built": "82e1b03ce063c39f189b5ba272e6f138e11b627481a03f4268104cb3ece1f5cb",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-start.md",
+       "title": "docker container start"
+      }
+     ],
+     "sha256": "82e1b03ce063c39f189b5ba272e6f138e11b627481a03f4268104cb3ece1f5cb",
+     "url": "https://docs.docker.com/reference/cli/docker/container/start",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--stats": {
+     "built": "eb548a3ad27952f986d30c345e790b32df6903a3a6e31026ccda84d722520fcf",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-stats.md",
+       "title": "docker container stats"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-container-stats-2.md",
+       "title": "docker container stats: Examples (cont. 1)"
+      }
+     ],
+     "sha256": "eb548a3ad27952f986d30c345e790b32df6903a3a6e31026ccda84d722520fcf",
+     "url": "https://docs.docker.com/reference/cli/docker/container/stats",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--stop": {
+     "built": "32d820cf43a80195e7e01df6bbfd417f37d57271a73e40ade144c4079bddd8f8",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-stop.md",
+       "title": "docker container stop"
+      }
+     ],
+     "sha256": "32d820cf43a80195e7e01df6bbfd417f37d57271a73e40ade144c4079bddd8f8",
+     "url": "https://docs.docker.com/reference/cli/docker/container/stop",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--top": {
+     "built": "d7009c25b5b92e2d8a18f521e84435560b108292517223d8aa445eab2cdc8e6a",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-top.md",
+       "title": "docker container top"
+      }
+     ],
+     "sha256": "d7009c25b5b92e2d8a18f521e84435560b108292517223d8aa445eab2cdc8e6a",
+     "url": "https://docs.docker.com/reference/cli/docker/container/top",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--unpause": {
+     "built": "c20c5d6ac5f8148e6039b2456a5e6cc2cf286a6d11dc4de18804260a05be3ac2",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-unpause.md",
+       "title": "docker container unpause"
+      }
+     ],
+     "sha256": "c20c5d6ac5f8148e6039b2456a5e6cc2cf286a6d11dc4de18804260a05be3ac2",
+     "url": "https://docs.docker.com/reference/cli/docker/container/unpause",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--update": {
+     "built": "f57b8b24634aec9c2159c2423feb79a028616b784e7ba379cb486cf514f28368",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-update.md",
+       "title": "docker container update"
+      }
+     ],
+     "sha256": "f57b8b24634aec9c2159c2423feb79a028616b784e7ba379cb486cf514f28368",
+     "url": "https://docs.docker.com/reference/cli/docker/container/update",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "container--wait": {
+     "built": "efdf0c415da83db073e9e26dbce945d4abe97858562cca155002c7a8d881b09c",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-container-wait.md",
+       "title": "docker container wait"
+      }
+     ],
+     "sha256": "efdf0c415da83db073e9e26dbce945d4abe97858562cca155002c7a8d881b09c",
+     "url": "https://docs.docker.com/reference/cli/docker/container/wait",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image": {
+     "built": "dd47cb64c6a9add437fac8a0ac6dbfe82f2609bfd0169de3bc96de0c3c0b3f96",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image.md",
+       "title": "docker image"
+      }
+     ],
+     "sha256": "dd47cb64c6a9add437fac8a0ac6dbfe82f2609bfd0169de3bc96de0c3c0b3f96",
+     "url": "https://docs.docker.com/reference/cli/docker/image",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--build": {
+     "built": "999c016776db5cc142a0fe195c42f2d7ad7a41c8e0bea9443a8578f295b23870",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-build.md",
+       "title": "docker image build"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-image-build-2.md",
+       "title": "docker image build: Options"
+      }
+     ],
+     "sha256": "999c016776db5cc142a0fe195c42f2d7ad7a41c8e0bea9443a8578f295b23870",
+     "url": "https://docs.docker.com/reference/cli/docker/image/build",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--history": {
+     "built": "59a79a965a9ef0403754d08720657d1b3bb39dee095adb8dfbea40e00d0eecbb",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-history.md",
+       "title": "docker image history"
+      }
+     ],
+     "sha256": "59a79a965a9ef0403754d08720657d1b3bb39dee095adb8dfbea40e00d0eecbb",
+     "url": "https://docs.docker.com/reference/cli/docker/image/history",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--import": {
+     "built": "e1b3fed3d296fbc939bdf3f5201e32ac4dda2a5ab23da78d143e335c459a5f40",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-import.md",
+       "title": "docker image import"
+      }
+     ],
+     "sha256": "e1b3fed3d296fbc939bdf3f5201e32ac4dda2a5ab23da78d143e335c459a5f40",
+     "url": "https://docs.docker.com/reference/cli/docker/image/import",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--inspect": {
+     "built": "a4cacafc000af37103b0f480e5fbbf55c797d0c09305d82b8454d2616912a6e2",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-inspect.md",
+       "title": "docker image inspect"
+      }
+     ],
+     "sha256": "a4cacafc000af37103b0f480e5fbbf55c797d0c09305d82b8454d2616912a6e2",
+     "url": "https://docs.docker.com/reference/cli/docker/image/inspect",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--load": {
+     "built": "732e64094d35d575cf3dec3a6a2712357b246de81257bf7d6ceed73c990f020b",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-load.md",
+       "title": "docker image load"
+      }
+     ],
+     "sha256": "732e64094d35d575cf3dec3a6a2712357b246de81257bf7d6ceed73c990f020b",
+     "url": "https://docs.docker.com/reference/cli/docker/image/load",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--ls": {
+     "built": "e252642f0518815d18dc0ea7474a9a388c21216c71ad6e9d08c9c9e88d1189d2",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-ls.md",
+       "title": "docker image ls"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-image-ls-2.md",
+       "title": "docker image ls: Filtering (--filter)"
+      }
+     ],
+     "sha256": "e252642f0518815d18dc0ea7474a9a388c21216c71ad6e9d08c9c9e88d1189d2",
+     "url": "https://docs.docker.com/reference/cli/docker/image/ls",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--prune": {
+     "built": "f1972aeddb6f34dbfd3d40c00412cfb9b09897427b9f4b50b73c5d74d6295b27",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-prune.md",
+       "title": "docker image prune"
+      }
+     ],
+     "sha256": "f1972aeddb6f34dbfd3d40c00412cfb9b09897427b9f4b50b73c5d74d6295b27",
+     "url": "https://docs.docker.com/reference/cli/docker/image/prune",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--pull": {
+     "built": "92671ee9ef9ff6f1ddfb97b04b1d70ec30f031597cfa92e2490eab6c7b1cd31c",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-pull.md",
+       "title": "docker image pull"
+      }
+     ],
+     "sha256": "92671ee9ef9ff6f1ddfb97b04b1d70ec30f031597cfa92e2490eab6c7b1cd31c",
+     "url": "https://docs.docker.com/reference/cli/docker/image/pull",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--push": {
+     "built": "e01049c1b5035bee4663b32a6f2252b2c57c828d292e30cdf0995c0d8d90f780",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-push.md",
+       "title": "docker image push"
+      }
+     ],
+     "sha256": "e01049c1b5035bee4663b32a6f2252b2c57c828d292e30cdf0995c0d8d90f780",
+     "url": "https://docs.docker.com/reference/cli/docker/image/push",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--rm": {
+     "built": "3f5f54edd9480e826397efe2d00ddab2369174e1f81b2f308aef8ad1cd8a4e80",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-rm.md",
+       "title": "docker image rm"
+      }
+     ],
+     "sha256": "3f5f54edd9480e826397efe2d00ddab2369174e1f81b2f308aef8ad1cd8a4e80",
+     "url": "https://docs.docker.com/reference/cli/docker/image/rm",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--save": {
+     "built": "5d411f23997c15c56f0dd479c8ec28efe36271f88112eddca346c1d4c098d2dc",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-save.md",
+       "title": "docker image save"
+      }
+     ],
+     "sha256": "5d411f23997c15c56f0dd479c8ec28efe36271f88112eddca346c1d4c098d2dc",
+     "url": "https://docs.docker.com/reference/cli/docker/image/save",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "image--tag": {
+     "built": "f57557026d3019966df52cbdb7fe21e059d6544eec69e2b0959a2875da9fb37b",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-image-tag.md",
+       "title": "docker image tag"
+      }
+     ],
+     "sha256": "f57557026d3019966df52cbdb7fe21e059d6544eec69e2b0959a2875da9fb37b",
+     "url": "https://docs.docker.com/reference/cli/docker/image/tag",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "network": {
+     "built": "83c919d2980bca67e23097b5fd8810cc63389e79b46b4e43a98bae766b41830d",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-network.md",
+       "title": "docker network"
+      }
+     ],
+     "sha256": "83c919d2980bca67e23097b5fd8810cc63389e79b46b4e43a98bae766b41830d",
+     "url": "https://docs.docker.com/reference/cli/docker/network",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "network--connect": {
+     "built": "1c723a04fc04db7f3a69535faef618b8b8bda20a8c0677d3f427f685d22e247e",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-network-connect.md",
+       "title": "docker network connect"
+      }
+     ],
+     "sha256": "1c723a04fc04db7f3a69535faef618b8b8bda20a8c0677d3f427f685d22e247e",
+     "url": "https://docs.docker.com/reference/cli/docker/network/connect",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "network--create": {
+     "built": "090502ef407091a3710c543722ce2cbd80ee6a9f7413d14e8d1d635834405194",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-network-create.md",
+       "title": "docker network create"
+      },
+      {
+       "path": "docker-cli/general/docker-cli-network-create-2.md",
+       "title": "docker network create: Bridge driver options"
+      }
+     ],
+     "sha256": "090502ef407091a3710c543722ce2cbd80ee6a9f7413d14e8d1d635834405194",
+     "url": "https://docs.docker.com/reference/cli/docker/network/create",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "network--disconnect": {
+     "built": "20d242cee3b5dd7201e5d2237b1a2273833ba916796b68241a4db407532bce59",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-network-disconnect.md",
+       "title": "docker network disconnect"
+      }
+     ],
+     "sha256": "20d242cee3b5dd7201e5d2237b1a2273833ba916796b68241a4db407532bce59",
+     "url": "https://docs.docker.com/reference/cli/docker/network/disconnect",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "network--inspect": {
+     "built": "25e0ca66e383ae92925957fb9975da7d9c7df537cd6e15ebdb94889387dd3bbb",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-network-inspect.md",
+       "title": "docker network inspect"
+      }
+     ],
+     "sha256": "25e0ca66e383ae92925957fb9975da7d9c7df537cd6e15ebdb94889387dd3bbb",
+     "url": "https://docs.docker.com/reference/cli/docker/network/inspect",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "network--ls": {
+     "built": "501789266620c976d07e016bce20f024652d1bea94f96e11cbd807f4ee6e1eff",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-network-ls.md",
+       "title": "docker network ls"
+      }
+     ],
+     "sha256": "501789266620c976d07e016bce20f024652d1bea94f96e11cbd807f4ee6e1eff",
+     "url": "https://docs.docker.com/reference/cli/docker/network/ls",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "network--prune": {
+     "built": "86a67be24df0aa3a689a0103cc1376474d00b42d6515ced808cb79e1f33fc5d7",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-network-prune.md",
+       "title": "docker network prune"
+      }
+     ],
+     "sha256": "86a67be24df0aa3a689a0103cc1376474d00b42d6515ced808cb79e1f33fc5d7",
+     "url": "https://docs.docker.com/reference/cli/docker/network/prune",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "network--rm": {
+     "built": "a212f053321dca8cef4ce3bac8cc5e1563597227eaf695904cfed82ddc9b316a",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-network-rm.md",
+       "title": "docker network rm"
+      }
+     ],
+     "sha256": "a212f053321dca8cef4ce3bac8cc5e1563597227eaf695904cfed82ddc9b316a",
+     "url": "https://docs.docker.com/reference/cli/docker/network/rm",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "system": {
+     "built": "1304f6254f103378ffbfd2d2b61bc8ed8cd521927efdc9172f617568bbd27e8c",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-system.md",
+       "title": "docker system"
+      }
+     ],
+     "sha256": "1304f6254f103378ffbfd2d2b61bc8ed8cd521927efdc9172f617568bbd27e8c",
+     "url": "https://docs.docker.com/reference/cli/docker/system",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "system--df": {
+     "built": "2ac3b58ae311520e4c75d8182496d5fc0795245c6187652076fa0e3ae4584158",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-system-df.md",
+       "title": "docker system df"
+      }
+     ],
+     "sha256": "2ac3b58ae311520e4c75d8182496d5fc0795245c6187652076fa0e3ae4584158",
+     "url": "https://docs.docker.com/reference/cli/docker/system/df",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "system--info": {
+     "built": "c68422ccc2ad9496292bc1d2b94840e8e5918cf21c0a3ae19b822f0258209e5d",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-system-info.md",
+       "title": "docker system info"
+      }
+     ],
+     "sha256": "c68422ccc2ad9496292bc1d2b94840e8e5918cf21c0a3ae19b822f0258209e5d",
+     "url": "https://docs.docker.com/reference/cli/docker/system/info",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "system--prune": {
+     "built": "d047f16f0df41b6d77d5d46d72ba94fe08bfec7810fd33b750a7bc00c3861f6b",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-system-prune.md",
+       "title": "docker system prune"
+      }
+     ],
+     "sha256": "d047f16f0df41b6d77d5d46d72ba94fe08bfec7810fd33b750a7bc00c3861f6b",
+     "url": "https://docs.docker.com/reference/cli/docker/system/prune",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "volume": {
+     "built": "bc322b2fcbabe8357b2487f5e52212848542f32f4765e682fd43e2ee5ad38bb8",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-volume.md",
+       "title": "docker volume"
+      }
+     ],
+     "sha256": "bc322b2fcbabe8357b2487f5e52212848542f32f4765e682fd43e2ee5ad38bb8",
+     "url": "https://docs.docker.com/reference/cli/docker/volume",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "volume--create": {
+     "built": "93d1b4736afb161ab7f12e0b7d440f270f56812ed849eba122212e465398907c",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-volume-create.md",
+       "title": "docker volume create"
+      }
+     ],
+     "sha256": "93d1b4736afb161ab7f12e0b7d440f270f56812ed849eba122212e465398907c",
+     "url": "https://docs.docker.com/reference/cli/docker/volume/create",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "volume--inspect": {
+     "built": "f2066bd8f5cac24abe38f5c9d0952c9ea3c49e323a340c337d36823a0a6f804e",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-volume-inspect.md",
+       "title": "docker volume inspect"
+      }
+     ],
+     "sha256": "f2066bd8f5cac24abe38f5c9d0952c9ea3c49e323a340c337d36823a0a6f804e",
+     "url": "https://docs.docker.com/reference/cli/docker/volume/inspect",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "volume--ls": {
+     "built": "351879f255d821865fc667fc528be3082ffa6659701c34eea86afa627faad8e6",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-volume-ls.md",
+       "title": "docker volume ls"
+      }
+     ],
+     "sha256": "351879f255d821865fc667fc528be3082ffa6659701c34eea86afa627faad8e6",
+     "url": "https://docs.docker.com/reference/cli/docker/volume/ls",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "volume--prune": {
+     "built": "2f8ac212bd737a0f8a02ce235cb87c49e27ddb01c9f40272ce6f02c5e9ca4ab3",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-volume-prune.md",
+       "title": "docker volume prune"
+      }
+     ],
+     "sha256": "2f8ac212bd737a0f8a02ce235cb87c49e27ddb01c9f40272ce6f02c5e9ca4ab3",
+     "url": "https://docs.docker.com/reference/cli/docker/volume/prune",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    },
+    "volume--rm": {
+     "built": "51278b939f67a280444dda8a06b3387d0a54fc143df254dffad111afbbaaf921",
+     "outputs": [
+      {
+       "path": "docker-cli/general/docker-cli-volume-rm.md",
+       "title": "docker volume rm"
+      }
+     ],
+     "sha256": "51278b939f67a280444dda8a06b3387d0a54fc143df254dffad111afbbaaf921",
+     "url": "https://docs.docker.com/reference/cli/docker/volume/rm",
+     "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+    }
+   },
+   "version": "docs.docker.com CLI reference snapshot 2026-10-19"
+  },
   "git": {
    "head": "",
    "pages": {
