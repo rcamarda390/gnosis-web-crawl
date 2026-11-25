@@ -14,6 +14,171 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/schemas/profilestrategy · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--schemas--profilestrategy.
 
+API profile trading strategy state data
+
+profileStrategyIdstring
+
+Unique API profile strategy identification.
+
+Example: 69b90c95d669b08f54756bd1
+
+statusstring
+
+API profile strategy state.
+
+Possible values: [new, entered, cancelling, canceled, unlinked, failed, failing, exiting, completed]
+
+Example: entered
+
+entryPricenumber
+
+Entry price.
+
+Example: 0.2745
+
+exitPricenumber | nullnullable
+
+Exit price.
+
+Example: 0.2744
+
+profile object
+
+initialEntryAmountnumber | nullnullable
+
+Initial entry amount that was calculated for first entry order.
+
+Example: 404
+
+multipliernumber | nullnullable
+
+Custom multiplier (i.e. Signal Bot API profiles multipliers) that was applied into initialEntryAmount.
+null → no multiplier applied
+
+Example: 1
+
+amountnumber
+
+Entry orders amount sum.
+
+Example: 404
+
+exitAmountnumber
+
+Exit orders amount sum.
+
+Example: 404
+
+costnumber
+
+Entry orders cost sum.
+
+Example: 110.8984
+
+totalExitCostnumber
+
+Exit orders cost sum.
+
+Example: 110.8436
+
+entryVolumenumber
+
+Entry orders $ cents volume sum.
+
+Example: 11089
+
+exitVolumenumber
+
+Exit orders $ cents volume sum.
+
+Example: 11083
+
+entryCommissionnumber
+
+Entry orders amount commission sum.
+
+Example: 0.1616
+
+exitCommissionnumber
+
+Exit orders amount commission sum.
+
+Example: 0.1616
+
+entryCommissionCostnumber
+
+Entry orders cost commission sum.
+
+Example: 0.04435936
+
+exitCommissionCostnumber
+
+Exit orders cost commission sum.
+
+Example: 0.04433744
+
+entryCommissionUSDnumber
+
+Entry orders commission sum in $.
+
+Example: 0.04435936
+
+exitCommissionUSDnumber
+
+Exit orders commission sum in $.
+
+Example: 0.04433744
+
+profitLossnumber
+
+Commission included Profit/Loss in $ basis points. (1 Basis Point = 0.0001$)
+
+Example: -1256
+
+exitPnlnumber
+
+Commission excluded Profit/Loss in $ basis points. (1 Basis Point = 0.0001$)
+
+Example: -369
+
+infostring | nullnullable
+
+Last information.
+
+Example: Order#[69a92d9ea76468fbb286b4b0] completed
+
+errorTransKeystring | nullnullable
+
+Known exchange error code.
+
+Example: null
+
+## 3commas-api rest-api--schemas--profilestrategy (continued 1)
+
+partialFillnumber | nullnullable
+
+Entry amount and related order partial fill state. In hundredth percentage.
+
+Example: 1
+
+trailingStopActivationPricenumber | nullnullable
+
+Price when trailing stop was activated.
+
+Example: null
+
+trailingStopExecutePricenumber | nullnullable
+
+Price when trailing stop was executed.
+
+Example: null
+
+issues objectnullable
+
+buyOrders object[]nullable
+
+sellOrders object[]nullable
+
 ProfileStrategy — REST API
 
 ```

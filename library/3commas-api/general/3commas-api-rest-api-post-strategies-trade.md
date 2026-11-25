@@ -8,114 +8,143 @@ last_reviewed: 2026-11-25
 verified_against: "trade.3commas.io/docs snapshot 2026-11-25"
 task: "Use 3commas-api rest-api--post-strategies-trade."
 relates_to:
+  - by-subject/3commas-api/general/3commas-api-rest-api-post-strategies-trade-2.md
 ---
 
 # 3commas-api rest-api--post-strategies-trade
 
 > Source: https://trade.3commas.io/docs/rest-api/post-strategies-trade · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--post-strategies-trade.
 
-#### Authorization: X-API-Key
+Permissions: strategy:write
+
+Weight: 1
 
 ```
-name: X-API-Keytype: apiKeyin: headerdescription: HMAC authentication API Keyexample: your_api_key
+POST
+
+## https://trade.3commas.io/open_api/strategies/trade
 ```
 
-```
-name: X-Signaturetype: apiKeyin: headerdescription: HMAC authentication Secret Keyexample: your_secret_key
-```
+Add new trading strategy
 
-```
-name: X-Timestamptype: apiKeyin: headerdescription: HMAC authentication UNIX Timestamp in millisecondsexample: unix_timestamp_in_milliseconds
-```
+## Header Parameters
 
-* nodejs
-* php
-* rust
-* python
+X-Recv-Window string
 
-* AXIOS
-* NATIVE
-* REQUEST
-* UNIREST
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
 
-## 3commas-api rest-api--post-strategies-trade (continued 1)
+Example: 20000
 
-```
-const axios = require('axios');
-let data = JSON.stringify({
-  "clientId": "mega-omega~client-id-1773735061000",
-  "exchangeCode": "BINANCE",
-  "pairCode": "ETHUSDT",
-  "profiles": [
-    {
-      "code": "my-profile-code",
-      "multiplier": 1
-    }
-  ],
-  "side": "long",
-  "orderType": "limit",
-  "orderTypeSettings": null,
-  "takeProfitOrderType": "market",
-  "stopLossOrderType": "market",
-  "price": 1234.56,
-  "timeToLive": 60,
-  "amountPerTrade": 100,
-  "amountPerTradeType": "base",
-  "leverage": 1,
-  "extraOrderCount": 3,
-  "extraOrderDeviation": 0.002,
-  "extraOrderVolumeMultiplier": 1.25,
-  "extraOrderDeviationMultiplier": 1.15,
-  "extraOrderCostAveraging": "base",
-  "applyDcaForFirstSafetyOrder": false,
-  "takeProfits": [
-    {
-      "portfolio": 0.5,
-      "priceDeviation": 0.001,
-      "price": null
-    },
-    {
-      "portfolio": 0.5,
-      "priceDeviation": 0.3,
-      "price": null
-    }
-  ],
-  "takeProfitBaseOn": "average_price",
-  "stopLoss": 0.05,
-  "stopLossPrice": 123.21,
-  "stopLossBaseOn": "entry_order",
-  "stopLossMove": 0.01,
-  "stopLossMoveExecute": -0.005,
-  "trailingStopActivation": 0.02,
-  "trailingStopExecute": 0.01,
-  "reduceOnly": true,
-  "keepPositionOpen": true,
-  "placeConditionalOrdersOnExchange": false
-});
+* application/json
 
-let config = {
-  method: 'post',
-  maxBodyLength: Infinity,
-  url: 'https://trade.3commas.io/open_api/strategies/trade',
-  headers: {
-    'Content-Type': 'application/json',
-    'Accept': 'application/json',
-    'X-API-Key': '<X-API-Key>',
-    'X-Signature': '<X-Signature>',
-    'X-Timestamp': '<X-Timestamp>'
-  },
-  data : data
-};
+## Bodyrequired
 
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
+New trade request data.
 
-ResponseClear
+clientIdstring | nullnullable
 
-Click the <code>Send API Request</code> button above and see the response here!
+Provided by user unique strategy identifier.
+
+Possible values: >= 32 characters and <= 64 characters, Value must match regular expression ^[~=\-a-zA-Z0-9]+$
+
+Example: mega-omega~client-id-1773735061000
+
+exchangeCodestringrequired
+
+Exchange code.
+
+Example: BINANCE
+
+pairCodestringrequired
+
+Exchange market identifier.
+
+Example: ETHUSDT
+
+profiles object[]required
+
+profilesCodesstring[]deprecated
+
+Deprecated and rejected. Use profiles with code and optional multiplier.
+
+Possible values: >= 1
+
+sidestringrequired
+
+Entry order side.
+
+Possible values: [long, short]
+
+Example: long
+
+orderTypestringrequired
+
+Entry order type
+
+Possible values: [market, limit, best_bid_ask_limit]
+
+Example: limit
+
+orderTypeSettings objectnullable
+
+takeProfitOrderTypestring
+
+Take Profit order type
+
+Possible values: [market, best_bid_ask_limit]
+
+Example: market
+
+stopLossOrderTypestring
+
+Stop Loss order type
+
+Possible values: [market, best_bid_ask_limit]
+
+Example: market
+
+pricenumber | nullnullable
+
+Entry order price.
+
+Required for limit order
+
+Example: 1234.56
+
+timeToLivenumber | nullnullable
+
+Limit order time in force value in minutes.
+
+Required for limit order
+
+Possible values: >= 5 and <= 20160
+
+Example: 60
+
+amountPerTradenumberrequired
+
+Initial entry trade amount value.
+
+Possible values: > 0
+
+Example: 100
+
+amountPerTradeTypestringrequired
+
+contracts - trade amount provided in contracts. Only for futures/swap markets.
+percents - trade amount provided in portfolio percents ratio. Range: (0; 1] -> from 0% to 100%.
+$ - trade amount provided in $.
+quote - trade amount provided in Exchange quote currency.
+base - trade amount provided in Exchange base currency.
+
+Possible values: [quote, base, $, percents, contracts]
+
+Example: base
+
+amountPerTradeMultipliernumber | nullnullabledeprecated
+
+Deprecated and rejected. Set multiplier separately for each item in profiles.
+
+Possible values: >= 0.1 and <= 125
+
+leveragenumber | nullnullable

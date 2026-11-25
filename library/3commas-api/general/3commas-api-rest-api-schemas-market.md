@@ -14,6 +14,56 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/schemas/market · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--schemas--market.
 
+Supported market data
+
+codestring
+
+Exchange market identifier.
+
+Example: ETHUSDT
+
+viewSymbolstring
+
+Exchange market human readable symbol.
+
+Example: ETH/USDT
+
+expiryinteger | nullnullable
+
+UTC timestamp in milliseconds of market expiration.
+
+Example: null
+
+askfloat | nullnullable
+
+Market ticker ask price
+
+Example: 1.4872
+
+bidfloat | nullnullable
+
+Market ticker bid price
+
+Example: 1.4872
+
+lastfloat | nullnullable
+
+Market ticker last price
+
+Example: 1.4872
+
+currencies object
+
+typestring
+
+Market type.
+spot - spot market.
+future - futures/swap market.
+
+Possible values: [spot, future]
+
+Example: spot
+
 Market — REST API
 
 ```

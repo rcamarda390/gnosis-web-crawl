@@ -1,9 +1,3 @@
----
-
-
-
-
-
 **Permissions:** strategy:write
 
 **Weight:** 1

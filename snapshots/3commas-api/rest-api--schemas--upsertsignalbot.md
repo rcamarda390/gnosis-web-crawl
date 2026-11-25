@@ -1,7 +1,3 @@
----
-
-
-
 Complete Signal Bot settings. Edit uses the same full upsert payload as create. Entry, exit and DCA fields apply to base\_json and message alerts; message alerts also use amountPerTrade and amountPerTradeType. advanced\_json uses only the common bot fields.
 
 **name**stringrequired

@@ -1,7 +1,3 @@
----
-
-
-
 DCA strategy trade edit request body schema
 
 **takeProfitOrderType**string

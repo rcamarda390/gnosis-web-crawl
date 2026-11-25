@@ -1,5 +1,3 @@
----
-
 To ensure fair usage and platform stability, rate limits are applied to all API requests.
 
 ## Limits

@@ -1,5 +1,3 @@
----
-
 ### 20.11.2026
 
 * DCA Bot switch pause, Grid Bot stop and Grid Bot restart no longer need a 2FA code, even when Trading 2FA is on. `twoFactorCode` is still accepted but ignored, and the responses are always `{"paused": …}`, `{"stopped": …}` and `{"restarted": true}` (never `2faComplete`).

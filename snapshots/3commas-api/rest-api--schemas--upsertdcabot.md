@@ -1,7 +1,3 @@
----
-
-
-
 Complete DCABot settings. Edit uses the same full upsert payload as create. Exactly one take-profit target with a positive priceDeviation is required. Indicator, entry order, and other exit fields depend on the selected modes.
 
 **name**stringrequired

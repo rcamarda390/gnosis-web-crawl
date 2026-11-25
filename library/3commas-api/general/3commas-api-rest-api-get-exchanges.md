@@ -14,6 +14,63 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/get-exchanges · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--get-exchanges.
 
+Permissions: None
+
+Weight: 20
+
+```
+GET
+
+## https://trade.3commas.io/open_api/exchanges
+```
+
+Get exchanges
+
+## Request
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+Returns supported exchanges.
+
+Response Headers
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+* Array [
+
+codestring
+
+Exchange code.
+
+Example: BINANCE
+
+namestring
+
+Exchange human readable name.
+
+Example: BINANCE-SPOT
+
+* ]
+
 #### Authorization: X-API-Key
 
 ```

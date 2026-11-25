@@ -1,5 +1,3 @@
----
-
 Learn how to connect your AI tool to 3Commas using MCP.
 
 This guide walks you through connecting your AI tool to 3Commas using the Model Context Protocol (MCP).

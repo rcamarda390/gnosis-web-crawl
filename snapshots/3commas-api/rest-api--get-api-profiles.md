@@ -1,9 +1,3 @@
----
-
-
-
-
-
 **Permissions:** api\_profile:read
 
 **Weight:** 50

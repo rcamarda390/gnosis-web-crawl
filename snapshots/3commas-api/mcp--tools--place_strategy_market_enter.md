@@ -1,5 +1,3 @@
----
-
 ### Description
 
 Enter a LIMIT trading strategy at market price on 3Commas.

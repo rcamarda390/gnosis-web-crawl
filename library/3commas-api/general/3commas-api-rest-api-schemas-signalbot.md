@@ -14,6 +14,30 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/schemas/signalbot · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--schemas--signalbot.
 
+Signal Bot fields returned by the cabinet bot serializer. Entry and exit settings depend on its alert format.
+
+idinteger
+
+codestring
+
+signalCodestring
+
+Webhook signal code. Keep it secret.
+
+namestring | nullnullable
+
+timestring
+
+statusstring
+
+Possible values: [active, exit_only, disabled]
+
+exchangesobject
+
+property name\*any
+
+Signal Bot fields returned by the cabinet bot serializer. Entry and exit settings depend on its alert format.
+
 SignalBot — REST API
 
 ```

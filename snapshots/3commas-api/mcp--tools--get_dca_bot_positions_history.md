@@ -1,5 +1,3 @@
----
-
 ### Description
 
 List historical DCA Bot position summaries, newest first. Use `page` and `limit` to navigate.

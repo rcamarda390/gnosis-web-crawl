@@ -8,91 +8,127 @@ last_reviewed: 2026-11-25
 verified_against: "trade.3commas.io/docs snapshot 2026-11-25"
 task: "Use 3commas-api rest-api--patch-dca-bot-edit."
 relates_to:
+  - by-subject/3commas-api/general/3commas-api-rest-api-patch-dca-bot-edit-2.md
 ---
 
 # 3commas-api rest-api--patch-dca-bot-edit
 
 > Source: https://trade.3commas.io/docs/rest-api/patch-dca-bot-edit · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--patch-dca-bot-edit.
 
-#### Authorization: X-API-Key
+Permissions: dca\_bot:write
+
+Weight: 10
 
 ```
-name: X-API-Keytype: apiKeyin: headerdescription: HMAC authentication API Keyexample: your_api_key
+PATCH
+
+## https://trade.3commas.io/open_api/dca_bots/:code/edit
 ```
 
-```
-name: X-Signaturetype: apiKeyin: headerdescription: HMAC authentication Secret Keyexample: your_secret_key
-```
+Edit your DCABot with the complete cabinet upsert payload. The bot must belong to the authenticated trader.
 
-```
-name: X-Timestamptype: apiKeyin: headerdescription: HMAC authentication UNIX Timestamp in millisecondsexample: unix_timestamp_in_milliseconds
-```
+## Path Parameters
 
-* nodejs
-* php
-* rust
-* python
+code stringrequired
 
-* AXIOS
-* NATIVE
-* REQUEST
-* UNIREST
+DCABot code returned by findMany.
 
-```
-const axios = require('axios');
-let data = JSON.stringify({
-  "name": "My DCA Bot",
-  "exchangeCode": "BINANCE",
-  "pairsCodes": [
-    "BTCUSDT"
-  ],
-  "profilesCodes": [
-    "my-profile-code"
-  ],
-  "dcaTradingType": "long",
-  "amountPerTrade": 20,
-  "amountPerTradeType": "quote",
-  "orderType": "market",
-  "entrySignalCondition": "immediate",
-  "applyDcaForFirstSafetyOrder": false,
-  "extraOrderCount": 20,
-  "extraOrderDeviation": 0.008,
-  "extraOrderVolumeMultiplier": 1,
-  "extraOrderDeviationMultiplier": 1.2,
-  "extraOrderCostAveraging": "base",
-  "takeProfits": [
-    {
-      "priceDeviation": 0.02,
-      "portfolio": 1
-    }
-  ],
-  "leverage": 1,
-  "advancedIndicators": false
-});
+## Header Parameters
 
-let config = {
-  method: 'patch',
-  maxBodyLength: Infinity,
-  url: 'https://trade.3commas.io/open_api/dca_bots/:code/edit',
-  headers: {
-    'Content-Type': 'application/json',
-    'Accept': 'application/json',
-    'X-API-Key': '<X-API-Key>',
-    'X-Signature': '<X-Signature>',
-    'X-Timestamp': '<X-Timestamp>'
-  },
-  data : data
-};
+X-Recv-Window string
 
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
 
-ResponseClear
+Example: 20000
 
-Click the <code>Send API Request</code> button above and see the response here!
+* application/json
+
+## Bodyrequired
+
+namestringrequired
+
+Name shown in the cabinet.
+
+Example: My DCA Bot
+
+exchangeCodestringrequired
+
+Enabled exchange code.
+
+Example: BINANCE
+
+pairsCodesstring[]required
+
+Trading pair codes on the selected exchange.
+
+Possible values: >= 1
+
+Example: ["BTCUSDT"]
+
+profilesCodesstring[]required
+
+API profile codes for the selected exchange.
+
+Possible values: >= 1
+
+Example: ["my-profile-code"]
+
+dcaTradingTypestringrequired
+
+Trade long, short or both directions.
+
+Possible values: [long, short, both]
+
+amountPerTradenumberrequired
+
+Amount used for each entry order, in amountPerTradeType units.
+
+Possible values: > 0
+
+amountPerTradeTypestring
+
+Unit of amountPerTrade. base is BTC and quote is USDT in BTC/USDT; Open API converts these to cabinet units. Spot: base, quote, $, percents. Derivative: quote, $, percents.
+
+Possible values: [base, quote, $, percents]
+
+amountPerTradeMultipliernumber | nullnullable
+
+Order amount multiplier on derivative exchanges.
+
+Possible values: >= 0.1 and <= 125
+
+Default value: 0.1
+
+orderTypestring
+
+Entry order type. Limit is available when the account permits limit entries.
+
+Possible values: [market, limit, best_bid_ask_limit]
+
+orderTypeSettings objectnull
+
+entrySignalConditionstring
+
+immediate starts without an indicator; indicator requires one to five distinct indicators. immediate cannot be combined with dcaTradingType both.
+
+Possible values: [immediate, indicator]
+
+indicators object[]
+
+advancedIndicatorsboolean
+
+true uses supplied RSI/MACD/BB periods, thresholds, conditions and triggers; false applies server defaults. price\_change.priceDeviation is always required.
+
+Default value: false
+
+extraOrderCountintegerrequired
+
+Maximum entry orders including the initial entry; 5 permits the entry and four extra orders.
+
+Possible values: >= 1 and <= 30
+
+extraOrderDeviationnumberrequired
+
+Price spacing before an extra order, as a fraction (0.8% = 0.008). Long orders follow falling prices; Short orders follow rising prices.
+
+Possible values: >= 0.001 and <= 0.2

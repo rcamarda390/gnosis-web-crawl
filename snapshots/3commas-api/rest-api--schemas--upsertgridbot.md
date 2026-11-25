@@ -1,7 +1,3 @@
----
-
-
-
 Grid Bot settings. Open API reads the current pair price and calculates the nearest levels and level count from gridPercentStep. Interval grids also use lowPrice and highPrice as borders. The calculated values then pass through the cabinet upsert validation.
 
 **name**stringrequired

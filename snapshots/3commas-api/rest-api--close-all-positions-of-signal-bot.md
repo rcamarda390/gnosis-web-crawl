@@ -1,9 +1,3 @@
----
-
-
-
-
-
 **Permissions:** signal\_bot:write
 
 **Weight:** 2

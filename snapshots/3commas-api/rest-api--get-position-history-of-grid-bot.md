@@ -1,9 +1,3 @@
----
-
-
-
-
-
 **Permissions:** grid\_bot:read
 
 **Weight:** 5

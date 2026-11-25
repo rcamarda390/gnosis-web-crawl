@@ -14,6 +14,55 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/delete-grid-bot · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--delete-grid-bot.
 
+Permissions: grid\_bot:write
+
+Weight: 1
+
+```
+DELETE
+
+## https://trade.3commas.io/open_api/grid_bots/:code/delete
+```
+
+Delete your stopped Grid Bot through the cabinet resource deletion flow. Active bots must be stopped first.
+
+## Request
+
+### Path Parameters
+
+code stringrequired
+
+Grid Bot code returned by create or findMany.
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+Grid Bot deleted.
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+objectobject
+
+Example: {"code":200,"result":{"status":"deleted","code":"grid-bot-code"}}
+
 #### Authorization: X-API-Key
 
 ```

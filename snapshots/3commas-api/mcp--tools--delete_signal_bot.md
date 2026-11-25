@@ -1,5 +1,3 @@
----
-
 ### Description
 
 **Based on:** /docs/rest-api/delete-signal-bot

@@ -1,5 +1,3 @@
----
-
 ### Description
 
 List historical position summaries for this Signal Bot, newest first. Use `page` and `limit` for more results.

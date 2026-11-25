@@ -1,5 +1,3 @@
----
-
 ### Description
 
 List Grid Bot webhook alert logs from the last three days, newest first. This action is available only for webhook Grid Bots. Opening logs marks the bot’s log notification as seen, as in the cabinet.

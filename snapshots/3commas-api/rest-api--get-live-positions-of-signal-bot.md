@@ -1,9 +1,3 @@
----
-
-
-
-
-
 **Permissions:** signal\_bot:read
 
 **Weight:** 5

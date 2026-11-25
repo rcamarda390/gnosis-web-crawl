@@ -1,7 +1,3 @@
----
-
-
-
 Grid Bot fields returned by the cabinet grid serializer.
 
 **id**integer

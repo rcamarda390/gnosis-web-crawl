@@ -14,6 +14,59 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/get-grid-bot-alerts · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--get-grid-bot-alerts.
 
+Permissions: grid\_bot:read
+
+Weight: 2
+
+```
+GET
+
+## https://trade.3commas.io/open_api/grid_bots/:code/alerts
+```
+
+Get the webhook URL and start/stop JSON bodies shown by the cabinet Alerts panel. Available for webhook Grid Bots only. POST startExample or stopExample as application/json to webhookUrl (an external signal service, not an Open API route). For example, POST https://wtalerts.com/grid\_bot\_alert/trading\_view with JSON body {"code":"START\_GRID-BOT\_BINANCE\_BTC/USDT\_example-code","startCondition":"immediate"}. Choose stopCondition and awaitStartSignal in the stop body. The webhook accepts the signal asynchronously; check logs and live positions for the outcome.
+
+## Request
+
+### Path Parameters
+
+code stringrequired
+
+Grid Bot code returned by create or findMany.
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+Webhook URL and bot-specific alert templates.
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+webhookUrlstring<uri>required
+
+POST JSON alerts to this external URL.
+
+startExample objectrequired
+
+stopExample objectrequired
+
 #### Authorization: X-API-Key
 
 ```

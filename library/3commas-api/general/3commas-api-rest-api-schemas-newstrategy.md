@@ -14,6 +14,30 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/schemas/newstrategy · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--schemas--newstrategy.
 
+New trading strategy data
+
+strategyIdstring
+
+Unique strategy identification.
+
+Example: 69b90c95d669b08f54756bd1
+
+clientIdstring | nullnullable
+
+Provided by user unique strategy identifier.
+
+Possible values: >= 32 characters and <= 64 characters, Value must match regular expression ^[~=\-a-zA-Z0-9]+$
+
+Example: mega-omega~client-id-1773735061000
+
+statusstring
+
+Strategy state.
+
+Possible values: [new, entered, completed, canceled, cancelling, panic_exited, panic_exiting, unlinked, failed]
+
+Example: new
+
 NewStrategy — REST API
 
 ```

@@ -8,60 +8,170 @@ last_reviewed: 2026-11-25
 verified_against: "trade.3commas.io/docs snapshot 2026-11-25"
 task: "Use 3commas-api rest-api--get-strategies-id."
 relates_to:
+  - by-subject/3commas-api/general/3commas-api-rest-api-get-strategies-id-2.md
 ---
 
 # 3commas-api rest-api--get-strategies-id
 
 > Source: https://trade.3commas.io/docs/rest-api/get-strategies-id · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--get-strategies-id.
 
-#### Authorization: X-API-Key
+Permissions: strategy:read
+
+Weight: 1
 
 ```
-name: X-API-Keytype: apiKeyin: headerdescription: HMAC authentication API Keyexample: your_api_key
+GET
+
+## https://trade.3commas.io/open_api/strategies/:id
 ```
 
-```
-name: X-Signaturetype: apiKeyin: headerdescription: HMAC authentication Secret Keyexample: your_secret_key
-```
+Find trading strategy by id or clientId
 
-```
-name: X-Timestamptype: apiKeyin: headerdescription: HMAC authentication UNIX Timestamp in millisecondsexample: unix_timestamp_in_milliseconds
-```
+## Request
 
-* nodejs
-* php
-* rust
-* python
+### Path Parameters
 
-* AXIOS
-* NATIVE
-* REQUEST
-* UNIREST
+id stringrequired
 
-```
-const axios = require('axios');
+Strategy id or clientId.
 
-let config = {
-  method: 'get',
-  maxBodyLength: Infinity,
-  url: 'https://trade.3commas.io/open_api/strategies/:id',
-  headers: {
-    'Accept': 'application/json',
-    'X-API-Key': '<X-API-Key>',
-    'X-Signature': '<X-Signature>',
-    'X-Timestamp': '<X-Timestamp>'
-  }
-};
+Examples:
 
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
++ Example 1
++ Example 2
 
-ResponseClear
+Example: 69b90c95d669b08f54756bd1
 
-Click the <code>Send API Request</code> button above and see the response here!
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 404
+* 405
+* 429
+* 500
+
+Returns trading strategy data.
+
+Response Headers
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+strategyIdstring
+
+Unique strategy identification.
+
+Example: 69b90c95d669b08f54756bd1
+
+typeboolean
+
+Strategy entry order side.
+true ⇒ SHORT
+false ⇒ LONG
+
+Example: false
+
+clientIdstring | nullnullable
+
+Provided by user unique strategy identifier.
+
+Possible values: >= 32 characters and <= 64 characters, Value must match regular expression ^[~=\-a-zA-Z0-9]+$
+
+Example: mega-omega~client-id-1773735061000
+
+statusstring
+
+Strategy state.
+
+Possible values: [new, entered, completed, canceled, cancelling, panic_exited, panic_exiting, unlinked, failed]
+
+Example: entered
+
+orderTypestring
+
+Entry order type
+
+Possible values: [market, limit, best_bid_ask_limit]
+
+Example: limit
+
+orderTypeSettings objectnullable
+
+takeProfitOrderTypestring
+
+Take Profit order type
+
+Possible values: [market, best_bid_ask_limit]
+
+Example: market
+
+takeProfitOrderTypeSettings objectnullable
+
+stopLossOrderTypestring
+
+Stop Loss order type
+
+Possible values: [market, best_bid_ask_limit]
+
+Example: market
+
+stopLossOrderTypeSettings objectnullable
+
+strategyGroupTypestring
+
+Strategy group.
+
+Possible values: [classic, dca]
+
+Example: classic
+
+pricenumber
+
+Entry reference price in the pair quote currency (legacy base). Before a fill it is the planned entry price; after fills it is recalculated from filled profile entry prices weighted by their USD entry volumes, including DCA/scale-in fills. It is not the current market price.
+
+Example: 0.2745
+
+lastPricenumber | nullnullable
+
+Last price.
+
+Example: 0.2744
+
+exchange object
+
+pairstring
+
+Market symbol.
+
+Example: ADAUSDT
+
+pairTypestring
+
+Market type. (future describes swap and futures markets)
+
+Possible values: [spot, future]
+
+Example: future
+
+pairSymbolsobject
+
+Market currencies.
+
+Example: {"base":"ADA","quote":"USDT"}
+
+portfolioTypestring
+
+Initial amount calculated by portfolio or fixed amount provided.

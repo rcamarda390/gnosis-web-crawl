@@ -14,6 +14,12 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/schemas/upsertapiprofile · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--schemas--upsertapiprofile.
 
+codestring
+
+Example: 200
+
+result object
+
 UpsertApiProfile — REST API
 
 ```

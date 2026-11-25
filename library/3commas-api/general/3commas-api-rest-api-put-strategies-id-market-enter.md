@@ -14,6 +14,66 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/put-strategies-id-market-enter · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--put-strategies-id-market-enter.
 
+Permissions: strategy:write
+
+Weight: 2
+
+```
+PUT
+
+## https://trade.3commas.io/open_api/strategies/:id/market_enter
+```
+
+Market Enter trading strategy.
+ Action can be applied only to new LIMIT strategies with opened entry orders.
+
+## Request
+
+### Path Parameters
+
+id stringrequired
+
+Strategy id or clientId.
+
+Examples:
+
++ Example 1
++ Example 2
+
+Example: 69b90c95d669b08f54756bd1
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 202
+* 401
+* 404
+* 405
+* 429
+* 500
+
+Action accepted and triggered.
+
+Response Headers
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+objectobject
+
+Example: {"code":202,"result":{"info":"Strategy 'Market Enter' triggered"}}
+
 #### Authorization: X-API-Key
 
 ```

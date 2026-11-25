@@ -1,7 +1,3 @@
----
-
-
-
 Signal Bot fields returned by the cabinet bot serializer. Entry and exit settings depend on its alert format.
 
 **id**integer

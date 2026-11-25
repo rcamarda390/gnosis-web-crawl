@@ -1,5 +1,3 @@
----
-
 ### 20.11.2026
 
 * `switch_dca_bot_pause`, `stop_grid_bot` and `restart_grid_bot` no longer take `twoFactorCode` and never ask for a 2FA code, even when Trading 2FA is on.

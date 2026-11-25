@@ -1,9 +1,3 @@
----
-
-
-
-
-
 **Permissions:** api\_profile:write
 
 **Weight:** 1

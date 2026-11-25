@@ -1,7 +1,3 @@
----
-
-
-
 Supported market data
 
 **code**string

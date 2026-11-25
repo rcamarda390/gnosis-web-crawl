@@ -14,6 +14,66 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/delete-strategies-id-market-close · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--delete-strategies-id-market-close.
 
+Permissions: strategy:write
+
+Weight: 1
+
+```
+DELETE
+
+## https://trade.3commas.io/open_api/strategies/:id/market_close
+```
+
+Market Close trading strategy.
+ Action can be applied only to entered strategies.
+
+## Request
+
+### Path Parameters
+
+id stringrequired
+
+Strategy id or clientId.
+
+Examples:
+
++ Example 1
++ Example 2
+
+Example: 69b90c95d669b08f54756bd1
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 202
+* 401
+* 404
+* 405
+* 429
+* 500
+
+Action accepted and triggered.
+
+Response Headers
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+objectobject
+
+Example: {"code":202,"result":{"info":"Strategy 'Market Close' triggered"}}
+
 #### Authorization: X-API-Key
 
 ```

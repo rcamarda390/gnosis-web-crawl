@@ -14,6 +14,55 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/delete-signal-bot · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--delete-signal-bot.
 
+Permissions: signal\_bot:write
+
+Weight: 1
+
+```
+DELETE
+
+## https://trade.3commas.io/open_api/signal_bots/:code/delete
+```
+
+Delete your Signal Bot using the cabinet deletion flow. Bots with followers cannot be deleted; deletion triggers the existing strategy close action.
+
+## Request
+
+### Path Parameters
+
+code stringrequired
+
+Signal Bot code returned by create or findMany.
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+Signal Bot deleted.
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+objectobject
+
+Example: {"code":200,"result":{"status":"deleted","code":"signal-bot-code"}}
+
 #### Authorization: X-API-Key
 
 ```

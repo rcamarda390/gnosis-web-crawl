@@ -1,9 +1,3 @@
----
-
-
-
-
-
 **Permissions:** dca\_bot:write
 
 **Weight:** 1

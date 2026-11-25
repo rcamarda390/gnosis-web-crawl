@@ -14,6 +14,66 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/get-markets · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--get-markets.
 
+Permissions: None
+
+Weight: 10+
+
+Description: Weight depends on requested exchanges count.
+
+Examples:
+
+| Weight | Description |
+| --- | --- |
+| 10 | Requesting for one exchange. |
+| 30 | Requesting for three exchanges. |
+
+```
+GET
+
+## https://trade.3commas.io/open_api/markets
+```
+
+Get exchanges markets
+
+## Request
+
+### Query Parameters
+
+exchanges string
+
+Unique exchanges codes separated by comma. If not provided, then returns all exchanges markets.
+
+Example: BINANCE,OKEX,MEXC,HYPERLIQUID_SWAP
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+Requested exchanges active markets.
+
+Response Headers
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+property name\* object[]
+
 #### Authorization: X-API-Key
 
 ```

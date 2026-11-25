@@ -1,5 +1,3 @@
----
-
 ### Description
 
 Get live DCA Bot positions using the cabinet position view data. `rows` is an array of strategies with `_id`, `status`, `type` (`false` Long, `true` Short), `pairCode`, `price`, `lastPrice`, `currentPosition`, `totalProfitLoss`, and `profileStrategies`. `currentTrader` has `code`, `timezone` and `locale`; `strategyGroupType` is `classic`. `actions` maps cabinet action names to `{link, isGranted}`. These links may contain `__id__`; use dedicated API tools for trading actions. More strategy fields and nullable values may be present.

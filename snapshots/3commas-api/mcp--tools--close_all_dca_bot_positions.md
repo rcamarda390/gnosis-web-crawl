@@ -1,5 +1,3 @@
----
-
 ### Description
 
 Request closing all open DCA Bot positions while leaving the bot in its current state. It can open new positions later. The response confirms the request, not exchange fills.

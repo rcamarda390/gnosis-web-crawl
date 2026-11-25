@@ -1,7 +1,3 @@
----
-
-
-
 API profile trading strategy state data
 
 **profileStrategyId**string

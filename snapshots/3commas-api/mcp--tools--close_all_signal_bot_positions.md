@@ -1,5 +1,3 @@
----
-
 ### Description
 
 Request closing every open position of a Signal Bot. The bot stays enabled or paused as it was and may open new positions later. The response confirms the request, not exchange fills. Check positions after calling.

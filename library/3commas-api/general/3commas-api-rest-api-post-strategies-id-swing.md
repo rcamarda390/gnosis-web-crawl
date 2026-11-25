@@ -14,6 +14,79 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/post-strategies-id-swing · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--post-strategies-id-swing.
 
+Permissions: strategy:write
+
+Weight: 2
+
+```
+POST
+
+## https://trade.3commas.io/open_api/strategies/:id/swing
+```
+
+Swing trading strategy.
+ Action can be applied only to entered FUTURE/SWAP strategies with no DCA settings.
+
+## Request
+
+### Path Parameters
+
+id stringrequired
+
+Strategy id or clientId.
+
+Examples:
+
++ Example 1
++ Example 2
+
+Example: 69b90c95d669b08f54756bd1
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+* application/json
+
+### Bodyrequired
+
+Swing trade request data.
+
+clientIdstring | nullnullable
+
+Provided by user unique strategy identifier.
+
+Possible values: >= 32 characters and <= 64 characters, Value must match regular expression ^[~=\-a-zA-Z0-9]+$
+
+Example: mega-omega~client-id-1773735061000-2
+
+## Responses
+
+* 202
+* 400
+* 401
+* 404
+* 405
+* 429
+* 500
+
+Action accepted and triggered.
+
+Response Headers
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+result object
+
 #### Authorization: X-API-Key
 
 ```

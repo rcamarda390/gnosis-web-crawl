@@ -1,7 +1,3 @@
----
-
-
-
 API Profile
 
 **exchange** object

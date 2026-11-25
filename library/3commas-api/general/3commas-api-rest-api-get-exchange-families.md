@@ -14,6 +14,55 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/get-exchange-families · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--get-exchange-families.
 
+Permissions: None
+
+Weight: 20
+
+```
+GET
+
+## https://trade.3commas.io/open_api/exchanges/families
+```
+
+Retrieve supported exchange families, e.g. BINANCE for BINANCE SPOT, BINANCE FUTURES and BINANCE DELIVERY
+
+## Request
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+Retrieve supported exchange families.
+
+Response Headers
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+* Array [
+
+string
+
+Example: BINANCE
+
+* ]
+
 #### Authorization: X-API-Key
 
 ```

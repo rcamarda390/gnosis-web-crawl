@@ -14,6 +14,69 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/stop-signal-bot · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--stop-signal-bot.
 
+Permissions: signal\_bot:write
+
+Weight: 2
+
+```
+POST
+
+## https://trade.3commas.io/open_api/signal_bots/:code/stop
+```
+
+Stop or pause a Signal Bot using the same action as the cabinet. A disabled bot cannot be stopped again; a bot already in exit-only mode can be disabled but cannot be paused again. The response reports the bot state; closing positions is requested asynchronously and is not confirmed by this response.
+
+## Request
+
+### Path Parameters
+
+code stringrequired
+
+Signal Bot code returned by create or findMany.
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+* application/json
+
+### Bodyrequired
+
+stopConditionstringrequired
+
+disable stops receiving new signals; exit\_only pauses entries but continues processing exit signals. exit\_only cannot be combined with closeAll: true.
+
+Possible values: [disable, exit_only]
+
+closeAllbooleanrequired
+
+With disable, true requests closing all open positions; false leaves them open. Must be false with exit\_only.
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+Bot stopped or paused.
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+resultstring
+
+Possible values: [disabled, exit_only]
+
 #### Authorization: X-API-Key
 
 ```

@@ -1,5 +1,3 @@
----
-
 ### Description
 
 Close an active trading strategy at market price on 3Commas.

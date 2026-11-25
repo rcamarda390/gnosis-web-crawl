@@ -12,4 +12,4 @@ relates_to:
 
 # 3commas-api index
 
-- [general](by-subject/3commas-api/general/index.md): 157 files
+- [general](by-subject/3commas-api/general/index.md): 181 files

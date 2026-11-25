@@ -1,5 +1,3 @@
----
-
 ### Description
 
 Get daily performance chart data for a Signal Bot. Set `period` to `week`, `month` or `all time`; the default is `all time`. Each array item has `date` (`YYYY-MM-DD`), `maxOpenedPositions` (peak simultaneous positions), `lastOpenedPositions` (end-of-day positions), and `cumulativeProfitLossPercents` (sum of completed trade PnL percentages up to that day, in percentage points).

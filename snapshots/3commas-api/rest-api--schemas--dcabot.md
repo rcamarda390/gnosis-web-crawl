@@ -1,7 +1,3 @@
----
-
-
-
 DCABot fields returned by the cabinet bot serializer.
 
 **id**integer

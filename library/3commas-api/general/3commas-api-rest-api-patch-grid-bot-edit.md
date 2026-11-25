@@ -8,106 +8,135 @@ last_reviewed: 2026-11-25
 verified_against: "trade.3commas.io/docs snapshot 2026-11-25"
 task: "Use 3commas-api rest-api--patch-grid-bot-edit."
 relates_to:
+  - by-subject/3commas-api/general/3commas-api-rest-api-patch-grid-bot-edit-2.md
 ---
 
 # 3commas-api rest-api--patch-grid-bot-edit
 
 > Source: https://trade.3commas.io/docs/rest-api/patch-grid-bot-edit · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--patch-grid-bot-edit.
 
-#### Authorization: X-API-Key
+Permissions: grid\_bot:write
+
+Weight: 10
 
 ```
-name: X-API-Keytype: apiKeyin: headerdescription: HMAC authentication API Keyexample: your_api_key
+PATCH
+
+## https://trade.3commas.io/open_api/grid_bots/:code/edit
 ```
 
-```
-name: X-Signaturetype: apiKeyin: headerdescription: HMAC authentication Secret Keyexample: your_secret_key
-```
+Edit your Grid Bot with the full settings payload, except for the initial price and grid levels calculated by Open API from the current pair price. The bot must belong to the authenticated trader.
 
-```
-name: X-Timestamptype: apiKeyin: headerdescription: HMAC authentication UNIX Timestamp in millisecondsexample: unix_timestamp_in_milliseconds
-```
+## Path Parameters
 
-* nodejs
-* php
-* rust
-* python
+code stringrequired
 
-* AXIOS
-* NATIVE
-* REQUEST
-* UNIREST
+Grid Bot code returned by create or findMany.
 
-## 3commas-api rest-api--patch-grid-bot-edit (continued 1)
+## Query Parameters
 
-```
-const axios = require('axios');
-let data = JSON.stringify({
-  "name": "My Grid Bot",
-  "exchangeCode": "BINANCE",
-  "pairCode": "BTCUSDT",
-  "profilesCodes": [
-    "my-profile-code"
-  ],
-  "gridType": "interval",
-  "gridMethod": "classic",
-  "gridTradingType": "long",
-  "midPrice": 0,
-  "highPrice": 0,
-  "lowPrice": 0,
-  "gridPercentStep": 0,
-  "investmentBase": 0,
-  "investmentRef": 0,
-  "amountPerTrade": 0,
-  "amountPerTradeType": "quote",
-  "amountPerTradeMultiplier": 0.1,
-  "leverage": 0,
-  "exchangeLeverage": 0,
-  "signalCode": "string",
-  "startCondition": "immediate",
-  "signalSource": "string",
-  "stopCondition": "stop_only",
-  "profitCurrencyType": "base",
-  "takeProfit": 0,
-  "takeProfitOrderType": "market",
-  "takeProfitOrderTypeSettings": "Unknown Type: object,null",
-  "stopLoss": 0,
-  "stopLossPnlCompareType": "total",
-  "trailingStopActivation": 0,
-  "trailingStopExecute": 0,
-  "trailingStopPnlCompareType": "total",
-  "strategyProfitCondition": "take_profit",
-  "strategyStopLossFixedPercentRatio": 0,
-  "stopOnOutOfGrid": false,
-  "pumpProtection": false,
-  "pumpProtectionOrderType": "market",
-  "maxRequiredAmount": "string",
-  "indicators": "Unknown Type: object,null"
-});
+gridMarket stringrequired
 
-let config = {
-  method: 'patch',
-  maxBodyLength: Infinity,
-  url: 'https://trade.3commas.io/open_api/grid_bots/:code/edit',
-  headers: {
-    'Content-Type': 'application/json',
-    'Accept': 'application/json',
-    'X-API-Key': '<X-API-Key>',
-    'X-Signature': '<X-Signature>',
-    'X-Timestamp': '<X-Timestamp>'
-  },
-  data : data
-};
+Possible values: [spot, derivative]
 
-axios.request(config)
-.then((response) => {
-  console.log(JSON.stringify(response.data));
-})
-.catch((error) => {
-  console.log(error);
-});
-```
+Grid market used by the cabinet upsert handler. Must match the selected exchange.
 
-ResponseClear
+## Header Parameters
 
-Click the <code>Send API Request</code> button above and see the response here!
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+* application/json
+
+## Bodyrequired
+
+namestringrequired
+
+Name shown in the cabinet.
+
+Example: My Grid Bot
+
+exchangeCodestringrequired
+
+Enabled exchange code.
+
+Example: BINANCE
+
+pairCodestringrequired
+
+Trading pair code on the selected exchange.
+
+Example: BTCUSDT
+
+profilesCodesstring[]required
+
+API profile codes for the selected exchange.
+
+Possible values: >= 1
+
+Example: ["my-profile-code"]
+
+gridTypestringrequired
+
+Grid size mode: bounded Interval or expanding Infinite.
+
+Possible values: [interval, infinite]
+
+gridMethodstringrequired
+
+Execution method: classic or two-way.
+
+Possible values: [classic, two_way]
+
+gridTradingTypestringrequired
+
+Trade direction selected in the Grid Bot form.
+
+Possible values: [long, short, neutral, two_way]
+
+midPricenumberrequired
+
+Price separating long and short grid orders. Match the cabinet calculation: Interval Long uses highPrice, Interval Short uses lowPrice, Interval Neutral uses (highPrice + lowPrice) / 2. Infinite Long uses 10000000000, Infinite Short uses 0 (the server-side sentinel), and Infinite Neutral uses the current last price. For Two-way, use the selected middle price from the grid setup; do not use 0 as a generic missing value.
+
+Possible values: >= 0
+
+highPricenumber | nullnullable
+
+Upper price boundary for an Interval grid.
+
+Possible values: > 0
+
+lowPricenumber | nullnullable
+
+Lower price boundary for an Interval grid.
+
+Possible values: > 0
+
+gridPercentStepnumberrequired
+
+Grid step as a fraction (1% = 0.01). Open API uses it with the server's current pair price to calculate grid levels.
+
+Possible values: > 0
+
+investmentBasenumber | nullnullable
+
+Conventional quote-asset amount allocated to the spot grid (USDT in BTC/USDT).
+
+Possible values: >= 0
+
+investmentRefnumber | nullnullable
+
+Conventional base-asset amount allocated to the spot grid (BTC in BTC/USDT).
+
+Possible values: >= 0
+
+amountPerTradenumberrequired
+
+Amount used for each entry order, in amountPerTradeType units.
+
+Possible values: > 0
+
+amountPerTradeTypestringrequired

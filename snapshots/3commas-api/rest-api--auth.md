@@ -1,5 +1,3 @@
----
-
 Private API endpoints require authentication using **HMAC SHA256 signatures** generated with your API Secret.
 
 The authentication ensures:

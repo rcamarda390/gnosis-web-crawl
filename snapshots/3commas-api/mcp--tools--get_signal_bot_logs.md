@@ -1,5 +1,3 @@
----
-
 ### Description
 
 List received signal logs, newest first. Each item has timestamps, message, comment and status. Opening logs marks the bot’s log notification as seen, as in the cabinet.

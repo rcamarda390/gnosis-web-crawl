@@ -1,5 +1,3 @@
----
-
 ### Description
 
 Get live positions from the same data source as the cabinet Positions view. `rows` is an array of strategies with `_id`, `status`, `type` (`false` Long, `true` Short), `pairCode`, `price`, `lastPrice`, `currentPosition`, `totalProfitLoss`, and `profileStrategies`. `currentTrader` has `code`, `timezone` and `locale`. `actions` maps cabinet action names to `{link, isGranted}`; those links are for the UI and may contain `__id__`, so use dedicated API tools for trading actions. More strategy fields and nullable values may be present.

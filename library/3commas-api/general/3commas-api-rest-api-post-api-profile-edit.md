@@ -14,6 +14,156 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/post-api-profile-edit · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--post-api-profile-edit.
 
+Permissions: api\_profile:write
+
+Weight: 10
+
+```
+PATCH
+
+## https://trade.3commas.io/open_api/api_profiles/:code/edit
+```
+
+Edit exchange API Profile.
+
+## Request
+
+### Path Parameters
+
+code stringrequired
+
+Master Profile API code
+
+Example: 1234abcde
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+* application/json
+
+### Bodyrequired
+
+Edit new exchange API Profile.
+
+apistring | nullnullable
+
+Exchange API Profile Key
+
+Possible values: >= 2 characters and <= 896 characters
+
+Default value: null
+
+Example: my_api_key_2ddf5sf50c74878702ad1e711671
+
+secretstring | nullnullable
+
+Exchange API Profile Secret Key
+
+Possible values: >= 2 characters and <= 2048 characters
+
+Default value: null
+
+Example: my_secret_key_2ddf5sf50c74878702ad1e711671
+
+namestring | nullnullable
+
+API Profile name
+
+Possible values: >= 2 characters and <= 255 characters, Value must match regular expression ^[a-zA-Z0-9_.-]+$
+
+Default value: null
+
+Example: My-Profile-name
+
+exchangeFamilystring | nullnullable
+
+Exchange Family. See Supported exchange families for available values.
+
+Possible values: non-empty and <= 255 characters
+
+Default value: null
+
+Example: BINANCE
+
+marginModestring
+
+Exchange margin mode.
+
+Possible values: [cross, isolated]
+
+Default value: cross
+
+Example: cross
+
+tradeModestring
+
+Trade mode.
+
+Possible values: [auto, one_way_mode, hedge_mode]
+
+Default value: one_way_mode
+
+Example: one_way_mode
+
+passwordstring | nullnullable
+
+API profile password for extra authentication.
+
+Possible values: >= 2 characters and <= 2048 characters
+
+Default value: null
+
+Example: my_password_123
+
+applicationIdstring | nullnullable
+
+Application ID for extra authentication.
+
+Possible values: non-empty and <= 2048 characters
+
+Default value: null
+
+Example: my_application_id_123
+
+paperTradingboolean
+
+Create API profile as Demo.
+
+Default value: false
+
+## Responses
+
+* 200
+* 400
+* 401
+* 403
+* 404
+* 405
+* 429
+* 500
+
+API Profile successfully connected.
+
+Response Headers
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+codestring
+
+Example: 200
+
+result object
+
 #### Authorization: X-API-Key
 
 ```

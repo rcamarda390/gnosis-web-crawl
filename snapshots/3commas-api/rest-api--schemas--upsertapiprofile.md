@@ -1,7 +1,3 @@
----
-
-
-
 **code**string
 
 **Example:** `200`

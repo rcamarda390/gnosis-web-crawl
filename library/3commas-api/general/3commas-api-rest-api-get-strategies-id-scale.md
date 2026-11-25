@@ -14,6 +14,63 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/get-strategies-id-scale · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--get-strategies-id-scale.
 
+Permissions: strategy:write
+
+Weight: 2
+
+```
+GET
+
+## https://trade.3commas.io/open_api/strategies/:id/scale
+```
+
+Get balances and position amounts available for manual scaling. Uses the same checks as the cabinet Scale Position form.
+
+## Request
+
+### Path Parameters
+
+id stringrequired
+
+Strategy id or clientId.
+
+Examples:
+
++ Example 1
++ Example 2
+
+Example: 69b90c95d669b08f54756bd1
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 404
+* 405
+* 429
+* 500
+
+Balances and ticker data for the strategy.
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+availableBalances object
+
+ticker object
+
 #### Authorization: X-API-Key
 
 ```

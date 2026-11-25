@@ -14,6 +14,73 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/get-position-history-of-grid-bot · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--get-position-history-of-grid-bot.
 
+Permissions: grid\_bot:read
+
+Weight: 5
+
+```
+GET
+
+## https://trade.3commas.io/open_api/grid_bots/:code/positions/history
+```
+
+List historical position summaries for this Grid Bot, newest first, using the same trader-and-bot history query as the cabinet. Use page and limit to navigate.
+
+## Request
+
+### Path Parameters
+
+code stringrequired
+
+Grid Bot code returned by create or findMany.
+
+### Query Parameters
+
+page integer
+
+Possible values: >= 1
+
+Page number.
+
+Example: 2
+
+limit integer
+
+Possible values: >= 1 and <= 100
+
+Max number of returned items per page.
+
+Example: 2
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+List historical position summaries for this Grid Bot, newest first, using the same trader-and-bot history query as the cabinet. Use page and limit to navigate.
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+pagination object
+
+items object[]
+
 #### Authorization: X-API-Key
 
 ```

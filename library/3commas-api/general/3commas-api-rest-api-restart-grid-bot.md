@@ -14,6 +14,55 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/restart-grid-bot · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--restart-grid-bot.
 
+Permissions: grid\_bot:write
+
+Weight: 2
+
+```
+POST
+
+## https://trade.3commas.io/open_api/grid_bots/:code/restart
+```
+
+Restart a fully stopped Grid Bot using the cabinet action. Grid Bot AI bots do not offer this action. The bot cannot restart while an API error blocks it. Restart resumes automated trading and can open positions. No 2FA code is needed, even when Trading 2FA is on.
+
+## Request
+
+### Path Parameters
+
+code stringrequired
+
+Grid Bot code returned by create or findMany.
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+Restart a fully stopped Grid Bot using the cabinet action. Grid Bot AI bots do not offer this action. The bot cannot restart while an API error blocks it. Restart resumes automated trading and can open positions. No 2FA code is needed, even when Trading 2FA is on.
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+restartedboolean
+
+True after restart.
+
 #### Authorization: X-API-Key
 
 ```

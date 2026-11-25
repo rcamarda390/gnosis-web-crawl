@@ -1,5 +1,3 @@
----
-
 ### Description
 
 Cancel a trading strategy on 3Commas.

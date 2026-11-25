@@ -1,7 +1,3 @@
----
-
-
-
 Trading strategy data
 
 **strategyId**string

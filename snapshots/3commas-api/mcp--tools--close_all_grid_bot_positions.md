@@ -1,5 +1,3 @@
----
-
 ### Description
 
 Request closing every open Grid Bot position without stopping the bot. It may open new positions later. The response confirms the request, not exchange fills.

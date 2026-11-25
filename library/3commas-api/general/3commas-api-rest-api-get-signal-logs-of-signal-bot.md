@@ -14,6 +14,73 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/get-signal-logs-of-signal-bot · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--get-signal-logs-of-signal-bot.
 
+Permissions: signal\_bot:read
+
+Weight: 5
+
+```
+GET
+
+## https://trade.3commas.io/open_api/signal_bots/:code/logs
+```
+
+List signal logs of this Signal Bot, newest first. Opening logs marks the bot's log notification as seen, as in the cabinet. Each item includes createdAt, updatedAt, message, comment and status.
+
+## Request
+
+### Path Parameters
+
+code stringrequired
+
+Signal Bot code returned by create or findMany.
+
+### Query Parameters
+
+page integer
+
+Possible values: >= 1
+
+Page number.
+
+Example: 2
+
+limit integer
+
+Possible values: >= 1 and <= 100
+
+Max number of returned items per page.
+
+Example: 2
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+List signal logs of this Signal Bot, newest first. Opening logs marks the bot's log notification as seen, as in the cabinet. Each item includes createdAt, updatedAt, message, comment and status.
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+pagination object
+
+itemsobject[]
+
 #### Authorization: X-API-Key
 
 ```

@@ -1,9 +1,3 @@
----
-
-
-
-
-
 **Permissions:** strategy:read
 
 **Weight:** 1

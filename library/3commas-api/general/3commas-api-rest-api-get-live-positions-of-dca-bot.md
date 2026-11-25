@@ -14,6 +14,61 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/get-live-positions-of-dca-bot · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--get-live-positions-of-dca-bot.
 
+Permissions: dca\_bot:read
+
+Weight: 5
+
+```
+GET
+
+## https://trade.3commas.io/open_api/dca_bots/:code/positions
+```
+
+Get live positions of this DCA Bot using the cabinet position view. Each row is a live strategy summary. The actions object contains cabinet UI links; use the dedicated API endpoints for trading actions.
+
+## Request
+
+### Path Parameters
+
+code stringrequired
+
+DCABot code returned by findMany.
+
+### Header Parameters
+
+X-Recv-Window string
+
+How long in milliseconds the request remains valid. (Value range: [1; 60000]; Default: 10000)
+
+Example: 20000
+
+## Responses
+
+* 200
+* 401
+* 405
+* 429
+* 500
+
+Get live positions of this DCA Bot using the cabinet position view. Each row is a live strategy summary. The actions object contains cabinet UI links; use the dedicated API endpoints for trading actions.
+
+* application/json
+
+* Schema
+* Example (auto)
+
+Schema
+
+strategyGroupTypestring
+
+classic for DCA and Grid; omitted by Signal Bot.
+
+rows object[]required
+
+currentTrader objectrequired
+
+actions objectrequired
+
 #### Authorization: X-API-Key
 
 ```

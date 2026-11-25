@@ -14,6 +14,44 @@ relates_to:
 
 > Source: https://trade.3commas.io/docs/rest-api/schemas/apiprofile · Verified against: trade.3commas.io/docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use 3commas-api rest-api--schemas--apiprofile.
 
+API Profile
+
+exchange object
+
+codestring
+
+API profile code.
+
+Example: 1234abcde
+
+masterCodestring
+
+API profile master code.
+
+Example: 432yhffazgd1234abcde
+
+statusstring
+
+API profile status.
+
+Possible values: [active, no_assets, error, disabled]
+
+Example: active
+
+namestring
+
+API profile name.
+
+Example: My-API-Account
+
+demoboolean
+
+Is Demo trading API or not.
+
+Example: false
+
+balance object
+
 ApiProfile — REST API
 
 ```

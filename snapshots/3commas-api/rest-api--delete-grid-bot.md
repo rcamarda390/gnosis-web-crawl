@@ -1,9 +1,3 @@
----
-
-
-
-
-
 **Permissions:** grid\_bot:write
 
 **Weight:** 1

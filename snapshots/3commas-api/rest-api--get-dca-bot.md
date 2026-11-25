@@ -1,9 +1,3 @@
----
-
-
-
-
-
 **Permissions:** dca\_bot:read
 
 **Weight:** 1
