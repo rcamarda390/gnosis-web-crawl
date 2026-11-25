@@ -1,0 +1,12 @@
+{
+ "name": "3commas-api",
+ "type": "local_snapshot",
+ "source_url": "https://trade.3commas.io/docs",
+ "source_version": "trade.3commas.io/docs snapshot 2026-11-25",
+ "capture": "snapshot",
+ "snapshot_date": "2026-11-25",
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 141,
+ "files": 165
+}

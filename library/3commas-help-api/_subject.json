@@ -1,0 +1,12 @@
+{
+ "name": "3commas-help-api",
+ "type": "local_snapshot",
+ "source_url": "https://help.3commas.io/en",
+ "source_version": "help.3commas.io API articles snapshot 2026-11-25",
+ "capture": "snapshot",
+ "snapshot_date": "2026-11-25",
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 5,
+ "files": 8
+}
