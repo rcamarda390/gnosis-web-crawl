@@ -183,6 +183,9 @@ assert "````\nt1.doc_md" in md and "\n```bash\ndate\n```\n" in md, md
 assert [o for *_, o in sync.fenced(md.split("\n"))][-1:] == [False] and "\n# c\n" in md and "## c" not in md, md
 for h, b in sync.split_fence(md, __import__("re").compile(r"^## ")):
     assert [o for *_, o in sync.fenced(b.split("\n"))][-1:] in ([], [False]), b
+# 8c. sphinx page that 404s (moved upstream) is reported as 404, not as a parse failure
+_, pages, errs = sync.fetch_sphinx({"pages": [f"{base}/gone.html"], "version_label": "x"}, None)
+assert not pages and len(errs) == 1 and "404 not found" in errs[0][1], errs
 # 9. extra H1s outside fences become H2, fenced "# comment" lines untouched
 t = sync.clean("# A\n\n# B\n\n```bash\n# c\n```\n")
 assert "\n# B" not in t and t.startswith("# A") and "## B" in t and "\n# c\n" in t, t

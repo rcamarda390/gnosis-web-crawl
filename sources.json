@@ -100,7 +100,7 @@
         "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/taskflow.html",
         "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html",
         "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/variables.html",
-        "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/connections.html",
+        "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/connections.html",
         "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/index.html",
         "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html",
         "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html",
