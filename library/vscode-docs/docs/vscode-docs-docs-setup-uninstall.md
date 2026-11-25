@@ -1,0 +1,76 @@
+---
+title: "Uninstall Visual Studio Code"
+category: docs
+audience: agent
+tags: ["vscode-docs"]
+source_url: https://code.visualstudio.com/docs/setup/uninstall.md
+last_reviewed: 2026-11-25
+verified_against: "code.visualstudio.com snapshot 2026-10-12"
+task: "Use Uninstall Visual Studio Code."
+relates_to:
+---
+
+# Uninstall Visual Studio Code
+
+> Source: https://code.visualstudio.com/docs/setup/uninstall.md · Verified against: code.visualstudio.com snapshot 2026-10-12 · Last reviewed: 2026-11-25 · Task: Use Uninstall Visual Studio Code.
+
+The steps for uninstalling Visual Studio Code will depend on your platform (Windows, macOS, or Linux) and the install option that you used. For example on Windows, you can use the System or User Windows Installers or download a .zip file and extract the contents anywhere on your machine.
+
+In general, you would uninstall VS Code as you would any other desktop application and follow your platform's recommended flow for uninstalling software. Specific platform guidance is provided below as well as how to completely clean up any remaining VS Code configuration files.
+
+## Windows
+
+### Windows Installer
+
+If you installed VS Code via the Windows Installer, either the User or System version, use the installer to remove VS Code.
+
+* Start menu
+  * Search for Add or Remove Programs and find Visual Studio Code in the Apps > Apps & features list.
+  * Select Uninstall from the actions dropdown on the right side (three vertical dots).
+  * Follow the prompts to uninstall VS Code.
+* Control Panel
+  * Under Programs, select the Uninstall a program link.
+  * Find the Visual Studio Code entry, right-click, and select the Uninstall command.
+  * Follow the prompts to uninstall VS Code.
+
+### .zip file installation
+
+If you installed VS Code on Windows by downloading and extracting one of the .zip files found on the [Visual Studio Code website](https://code.visualstudio.com/#alt-downloads), you can uninstall by deleting the folder where you extracted the .zip contents.
+
+## macOS
+
+To uninstall VS Code on macOS, open Finder and go to Applications. Right-click on the Visual Studio Code application and select Move to Trash.
+
+## Linux
+
+To uninstall VS Code on Linux, you should use your package manager's uninstall or remove option. The exact command line will differ depending on which package manager you used (for example, apt-get, rpn, dnf, yum, etc.).
+
+The names for the VS Code packages are:
+
+* code - VS Code Stable release
+* code-insiders - VS Code [Insiders](https://code.visualstudio.com/insiders) release
+
+For example, if you installed VS Code via the Debian package (.deb) and apt-get package manager, you would run:
+
+```bash
+sudo apt-get remove code
+```
+
+where code is the name of the VS Code Debian package.
+
+## Clean uninstall
+
+If you want to remove all user data after uninstalling VS Code, you can delete the user data folders Code, .vscode-shared, and .vscode. This will return you to the state before you installed VS Code. This can also be used to reset all settings if you don't want to uninstall VS Code.
+
+The folder locations will vary depending on your platform:
+
+* Windows - Delete %APPDATA%\Code, %USERPROFILE%.vscode-shared, and %USERPROFILE%\.vscode.
+* macOS - Delete $HOME/Library/Application Support/Code, ~/.vscode-shared, and ~/.vscode.
+* Linux - Delete $HOME/.config/Code, ~/.vscode-shared, and ~/.vscode.
+
+## Next steps
+
+* [Setup overview](by-subject/vscode-docs/docs/vscode-docs-docs-getstarted-overview.md) - General information about VS Code setup and updates.
+* [Windows setup](by-subject/vscode-docs/docs/vscode-docs-docs-setup-windows.md) - Details and common questions about installing VS Code on Windows.
+* [macOS setup](by-subject/vscode-docs/docs/vscode-docs-docs-setup-mac.md) - VS Code is available for both Intel and Apple silicon macOS machines.
+* [Linux setup](by-subject/vscode-docs/docs/vscode-docs-docs-setup-linux.md) - Learn about the different VS Code packages available for Linux.

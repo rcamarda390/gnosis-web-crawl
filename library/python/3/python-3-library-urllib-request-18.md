@@ -1,0 +1,52 @@
+---
+title: "urllib.request — Extensible library for opening URLs: urllib.request Restrictions"
+category: 3
+audience: agent
+tags: ["python"]
+source_url: https://docs.python.org/3/library/urllib.request.html
+last_reviewed: 2026-11-25
+verified_against: "docs.python.org 3 3.15.2 2026-11-25"
+task: "Use urllib.request — Extensible library for opening URLs: urllib.request Restrictions."
+relates_to:
+  - by-subject/python/3/python-3-library-urllib-request.md
+  - by-subject/python/3/python-3-library-urllib-request-17.md
+---
+
+# urllib.request — Extensible library for opening URLs
+
+> Source: https://docs.python.org/3/library/urllib.request.html · Verified against: docs.python.org 3 3.15.2 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use urllib.request — Extensible library for opening URLs: urllib.request Restrictions.
+
+## urllib.request Restrictions
+
+- Currently, only the following protocols are supported: HTTP (versions 0.9 and 1.0), FTP, local files, and data URLs.
+
+Changed in version 3.4: Added support for data URLs.
+- The caching feature of urlretrieve() has been disabled until someone finds the time to hack proper processing of Expiration time headers.
+- There should be a function to query whether a particular URL is in the cache.
+- For backward compatibility, if a URL appears to point to a local file but the file can’t be opened, the URL is re-interpreted using the FTP protocol. This can sometimes cause confusing error messages.
+- The urlopen() and urlretrieve() functions can cause arbitrarily long delays while waiting for a network connection to be set up. This means that it is difficult to build an interactive web client using these functions without using threads.
+- The data returned by urlopen() or urlretrieve() is the raw data returned by the server. This may be binary data (such as an image), plain text or (for example) HTML. The HTTP protocol provides type information in the reply header, which can be inspected by looking at the Content-Type header. If the returned data is HTML, you can use the module [html.parser](https://docs.python.org/3/library/html.parser.html#module-html.parser) to parse it.
+
+## urllib.request Restrictions (cont. 1)
+
+- The code handling the FTP protocol cannot differentiate between a file and a directory. This can lead to unexpected behavior when attempting to read a URL that points to a file that is not accessible. If the URL ends in a /, it is assumed to refer to a directory and will be handled accordingly. But if an attempt to read a file leads to a 550 error (meaning the URL cannot be found or is not accessible, often for permission reasons), then the path is treated as a directory in order to handle the case when a directory is specified by a URL but the trailing / has been left off. This can cause misleading results when you try to fetch a file whose read permissions make it inaccessible; the FTP code will try to read it, fail with a 550 error, and then perform a directory listing for the unreadable file. If fine-grained control is needed, consider using the [ftplib](https://docs.python.org/3/library/ftplib.html#module-ftplib) module.
+
+## urllib.response — Response classes used by urllib
+
+The urllib.response module defines functions and classes which define a minimal file-like interface, including read() and readline(). Functions defined by this module are used internally by the urllib.request module. The typical response object is a urllib.response.addinfourl instance:   class urllib.response.addinfourl   url
+
+URL of the resource retrieved, commonly used to determine if a redirect was followed.    headers
+
+Returns the headers of the response in the form of an [Message](https://docs.python.org/3/library/email.compat32-message.html#email.message.Message) instance.    status
+
+Added in version 3.9.
+
+Status code returned by server.    geturl()
+
+Deprecated since version 3.9: Deprecated in favor of url.     info()
+
+Deprecated since version 3.9: Deprecated in favor of headers.     code
+
+Deprecated since version 3.9: Deprecated in favor of status.     getcode()
+
+Deprecated since version 3.9: Deprecated in favor of status.

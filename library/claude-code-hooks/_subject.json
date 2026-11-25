@@ -1,0 +1,12 @@
+{
+ "name": "claude-code-hooks",
+ "type": "llms",
+ "source_url": "https://code.claude.com/docs/llms.txt",
+ "source_version": "code.claude.com snapshot 2026-11-25",
+ "capture": "crawled",
+ "snapshot_date": null,
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 2,
+ "files": 113
+}

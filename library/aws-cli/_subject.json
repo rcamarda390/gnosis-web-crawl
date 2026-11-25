@@ -1,0 +1,12 @@
+{
+ "name": "aws-cli",
+ "type": "llms",
+ "source_url": "https://docs.aws.amazon.com/cli/latest/userguide/llms.txt",
+ "source_version": "AWS CLI v2 user guide snapshot 2026-11-25",
+ "capture": "crawled",
+ "snapshot_date": null,
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 313,
+ "files": 3853
+}

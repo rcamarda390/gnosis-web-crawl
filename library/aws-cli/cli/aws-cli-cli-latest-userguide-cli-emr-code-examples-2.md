@@ -1,0 +1,164 @@
+---
+title: "Amazon EMR examples using AWS CLI: add-steps (cont. 1)"
+category: cli
+audience: agent
+tags: ["aws-cli"]
+source_url: https://docs.aws.amazon.com/cli/latest/userguide/cli_emr_code_examples.md
+last_reviewed: 2026-11-25
+verified_against: "AWS CLI v2 user guide snapshot 2026-11-25"
+task: "Use Amazon EMR examples using AWS CLI: add-steps (cont. 1)."
+relates_to:
+  - by-subject/aws-cli/cli/aws-cli-cli-latest-userguide-cli-emr-code-examples.md
+  - by-subject/aws-cli/cli/aws-cli-cli-latest-userguide-cli-emr-code-examples-3.md
+---
+
+# Amazon EMR examples using AWS CLI
+
+> Source: https://docs.aws.amazon.com/cli/latest/userguide/cli_emr_code_examples.md · Verified against: AWS CLI v2 user guide snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Amazon EMR examples using AWS CLI: add-steps (cont. 1).
+
+## add-steps (cont. 1)
+
+```
+[
+    {
+        "Name": "JSON Streaming Step",
+        "Args": ["-files","s3://elasticmapreduce/samples/wordcount/wordSplitter.py","-mapper","wordSplitter.py","-reducer","aggregate","-input","s3://elasticmapreduce/samples/wordcount/input","-output","s3://amzn-s3-demo-bucket/wordcount/output"],
+        "ActionOnFailure": "CONTINUE",
+        "Type": "STREAMING"
+    }
+]
+```
+NOTE: JSON arguments must include options and values as their own items in the list.
+Output:
+
+```
+{
+    "StepIds":[
+        "s-XXXXXXXX",
+        "s-YYYYYYYY"
+    ]
+}
+```
+Example 3: To add a Streaming step with multiple files to a cluster (JSON only)
+The following add-steps example adds a Streaming step with multiple files to the specified cluster. The step is defined in the multiplefiles.json file.
+The following command adds the step that is defined in the multiplefiles.json file.
+
+```
+aws emr add-steps \
+    --cluster-id {{j-XXXXXXXX}} \
+    --steps {{file://./multiplefiles.json}}
+```
+Contents of multiplefiles.json:
+
+```
+[
+    {
+        "Name": "JSON Streaming Step",
+        "Type": "STREAMING",
+        "ActionOnFailure": "CONTINUE",
+        "Args": [
+            "-files",
+            "s3://amzn-s3-demo-bucket/mapper.py,s3://amzn-s3-demo-bucket/reducer.py",
+            "-mapper",
+            "mapper.py",
+            "-reducer",
+            "reducer.py",
+            "-input",
+            "s3://amzn-s3-demo-bucket/input",
+            "-output",
+            "s3://amzn-s3-demo-bucket/output"
+        ]
+    }
+]
+```
+Required parameters:
+
+```
+Type, Args
+```
+Optional parameters:
+
+```
+Name, ActionOnFailure
+```
+Output:
+
+```
+{
+    "StepIds":[
+        "s-XXXXXXXX"
+    ]
+}
+```
+Example 4: To add Hive steps to a cluster
+The following add-steps example adds two Hive steps to the specified cluster.
+
+## add-steps (cont. 2)
+
+```
+aws emr add-steps \
+    --cluster-id {{j-XXXXXXXX}} \
+    --steps Type=HIVE,Name='Hive program',ActionOnFailure=CONTINUE,Args=[-f,s3://amzn-s3-demo-bucket/myhivescript.q,-d,INPUT=s3://amzn-s3-demo-bucket/myhiveinput,-d,OUTPUT=s3://amzn-s3-demo-bucket/myhiveoutput,arg1,arg2] Type=HIVE,Name='Hive steps',ActionOnFailure=TERMINATE_CLUSTER,Args=[-f,s3://elasticmapreduce/samples/hive-ads/libs/model-build.q,-d,INPUT=s3://elasticmapreduce/samples/hive-ads/tables,-d,OUTPUT=s3://amzn-s3-demo-bucket/hive-ads/output/2014-04-18/11-07-32,-d,LIBS=s3://elasticmapreduce/samples/hive-ads/libs]
+```
+Required parameters:
+
+```
+Type, Args
+```
+Optional parameters:
+
+```
+Name, ActionOnFailure
+```
+Output:
+
+```
+{
+    "StepIds":[
+        "s-XXXXXXXX",
+        "s-YYYYYYYY"
+    ]
+}
+```
+Example 5: To add Pig steps to a cluster
+The following add-steps example adds two Pig steps to the specified cluster.
+
+```
+aws emr add-steps \
+    --cluster-id {{j-XXXXXXXX}} \
+    --steps Type=PIG,Name='Pig program',ActionOnFailure=CONTINUE,Args=[-f,s3://amzn-s3-demo-bucket/mypigscript.pig,-p,INPUT=s3://amzn-s3-demo-bucket/mypiginput,-p,OUTPUT=s3://amzn-s3-demo-bucket/mypigoutput,arg1,arg2] Type=PIG,Name='Pig program',Args=[-f,s3://elasticmapreduce/samples/pig-apache/do-reports2.pig,-p,INPUT=s3://elasticmapreduce/samples/pig-apache/input,-p,OUTPUT=s3://amzn-s3-demo-bucket/pig-apache/output,arg1,arg2]
+```
+Required parameters:
+
+```
+Type, Args
+```
+Optional parameters:
+
+```
+Name, ActionOnFailure
+```
+Output:
+
+```
+{
+    "StepIds":[
+        "s-XXXXXXXX",
+        "s-YYYYYYYY"
+    ]
+}
+```
+Example 6: To add Impala steps to a cluster
+The following add-steps example adds an Impala step to the specified cluster.
+
+```
+aws emr add-steps \
+    --cluster-id {{j-XXXXXXXX}} \
+    --steps Type=IMPALA,Name='Impala program',ActionOnFailure=CONTINUE,Args=--impala-script,s3://amzn-s3-demo-bucket/input,--console-output-path,s3://amzn-s3-demo-bucket/output
+```
+Required parameters:
+
+```
+Type, Args
+```
+Optional parameters:

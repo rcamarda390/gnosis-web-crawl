@@ -1,0 +1,76 @@
+---
+title: "GitLab Duo prompt guardrails"
+category: user
+audience: agent
+tags: ["gitlab"]
+source_url: https://docs.gitlab.com/user/gitlab_duo/prompt_guardrails
+last_reviewed: 2026-11-25
+verified_against: "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06"
+task: "Use GitLab Duo prompt guardrails."
+relates_to:
+  - by-subject/gitlab/user/gitlab-user-gitlab-duo-prompt-guardrails-2.md
+---
+
+# GitLab Duo prompt guardrails
+
+> Source: https://docs.gitlab.com/user/gitlab_duo/prompt_guardrails · Verified against: docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-10-06 · Last reviewed: 2026-11-25 · Task: Use GitLab Duo prompt guardrails.
+
+GitLab Duo has foundational prompt guardrails. These guardrails rely on structured prompts,
+enforced context boundaries, and filtering tools, which help:
+
+- Reduce sensitive data exposure.
+- Prevent prompt injection.
+- Guide the model towards safe and helpful responses.
+
+These safeguards support compliance with common regulatory standards,
+like GDPR, by helping to minimize risks associated with AI-driven workflows.
+
+> [!note]
+> While these guardrails may reduce risks, they do not eliminate all vulnerabilities.
+> No system can guarantee complete protection against all misuse or sophisticated attacks.
+
+## General guardrails
+
+The prompts used by GitLab Duo aim to:
+
+- Avoid disallowed content: The model is instructed to be informative, courteous,
+  and refrain from hateful or accusatory language.
+- Adhere strictly to user requests: The model is instructed to stick closely to the prompt and avoid role play,
+  impersonation, or deviating into unrelated content.
+- Use tags to isolate content: Tags instruct the model to focus on provided snippets,
+  helping to reduce the risk of prompt injection.
+- Filter secrets: Code suggestions are scanned to help avoid sending sensitive information inadvertently. Example: A customer's job logs containing sensitive configuration data are encapsulated in <log> tags, helping to ensure the model focuses only on the provided context without making unrelated assumptions.
+
+## Guardrails by job role
+
+Depending on your role, you might have different concerns about the guardrails
+set up for GitLab Duo.
+
+### For technical users
+
+- Code isolation: Tags like <selected_code>, <git_diff>, and <log>
+  encourage the model to focus strictly on the code or content you provide, helping reduce the risk of prompt injection.
+- Secrets filtering: Tools such as Gitleaks scan code suggestions to help prevent sensitive data,
+  like API keys or passwords, from being shared.
+- Focused responses: GitLab Duo focuses on the topic to help avoid behavior that could lead to unhelpful or unexpected outputs.
+- Root Cause Analysis: When troubleshooting, GitLab Duo aims to analyze job logs without making assumptions about anything beyond what's provided.
+
+### For auditors and compliance teams
+
+- Regulatory alignment: The system helps reduce risks like data leaks,
+  which helps organizations stay aligned with standards like GDPR.
+- Transparency: The way prompts and contexts are structured helps make
+  GitLab Duo actions predictable and available for auditing. For details, see guardrails by feature.
+- Content control: For tasks like summarizing discussions or resolving vulnerabilities,
+  GitLab Duo uses only the inputs provided, helping to reduce the chance of errors or unintended outputs.
+- Protection against malicious inputs: Filters and tagging mechanisms help safeguard
+  the system from harmful or poorly formatted user content.
+
+### For decision makers
+
+- Building confidence: The safeguards help ensure GitLab Duo behaves responsibly,
+  which is critical for trust in new tools.
+- Informed decisions: Clear documentation of security features gives you the
+  information needed to assess the suitability of GitLab Duo for your organization.
+- Reducing risks: By working to tackle common concerns around sensitive data and model behavior,
+  GitLab Duo offers a secure, practical solution for integrating AI into your workflows.

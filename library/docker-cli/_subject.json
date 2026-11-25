@@ -1,0 +1,12 @@
+{
+ "name": "docker-cli",
+ "type": "local_snapshot",
+ "source_url": "https://docs.docker.com/reference/cli/docker",
+ "source_version": "docs.docker.com CLI reference snapshot 2026-10-19",
+ "capture": "snapshot",
+ "snapshot_date": "2026-10-19",
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 57,
+ "files": 88
+}

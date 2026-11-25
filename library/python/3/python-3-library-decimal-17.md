@@ -1,0 +1,44 @@
+---
+title: "decimal — Decimal fixed-point and floating-point arithmetic: Special values"
+category: 3
+audience: agent
+tags: ["python"]
+source_url: https://docs.python.org/3/library/decimal.html
+last_reviewed: 2026-11-25
+verified_against: "docs.python.org 3 3.15.2 2026-11-25"
+task: "Use decimal — Decimal fixed-point and floating-point arithmetic: Special values."
+relates_to:
+  - by-subject/python/3/python-3-library-decimal.md
+  - by-subject/python/3/python-3-library-decimal-16.md
+  - by-subject/python/3/python-3-library-decimal-18.md
+---
+
+# decimal — Decimal fixed-point and floating-point arithmetic
+
+> Source: https://docs.python.org/3/library/decimal.html · Verified against: docs.python.org 3 3.15.2 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use decimal — Decimal fixed-point and floating-point arithmetic: Special values.
+
+## Special values
+
+The number system for the decimal module provides special values including NaN, sNaN, -Infinity, Infinity, and two zeros, +0 and -0.
+
+Infinities can be constructed directly with: Decimal('Infinity'). Also, they can arise from dividing by zero when the DivisionByZero signal is not trapped. Likewise, when the Overflow signal is not trapped, infinity can result from rounding beyond the limits of the largest representable number.
+
+The infinities are signed (affine) and can be used in arithmetic operations where they get treated as very large, indeterminate numbers. For instance, adding a constant to infinity gives another infinite result.
+
+Some operations are indeterminate and return NaN, or if the InvalidOperation signal is trapped, raise an exception. For example, 0/0 returns NaN which means “not a number”. This variety of NaN is quiet and, once created, will flow through other computations always resulting in another NaN. This behavior can be useful for a series of computations that occasionally have missing inputs — it allows the calculation to proceed while flagging specific results as invalid.
+
+A variant is sNaN which signals rather than remaining quiet after every operation. This is a useful return value when an invalid result needs to interrupt a calculation for special handling.
+
+## Special values (cont. 1)
+
+The behavior of Python’s comparison operators can be a little surprising where a NaN is involved. A test for equality where one of the operands is a quiet or signaling NaN always returns [False](https://docs.python.org/3/builtins/constants.html#False) (even when doing Decimal('NaN')==Decimal('NaN')), while a test for inequality always returns [True](https://docs.python.org/3/builtins/constants.html#True). An attempt to compare two Decimals using any of the <, <=, > or >= operators will raise the InvalidOperation signal if either operand is a NaN, and return False if this signal is not trapped. Note that the General Decimal Arithmetic specification does not specify the behavior of direct comparisons; these rules for comparisons involving a NaN were taken from the IEEE 854 standard (see Table 3 in section 5.7). To ensure strict standards-compliance, use the compare() and compare_signal() methods instead.
+
+The signed zeros can result from calculations that underflow. They keep the sign that would have resulted if the calculation had been carried out to greater precision. Since their magnitude is zero, both positive and negative zeros are treated as equal and their sign is informational.
+
+In addition to the two signed zeros which are distinct yet equal, there are various representations of zero with differing precisions yet equivalent in value. This takes a bit of getting used to. For an eye accustomed to normalized floating-point representations, it is not immediately obvious that the following calculation returns a value equal to zero:
+
+```
+>>> 1 / Decimal('Infinity')
+Decimal('0E-1000026')
+
+```

@@ -1,0 +1,59 @@
+---
+title: "Audit Logs: Configuration Fields (cont. 1)"
+category: enterprise
+audience: agent
+tags: ["bifrost"]
+source_url: https://docs.getbifrost.ai/enterprise/audit-logs.md
+last_reviewed: 2026-11-25
+verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+task: "Use Audit Logs: Configuration Fields (cont. 1)."
+relates_to:
+  - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs.md
+  - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs-3.md
+---
+
+# Audit Logs
+
+> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Audit Logs: Configuration Fields (cont. 1).
+
+## Configuration Fields (cont. 1)
+
+| Field | Type | Description |
+| - | - | - |
+| archive_max_object_bytes | integer | Uncompressed JSONL size at which a new part object is started. Default: 134217728 (128 MiB). Minimum 1 MiB, maximum 4 GiB. |
+
+> [!NOTE]
+>
+> The archive_* fields only take effect when object_storage is configured.
+>
+> config.schema.json constrains these fields, so an editor wired to it (via $schema) will flag a malformed duration like "6 hours" or an out-of-range archive_max_object_bytes as you type. The gateway itself does not reject such values at startup: each field is normalized independently at runtime, so a value that gets past the schema falls back to its default or is clamped into range rather than failing startup. A typo like "6 hours" silently yields the 24h default, and archive_interval: "10s" is quietly raised to the 5m floor.
+>
+> Because a bad value fails quietly rather than loudly, confirm what actually took effect from the startup log line, which reports all three:
+>
+> ```
+> audit log archive routine started (interval: 24h0m0s, grace: 15m0s, max part size: 134217728 bytes)
+> ```
+
+## What gets recorded
+
+Every create, update and delete on the management API writes an audit event, including changes to /api/config.
+
+Reads are not recorded by default, since dashboard polling would bury the changes. These reads are still recorded:
+
+* Revealing or copying a virtual key (/reveal, /copy).
+* Exporting audit logs and downloading skill bundles.
+* SSO login callbacks, and any request a handler tags with an explicit action or a high severity.
+
+Set include_reads to true to record every GET as before.
+
+Each event also carries what changed, who acted and how:
+
+| Field | Description |
+| - | - |
+| eventName | Named event in the form <resource>.<verb>, such as virtual_key.updated. Filterable. |
+| changes | Before/after diff of the changed fields. Returned by get-by-id and exports, left out of list responses. |
+| severity | info for routine changes, high for admin actions with a large blast radius. Filterable. |
+| requestID | The request's X-Request-ID. Bifrost generates one when the caller sends none and returns it on the response. |
+| authMethod | sso_login, sso_session, idp_token, auth_proxy, agent_token or api_key. |
+| sessionID | A one-way hash of the dashboard session. It links events from one session without exposing the session itself. |
+| onBehalfOfId | For API keys, the user who created the key. For system jobs, the user who queued the job. |

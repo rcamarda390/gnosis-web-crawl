@@ -1,0 +1,121 @@
+---
+title: "Jira Agile"
+category: docs
+audience: agent
+tags: ["atlassian-mcp"]
+source_url: https://mcp-atlassian.soomiles.com/docs/tools/jira-agile.md
+last_reviewed: 2026-11-25
+verified_against: "mcp-atlassian.soomiles.com snapshot 2026-11-25"
+task: "Use Jira Agile."
+relates_to:
+  - by-subject/atlassian-mcp/docs/atlassian-mcp-docs-tools-jira-agile-2.md
+---
+
+# Jira Agile
+
+> Source: https://mcp-atlassian.soomiles.com/docs/tools/jira-agile.md · Verified against: mcp-atlassian.soomiles.com snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Jira Agile.
+
+> Boards, sprints, and agile project management
+
+### Get Agile Boards
+
+Get jira agile boards by name, project key, or type.
+
+Parameters:
+
+| Parameter | Type | Required | Description |
+| - | - | - | - |
+| board_name | string | No | (Optional) The name of board, support fuzzy search |
+| project_key | string | No | (Optional) Jira project key (e.g., 'PROJ', 'ACV2') |
+| board_type | string | No | (Optional) The type of jira board (e.g., 'scrum', 'kanban') |
+| start_at | integer | No | Starting index for pagination (0-based) |
+| limit | integer | No | Maximum number of results (1-50) |
+| Example: | | | |
+
+```json theme={null}
+{"board_name": "Sprint Board", "project_key": "PROJ", "board_type": "scrum"}
+```
+
+> [!TIP]
+>
+> Supports fuzzy search by board name. Combine with project_key to narrow results.
+
+### Get Board Issues
+
+Get all issues linked to a specific board filtered by JQL.
+
+Parameters:
+
+| Parameter | Type | Required | Description |
+| - | - | - | - |
+| board_id | string | Yes | The id of the board (e.g., '1001') |
+| jql | string | Yes | JQL query string (Jira Query Language). Examples: - Find Epics: "issuetype = Epic AND project = PROJ" - Find issues in Epic: "parent = PROJ-123" - Find by status: "status = 'In Progress' AND project = PROJ" - Find by assignee: "assignee = currentUser()" - Find recently updated: "updated >= -7d AND project = PROJ" - Find by label: "labels = frontend AND project = PROJ" - Find by priority: "priority = High AND project = PROJ" |
+| fields | string | No | Comma-separated fields to return in the results. Use '\*all' for all fields, or specify individual fields like 'summary,status,assignee,priority' |
+| start_at | integer | No | Starting index for pagination (0-based) |
+| limit | integer | No | Maximum number of results (1-50) |
+| expand | string | No | Optional fields to expand in the response (e.g., 'changelog'). |
+
+### Get Sprints from Board
+
+Get jira sprints from board by state.
+
+Parameters:
+
+## Jira Agile (continued 1)
+
+| Parameter | Type | Required | Description |
+| - | - | - | - |
+| board_id | string | Yes | The id of board (e.g., '1000') |
+| state | string | No | Sprint state (e.g., 'active', 'future', 'closed') |
+| start_at | integer | No | Starting index for pagination (0-based) |
+| limit | integer | No | Maximum number of results (1-50) |
+
+### Get Sprint Issues
+
+Get jira issues from sprint.
+
+Parameters:
+
+| Parameter | Type | Required | Description |
+| - | - | - | - |
+| sprint_id | string | Yes | The id of sprint (e.g., '10001') |
+| fields | string | No | Comma-separated fields to return in the results. Use '\*all' for all fields, or specify individual fields like 'summary,status,assignee,priority' |
+| start_at | integer | No | Starting index for pagination (0-based) |
+| limit | integer | No | Maximum number of results (1-50) |
+| Example: | | | |
+
+```json theme={null}
+{"sprint_id": "42", "fields": "summary,status,assignee,story_points"}
+```
+
+> [!TIP]
+>
+> Get the sprint ID from jira_get_sprints_from_board first.
+
+### Create Sprint
+
+Create Jira sprint for a board.
+
+> [!NOTE]
+>
+> This is a write tool. Disabled when READ_ONLY_MODE=true.
+
+Parameters:
+
+| Parameter | Type | Required | Description |
+| - | - | - | - |
+| board_id | string | Yes | The id of board (e.g., '1000') |
+| name | string | Yes | Name of the sprint (e.g., 'Sprint 1') |
+| start_date | string | Yes | Start time for sprint (ISO 8601 format) |
+| end_date | string | Yes | End time for sprint (ISO 8601 format) |
+| goal | string | No | (Optional) Goal of the sprint |
+
+### Update Sprint
+
+Update jira sprint.
+
+> [!NOTE]
+>
+> This is a write tool. Disabled when READ_ONLY_MODE=true.
+
+Parameters:

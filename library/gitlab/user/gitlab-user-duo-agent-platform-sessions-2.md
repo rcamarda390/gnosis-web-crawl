@@ -1,0 +1,92 @@
+---
+title: "Sessions: Agent attribution on comments and work items"
+category: user
+audience: agent
+tags: ["gitlab"]
+source_url: https://docs.gitlab.com/user/duo_agent_platform/sessions
+last_reviewed: 2026-11-25
+verified_against: "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-11-25"
+task: "Use Sessions: Agent attribution on comments and work items."
+relates_to:
+  - by-subject/gitlab/user/gitlab-user-duo-agent-platform-sessions.md
+---
+
+# Sessions
+
+> Source: https://docs.gitlab.com/user/duo_agent_platform/sessions · Verified against: docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Sessions: Agent attribution on comments and work items.
+
+## Agent attribution on comments and work items
+
+- Offering: GitLab.com, GitLab Self-Managed
+- Status: Beta
+
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/22957) in GitLab 19.7 as a
+  [beta](https://docs.gitlab.com/policy/development_stages_support.md#beta) feature
+  [with a feature flag](https://docs.gitlab.com/administration/feature_flags/_index.md) named
+  agent_presence_consolidation. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+When a session creates a work item or posts a comment, GitLab shows which agent ran the session
+and who it ran for.
+
+- On a work item, a line next to the creation details names the agent and the user.
+  For example, Session by <agent_name> on behalf of @<username>.
+- On a comment, the agent is the comment author.
+  The comment header shows Session on behalf of @<username>.
+  Comment headers show this text on issues, epics, other work items, and merge requests.
+
+When a schedule, another session, a verification check, or GitLab triggered the session,
+the text names the trigger instead of a user.
+For example, Session by <agent_name> triggered by a schedule.
+
+Anyone who can view the work item or comment can see this text.
+
+When the feature flag is on, a work item that a session creates on behalf of a user
+lists that user as its author.
+When the flag is off, work items that a session creates through the REST API list the agent's
+service account as the author.
+Turning off the flag doesn't change the author of existing work items.
+
+## Review and control agent actions
+
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+
+Prerequisites:
+
+- Your custom flow must include a [HumanInputComponent](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/blob/main/docs/flow_registry/v1.md#humaninputcomponent) in its flow definition YAML.
+
+When a flow reaches a human interaction checkpoint, execution pauses and the session waits for your input.
+
+### Approval notifications
+
+When a flow pauses at a checkpoint, GitLab notifies you in two ways:
+
+- To-Do item: A to-do item labeled Duo Workflow approval required is added to
+  Your work > To-Do List. The item links directly to the session where you can take action.
+  GitLab marks the to-do item as done automatically when you approve, reject, or modify the
+  request, or when the workflow is canceled or stopped.
+- Email: An email notification is sent with the workflow name, the project it belongs to,
+  a summary of completed actions and the pending request, and a direct link to the approval UI.
+
+### Respond to an agent checkpoint
+
+To review and respond to an agent checkpoint:
+
+1. On the GitLab Duo sidebar, select Sessions.
+1. Select the session that is waiting for your review.
+1. Review the agent's completed actions and its proposed next steps.
+1. Select one of the following:
+   - Approve: Allow the agent to continue with its planned actions.
+   - Reject: Stop the flow execution immediately.
+   - Modify: Send feedback or a suggestion to the agent. The agent returns to the checkpoint for another review.
+
+## Session retention
+
+Sessions are automatically deleted 30 days after the last activity.
+The retention period resets each time you interact with the session.
+For example, if you interact with a session every 20 days, it will never be automatically deleted.
+
+In the IDE, you can also manually delete sessions before the 30-day retention period expires.

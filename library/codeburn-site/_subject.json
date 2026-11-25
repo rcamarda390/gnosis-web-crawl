@@ -1,0 +1,12 @@
+{
+ "name": "codeburn-site",
+ "type": "local_snapshot",
+ "source_url": "https://codeburn.app",
+ "source_version": "codeburn.app non-docs snapshot 2026-10-12",
+ "capture": "snapshot",
+ "snapshot_date": "2026-10-12",
+ "last_checked": "2026-11-25",
+ "last_changed": "2026-11-25",
+ "pages": 13,
+ "files": 22
+}

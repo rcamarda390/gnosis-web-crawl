@@ -1,0 +1,94 @@
+---
+title: "GitLab Duo Non-Agentic Chat: Check the status of Chat"
+category: user
+audience: agent
+tags: ["gitlab"]
+source_url: https://docs.gitlab.com/user/gitlab_duo_chat
+last_reviewed: 2026-11-25
+verified_against: "docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-11-25"
+task: "Use GitLab Duo Non-Agentic Chat: Check the status of Chat."
+relates_to:
+  - by-subject/gitlab/user/gitlab-user-gitlab-duo-chat.md
+  - by-subject/gitlab/user/gitlab-user-gitlab-duo-chat-3.md
+  - by-subject/gitlab/user/gitlab-user-gitlab-duo-chat-5.md
+---
+
+# GitLab Duo Non-Agentic Chat
+
+> Source: https://docs.gitlab.com/user/gitlab_duo_chat · Verified against: docs.gitlab.com latest (NOT pinned to 18.11.11-ee) 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use GitLab Duo Non-Agentic Chat: Check the status of Chat.
+
+## Check the status of Chat
+
+To check the health of your GitLab Duo configuration:
+
+- In the chat pane, in the upper-right corner, select Status.
+
+## Close Chat
+
+To close GitLab Duo Chat:
+
+- For GitLab Duo Chat in the Secondary Side Bar, either:
+  - When Chat is focused, press <kbd>Alt</kbd>+<kbd>D</kbd> on Windows or Linux,
+    or <kbd>Option</kbd>+<kbd>D</kbd> on macOS.
+  - In the Command Palette, run GitLab Duo Non-Agentic Chat: Close chat.
+
+  Closing Chat hides the Secondary Side Bar.
+- For the quick chat window that's embedded in your file, in the upper-right corner,
+  select Collapse .
+
+## Use GitLab Duo Chat in Visual Studio for Windows
+
+Prerequisites:
+
+- You've installed and configured the [GitLab for Visual Studio extension](https://docs.gitlab.com/editor_extensions/visual_studio/setup.md).
+
+To use GitLab Duo Chat in the GitLab for Visual Studio extension:
+
+1. In Visual Studio, open a file. The file does not need to be a file in a Git repository.
+1. Open Chat by using one of the following methods:
+   - In the top menu bar, select Extensions, and then select Open Duo Chat.
+   - In the file that you have open in the editor, select some code.
+     1. Right-click and select GitLab Duo Chat.
+     1. Select Explain selected code or Generate Tests.
+1. In the message box, enter your question and press <kbd>Enter</kbd> or select Send.
+
+If you have selected code in the editor, this selection is sent along with your question to the AI. This way you can ask questions about this code selection. For instance, Could you refactor this?.
+
+## Use GitLab Duo Chat in JetBrains IDEs
+
+Prerequisites:
+
+- You've [installed and configured the GitLab Duo plugin for JetBrains IDEs](https://docs.gitlab.com/editor_extensions/jetbrains_ide/setup.md).
+
+To use GitLab Duo Chat in the GitLab Duo plugin for JetBrains IDEs:
+
+1. In a JetBrains IDE, open a project.
+1. Open GitLab Duo Chat in either a chat window or an editor window.
+
+## In a chat window
+
+To open GitLab Duo Chat in a chat window, use any of these methods:
+
+- On the right tool window bar, select GitLab Duo Non-Agentic Chat.
+- From a keyboard shortcut:
+  - On Windows and Linux: <kbd>ALT</kbd>+<kbd>d</kbd>
+  - On macOS: <kbd>Option</kbd>+<kbd>d</kbd>
+- From an open editor file:
+  1. Right-click and select GitLab Duo Chat.
+  1. Select Open Chat Window.
+- With selected code:
+  1. In an editor, select code to include with your command.
+  1. Right-click and select GitLab Duo Chat.
+  1. Select Explain Code, Fix Code, Generate Tests, or Refactor Code.
+- From a highlighted code issue:
+  1. Right-click and select Show Context Actions.
+  1. Select Fix with Duo.
+- With a keyboard or mouse shortcut for a GitLab Duo action, which you can set in Settings > Keymap.
+
+After GitLab Duo Chat opens:
+
+1. In the message box, enter your question. You can also:
+   - Type / to display all available commands.
+   - Type /re to display /refactor and /reset.
+1. To send your question, press <kbd>Enter</kbd> or select Send.
+1. Use the buttons within code blocks in the responses to interact with them.
