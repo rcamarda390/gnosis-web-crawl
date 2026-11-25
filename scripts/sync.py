@@ -660,8 +660,20 @@ def plain(text):
     return "\n".join(out)
 
 
+def close_fence(text):
+    """Source pages sometimes open a code fence and never close it. Close it at page end, with the same
+    marker, so the page splits and validates instead of failing the whole library sync."""
+    lines, mark = text.split("\n"), None
+    for l, _, open_after in fenced(lines):
+        if open_after and mark is None:
+            mark = re.match(r"\s*(`{3,}|~{3,})", l).group(1)
+        elif not open_after:
+            mark = None
+    return text if mark is None else text.rstrip("\n") + "\n" + mark + "\n"
+
+
 def write_page(name, key, p, text):
-    text = plain(strip_boilerplate(text))
+    text = close_fence(plain(strip_boilerplate(text)))
     m = re.match(r"#\s+(.+)", text)
     title = re.sub(r"[`*]", "", m.group(1)).strip() if m else f"{name} {key}"
     blocks = split_fence(text, re.compile(r"^## "))

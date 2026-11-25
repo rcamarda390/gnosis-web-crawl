@@ -210,4 +210,9 @@ assert sync.strip_boilerplate("select Create new ({{< icon name=\"x\" >}}) now\n
 t = sync.strip_boilerplate("Supported values:\n\n- [a](#a)\n- [b](#b)\n- [c](#c)\n\n![Pipeline graph with two stages](g.png)\n[![ci](https://img.shields.io/badge/x.svg)](https://x.dev)\n{{< tab title=\"glab\" >}}\ntext\n{{< /tab >}}\n")
 assert "- [a](#a)\n- [b](#b)\n- [c](#c)" in t and "Pipeline graph with two stages" in t and "shields" not in t and "glab:" in t and "{{" not in t, t
 assert "[a](#a)" not in sync.strip_boilerplate("On this page:\n\n- [a](#a)\n- [b](#b)\n- [c](#c)\n\nbody")
+# 15. source page with an unclosed fence gets it closed (same marker); balanced pages unchanged
+closed = sync.close_fence("## A\n\n```bash\nx = 1\n\n## still code\n")
+assert [o for *_, o in sync.fenced(closed.split("\n"))][-1:] == [False] and closed.endswith("```\n"), closed
+assert sync.close_fence("a\n```\nb\n```\n") == "a\n```\nb\n```\n"
+assert sync.close_fence("````md\n```\nx\n") .endswith("````\n")
 print("selfcheck OK")
