@@ -68,6 +68,10 @@ jobs:
           for v in gnosis-vaults/*/; do  # a recipe naming a subject that failed to crawl warns, it does not block the library PR
             python3 scripts/build_vault.py "$(basename "$v")" > /dev/null || echo "::warning::recipe $(basename "$v") does not build"
           done
+      - name: DEBUG print failing airflow chunks
+        if: failure()
+        run: |
+          for f in library/airflow/apache-airflow/airflow-apache-airflow-stable-tutorial-fundamentals-5.md library/airflow/apache-airflow/airflow-apache-airflow-stable-tutorial-fundamentals-6.md raw/airflow/apache-airflow/stable/tutorial/fundamentals.md; do echo "=== $f"; cat -A "$f" | sed -n '1,400p'; done
       - name: open PR (library, manifest, report, sources.json, recipes)
         if: github.ref == 'refs/heads/main'   # branch runs only crawl and validate
         env:
