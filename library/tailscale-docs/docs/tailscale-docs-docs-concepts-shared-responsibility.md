@@ -1,0 +1,48 @@
+---
+title: "Shared responsibility model"
+category: docs
+audience: agent
+tags: ["tailscale-docs"]
+source_url: https://tailscale.com/docs/concepts/shared-responsibility.md
+last_reviewed: 2026-11-25
+verified_against: "tailscale-docs snapshot 2026-11-25"
+task: "Use Shared responsibility model."
+relates_to:
+---
+
+# Shared responsibility model
+
+> Source: https://tailscale.com/docs/concepts/shared-responsibility.md · Verified against: tailscale-docs snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Shared responsibility model.
+
+Last validated Jan 5, 2026
+
+Securing a virtual private network requires both the provider and the user to share in the burden of responsibility. This non-exhaustive list covers responsibilities for both Tailscale and the user.
+
+## Tailscale's responsibilities
+
+* Use secure software development practices for development of the Tailscale client, the coordination server, and relay servers. This includes conducting peer reviews of source code changes, conducting regular audits of source code, reviewing potential vulnerabilities and developing patches, regularly patching dependencies, and building, signing, and releasing software following a sanctioned process.
+* Harden and protect the coordination server, including hardening the hosting provider and database configurations, and hardening and patching the operating system. This includes encrypting and backing up data by default, restricting access to the production environment based on business need, and monitoring the production environment for unusual activity.
+* Harden and protect the DERP relay servers, including hardening the hosting provider configurations, and hardening and patching the operating system. This includes restricting access based on business need.
+* Provide features for securing your tailnet, such as [integrations with identity providers][docs-sso-providers] and [access control policies][docs-access-control].
+
+To understand how Tailscale protects your network, refer to the [Security][co-security] page.
+
+## User's responsibilities
+
+* Maintain the devices you run Tailscale on, including patching the firmware and operating system of those devices, and providing network connectivity to those devices.
+* Configure and maintain your identity provider, so that only authorized users are able to join your network.
+* Update Tailscale clients regularly to supported versions. On some operating systems (macOS and iOS), clients are automatically updated. Tailscale is responsible for [responding to security issues][co-security-bulletins] and providing patches in a timely manner, but it's your responsibility to upgrade to apply these patches.
+* Provide Tailscale with bug reports or logs when requested for troubleshooting purposes as part of a support request.
+* Configure security features in Tailscale to restrict access as appropriate for your environment. For example, use access control policies to restrict access to resources in your network, and use groups and tags to make management of users and devices more simple.
+
+To best protect your network, we recommend following the [hardening guide][docs-security-hardening].
+
+[co-security-bulletins]: /security-bulletins
+
+[co-security]: /security
+
+[docs-access-control]: /docs/features/access-control
+
+[docs-security-hardening]: /docs/reference/best-practices/security
+
+[docs-sso-providers]: /docs/integrations/identity
