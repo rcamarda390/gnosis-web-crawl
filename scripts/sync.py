@@ -473,6 +473,8 @@ def sync(dry, only=None, full=False):
         if add or chg or rem or not so.get("changed"):  # first record = first seen
             so["changed"] = TODAY
         save_state(st)
+    if not dry:
+        save_state(st)  # unchanged sources only set "checked"; persist it
     return rep
 
 
@@ -754,7 +756,11 @@ def build(only=None):
 
 
 def fix_dead_links(dead):
-    """Unchanged pages keep links to outputs that sync/build just deleted. Point them at the source URL instead."""
+    """Unchanged pages keep links to outputs that sync/build just deleted. Point them at the source URL instead.
+    A path that exists again (case-only rename, slug collision, rebuilt chunk) is live, not dead."""
+    dead = {k: v for k, v in dead.items() if not os.path.exists(f"{LIB}/{k[len('by-subject/'):]}")}
+    if not dead:
+        return
     def one(m):
         label, href = m.groups()
         url = dead.get(href.split("#")[0])

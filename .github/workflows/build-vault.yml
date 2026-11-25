@@ -25,9 +25,10 @@ jobs:
           d="$(date -u +%Y.%m.%d)"; n=1
           taken() {  # archive: false names the artifact after the file; accept the name with or without .zip
             for x in "$1" "$1.zip"; do
-              [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$x" --jq .total_count)" != "0" ] && return 0
+              c="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$x" --jq .total_count)" || { echo "artifact lookup failed" >&2; exit 1; }
+              [ "$c" != "0" ] && return 0
             done; return 1; }
-          while taken "gnosis-vault-$VAULT-$d.$n"; do n=$((n+1)); done
+          while taken "gnosis-vault-$VAULT-$d.$n"; do n=$((n+1)); [ "$n" -le 99 ] || { echo "over 99 builds today?"; exit 1; }; done
           echo "v=$d.$n" >> "$GITHUB_OUTPUT"
       - name: build
         env:

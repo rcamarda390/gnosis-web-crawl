@@ -25,7 +25,8 @@ def die(msg):
 
 
 def library_subjects():
-    return sorted(d for d in os.listdir(LIB) if os.path.isdir(f"{LIB}/{d}") and not d.startswith((".", "_"))) if os.path.isdir(LIB) else []
+    """Folders sync.py finished: they carry _subject.json. Half-built or hand-made folders are not subjects."""
+    return sorted(d for d in os.listdir(LIB) if os.path.isfile(f"{LIB}/{d}/_subject.json")) if os.path.isdir(LIB) else []
 
 
 def read_recipe(name):
@@ -38,8 +39,10 @@ def read_recipe(name):
         if line.startswith("#"):
             inside = line.strip().lower() == "## subjects"
             continue
-        m = re.match(r"\s*-\s+(\S+)\s*$", line)
-        if inside and m:
+        if inside and line.strip().startswith("-"):
+            m = re.match(r"\s*-\s+([a-z0-9][a-z0-9-]*)\s*$", line)
+            if not m:  # a silently skipped line would drop a subject from a strict allowlist
+                die(f"recipe {name}: bad subject line {line.strip()!r} (want '- <kebab-name>' alone on the line)")
             subs.append(m.group(1))
     return subs
 
@@ -94,7 +97,13 @@ def main():
     if not args or args[0].startswith("-"):
         die(__doc__)
     name = args[0]
-    opt = lambda k, d: args[args.index(k) + 1] if k in args else d
+    def opt(k, d):
+        if k not in args:
+            return d
+        i = args.index(k) + 1
+        if i >= len(args) or args[i].startswith("--"):
+            die(f"{k} needs a value")
+        return args[i]
     if name != "_all" and not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
         die(f"vault name '{name}' must be kebab-case")
     version = opt("--version", datetime.datetime.now(datetime.timezone.utc).strftime("%Y.%m.%d") + ".0")
@@ -136,11 +145,22 @@ def main():
     head = f"> Vault: {name} · Version: {version} · Built from: {commit} · Subjects: {len(subs)} · Files: {total}"
     lines = [f"- [{s}](by-subject/{s}/index.md): {files.get(s, 0)} files, {meta(s).get('source_version', 'unknown')}" for s in subs]
     title = f"gnosis vault {name} {version}"
-    index = (fm(title, "root", ["index", f"vault-{name}"], "n/a", version, "Pick the subject folder for a question.", [])
-             + f"# {title}\n\n{head}\n\n" + "\n".join(lines) + "\n")
+    shards, cur, size = [], [], 0  # same 4 KB index cap as sync.write_index; next-shard link chains them
+    for l in lines:
+        if cur and size + len(l) + 1 > 3000:
+            shards.append(cur)
+            cur, size = [], 0
+        cur.append(l)
+        size += len(l) + 1
+    shards.append(cur)
     os.makedirs(dest, exist_ok=True)
-    with open(f"{dest}/index.md", "w", encoding="utf-8") as f:
-        f.write(index)
+    for k, sh in enumerate(shards):
+        t = title if k == 0 else f"{title} (part {k + 1})"
+        nav = [f"- [{title} part {k + 2}](index-{k + 2}.md)"] if k + 1 < len(shards) else []
+        body = (f"{head}\n\n" if k == 0 else "") + "\n".join(sh + nav) + "\n"
+        with open(f"{dest}/{'index.md' if k == 0 else f'index-{k + 1}.md'}", "w", encoding="utf-8") as f:
+            f.write(fm(t, "root", ["index", f"vault-{name}"], "n/a", version, "Pick the subject folder for a question.", []) + f"# {t}\n\n" + body)
+    total += len(shards) - 1
 
     ingest = sum(1 for d, _, fs in os.walk(dest) for fn in fs
                  if len(open(os.path.join(d, fn), encoding="utf-8").read().strip()) >= MIN_CHARS)

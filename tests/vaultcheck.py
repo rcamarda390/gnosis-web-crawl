@@ -101,4 +101,25 @@ assert r.returncode != 0 and "no recipe" in r.stderr and open(f"{tmp}/sources.js
 assert run("configure.py", env={"SOURCES": "all", "ADD_TO_VAULTS": "work"}).returncode != 0
 r = run("configure.py", env={"SOURCES": "gamma", "ADD_TO_VAULTS": "work"})
 assert open(f"{tmp}/gnosis-vaults/work/recipe.md").read() == w, "adding twice is a no-op"
+# 8. recipe line that is not '- <kebab-name>' fails instead of silently dropping a subject
+write("gnosis-vaults/typo/recipe.md", "# typo\n\n## Subjects\n\n- alpha\n- beta  # note\n")
+r = run("build_vault.py", "typo")
+assert r.returncode != 0 and "bad subject line" in r.stderr, r.stderr
+
+# 9. half-built library folder (no _subject.json) is not a subject, even for "all"
+write("library/halfbuilt/general/x.md", "# x\n\nhalf built folder text that is long enough\n")
+assert run("build_vault.py", "home").returncode == 0 and "halfbuilt" not in os.listdir(f"{out}/home/by-subject")
+
+# 10. root index shards under the 4 KB cap when a vault has many subjects
+for i in range(60):
+    s = f"s{i:02d}-a-fairly-long-subject-name"
+    write(f"library/{s}/index.md", sync.fm(f"{s} index", s, [s], "https://x.dev", "v1", "Find.", []) + f"# {s} index\n\n- body line for {s}\n")
+    write(f"library/{s}/_subject.json", json.dumps({"name": s, "source_version": "some fairly long source version label v1"}))
+r = run("build_vault.py", "home")
+assert r.returncode == 0, r.stderr
+idx = [f for f in os.listdir(f"{out}/home") if f.startswith("index")]
+assert len(idx) > 1 and all(os.path.getsize(f"{out}/home/{f}") < 4096 for f in idx), idx
+assert "(index-2.md)" in open(f"{out}/home/index.md").read()
+assert run("validate.py", env={"DVS_VAULT": f"{out}/home"}).returncode == 0
+assert run("build_vault.py", "work", "--version").returncode != 0, "missing option value is an error, not a traceback"
 print("vaultcheck OK")

@@ -75,6 +75,8 @@ jobs:
         run: |
           if [ -z "$(git status --porcelain)" ]; then echo "no changes"; exit 0; fi
           b="sync-$(date +%Y%m%d-%H%M)"
+          git diff --quiet -- state/last-run.md 2>/dev/null && [ -z "$(git ls-files --others -- state/last-run.md)" ] \
+            && printf '# library sync %s\n\nNo page changes. Diff holds check dates, sources.json or recipe edits only.\n' "$(date +%F)" > state/last-run.md
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git checkout -b "$b"

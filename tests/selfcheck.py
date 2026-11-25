@@ -115,6 +115,16 @@ validate()
 del SITE["/x.md"]
 cycle()
 
+# 5a1. a "dead" path that exists again (case-only rename, slug collision) stays a live link
+live = "library/fake/guide/fake-guide-b.md"
+assert os.path.exists(f"{tmp}/{live}")
+write_to = f"{tmp}/library/fake/general/fake-a.md"
+orig = open(write_to).read()
+open(write_to, "a").write("\nSee [b](by-subject/fake/guide/fake-guide-b.md).\n")
+sync.fix_dead_links({"by-subject/fake/guide/fake-guide-b.md": "https://gone.example/b"})
+assert "(by-subject/fake/guide/fake-guide-b.md)" in open(write_to).read()
+open(write_to, "w").write(orig)
+
 # 5a2. _subject.json: metadata beside the subject, dates set, never shipped in a vault
 meta = json.load(open(f"{tmp}/library/fake/_subject.json"))
 assert meta["capture"] == "crawled" and meta["last_checked"] == sync.TODAY and meta["files"] > 0, meta

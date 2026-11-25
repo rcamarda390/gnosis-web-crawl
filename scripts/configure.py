@@ -57,8 +57,11 @@ if vaults:  # checked before any write, so a typo fails the run before crawling
     if not subjects or "all" in subjects or any(s not in by and s != name for s in subjects):
         die("add_to_vaults needs new_name or explicit existing source names in 'sources' (not all)")
     for v in vaults:
-        if not os.path.isfile(os.path.join(RECIPES, v, "recipe.md")):
+        path = os.path.join(RECIPES, v, "recipe.md")
+        if not os.path.isfile(path):
             die(f"add_to_vaults: no recipe gnosis-vaults/{v}/recipe.md")
+        if not any(l.strip().lower() == "## subjects" for l in open(path, encoding="utf-8")):
+            die(f"gnosis-vaults/{v}/recipe.md has no '## Subjects' heading")
     for v in vaults:
         path = os.path.join(RECIPES, v, "recipe.md")
         lines = open(path, encoding="utf-8").read().rstrip("\n").split("\n")
