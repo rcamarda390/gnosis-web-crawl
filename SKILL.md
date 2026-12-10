@@ -22,7 +22,7 @@ Ask one question at a time, recommended option first, plus room for a typed answ
 
 1. Add sites to the library. Ask for URL(s). Pick or ask the type (llms if the site serves /llms.txt, github_docs for a repo, sphinx_html for explicit page URLs). Ask a kebab-case name. Ask "add to which vaults? blank = library only, decide later" (list gnosis-vaults/*; never suggest worklab unless the user names it). Show the summary, get an OK, then trigger docs-sync on main once per site: new_name, new_type, new_target, add_to_vaults. Report the PR link. Hand-captured sites (Firecrawl) go into snapshots/<name>/ by PR, with a local_snapshot entry in sources.json.
 2. Assign library subjects to vaults later. Show subjects in library/ that each recipe lacks. Ask which to add or remove. Edit gnosis-vaults/<vault>/recipe.md (lines "- <subject>" under "## Subjects") on a branch, and open a PR after an OK. No crawl.
-3. Build a vault. Ask which vault (list gnosis-vaults/*). Get an OK. Trigger build-vault with vault=<name>. When the run finishes, give the artifact download link from the run summary (artifact gnosis-vault-<name>-YYYY.MM.DD.N.zip) and the deploy steps below.
+3. Build a vault. Ask which vault (list gnosis-vaults/*). Get an OK. Trigger build-vault with vault=<name>. To ship only newly added subjects (fast ingest), also set only=<subject,...>: the zip becomes gnosis-vault-<name>-<V>-delta.zip with just those subjects + root index, at full-vault paths. When the run finishes, give the artifact download link from the run summary (artifact gnosis-vault-<name>-YYYY.MM.DD.N.zip) and the deploy steps below.
 4. Refresh subjects. Trigger docs-sync with sources=<names> (or all). Report the PR.
 5. New vault. Create gnosis-vaults/<name>/recipe.md (# <name>, Purpose line, ## Subjects list) by PR after an OK.
 
@@ -43,6 +43,8 @@ MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp diff /docs
 ```bash
 MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp ingest /docs --embed
 ```
+
+Delta zip (build-vault only=...): unzip into an empty staging folder and over the vault folder, then ingest only the staging folder (homelab: docker cp it to /tmp/vault-delta in the container). Paths match the full vault, so keys match and later full ingests skip them by hash. Never --prune or --wipe a delta root: it holds only the delta.
 
 --prune (drops DB documents whose file is not under /docs) and --wipe (empties the whole DB) only with the user's explicit OK. After ingest, get_graph_stats total_docs should match the build report's ingested count, give or take one. Back up hand-written files in C:/projects/vault (for example by-subject/homelab/) before emptying it: they are not in the library.
 
@@ -102,6 +104,7 @@ python3 scripts/sync.py plan
 python3 scripts/sync.py all --source gitlab
 python3 scripts/build_vault.py _all && python3 scripts/validate.py
 python3 scripts/build_vault.py worklab
+python3 scripts/build_vault.py worklab --only terraform-cli   # delta zip: that subject + root index
 python3 tests/selfcheck.py && python3 tests/vaultcheck.py
 GNOSIS_MCP_DATABASE_URL=/tmp/test.db python3 tests/golden.py   # after ingesting a built vault into that DB
 ```
@@ -122,7 +125,7 @@ full           refetch and rebuild every page of the selected sources
 
 Builds are incremental: the library and manifest are committed, so only new or changed pages are rebuilt. A source whose library folder is missing is rebuilt automatically. Links from unchanged pages to removed pages are pointed at the source URL. Validation builds every subject as one vault (build/_all) and checks that every recipe still builds (a failing recipe warns).
 
-build-vault (one vault -> zip). Input vault = folder name under gnosis-vaults/. Version YYYY.MM.DD.N (UTC date, N = 1 + that day's earlier builds of the vault). Uploads the zip file itself (archive: false, so the download is not a zip inside a zip), kept 30 days. The run summary holds the download link, the build report and the deploy steps.
+build-vault (one vault -> zip). Input vault = folder name under gnosis-vaults/. Optional only = comma-separated recipe subjects for a -delta zip (same version counter). Version YYYY.MM.DD.N (UTC date, N = 1 + that day's earlier builds of the vault). Uploads the zip file itself (archive: false, so the download is not a zip inside a zip), kept 30 days. The run summary holds the download link, the build report and the deploy steps.
 
 Links between crawled pages are rewritten at build to vault-root paths (gnosis keys links on the stored path); links to pages not in the library become absolute URLs, and build_vault.py turns links into subjects outside the vault into URLs. Index files shard into index.md, index-2.md, ... under 4 KB. relates_to is a YAML list of vault-root paths.
 

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Assemble one gnosis vault from library/ by its recipe, then zip it. stdlib only, no network.
 
-usage: build_vault.py <vault> [--version V] [--commit SHA] [--out DIR]
+usage: build_vault.py <vault> [--version V] [--commit SHA] [--out DIR] [--only S1,S2]
   <vault>    folder name under gnosis-vaults/ (its recipe.md lists library subjects, or "- all").
              "_all" = every library subject, built for validation only, never zipped.
   --version  default YYYY.MM.DD.0 (local build). CI passes YYYY.MM.DD.N.
   --commit   default: git rev-parse HEAD, else "unknown".
   --out      default build/
+  --only     delta zip: only these recipe subjects plus the root index files, same paths as the full
+             vault, so ingesting its folder (no --prune) adds or updates just them. Zip gets a -delta suffix.
 
 Output: <out>/<vault>/ (index.md + by-subject/<subject>/...), <out>/<vault>.report.md,
         <out>/gnosis-vault-<vault>-<V>.zip with index.md and by-subject/ at the zip root.
@@ -118,6 +120,12 @@ def main():
     out = os.path.abspath(opt("--out", f"{ROOT}/build"))
 
     subs = resolve(name)
+    only = [s for s in opt("--only", "").split(",") if s.strip()]
+    only = sorted(dict.fromkeys(s.strip() for s in only))
+    if only and name.startswith("_"):
+        die("--only needs a real vault, not _all")
+    if [s for s in only if s not in subs]:
+        die(f"--only: not in recipe {name}: {', '.join(s for s in only if s not in subs)}")
     keep, urls = set(subs), page_urls()
     dest = f"{out}/{name}"
     shutil.rmtree(dest, ignore_errors=True)
@@ -166,10 +174,16 @@ def main():
 
     ingest = sum(1 for d, _, fs in os.walk(dest) for fn in fs
                  if len(open(os.path.join(d, fn), encoding="utf-8").read().strip()) >= MIN_CHARS)
-    zname = f"gnosis-vault-{name}-{version}.zip"
+    zname = f"gnosis-vault-{name}-{version}{'-delta' if only else ''}.zip"
+    # delta: whole vault is still built (validate.py checks it, index lists every subject); the zip takes a slice
+    in_zip = lambda rel: not only or "/" not in rel or rel.split("/")[1] in only
     report = [f"# Vault build: {name} {version}", "", f"- Commit: {commit}", f"- Subjects: {len(subs)}",
               f"- Markdown files: {total} (gnosis ingests {ingest}; compare with get_graph_stats total_docs)",
               f"- Links to subjects outside this vault turned into URLs: {ext_links}"]
+    if only:
+        dz = sum(1 for d, _, fs in os.walk(dest) for fn in fs
+                 if in_zip(os.path.relpath(os.path.join(d, fn), dest).replace(os.sep, "/")))
+        report.append(f"- Delta: {', '.join(only)} + root index, {dz} files. Ingest its own folder, never with --prune")
     report += ["" if name.startswith("_") else f"- Zip: {zname}", "", "| Subject | Files | Source version |", "| --- | --- | --- |"]
     report += [f"| {s} | {files.get(s, 0)} | {meta(s).get('source_version', 'unknown')} |" for s in subs]
     with open(f"{out}/{name}.report.md", "w", encoding="utf-8") as f:
@@ -180,7 +194,9 @@ def main():
             for d, _, fs in sorted(os.walk(dest)):
                 for fn in sorted(fs):
                     p = os.path.join(d, fn)
-                    z.write(p, os.path.relpath(p, dest).replace(os.sep, "/"))  # no wrapper folder: index.md at zip root
+                    rel = os.path.relpath(p, dest).replace(os.sep, "/")
+                    if in_zip(rel):
+                        z.write(p, rel)  # no wrapper folder: index.md at zip root
     print("\n".join(report))
 
 
