@@ -1,0 +1,12 @@
+{
+ "name": "terraform-cli",
+ "type": "local_snapshot",
+ "source_url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands",
+ "source_version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10",
+ "capture": "snapshot",
+ "snapshot_date": "2026-12-10",
+ "last_checked": "2026-12-10",
+ "last_changed": "2026-12-10",
+ "pages": 43,
+ "files": 64
+}

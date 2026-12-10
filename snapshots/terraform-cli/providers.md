@@ -1,0 +1,12 @@
+# Command: providers
+
+The `terraform providers` command shows information about the
+provider requirements of the
+configuration in the current working directory, as an aid to understanding
+where each requirement was detected from.
+
+This command also has several subcommands with different purposes.
+
+## Usage
+
+Usage: `terraform providers`

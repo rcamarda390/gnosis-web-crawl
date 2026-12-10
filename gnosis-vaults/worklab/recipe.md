@@ -20,3 +20,4 @@ Purpose: work tools, carried to the offline worklab servers. Strict allowlist: a
 - aws-cli-controltower
 - vscode-docs
 - docker-cli
+- terraform-cli
