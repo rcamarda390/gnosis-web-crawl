@@ -72,6 +72,7 @@ codeburn-repo   github_docs  getagentseal/codeburn  README, CHANGELOG, CONTRIBUT
 codeburn-site   local_snapshot codeburn.app non-docs pages  snapshots/codeburn-site/ (2026-10-12)
 pine-script-docs local_snapshot tradingview.com/pine-script-docs  snapshots/pine-script-docs/: Pine Script v6 user manual (2026-10-26)
 terraform-cli   local_snapshot developer.hashicorp.com/terraform/cli/v1.9.x/commands  snapshots/terraform-cli/: 43 pages, the full v1.9.x command reference (matches Terraform 1.9.8). TinyFish-fetched 2026-12-10; env, workspace list, workspace show re-scraped with Firecrawl. developer.hashicorp.com was not reachable directly from the cloud session. Excluded: terraform stacks (needs 1.10+), query, state identities, metadata (not in 1.9)
+kubectl         local_snapshot v1-35.docs.kubernetes.io/docs/reference/kubectl/generated  snapshots/kubectl/: 112 pages, the full kubectl v1.35 command reference (index, kubectl, 110 commands and subcommands). TinyFish-fetched 2026-12-10, spot-checked against Firecrawl; version banner and page footer removed, two-row flag tables folded to one row per flag
 ```
 
 ## Loading into gnosis (verified in gnosis-mcp 0.17.5 source and a real ingest, 2026-11-25)

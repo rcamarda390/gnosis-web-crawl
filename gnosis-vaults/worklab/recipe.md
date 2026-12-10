@@ -21,3 +21,4 @@ Purpose: work tools, carried to the offline worklab servers. Strict allowlist: a
 - vscode-docs
 - docker-cli
 - terraform-cli
+- kubectl

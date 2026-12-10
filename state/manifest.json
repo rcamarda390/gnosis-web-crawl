@@ -41368,6 +41368,1806 @@
    },
    "version": "headroom@d2014cb (2026-11-25)"
   },
+  "kubectl": {
+   "changed": "2026-12-10",
+   "checked": "2026-12-10",
+   "head": "",
+   "pages": {
+    "index": {
+     "built": "473e308d58e463e1e5dd1c62fa6974e23bb8b88c50087490f731b9887846892f",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-index.md",
+       "title": "kubectl reference"
+      },
+      {
+       "path": "kubectl/general/kubectl-index-2.md",
+       "title": "kubectl reference: kubectl reference (continued 2)"
+      },
+      {
+       "path": "kubectl/general/kubectl-index-3.md",
+       "title": "kubectl reference: kubectl reference (continued 4)"
+      }
+     ],
+     "sha256": "473e308d58e463e1e5dd1c62fa6974e23bb8b88c50087490f731b9887846892f",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl": {
+     "built": "98e151a455a7539231feacb91901497f407632dbcf0725cff1ad362c29a94975",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl.md",
+       "title": "kubectl"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-2.md",
+       "title": "kubectl: See Also"
+      }
+     ],
+     "sha256": "98e151a455a7539231feacb91901497f407632dbcf0725cff1ad362c29a94975",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_alpha": {
+     "built": "e595cd42b04cb3e9fbaddfb9ff0447651dd325b25a6acd26680d3f7749b120c3",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-alpha.md",
+       "title": "kubectl alpha"
+      }
+     ],
+     "sha256": "e595cd42b04cb3e9fbaddfb9ff0447651dd325b25a6acd26680d3f7749b120c3",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_alpha",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_alpha--kubectl_alpha_kuberc": {
+     "built": "74c92e6b264b9917393e22b77a61d4a9cb51e0c97019eb3c7c4ad0e230acd7c7",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-alpha-kubectl-alpha-kuberc.md",
+       "title": "kubectl alpha kuberc"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-alpha-kubectl-alpha-kuberc-2.md",
+       "title": "kubectl alpha kuberc: See Also"
+      }
+     ],
+     "sha256": "74c92e6b264b9917393e22b77a61d4a9cb51e0c97019eb3c7c4ad0e230acd7c7",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_alpha/kubectl_alpha_kuberc",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_alpha--kubectl_alpha_kuberc_set": {
+     "built": "d2d9346c491ec98d0263ce68ca4ae5b56525dd4a9e08a32b5aca9af986aaa4e3",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-alpha-kubectl-alpha-kuberc-set.md",
+       "title": "kubectl alpha kuberc set"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-alpha-kubectl-alpha-kuberc-set-2.md",
+       "title": "kubectl alpha kuberc set: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "d2d9346c491ec98d0263ce68ca4ae5b56525dd4a9e08a32b5aca9af986aaa4e3",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_alpha/kubectl_alpha_kuberc_set",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_alpha--kubectl_alpha_kuberc_view": {
+     "built": "3a6989148f31ef87d3704084ca972997999b1a4493ceb743a5f27c47b6aa2dbc",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-alpha-kubectl-alpha-kuberc-view.md",
+       "title": "kubectl alpha kuberc view"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-alpha-kubectl-alpha-kuberc-view-2.md",
+       "title": "kubectl alpha kuberc view: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "3a6989148f31ef87d3704084ca972997999b1a4493ceb743a5f27c47b6aa2dbc",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_alpha/kubectl_alpha_kuberc_view",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_annotate": {
+     "built": "092cdef0a2a941f62159cf37cfe1a76bba4e7d5206eef0f9d9e6462b4b656d2c",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-annotate.md",
+       "title": "kubectl annotate"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-annotate-2.md",
+       "title": "kubectl annotate: Options (cont. 1)"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-annotate-3.md",
+       "title": "kubectl annotate: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "092cdef0a2a941f62159cf37cfe1a76bba4e7d5206eef0f9d9e6462b4b656d2c",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_annotate",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_api-resources": {
+     "built": "3112740920f7309d3cefdd54092f08e657421209690f790d03d6353faa01c47e",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-api-resources.md",
+       "title": "kubectl api-resources"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-api-resources-2.md",
+       "title": "kubectl api-resources: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "3112740920f7309d3cefdd54092f08e657421209690f790d03d6353faa01c47e",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_api-resources",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_api-versions": {
+     "built": "a90ed5fba32734812f4d80e153e91ab48c249012c062c21ca5e9482b2751c70c",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-api-versions.md",
+       "title": "kubectl api-versions"
+      }
+     ],
+     "sha256": "a90ed5fba32734812f4d80e153e91ab48c249012c062c21ca5e9482b2751c70c",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_api-versions",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_apply": {
+     "built": "443af18b7562842b6c7845df50033e0757177f65da9aaefb3319f76f1966f0e4",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-apply.md",
+       "title": "kubectl apply"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-apply-2.md",
+       "title": "kubectl apply: Options (cont. 1)"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-apply-3.md",
+       "title": "kubectl apply: Parent Options Inherited"
+      }
+     ],
+     "sha256": "443af18b7562842b6c7845df50033e0757177f65da9aaefb3319f76f1966f0e4",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_apply",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_apply--kubectl_apply_edit-last-applied": {
+     "built": "b999cc213ccad012607f1fbeddca567aaa6a0a0b868a5190d29c637878d0193b",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-apply-kubectl-apply-edit-last-applied.md",
+       "title": "kubectl apply edit-last-applied"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-apply-kubectl-apply-edit-last-applied-2.md",
+       "title": "kubectl apply edit-last-applied: Parent Options Inherited"
+      }
+     ],
+     "sha256": "b999cc213ccad012607f1fbeddca567aaa6a0a0b868a5190d29c637878d0193b",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/kubectl_apply_edit-last-applied",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_apply--kubectl_apply_set-last-applied": {
+     "built": "58bc28cf389a49464e245515d1805e7a5b0dd642146a522d43e44a116766f50a",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-apply-kubectl-apply-set-last-applied.md",
+       "title": "kubectl apply set-last-applied"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-apply-kubectl-apply-set-last-applied-2.md",
+       "title": "kubectl apply set-last-applied: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "58bc28cf389a49464e245515d1805e7a5b0dd642146a522d43e44a116766f50a",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/kubectl_apply_set-last-applied",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_apply--kubectl_apply_view-last-applied": {
+     "built": "f321d311d4c0e0de5ca7a4f8b67f328a97dbdd661dfa6d8723977cfd095000f3",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-apply-kubectl-apply-view-last-applied.md",
+       "title": "kubectl apply view-last-applied"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-apply-kubectl-apply-view-last-applied-2.md",
+       "title": "kubectl apply view-last-applied: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "f321d311d4c0e0de5ca7a4f8b67f328a97dbdd661dfa6d8723977cfd095000f3",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/kubectl_apply_view-last-applied",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_attach": {
+     "built": "e99a31811086cd1f4ebc7505159f5d4c179bd2d48d466768b830d106b2b4976e",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-attach.md",
+       "title": "kubectl attach"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-attach-2.md",
+       "title": "kubectl attach: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "e99a31811086cd1f4ebc7505159f5d4c179bd2d48d466768b830d106b2b4976e",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_attach",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_auth": {
+     "built": "cf3c0352e837192879c58325b334610e19e4f61b6e9dc5c36171b7e1c8e3ae49",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-auth.md",
+       "title": "kubectl auth"
+      }
+     ],
+     "sha256": "cf3c0352e837192879c58325b334610e19e4f61b6e9dc5c36171b7e1c8e3ae49",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_auth",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_auth--kubectl_auth_can-i": {
+     "built": "27cd23b0787ead0f22269803b8afe3756828d033bb419ee5fd958b7c82be8920",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-auth-kubectl-auth-can-i.md",
+       "title": "kubectl auth can-i"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-auth-kubectl-auth-can-i-2.md",
+       "title": "kubectl auth can-i: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "27cd23b0787ead0f22269803b8afe3756828d033bb419ee5fd958b7c82be8920",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_auth--kubectl_auth_reconcile": {
+     "built": "16d6eb09cd3b8c25629182c26ff5f67e2910a4cb4353c3cb005a3f3a76eff552",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-auth-kubectl-auth-reconcile.md",
+       "title": "kubectl auth reconcile"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-auth-kubectl-auth-reconcile-2.md",
+       "title": "kubectl auth reconcile: Parent Options Inherited"
+      }
+     ],
+     "sha256": "16d6eb09cd3b8c25629182c26ff5f67e2910a4cb4353c3cb005a3f3a76eff552",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_reconcile",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_auth--kubectl_auth_whoami": {
+     "built": "a5fb3a983441ea5bd5e22887ea46d89871e714d077c9d2d7e492873639aba46f",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-auth-kubectl-auth-whoami.md",
+       "title": "kubectl auth whoami"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-auth-kubectl-auth-whoami-2.md",
+       "title": "kubectl auth whoami: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "a5fb3a983441ea5bd5e22887ea46d89871e714d077c9d2d7e492873639aba46f",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_whoami",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_autoscale": {
+     "built": "2ccff4c1cf09dd8679eb5e9f3780b12f912189cbf149014dfd97aeffc1e11539",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-autoscale.md",
+       "title": "kubectl autoscale"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-autoscale-2.md",
+       "title": "kubectl autoscale: Options (cont. 1)"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-autoscale-3.md",
+       "title": "kubectl autoscale: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "2ccff4c1cf09dd8679eb5e9f3780b12f912189cbf149014dfd97aeffc1e11539",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_autoscale",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_certificate": {
+     "built": "d01eb99ce80e7aca54c50d22c1851368fb7b7bdca6cb0ddc944e024fcf9f20e6",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-certificate.md",
+       "title": "kubectl certificate"
+      }
+     ],
+     "sha256": "d01eb99ce80e7aca54c50d22c1851368fb7b7bdca6cb0ddc944e024fcf9f20e6",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_certificate",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_certificate--kubectl_certificate_approve": {
+     "built": "34f0664369deb364a0b2303e83902e45c768d484f95d38b9be8ec9e1157c247e",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-certificate-kubectl-certificate-approve.md",
+       "title": "kubectl certificate approve"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-certificate-kubectl-certificate-approve-2.md",
+       "title": "kubectl certificate approve: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "34f0664369deb364a0b2303e83902e45c768d484f95d38b9be8ec9e1157c247e",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_certificate/kubectl_certificate_approve",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_certificate--kubectl_certificate_deny": {
+     "built": "182cdddf599db253543d2198551f33976a021a8e1599396528850bf6ea8351f4",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-certificate-kubectl-certificate-deny.md",
+       "title": "kubectl certificate deny"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-certificate-kubectl-certificate-deny-2.md",
+       "title": "kubectl certificate deny: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "182cdddf599db253543d2198551f33976a021a8e1599396528850bf6ea8351f4",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_certificate/kubectl_certificate_deny",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_cluster-info": {
+     "built": "6001c89dce55852ce62664880fd523f6f98b0bf9928788241869915a2b544868",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-cluster-info.md",
+       "title": "kubectl cluster-info"
+      }
+     ],
+     "sha256": "6001c89dce55852ce62664880fd523f6f98b0bf9928788241869915a2b544868",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_cluster-info",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_cluster-info--kubectl_cluster-info_dump": {
+     "built": "30d1257b3ae39433426a6620c70d5cc043aa37fc2d663e0b72b3b10328902424",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-cluster-info-kubectl-cluster-info-dump.md",
+       "title": "kubectl cluster-info dump"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-cluster-info-kubectl-cluster-info-dump-2.md",
+       "title": "kubectl cluster-info dump: Parent Options Inherited"
+      }
+     ],
+     "sha256": "30d1257b3ae39433426a6620c70d5cc043aa37fc2d663e0b72b3b10328902424",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_cluster-info/kubectl_cluster-info_dump",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_completion": {
+     "built": "267fec3ced52e805b83918157abc039851fb8aa0b6007561b3a5b9b5023a6487",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-completion.md",
+       "title": "kubectl completion"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-completion-2.md",
+       "title": "kubectl completion: Parent Options Inherited"
+      }
+     ],
+     "sha256": "267fec3ced52e805b83918157abc039851fb8aa0b6007561b3a5b9b5023a6487",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_completion",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config": {
+     "built": "f67bc359a2e8bf55605517a2558b668745f490716b0474f746e6c97ffa3d7e08",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config.md",
+       "title": "kubectl config"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-2.md",
+       "title": "kubectl config: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "f67bc359a2e8bf55605517a2558b668745f490716b0474f746e6c97ffa3d7e08",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_current-context": {
+     "built": "253d4ca45b71e84c5ee59b36a7f5a7d9ab1b2aa218c2081097d9611f43dda2a8",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-current-context.md",
+       "title": "kubectl config current-context"
+      }
+     ],
+     "sha256": "253d4ca45b71e84c5ee59b36a7f5a7d9ab1b2aa218c2081097d9611f43dda2a8",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_current-context",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_delete-cluster": {
+     "built": "ed45cd0e7f9eb748c836bd1b0946cf69a744155b3d6697f93324ed8c90b34e51",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-delete-cluster.md",
+       "title": "kubectl config delete-cluster"
+      }
+     ],
+     "sha256": "ed45cd0e7f9eb748c836bd1b0946cf69a744155b3d6697f93324ed8c90b34e51",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_delete-cluster",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_delete-context": {
+     "built": "9cc9985f67c1381073d628d4e0c429de2183aa345f3bdcad3e08104147383220",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-delete-context.md",
+       "title": "kubectl config delete-context"
+      }
+     ],
+     "sha256": "9cc9985f67c1381073d628d4e0c429de2183aa345f3bdcad3e08104147383220",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_delete-context",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_delete-user": {
+     "built": "06ab81e0b5f7023d3c37ff7f979b3c91a61db47510ef41f02fe674ba5db5db29",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-delete-user.md",
+       "title": "kubectl config delete-user"
+      }
+     ],
+     "sha256": "06ab81e0b5f7023d3c37ff7f979b3c91a61db47510ef41f02fe674ba5db5db29",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_delete-user",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_get-clusters": {
+     "built": "264aa0baa92a45ceeb9ba9f646b2bc73dae2e5d800f3bb972ca3dfb326121e4e",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-get-clusters.md",
+       "title": "kubectl config get-clusters"
+      }
+     ],
+     "sha256": "264aa0baa92a45ceeb9ba9f646b2bc73dae2e5d800f3bb972ca3dfb326121e4e",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_get-clusters",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_get-contexts": {
+     "built": "c49b0ff2ecc227f22a50492741f20d06c4215708c890d362cc0859c04a8ffdb2",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-get-contexts.md",
+       "title": "kubectl config get-contexts"
+      }
+     ],
+     "sha256": "c49b0ff2ecc227f22a50492741f20d06c4215708c890d362cc0859c04a8ffdb2",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_get-contexts",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_get-users": {
+     "built": "fbd8a8ca89176e2ea1cb26024ac12c753cbe3198d6f610e9fecb928d15751b93",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-get-users.md",
+       "title": "kubectl config get-users"
+      }
+     ],
+     "sha256": "fbd8a8ca89176e2ea1cb26024ac12c753cbe3198d6f610e9fecb928d15751b93",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_get-users",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_rename-context": {
+     "built": "f4391fa8a647d7897c5c389074d31429741e9d732194bdfe3dcad810454c99eb",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-rename-context.md",
+       "title": "kubectl config rename-context"
+      }
+     ],
+     "sha256": "f4391fa8a647d7897c5c389074d31429741e9d732194bdfe3dcad810454c99eb",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_rename-context",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_set": {
+     "built": "d52b1906e52412716c21a9ae3d4fcc00c09465f6570eb9442d04e6e6abeb5112",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-set.md",
+       "title": "kubectl config set"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-set-2.md",
+       "title": "kubectl config set: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "d52b1906e52412716c21a9ae3d4fcc00c09465f6570eb9442d04e6e6abeb5112",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_set",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_set-cluster": {
+     "built": "c173626e3188249d0793d2df5591c2622fefa255485181e3fe7cbc85a96e9669",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-set-cluster.md",
+       "title": "kubectl config set-cluster"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-set-cluster-2.md",
+       "title": "kubectl config set-cluster: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "c173626e3188249d0793d2df5591c2622fefa255485181e3fe7cbc85a96e9669",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_set-cluster",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_set-context": {
+     "built": "e0142410cad97c7cbadbd086d7838c9d79808241b06cbb2a5ea926364c81d0b3",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-set-context.md",
+       "title": "kubectl config set-context"
+      }
+     ],
+     "sha256": "e0142410cad97c7cbadbd086d7838c9d79808241b06cbb2a5ea926364c81d0b3",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_set-context",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_set-credentials": {
+     "built": "9206f0048983ba342dcb061c872c277192bc31c9b2df59caf1fae2091c02cce8",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-set-credentials.md",
+       "title": "kubectl config set-credentials"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-set-credentials-2.md",
+       "title": "kubectl config set-credentials: Options"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-set-credentials-3.md",
+       "title": "kubectl config set-credentials: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "9206f0048983ba342dcb061c872c277192bc31c9b2df59caf1fae2091c02cce8",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_set-credentials",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_unset": {
+     "built": "f3b6fefefbf8fb9b33a30550f6a644c0386a67e426b104c9649beaf2b04af262",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-unset.md",
+       "title": "kubectl config unset"
+      }
+     ],
+     "sha256": "f3b6fefefbf8fb9b33a30550f6a644c0386a67e426b104c9649beaf2b04af262",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_unset",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_use-context": {
+     "built": "ee52b90b84874591d554402c22f43f581c6e50e7eb0b342cbbd82d30f86f32ff",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-use-context.md",
+       "title": "kubectl config use-context"
+      }
+     ],
+     "sha256": "ee52b90b84874591d554402c22f43f581c6e50e7eb0b342cbbd82d30f86f32ff",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_use-context",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_config--kubectl_config_view": {
+     "built": "a6946c05185d4543e8e4ac37f14ccf01423d31684f257b50f464c9195f8d9e9a",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-view.md",
+       "title": "kubectl config view"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-config-kubectl-config-view-2.md",
+       "title": "kubectl config view: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "a6946c05185d4543e8e4ac37f14ccf01423d31684f257b50f464c9195f8d9e9a",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_view",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_cordon": {
+     "built": "c3390271e921efd0fa5d1f80d04d98b8d63e1f54a9c7e794bd0ef5521dedf4f9",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-cordon.md",
+       "title": "kubectl cordon"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-cordon-2.md",
+       "title": "kubectl cordon: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "c3390271e921efd0fa5d1f80d04d98b8d63e1f54a9c7e794bd0ef5521dedf4f9",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_cordon",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_cp": {
+     "built": "f0bb675a5cbed460068f3322d67b24ba964f183b7625f6cd51f6a488f4c528d0",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-cp.md",
+       "title": "kubectl cp"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-cp-2.md",
+       "title": "kubectl cp: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "f0bb675a5cbed460068f3322d67b24ba964f183b7625f6cd51f6a488f4c528d0",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_cp",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create": {
+     "built": "eb00b54c8601522d16668360cdfefc64d885b3852fea6e0f32fc4d8a9f774640",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create.md",
+       "title": "kubectl create"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-2.md",
+       "title": "kubectl create: Parent Options Inherited"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-3.md",
+       "title": "kubectl create: See Also"
+      }
+     ],
+     "sha256": "eb00b54c8601522d16668360cdfefc64d885b3852fea6e0f32fc4d8a9f774640",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_clusterrole": {
+     "built": "6bcb9f80b8406d7ea863094efdb182aed18261b117fbc3bf404765a6875e13a5",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-clusterrole.md",
+       "title": "kubectl create clusterrole"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-clusterrole-2.md",
+       "title": "kubectl create clusterrole: Parent Options Inherited"
+      }
+     ],
+     "sha256": "6bcb9f80b8406d7ea863094efdb182aed18261b117fbc3bf404765a6875e13a5",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_clusterrole",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_clusterrolebinding": {
+     "built": "0666f5b2ffd55b3a4854a66e3b4c3b235c89f3482481e948d12e127798abc3be",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-clusterrolebinding.md",
+       "title": "kubectl create clusterrolebinding"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-clusterrolebinding-2.md",
+       "title": "kubectl create clusterrolebinding: Parent Options Inherited"
+      }
+     ],
+     "sha256": "0666f5b2ffd55b3a4854a66e3b4c3b235c89f3482481e948d12e127798abc3be",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_clusterrolebinding",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_configmap": {
+     "built": "cee5b2ba68257b71e76479914e7450c03d894a8ca952834e01d251f10d0d8d02",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-configmap.md",
+       "title": "kubectl create configmap"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-configmap-2.md",
+       "title": "kubectl create configmap: Options (cont. 1)"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-configmap-3.md",
+       "title": "kubectl create configmap: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "cee5b2ba68257b71e76479914e7450c03d894a8ca952834e01d251f10d0d8d02",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_configmap",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_cronjob": {
+     "built": "3e8e77fa81c63389a418ff77574553b39ee3318fa642819125792c0d347d5832",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-cronjob.md",
+       "title": "kubectl create cronjob"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-cronjob-2.md",
+       "title": "kubectl create cronjob: Parent Options Inherited"
+      }
+     ],
+     "sha256": "3e8e77fa81c63389a418ff77574553b39ee3318fa642819125792c0d347d5832",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_cronjob",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_deployment": {
+     "built": "853120a5bd55de876aa3eb21346787285699731c5512ff767faa18f2496170c9",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-deployment.md",
+       "title": "kubectl create deployment"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-deployment-2.md",
+       "title": "kubectl create deployment: Parent Options Inherited"
+      }
+     ],
+     "sha256": "853120a5bd55de876aa3eb21346787285699731c5512ff767faa18f2496170c9",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_deployment",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_ingress": {
+     "built": "ccad7193008774c5bdf641d025ad6c0612e6d16cf9452ecd60fcac501ed2435c",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-ingress.md",
+       "title": "kubectl create ingress"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-ingress-2.md",
+       "title": "kubectl create ingress: Options (cont. 1)"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-ingress-3.md",
+       "title": "kubectl create ingress: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "ccad7193008774c5bdf641d025ad6c0612e6d16cf9452ecd60fcac501ed2435c",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_ingress",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_job": {
+     "built": "a52fb08c61bc52a27f113e70edd75f1653eff123b3ea6b4469c37c55aca4da78",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-job.md",
+       "title": "kubectl create job"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-job-2.md",
+       "title": "kubectl create job: Parent Options Inherited"
+      }
+     ],
+     "sha256": "a52fb08c61bc52a27f113e70edd75f1653eff123b3ea6b4469c37c55aca4da78",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_job",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_namespace": {
+     "built": "b2347c047542d29e4d7c27c95b94bc3ad0a62470bd098f80607089966f78679b",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-namespace.md",
+       "title": "kubectl create namespace"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-namespace-2.md",
+       "title": "kubectl create namespace: Parent Options Inherited"
+      }
+     ],
+     "sha256": "b2347c047542d29e4d7c27c95b94bc3ad0a62470bd098f80607089966f78679b",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_namespace",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_poddisruptionbudget": {
+     "built": "baea1426e19e9e08468742174ca37c5e33d885f82b7074670f107fbe3d324b63",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-poddisruptionbudget.md",
+       "title": "kubectl create poddisruptionbudget"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-poddisruptionbudget-2.md",
+       "title": "kubectl create poddisruptionbudget: Parent Options Inherited"
+      }
+     ],
+     "sha256": "baea1426e19e9e08468742174ca37c5e33d885f82b7074670f107fbe3d324b63",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_poddisruptionbudget",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_priorityclass": {
+     "built": "a482bb350ac8a1f243250281d12165cd3a6e01c90e712311417578f464a1daa5",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-priorityclass.md",
+       "title": "kubectl create priorityclass"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-priorityclass-2.md",
+       "title": "kubectl create priorityclass: Parent Options Inherited"
+      }
+     ],
+     "sha256": "a482bb350ac8a1f243250281d12165cd3a6e01c90e712311417578f464a1daa5",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_priorityclass",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_quota": {
+     "built": "3ba8dbbdfbc6d2f79001ca4d97d602d798f32fc1d6bc6bc331af7f548d7923ed",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-quota.md",
+       "title": "kubectl create quota"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-quota-2.md",
+       "title": "kubectl create quota: Parent Options Inherited"
+      }
+     ],
+     "sha256": "3ba8dbbdfbc6d2f79001ca4d97d602d798f32fc1d6bc6bc331af7f548d7923ed",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_quota",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_role": {
+     "built": "6b3259efaf70adec4ed66c9893a28e8f51af89891879904cd099cd41a6c99215",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-role.md",
+       "title": "kubectl create role"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-role-2.md",
+       "title": "kubectl create role: Parent Options Inherited"
+      }
+     ],
+     "sha256": "6b3259efaf70adec4ed66c9893a28e8f51af89891879904cd099cd41a6c99215",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_role",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_rolebinding": {
+     "built": "73cf5cb02b8af9d8169abad29602eece6a4c9177ec689fea35abe5fb7ba45dca",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-rolebinding.md",
+       "title": "kubectl create rolebinding"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-rolebinding-2.md",
+       "title": "kubectl create rolebinding: Parent Options Inherited"
+      }
+     ],
+     "sha256": "73cf5cb02b8af9d8169abad29602eece6a4c9177ec689fea35abe5fb7ba45dca",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_rolebinding",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_secret": {
+     "built": "b23a34283de83880e9f2e33786481029a53fb3cad5fed3343d08e5b3a1b65b4b",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-secret.md",
+       "title": "kubectl create secret"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-secret-2.md",
+       "title": "kubectl create secret: See Also"
+      }
+     ],
+     "sha256": "b23a34283de83880e9f2e33786481029a53fb3cad5fed3343d08e5b3a1b65b4b",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_secret",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_secret_docker-registry": {
+     "built": "7db94d0f8348d8d5eb9daf6e8b0fd351b03c32c24d4120a2423b14abfca332c3",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-secret-docker-registry.md",
+       "title": "kubectl create secret docker-registry"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-secret-docker-registry-2.md",
+       "title": "kubectl create secret docker-registry: Options (cont. 1)"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-secret-docker-registry-3.md",
+       "title": "kubectl create secret docker-registry: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "7db94d0f8348d8d5eb9daf6e8b0fd351b03c32c24d4120a2423b14abfca332c3",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_secret_docker-registry",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_secret_generic": {
+     "built": "9ef933ccd7b7b6d35015d879b598aa4d3a7fe36115f2fca8dea11178454c8b5f",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-secret-generic.md",
+       "title": "kubectl create secret generic"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-secret-generic-2.md",
+       "title": "kubectl create secret generic: Options (cont. 1)"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-secret-generic-3.md",
+       "title": "kubectl create secret generic: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "9ef933ccd7b7b6d35015d879b598aa4d3a7fe36115f2fca8dea11178454c8b5f",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_secret_generic",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_secret_tls": {
+     "built": "410519cc9fe42a781b71be4e43ada163642faf22621b61810032dfd6b94ffae9",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-secret-tls.md",
+       "title": "kubectl create secret tls"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-secret-tls-2.md",
+       "title": "kubectl create secret tls: Parent Options Inherited"
+      }
+     ],
+     "sha256": "410519cc9fe42a781b71be4e43ada163642faf22621b61810032dfd6b94ffae9",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_secret_tls",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_service": {
+     "built": "b7ae6abf7bba574c00cb2ce8f37be011dc9a6bc3506b912048a06e2ff17144a9",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-service.md",
+       "title": "kubectl create service"
+      }
+     ],
+     "sha256": "b7ae6abf7bba574c00cb2ce8f37be011dc9a6bc3506b912048a06e2ff17144a9",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_service",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_service_clusterip": {
+     "built": "f489a5ea1c0e8d6225edadf912934a4d1f047bb7d419ea7b1453c71d359e7bd3",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-service-clusterip.md",
+       "title": "kubectl create service clusterip"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-service-clusterip-2.md",
+       "title": "kubectl create service clusterip: Parent Options Inherited"
+      }
+     ],
+     "sha256": "f489a5ea1c0e8d6225edadf912934a4d1f047bb7d419ea7b1453c71d359e7bd3",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_clusterip",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_service_externalname": {
+     "built": "dca83b5a116543cfe17863530a9ebe6c20e4ab6999ffaa11c742bd84f699c4be",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-service-externalname.md",
+       "title": "kubectl create service externalname"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-service-externalname-2.md",
+       "title": "kubectl create service externalname: Parent Options Inherited"
+      }
+     ],
+     "sha256": "dca83b5a116543cfe17863530a9ebe6c20e4ab6999ffaa11c742bd84f699c4be",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_externalname",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_service_loadbalancer": {
+     "built": "796626827c7b9e14d1ad6d5cc57d150b64a2a263e7cecd937beae57a7d2f5d68",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-service-loadbalancer.md",
+       "title": "kubectl create service loadbalancer"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-service-loadbalancer-2.md",
+       "title": "kubectl create service loadbalancer: Parent Options Inherited"
+      }
+     ],
+     "sha256": "796626827c7b9e14d1ad6d5cc57d150b64a2a263e7cecd937beae57a7d2f5d68",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_loadbalancer",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_service_nodeport": {
+     "built": "7708df43b7efe8a6adfb28811d718ce3e2e79e974cb45d06d9bf797dda1c2380",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-service-nodeport.md",
+       "title": "kubectl create service nodeport"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-service-nodeport-2.md",
+       "title": "kubectl create service nodeport: Parent Options Inherited"
+      }
+     ],
+     "sha256": "7708df43b7efe8a6adfb28811d718ce3e2e79e974cb45d06d9bf797dda1c2380",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_service_nodeport",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_serviceaccount": {
+     "built": "89139d9fd222a47edbb067622310b238347cb7bded5c84cc38a8bb6e2fdb1fea",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-serviceaccount.md",
+       "title": "kubectl create serviceaccount"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-serviceaccount-2.md",
+       "title": "kubectl create serviceaccount: Parent Options Inherited"
+      }
+     ],
+     "sha256": "89139d9fd222a47edbb067622310b238347cb7bded5c84cc38a8bb6e2fdb1fea",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_serviceaccount",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_create--kubectl_create_token": {
+     "built": "d47739f44427dcbf482a3647414c927d1493678da4176ec7c8651bb8bcbebbd9",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-token.md",
+       "title": "kubectl create token"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-create-kubectl-create-token-2.md",
+       "title": "kubectl create token: Parent Options Inherited"
+      }
+     ],
+     "sha256": "d47739f44427dcbf482a3647414c927d1493678da4176ec7c8651bb8bcbebbd9",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_token",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_debug": {
+     "built": "c4c95bf64652d1ca59c9cac917be1511d8bd6c1ce80235ebfa5dbc8948148298",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-debug.md",
+       "title": "kubectl debug"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-debug-2.md",
+       "title": "kubectl debug: Options"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-debug-3.md",
+       "title": "kubectl debug: Parent Options Inherited"
+      }
+     ],
+     "sha256": "c4c95bf64652d1ca59c9cac917be1511d8bd6c1ce80235ebfa5dbc8948148298",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_debug",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_delete": {
+     "built": "d70a813cfbcf7ad89a1d64eb1374a0ee6dea6f853569b63c238d667b01b992db",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-delete.md",
+       "title": "kubectl delete"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-delete-2.md",
+       "title": "kubectl delete: Options"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-delete-3.md",
+       "title": "kubectl delete: Parent Options Inherited"
+      }
+     ],
+     "sha256": "d70a813cfbcf7ad89a1d64eb1374a0ee6dea6f853569b63c238d667b01b992db",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_delete",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_describe": {
+     "built": "87762a79ed7c2eb304ec03229557ec63b25f1da7e7579724a5cef642062aa9e2",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-describe.md",
+       "title": "kubectl describe"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-describe-2.md",
+       "title": "kubectl describe: Parent Options Inherited"
+      }
+     ],
+     "sha256": "87762a79ed7c2eb304ec03229557ec63b25f1da7e7579724a5cef642062aa9e2",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_describe",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_diff": {
+     "built": "740d9e21041dbdc7d845df5fab50c6360e2f1c01ab70a28024e1ec553f9345da",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-diff.md",
+       "title": "kubectl diff"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-diff-2.md",
+       "title": "kubectl diff: Parent Options Inherited"
+      }
+     ],
+     "sha256": "740d9e21041dbdc7d845df5fab50c6360e2f1c01ab70a28024e1ec553f9345da",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_diff",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_drain": {
+     "built": "fa91bff71e8a328f6a42c82e113a7b03d4425e508043710b5424bcc7cec9fc97",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-drain.md",
+       "title": "kubectl drain"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-drain-2.md",
+       "title": "kubectl drain: Parent Options Inherited"
+      }
+     ],
+     "sha256": "fa91bff71e8a328f6a42c82e113a7b03d4425e508043710b5424bcc7cec9fc97",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_drain",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_edit": {
+     "built": "51adefbe48f5497ac411b718fc02db47e051bb40d3154704095a502a7dd972ef",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-edit.md",
+       "title": "kubectl edit"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-edit-2.md",
+       "title": "kubectl edit: Options (cont. 1)"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-edit-3.md",
+       "title": "kubectl edit: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "51adefbe48f5497ac411b718fc02db47e051bb40d3154704095a502a7dd972ef",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_edit",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_events": {
+     "built": "9109c11702bdf4caf8b7cd6ea6169d6e16b0a805e256057d70455e6a7615bc7e",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-events.md",
+       "title": "kubectl events"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-events-2.md",
+       "title": "kubectl events: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "9109c11702bdf4caf8b7cd6ea6169d6e16b0a805e256057d70455e6a7615bc7e",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_events",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_exec": {
+     "built": "137662bb6750831fa62a26cf107db87fd3e05c5a9b82b39ede0ce36ecb2ca065",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-exec.md",
+       "title": "kubectl exec"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-exec-2.md",
+       "title": "kubectl exec: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "137662bb6750831fa62a26cf107db87fd3e05c5a9b82b39ede0ce36ecb2ca065",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_exec",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_explain": {
+     "built": "28bd7ed14ce8df3c29115db5bd7ed7ae7006d9c1c0cf7ae88df357359901e5c6",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-explain.md",
+       "title": "kubectl explain"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-explain-2.md",
+       "title": "kubectl explain: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "28bd7ed14ce8df3c29115db5bd7ed7ae7006d9c1c0cf7ae88df357359901e5c6",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_explain",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_expose": {
+     "built": "47cfd894e9d90101dc5164a42f446e60edc2ef89edb1b9fd1a0bfa9816aef1df",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-expose.md",
+       "title": "kubectl expose"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-expose-2.md",
+       "title": "kubectl expose: Options"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-expose-3.md",
+       "title": "kubectl expose: Parent Options Inherited"
+      }
+     ],
+     "sha256": "47cfd894e9d90101dc5164a42f446e60edc2ef89edb1b9fd1a0bfa9816aef1df",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_expose",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_get": {
+     "built": "291d584ffc143cb83d104960f0d1b4b6c9f90d084124c7a68ce14dc9dfd66d88",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-get.md",
+       "title": "kubectl get"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-get-2.md",
+       "title": "kubectl get: Options"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-get-3.md",
+       "title": "kubectl get: Parent Options Inherited"
+      }
+     ],
+     "sha256": "291d584ffc143cb83d104960f0d1b4b6c9f90d084124c7a68ce14dc9dfd66d88",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_get",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_kustomize": {
+     "built": "f75e6cc07c2b9510180db6813027aba25db5d7189cc8265e3b5beaac401e0933",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-kustomize.md",
+       "title": "kubectl kustomize"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-kustomize-2.md",
+       "title": "kubectl kustomize: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "f75e6cc07c2b9510180db6813027aba25db5d7189cc8265e3b5beaac401e0933",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_label": {
+     "built": "65a3a02036de84b1cda52af71ce6267d2e61a3778750843116a10a0894ca5ba7",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-label.md",
+       "title": "kubectl label"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-label-2.md",
+       "title": "kubectl label: Parent Options Inherited"
+      }
+     ],
+     "sha256": "65a3a02036de84b1cda52af71ce6267d2e61a3778750843116a10a0894ca5ba7",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_label",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_logs": {
+     "built": "ef4937824daa50d5c6ad40156b032d5d849148a3a228abfe9420567f607b4520",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-logs.md",
+       "title": "kubectl logs"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-logs-2.md",
+       "title": "kubectl logs: Options"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-logs-3.md",
+       "title": "kubectl logs: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "ef4937824daa50d5c6ad40156b032d5d849148a3a228abfe9420567f607b4520",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_logs",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_options": {
+     "built": "e1bbddf93f9a6f5fe162f8345368da6738cc94a1fb29491184ad27e41da901f8",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-options.md",
+       "title": "kubectl options"
+      }
+     ],
+     "sha256": "e1bbddf93f9a6f5fe162f8345368da6738cc94a1fb29491184ad27e41da901f8",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_options",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_patch": {
+     "built": "712b730a8d1374eb6d8307ff6b1bfb6b02e865d75eba55409d86dad1c57fb89d",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-patch.md",
+       "title": "kubectl patch"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-patch-2.md",
+       "title": "kubectl patch: Parent Options Inherited"
+      }
+     ],
+     "sha256": "712b730a8d1374eb6d8307ff6b1bfb6b02e865d75eba55409d86dad1c57fb89d",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_patch",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_plugin": {
+     "built": "359556dfc600cc53cdf49db3c7d9d9a274b307eb3daa20884d4143a6e31eae01",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-plugin.md",
+       "title": "kubectl plugin"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-plugin-2.md",
+       "title": "kubectl plugin: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "359556dfc600cc53cdf49db3c7d9d9a274b307eb3daa20884d4143a6e31eae01",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_plugin",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_plugin--kubectl_plugin_list": {
+     "built": "f4d2948d2a0b7693187c9244061a568683d9231d95eab23e52bd69eb6897b37a",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-plugin-kubectl-plugin-list.md",
+       "title": "kubectl plugin list"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-plugin-kubectl-plugin-list-2.md",
+       "title": "kubectl plugin list: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "f4d2948d2a0b7693187c9244061a568683d9231d95eab23e52bd69eb6897b37a",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_plugin/kubectl_plugin_list",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_port-forward": {
+     "built": "891ee27a2aa73b293af6761deb6e812ff977a49f2759725fc982080eb5e32328",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-port-forward.md",
+       "title": "kubectl port-forward"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-port-forward-2.md",
+       "title": "kubectl port-forward: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "891ee27a2aa73b293af6761deb6e812ff977a49f2759725fc982080eb5e32328",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_proxy": {
+     "built": "6db35f5f6a5479176f725c8272bfdc8509dfcaf85038df8c4aa840e04c887453",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-proxy.md",
+       "title": "kubectl proxy"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-proxy-2.md",
+       "title": "kubectl proxy: Parent Options Inherited"
+      }
+     ],
+     "sha256": "6db35f5f6a5479176f725c8272bfdc8509dfcaf85038df8c4aa840e04c887453",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_proxy",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_replace": {
+     "built": "7c84bf3052ee4c198632f7f3eafadb88a5b786013c1b2262208afaa31c218632",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-replace.md",
+       "title": "kubectl replace"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-replace-2.md",
+       "title": "kubectl replace: Options (cont. 1)"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-replace-3.md",
+       "title": "kubectl replace: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "7c84bf3052ee4c198632f7f3eafadb88a5b786013c1b2262208afaa31c218632",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_replace",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_rollout": {
+     "built": "4ea8139d1d13707365ac7e026cb2d67f48b239e6e3e1171caaea0265bad4c85a",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout.md",
+       "title": "kubectl rollout"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-2.md",
+       "title": "kubectl rollout: See Also"
+      }
+     ],
+     "sha256": "4ea8139d1d13707365ac7e026cb2d67f48b239e6e3e1171caaea0265bad4c85a",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_rollout--kubectl_rollout_history": {
+     "built": "f612d34231311d1b38832e807153b0344a808d01d10fef8b82419b1b4704a417",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-history.md",
+       "title": "kubectl rollout history"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-history-2.md",
+       "title": "kubectl rollout history: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "f612d34231311d1b38832e807153b0344a808d01d10fef8b82419b1b4704a417",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_rollout--kubectl_rollout_pause": {
+     "built": "611d8459d81482a61f917b050eef482e6772a5fc326525da8a1b15ffc254cf3e",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-pause.md",
+       "title": "kubectl rollout pause"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-pause-2.md",
+       "title": "kubectl rollout pause: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "611d8459d81482a61f917b050eef482e6772a5fc326525da8a1b15ffc254cf3e",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_pause",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_rollout--kubectl_rollout_restart": {
+     "built": "f46638dda995a68d9dab61eb7437c9759f0a9b6799d59c9435c8557a27a98142",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-restart.md",
+       "title": "kubectl rollout restart"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-restart-2.md",
+       "title": "kubectl rollout restart: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "f46638dda995a68d9dab61eb7437c9759f0a9b6799d59c9435c8557a27a98142",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_restart",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_rollout--kubectl_rollout_resume": {
+     "built": "770fc397f59ff64db0b30fd87aa830189aed787612d779e73a8114eed3032801",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-resume.md",
+       "title": "kubectl rollout resume"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-resume-2.md",
+       "title": "kubectl rollout resume: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "770fc397f59ff64db0b30fd87aa830189aed787612d779e73a8114eed3032801",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_resume",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_rollout--kubectl_rollout_status": {
+     "built": "0dae15e0fe137012cdaf9ba8518242c0d503f630f8c60745873f21e96c676bc5",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-status.md",
+       "title": "kubectl rollout status"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-status-2.md",
+       "title": "kubectl rollout status: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "0dae15e0fe137012cdaf9ba8518242c0d503f630f8c60745873f21e96c676bc5",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_rollout--kubectl_rollout_undo": {
+     "built": "d6180177abd96c00f004922509f5f2b321ab30be28e26e7a2aa1051f2681e32b",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-undo.md",
+       "title": "kubectl rollout undo"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-rollout-kubectl-rollout-undo-2.md",
+       "title": "kubectl rollout undo: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "d6180177abd96c00f004922509f5f2b321ab30be28e26e7a2aa1051f2681e32b",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_run": {
+     "built": "4800ac878e792bcf25514fbb8c127bb2eb97cb641c394072069da8dc206a59ef",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-run.md",
+       "title": "kubectl run"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-run-2.md",
+       "title": "kubectl run: Options (cont. 1)"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-run-3.md",
+       "title": "kubectl run: Parent Options Inherited"
+      }
+     ],
+     "sha256": "4800ac878e792bcf25514fbb8c127bb2eb97cb641c394072069da8dc206a59ef",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_run",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_scale": {
+     "built": "af106a9e076867faa1d0e3a369038711e5a6cb896e8bbdb2dcf43a02ff3b2bbc",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-scale.md",
+       "title": "kubectl scale"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-scale-2.md",
+       "title": "kubectl scale: Parent Options Inherited"
+      }
+     ],
+     "sha256": "af106a9e076867faa1d0e3a369038711e5a6cb896e8bbdb2dcf43a02ff3b2bbc",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_scale",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_set": {
+     "built": "e92206a6a4814464dfadec895de7d92a8084891abb96ecdb78a8a2133552a95d",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-set.md",
+       "title": "kubectl set"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-2.md",
+       "title": "kubectl set: See Also"
+      }
+     ],
+     "sha256": "e92206a6a4814464dfadec895de7d92a8084891abb96ecdb78a8a2133552a95d",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_set",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_set--kubectl_set_env": {
+     "built": "bd016cbc08d5336becab250f71f2ed19404414b721034afc1aa52663073b692e",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-env.md",
+       "title": "kubectl set env"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-env-2.md",
+       "title": "kubectl set env: Options"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-env-3.md",
+       "title": "kubectl set env: Parent Options Inherited"
+      }
+     ],
+     "sha256": "bd016cbc08d5336becab250f71f2ed19404414b721034afc1aa52663073b692e",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_env",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_set--kubectl_set_image": {
+     "built": "61778920bf1ce7caddea722e51d6bfc6b0783cfca727a8555bd01ad0abcf0a11",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-image.md",
+       "title": "kubectl set image"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-image-2.md",
+       "title": "kubectl set image: Parent Options Inherited"
+      }
+     ],
+     "sha256": "61778920bf1ce7caddea722e51d6bfc6b0783cfca727a8555bd01ad0abcf0a11",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_image",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_set--kubectl_set_resources": {
+     "built": "ba43823c1c9888da8d92e04520859c06171ac294f48191b594b949c073dafd56",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-resources.md",
+       "title": "kubectl set resources"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-resources-2.md",
+       "title": "kubectl set resources: Parent Options Inherited"
+      }
+     ],
+     "sha256": "ba43823c1c9888da8d92e04520859c06171ac294f48191b594b949c073dafd56",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_resources",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_set--kubectl_set_selector": {
+     "built": "326c4db7a7034f81dd3f6f1b94c28f20a9eb39cd8beb7e42de9d42bdd9f0378b",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-selector.md",
+       "title": "kubectl set selector"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-selector-2.md",
+       "title": "kubectl set selector: Parent Options Inherited"
+      }
+     ],
+     "sha256": "326c4db7a7034f81dd3f6f1b94c28f20a9eb39cd8beb7e42de9d42bdd9f0378b",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_selector",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_set--kubectl_set_serviceaccount": {
+     "built": "c2a3f19ac61a98587bb222ab33ce2680148f5d73dd34e006ef447c321618c67b",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-serviceaccount.md",
+       "title": "kubectl set serviceaccount"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-serviceaccount-2.md",
+       "title": "kubectl set serviceaccount: Parent Options Inherited"
+      }
+     ],
+     "sha256": "c2a3f19ac61a98587bb222ab33ce2680148f5d73dd34e006ef447c321618c67b",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_serviceaccount",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_set--kubectl_set_subject": {
+     "built": "cc8a9576fd9f89489e01998078ca91c55e2fed55a8d7ae98cc0880ca849f5fa6",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-subject.md",
+       "title": "kubectl set subject"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-set-kubectl-set-subject-2.md",
+       "title": "kubectl set subject: Parent Options Inherited"
+      }
+     ],
+     "sha256": "cc8a9576fd9f89489e01998078ca91c55e2fed55a8d7ae98cc0880ca849f5fa6",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_subject",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_taint": {
+     "built": "7a5e9834abac38279be5faae973f0cab1ffca3758f6e6c74b400999feebd7726",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-taint.md",
+       "title": "kubectl taint"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-taint-2.md",
+       "title": "kubectl taint: Parent Options Inherited"
+      }
+     ],
+     "sha256": "7a5e9834abac38279be5faae973f0cab1ffca3758f6e6c74b400999feebd7726",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_taint",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_top": {
+     "built": "149904649d1bb5662ea98ae5997cab174a4f762035bd93e56bd197e4f20564ef",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-top.md",
+       "title": "kubectl top"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-top-2.md",
+       "title": "kubectl top: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "149904649d1bb5662ea98ae5997cab174a4f762035bd93e56bd197e4f20564ef",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_top",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_top--kubectl_top_node": {
+     "built": "10cf79413aa347f421bb46bdf811f8f19348151adc8b3621831fdda9bb4b94b7",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-top-kubectl-top-node.md",
+       "title": "kubectl top node"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-top-kubectl-top-node-2.md",
+       "title": "kubectl top node: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "10cf79413aa347f421bb46bdf811f8f19348151adc8b3621831fdda9bb4b94b7",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_node",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_top--kubectl_top_pod": {
+     "built": "cbe6644da6e792b0f4395fdac76b23047ff4ff1408cfe8c1c14a50a0424a3d98",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-top-kubectl-top-pod.md",
+       "title": "kubectl top pod"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-top-kubectl-top-pod-2.md",
+       "title": "kubectl top pod: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "cbe6644da6e792b0f4395fdac76b23047ff4ff1408cfe8c1c14a50a0424a3d98",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_uncordon": {
+     "built": "0d76adf2f8ef3cd4252d841e53135d8dfc56efa7cfa76d3f017594381b8957c2",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-uncordon.md",
+       "title": "kubectl uncordon"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-uncordon-2.md",
+       "title": "kubectl uncordon: Parent Options Inherited (cont. 1)"
+      }
+     ],
+     "sha256": "0d76adf2f8ef3cd4252d841e53135d8dfc56efa7cfa76d3f017594381b8957c2",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_uncordon",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_version": {
+     "built": "8e31d8095b0dd26beeb8691783ec6aec0ca2e980d81dc0bc0ac6ce51c2f3921f",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-version.md",
+       "title": "kubectl version"
+      }
+     ],
+     "sha256": "8e31d8095b0dd26beeb8691783ec6aec0ca2e980d81dc0bc0ac6ce51c2f3921f",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_version",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    },
+    "kubectl_wait": {
+     "built": "9cd05ca8047cb722a7a54eb88462fc8105e4049d031d6fc27e125d380f83ea46",
+     "outputs": [
+      {
+       "path": "kubectl/general/kubectl-kubectl-wait.md",
+       "title": "kubectl wait"
+      },
+      {
+       "path": "kubectl/general/kubectl-kubectl-wait-2.md",
+       "title": "kubectl wait: Parent Options Inherited"
+      }
+     ],
+     "sha256": "9cd05ca8047cb722a7a54eb88462fc8105e4049d031d6fc27e125d380f83ea46",
+     "url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated/kubectl_wait",
+     "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+    }
+   },
+   "version": "kubectl v1.35 command reference snapshot 2026-12-10"
+  },
   "pine-script-docs": {
    "changed": "2026-11-25",
    "checked": "2026-11-25",
