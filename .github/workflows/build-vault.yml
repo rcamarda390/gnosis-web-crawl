@@ -5,6 +5,10 @@ on:
       vault:
         description: "Vault to build: a folder name under gnosis-vaults/ (worklab, homelab, ...)"
         required: true
+      only:
+        description: "Delta zip: only these subjects (comma separated, must be in the recipe) + root index. Blank = full vault"
+        required: false
+        default: ""
 permissions:
   contents: read
   actions: read
@@ -24,7 +28,7 @@ jobs:
           [ -f "gnosis-vaults/$VAULT/recipe.md" ] || { echo "no gnosis-vaults/$VAULT/recipe.md"; exit 1; }
           d="$(date -u +%Y.%m.%d)"; n=1
           taken() {  # archive: false names the artifact after the file; accept the name with or without .zip
-            for x in "$1" "$1.zip"; do
+            for x in "$1" "$1.zip" "$1-delta" "$1-delta.zip"; do  # full and delta builds share the day's N
               c="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$x" --jq .total_count)" || { echo "artifact lookup failed" >&2; exit 1; }
               [ "$c" != "0" ] && return 0
             done; return 1; }
@@ -36,7 +40,12 @@ jobs:
         env:
           VAULT: ${{ inputs.vault }}
           V: ${{ steps.ver.outputs.v }}
-        run: python3 scripts/build_vault.py "$VAULT" --version "$V" --commit "$GITHUB_SHA"
+          ONLY: ${{ inputs.only }}
+        run: |
+          case "$ONLY" in *[!a-z0-9,\ -]*) echo "only: comma-separated kebab-case subject names"; exit 1;; esac
+          ONLY="$(echo "$ONLY" | tr -d ' ')"
+          python3 scripts/build_vault.py "$VAULT" --version "$V" --commit "$GITHUB_SHA" ${ONLY:+--only "$ONLY"}
+          echo "Z=gnosis-vault-$VAULT-$V${ONLY:+-delta}.zip" >> "$GITHUB_ENV"
       - name: validate
         env:
           DVS_VAULT: build/${{ inputs.vault }}
@@ -45,7 +54,7 @@ jobs:
         id: up
         uses: actions/upload-artifact@v7
         with:
-          path: build/gnosis-vault-${{ inputs.vault }}-${{ steps.ver.outputs.v }}.zip
+          path: build/${{ env.Z }}
           archive: false
           retention-days: 30
       - name: summary
@@ -53,12 +62,33 @@ jobs:
           VAULT: ${{ inputs.vault }}
           V: ${{ steps.ver.outputs.v }}
           URL: ${{ steps.up.outputs.artifact-url }}
+          ONLY: ${{ inputs.only }}
         run: |
           {
-            echo "## Download: [gnosis-vault-$VAULT-$V.zip]($URL) (expires in 30 days)"
+            echo "## Download: [$Z]($URL) (expires in 30 days)"
             echo
             cat "build/$VAULT.report.md"
             echo
+            if [ -n "$ONLY" ]; then
+            echo "## Deploy the delta (homelab: C:/projects/vault is mounted at /docs)"
+            echo
+            echo '1. Unzip into an empty staging folder, and over the vault folder so /docs stays complete (PowerShell):'
+            echo
+            echo '```powershell'
+            echo 'Remove-Item -Recurse -Force C:\projects\vault-delta -ErrorAction SilentlyContinue'
+            echo "Expand-Archive -Path \"\$HOME\\Downloads\\$Z\" -DestinationPath C:\\projects\\vault-delta"
+            echo "Expand-Archive -Path \"\$HOME\\Downloads\\$Z\" -DestinationPath C:\\projects\\vault -Force"
+            echo '```'
+            echo
+            echo '2. Copy the staging folder into the container and ingest only it. Paths inside it match the full vault, so documents keep their keys. Never add --prune or --wipe here: the staging root holds only the delta.'
+            echo
+            echo '```bash'
+            echo 'MSYS_NO_PATHCONV=1 docker exec gnosis-mcp rm -rf /tmp/vault-delta'
+            echo 'MSYS_NO_PATHCONV=1 docker cp C:/projects/vault-delta gnosis-mcp:/tmp/vault-delta'
+            echo 'MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp ingest /tmp/vault-delta --embed'
+            echo '```'
+            exit 0
+            fi
             echo "## Deploy (homelab: C:/projects/vault is mounted at /docs)"
             echo
             echo '1. Back up, empty, unzip (PowerShell):'

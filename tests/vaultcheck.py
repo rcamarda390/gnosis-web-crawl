@@ -129,4 +129,15 @@ assert len(idx) > 1 and all(os.path.getsize(f"{out}/home/{f}") < 4096 for f in i
 assert "(index-2.md)" in open(f"{out}/home/index.md").read()
 assert run("validate.py", env={"DVS_VAULT": f"{out}/home"}).returncode == 0
 assert run("build_vault.py", "work", "--version").returncode != 0, "missing option value is an error, not a traceback"
+
+# delta: --only ships the named subjects + root index at full-vault paths; full vault still built; bad names fail
+r = run("build_vault.py", "work", "--version", "2026.11.25.4", "--only", "beta")
+assert r.returncode == 0, r.stdout + r.stderr
+dz = zipfile.ZipFile(f"{out}/gnosis-vault-work-2026.11.25.4-delta.zip")
+assert sorted(dz.namelist()) == ["by-subject/beta/general/beta-b.md", "by-subject/beta/index.md", "index.md"], dz.namelist()
+assert "by-subject/alpha/index.md" in dz.read("index.md").decode(), "delta root index still lists every vault subject"
+assert sorted(os.listdir(f"{out}/work/by-subject")) == ["alpha", "beta", "gamma"], "full vault folder still built (step 7 added gamma)"
+assert "Delta: beta" in r.stdout, r.stdout
+assert run("build_vault.py", "work", "--only", "s00-a-fairly-long-subject-name").returncode != 0, "subject outside the recipe"
+assert run("build_vault.py", "_all", "--only", "beta").returncode != 0
 print("vaultcheck OK")
