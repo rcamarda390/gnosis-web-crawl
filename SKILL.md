@@ -22,7 +22,7 @@ Ask one question at a time, recommended option first, plus room for a typed answ
 
 1. Add sites to the library. Ask for URL(s). Pick or ask the type (llms if the site serves /llms.txt, github_docs for a repo, sphinx_html for explicit page URLs). Ask a kebab-case name. Ask "add to which vaults? blank = library only, decide later" (list gnosis-vaults/*; never suggest worklab unless the user names it). Show the summary, get an OK, then trigger docs-sync on main once per site: new_name, new_type, new_target, add_to_vaults. Report the PR link. Hand-captured sites (Firecrawl) go into snapshots/<name>/ by PR, with a local_snapshot entry in sources.json.
 2. Assign library subjects to vaults later. Show subjects in library/ that each recipe lacks. Ask which to add or remove. Edit gnosis-vaults/<vault>/recipe.md (lines "- <subject>" under "## Subjects") on a branch, and open a PR after an OK. No crawl.
-3. Build a vault. Ask which vault (list gnosis-vaults/*). Get an OK. Trigger build-vault with vault=<name>. To ship only newly added subjects (fast ingest), also set only=<subject,...>: the zip becomes gnosis-vault-<name>-<V>-delta.zip with just those subjects + root index, at full-vault paths. When the run finishes, give the artifact download link from the run summary (artifact gnosis-vault-<name>-YYYY.MM.DD.N.zip) and the deploy steps below.
+3. Build a vault. Ask which vault (list gnosis-vaults/*). Get an OK. Trigger build-vault with vault=<name>. To ship only newly added subjects (fast ingest), also set only=<subject,...>: the zip becomes gnosis-vault-<name>-<V>-delta.zip with just those subjects + root index, at full-vault paths. For a worklab delta, print the Worklab delta deploy handoff below with <V> and <N> filled in. When the run finishes, give the artifact download link from the run summary (artifact gnosis-vault-<name>-YYYY.MM.DD.N.zip) and the deploy steps below.
 4. Refresh subjects. Trigger docs-sync with sources=<names> (or all). Report the PR.
 5. New vault. Create gnosis-vaults/<name>/recipe.md (# <name>, Purpose line, ## Subjects list) by PR after an OK.
 
@@ -44,9 +44,143 @@ MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp diff /docs
 MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp ingest /docs --embed
 ```
 
-Delta zip (build-vault only=...): unzip into an empty staging folder and over the vault folder, then ingest only the staging folder (homelab: docker cp it to /tmp/vault-delta in the container). Paths match the full vault, so keys match and later full ingests skip them by hash. Never --prune or --wipe a delta root: it holds only the delta.
+Delta zip (build-vault only=...; worklab: see Worklab delta deploy below): unzip into an empty staging folder and over the vault folder, then ingest only the staging folder (homelab: docker cp it to /tmp/vault-delta in the container). Paths match the full vault, so keys match and later full ingests skip them by hash. Never --prune or --wipe a delta root: it holds only the delta.
 
 --prune (drops DB documents whose file is not under /docs) and --wipe (empties the whole DB) only with the user's explicit OK. After ingest, get_graph_stats total_docs should match the build report's ingested count, give or take one. Back up hand-written files in C:/projects/vault (for example by-subject/homelab/) before emptying it: they are not in the library.
+
+## Worklab delta deploy (agent handoff: print for the user's internal agent, never run here)
+
+For a delta zip from build-vault only=<subjects>. Give this block to the worklab agent with <V> = the build version (from the zip name) and <N> = the delta file count from the run summary ("Delta: ... N files"). worklab servers are offline: the user carries the zip to /tmp on the server. Container gnosis-mcp; its vault mount is not known in advance, so the agent discovers it.
+
+````markdown
+# HANDOFF: ingest gnosis worklab DELTA vault into container gnosis-mcp
+
+## Goal
+Add new subjects to running gnosis-mcp DB WITHOUT re-ingesting full vault.
+Delta zip = by-subject/<new subjects>/ + root index.md. <N> .md files.
+Paths inside zip == paths in full vault -> same gnosis doc keys. Ingest only delta folder.
+Delta index.md = FULL worklab index (lists every subject): overwriting the vault's index.md loses nothing.
+
+## Current state
+- Host file: /tmp/gnosis-vault-worklab-<V>-delta.zip (user may already have extracted it to /tmp/vault-delta)
+- Container name: gnosis-mcp. Runs gnosis-mcp CLI inside.
+- Vault mount between host and container: UNKNOWN. Discover in step 1.
+- gnosis doc identity = file path RELATIVE TO INGEST ROOT. Ingest root must be the delta folder root (holds index.md + by-subject/).
+
+## HARD RULES (never break)
+- NEVER use --prune or --wipe. --prune on delta root = deletes every DB doc not in delta (≈ whole DB). --wipe = empties DB.
+- NEVER ingest a subfolder (e.g. .../by-subject/kubectl) as root -> wrong keys, duplicate docs.
+- NEVER delete or empty the existing vault folder. Additive only.
+- Do NOT restart, recreate or stop the container. Do NOT change its config/mounts.
+- No installs. Use only tools already present (docker or podman, unzip or python3).
+- Any check below fails or output surprising -> STOP, report exact command + output. Do not improvise.
+
+## Steps
+
+### 0. Container runtime + container up
+```bash
+docker ps --filter name=gnosis-mcp --format '{{.Names}} {{.Status}} {{.Image}}'
+```
+- Empty -> try `sudo docker ...` or `podman ps ...`. Use whichever works for every command below (substitute `docker`).
+- Not running -> STOP, report.
+
+### 1. Discover mounts (the mapping)
+```bash
+docker inspect gnosis-mcp --format '{{range .Mounts}}{{.Type}} {{.Source}} -> {{.Destination}} rw={{.RW}}{{println}}{{end}}'
+docker inspect gnosis-mcp --format '{{.Config.Cmd}} {{.Config.Entrypoint}}'
+docker inspect gnosis-mcp --format '{{range .Config.Env}}{{println .}}{{end}}' | grep -i gnosis | sed -E 's/(PASSWORD|SECRET|TOKEN|KEY)=.*/\1=***REDACTED***/I'
+```
+Record:
+- VAULT_DST = container path that holds the vault (has index.md + by-subject/). Likely /docs. Verify:
+  `docker exec gnosis-mcp ls <VAULT_DST>` must show index.md and by-subject.
+- VAULT_SRC = matching host path (Source).
+- WATCH = does Cmd/Entrypoint contain `--watch` or `serve ... --watch`? (yes/no)
+- Never print DB passwords/URLs with credentials in the report.
+
+### 2. Extract delta on host (skip if /tmp/vault-delta already has <N> files)
+```bash
+rm -rf /tmp/vault-delta
+unzip -q /tmp/gnosis-vault-worklab-<V>-delta.zip -d /tmp/vault-delta \
+  || python3 -m zipfile -e /tmp/gnosis-vault-worklab-<V>-delta.zip /tmp/vault-delta
+find /tmp/vault-delta -type f | wc -l            # expect <N>
+ls /tmp/vault-delta                               # expect: by-subject  index.md
+ls /tmp/vault-delta/by-subject                    # expect: the delta subjects only
+find /tmp/vault-delta -type f ! -name '*.md' | wc -l   # expect 0
+```
+
+### 3. Baseline doc count (before)
+```bash
+docker exec gnosis-mcp gnosis-mcp --help
+```
+- If a stats/status subcommand exists, run it, record total docs = BEFORE. If none, note "no CLI stats" and continue.
+
+### 4. Copy delta INTO container (separate root, not under VAULT_DST)
+```bash
+docker exec gnosis-mcp rm -rf /tmp/vault-delta
+docker cp /tmp/vault-delta gnosis-mcp:/tmp/vault-delta
+docker exec gnosis-mcp sh -c 'find /tmp/vault-delta -type f | wc -l'   # expect <N>
+docker exec gnosis-mcp ls /tmp/vault-delta                             # expect: by-subject  index.md
+```
+- rm first: if target exists, docker cp nests it (/tmp/vault-delta/vault-delta) -> wrong root.
+- docker cp fails (read-only fs) -> STOP, report. Do not put delta inside VAULT_DST as a subfolder.
+
+### 5. Preview (read-only)
+```bash
+docker exec gnosis-mcp gnosis-mcp diff /tmp/vault-delta
+```
+Expect: about <N>-1 new docs under the delta subjects' by-subject/ folders, index.md changed. Nothing about other subjects.
+- If it reports other subjects as removed/deleted -> that's only diff vs this root; OK ONLY if no ingest flag would delete. Still: report it, do not add flags.
+- Keys shown must start with `by-subject/` or be `index.md`. If keys start with `/tmp/` or `vault-delta/` -> STOP, report.
+
+### 6. Ingest delta
+```bash
+docker exec gnosis-mcp gnosis-mcp ingest /tmp/vault-delta --embed
+```
+Exactly this. No other flags. Record full summary output (ingested / skipped / errors).
+- Embedding errors (model/provider unreachable) -> STOP, report output. Do not retry with other flags.
+
+### 7. Make host vault folder match DB (additive)
+```bash
+cp "<VAULT_SRC>/index.md" /tmp/index.md.before-delta
+unzip -o -q /tmp/gnosis-vault-worklab-<V>-delta.zip -d "<VAULT_SRC>" \
+  || python3 -c "import zipfile;zipfile.ZipFile('/tmp/gnosis-vault-worklab-<V>-delta.zip').extractall('<VAULT_SRC>')"
+ls "<VAULT_SRC>/by-subject"     # now includes the delta subjects + all previous subjects
+```
+- Permission denied -> retry with sudo once; still fails -> STOP, report (DB already updated, folder sync pending).
+- If WATCH=yes, container may auto-ingest these files; same keys + same content hash -> expected no-op. Fine.
+
+### 8. Verify (after)
+```bash
+docker exec gnosis-mcp gnosis-mcp diff "<VAULT_DST>"
+```
+Expect: no changes (folder == DB). Run stats command again if exists -> AFTER ≈ BEFORE + <N> (a few less OK: files <50 chars skipped; index.md replaces an existing doc).
+
+### 9. Cleanup (only after step 8 OK)
+```bash
+docker exec gnosis-mcp rm -rf /tmp/vault-delta
+rm -rf /tmp/vault-delta
+```
+Keep /tmp/gnosis-vault-worklab-<V>-delta.zip and /tmp/index.md.before-delta until user confirms.
+
+## Acceptance criteria
+- Step 6 ingest exit 0, ~<N> docs ingested, 0 errors.
+- Step 8 diff on VAULT_DST shows no pending changes.
+- Search works: a query on each delta subject (e.g. "kubectl rollout undo", "terraform state mv") returns its by-subject/<subject>/... docs.
+- No --prune/--wipe used. Container not restarted. Existing vault files untouched except index.md overwritten.
+
+## Report back (to user)
+- Runtime used (docker/sudo docker/podman), VAULT_SRC -> VAULT_DST, WATCH yes/no
+- Counts: host files <N>, container files <N>, BEFORE/AFTER docs (or "no CLI stats")
+- Full output of steps 5, 6, 8 (trim to summary lines if long; secrets redacted)
+- Any STOP hit: step, command, exact output
+
+## Open questions (report, don't guess)
+- Is VAULT_DST really /docs? Is the mount rw?
+- Which extractor was available on host: unzip or python3?
+- Does gnosis-mcp CLI in this image have a stats command?
+````
+
+First use (2026-12-10): gnosis-vault-worklab-2026.12.10.1-delta.zip, <N> = 298 (terraform-cli, kubectl). Not yet confirmed run end to end on worklab: the stats subcommand and a writable container /tmp are assumptions the agent checks.
 
 ## Sources (20 entries)
 
