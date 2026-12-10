@@ -54808,6 +54808,602 @@
    },
    "version": "tailscale-docs snapshot 2026-11-25"
   },
+  "terraform-cli": {
+   "changed": "2026-12-10",
+   "checked": "2026-12-10",
+   "head": "",
+   "pages": {
+    "0.12upgrade": {
+     "built": "eb1b41305a8a699d06132cb16bc5bff22d9e9b0c736e3c88473d62f7d567b6df",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-0-12upgrade.md",
+       "title": "Command: 0.12upgrade"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-0-12upgrade-2.md",
+       "title": "Command: 0.12upgrade: Batch Usage"
+      }
+     ],
+     "sha256": "eb1b41305a8a699d06132cb16bc5bff22d9e9b0c736e3c88473d62f7d567b6df",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/0.12upgrade",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "0.13upgrade": {
+     "built": "1a31fca20d1026dfc3977fe571b88af0bf4013e09d83bd1f9a204f8b6e56cc00",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-0-13upgrade.md",
+       "title": "Command: 0.13upgrade"
+      }
+     ],
+     "sha256": "1a31fca20d1026dfc3977fe571b88af0bf4013e09d83bd1f9a204f8b6e56cc00",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/0.13upgrade",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "apply": {
+     "built": "1b294ae17407ea7f3bc49a1e3221f92c723b9dc756e1c0b9cf6459a0908bbbe7",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-apply.md",
+       "title": "Command: apply"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-apply-2.md",
+       "title": "Command: apply: Apply Options (cont. 2)"
+      }
+     ],
+     "sha256": "1b294ae17407ea7f3bc49a1e3221f92c723b9dc756e1c0b9cf6459a0908bbbe7",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/apply",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "console": {
+     "built": "b094ed430df767f95f6306568ddf23d2008f590549d241a1b4f2fca6a66e138a",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-console.md",
+       "title": "Command: console"
+      }
+     ],
+     "sha256": "b094ed430df767f95f6306568ddf23d2008f590549d241a1b4f2fca6a66e138a",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/console",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "destroy": {
+     "built": "b175d902b3b451eebbb8358a2de47b23d4bff6ea37ef5e48b57bf1760c9f5c03",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-destroy.md",
+       "title": "Command: destroy"
+      }
+     ],
+     "sha256": "b175d902b3b451eebbb8358a2de47b23d4bff6ea37ef5e48b57bf1760c9f5c03",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/destroy",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "env": {
+     "built": "dc2fe5d7e29adb8005bc33187a69490430efd9e3428c9690da02cde55be3a86a",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-env.md",
+       "title": "Command: env"
+      }
+     ],
+     "sha256": "dc2fe5d7e29adb8005bc33187a69490430efd9e3428c9690da02cde55be3a86a",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/env",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "fmt": {
+     "built": "3b45da4a7e9f6144f39e72596214529f6316ec7235e941f7dbd8748b71e2a8ab",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-fmt.md",
+       "title": "Command: fmt"
+      }
+     ],
+     "sha256": "3b45da4a7e9f6144f39e72596214529f6316ec7235e941f7dbd8748b71e2a8ab",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/fmt",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "force-unlock": {
+     "built": "0607038316bc1b8b6bcab8d45a7eb3d3b2be1e0a7ac4be533769e0c56803ba49",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-force-unlock.md",
+       "title": "Command: force-unlock"
+      }
+     ],
+     "sha256": "0607038316bc1b8b6bcab8d45a7eb3d3b2be1e0a7ac4be533769e0c56803ba49",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/force-unlock",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "get": {
+     "built": "1eb63ddc8e829e98f15e82d8681993540712096711e4afd0ef7a54dab3d5e015",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-get.md",
+       "title": "Command: get"
+      }
+     ],
+     "sha256": "1eb63ddc8e829e98f15e82d8681993540712096711e4afd0ef7a54dab3d5e015",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/get",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "graph": {
+     "built": "37c5e070a139727c52b760bb819a0a066bc21703deee78dc24912b27ce21187b",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-graph.md",
+       "title": "Command: graph"
+      }
+     ],
+     "sha256": "37c5e070a139727c52b760bb819a0a066bc21703deee78dc24912b27ce21187b",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/graph",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "import": {
+     "built": "58a07b3856e40542ba4bffa87e3388c674559cc3b060d9facfcc3699e055ccb3",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-import.md",
+       "title": "Command: import"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-import-2.md",
+       "title": "Command: import: Provider Configuration"
+      }
+     ],
+     "sha256": "58a07b3856e40542ba4bffa87e3388c674559cc3b060d9facfcc3699e055ccb3",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/import",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "index": {
+     "built": "76960bd353d0c5e0f70855f79d929641191a50b0e3125728159d3eedba20fa6d",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-index.md",
+       "title": "Basic CLI Features"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-index-2.md",
+       "title": "Basic CLI Features: Switching working directory with -chdir"
+      }
+     ],
+     "sha256": "76960bd353d0c5e0f70855f79d929641191a50b0e3125728159d3eedba20fa6d",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "init": {
+     "built": "d023cb3edee299ce7ecb9911a6f6a725b86a50ea7a6091ca8da80da2eafbf5d3",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-init.md",
+       "title": "Command: init"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-init-2.md",
+       "title": "Command: init: Child Module Installation"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-init-3.md",
+       "title": "Command: init: Passing a Different Configuration Directory"
+      }
+     ],
+     "sha256": "d023cb3edee299ce7ecb9911a6f6a725b86a50ea7a6091ca8da80da2eafbf5d3",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/init",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "login": {
+     "built": "6ef97c72a809a87f8e36f2e24d59ab1ed4d5419564b05b060a225987a16382e2",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-login.md",
+       "title": "Command: login"
+      }
+     ],
+     "sha256": "6ef97c72a809a87f8e36f2e24d59ab1ed4d5419564b05b060a225987a16382e2",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/login",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "logout": {
+     "built": "acf10bfa07076b4d2bf27ba19df1ed07d4827cdad42e64775573a2e63a5a3364",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-logout.md",
+       "title": "Command: logout"
+      }
+     ],
+     "sha256": "acf10bfa07076b4d2bf27ba19df1ed07d4827cdad42e64775573a2e63a5a3364",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/logout",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "output": {
+     "built": "71b261e71b416a0457c9ab936f648e8b43a1e33473335e35eb1c09b24ac6f469",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-output.md",
+       "title": "Command: output"
+      }
+     ],
+     "sha256": "71b261e71b416a0457c9ab936f648e8b43a1e33473335e35eb1c09b24ac6f469",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/output",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "plan": {
+     "built": "359246abfe251dc757ee9312ec1821cb50cac4e01743599930027c163a49085d",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-plan.md",
+       "title": "Command: plan"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-plan-2.md",
+       "title": "Command: plan: Planning Modes"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-plan-3.md",
+       "title": "Command: plan: Planning Options (cont. 1)"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-plan-4.md",
+       "title": "Command: plan: Resource Targeting"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-plan-5.md",
+       "title": "Command: plan: Other Options (cont. 1)"
+      }
+     ],
+     "sha256": "359246abfe251dc757ee9312ec1821cb50cac4e01743599930027c163a49085d",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/plan",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "providers": {
+     "built": "a93bd49679e5585491f7a39e1fb38c8e43859d41f558901d3c486cda75048d80",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-providers.md",
+       "title": "Command: providers"
+      }
+     ],
+     "sha256": "a93bd49679e5585491f7a39e1fb38c8e43859d41f558901d3c486cda75048d80",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/providers",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "providers--lock": {
+     "built": "e60e0fd98db559fe236d7dd0ebbc612f1fdbfb10ecf44e0f032f0359e719d8b7",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-providers-lock.md",
+       "title": "Command: terraform providers lock"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-providers-lock-2.md",
+       "title": "Command: terraform providers lock: Usage (cont. 1)"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-providers-lock-3.md",
+       "title": "Command: terraform providers lock: Lock Entries for In-house Providers"
+      }
+     ],
+     "sha256": "e60e0fd98db559fe236d7dd0ebbc612f1fdbfb10ecf44e0f032f0359e719d8b7",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/providers/lock",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "providers--mirror": {
+     "built": "2ab3c2f4f3e5ebdd5415c9047fb895840fd825354a79823670d1ae1e92010d68",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-providers-mirror.md",
+       "title": "Command: terraform providers mirror"
+      }
+     ],
+     "sha256": "2ab3c2f4f3e5ebdd5415c9047fb895840fd825354a79823670d1ae1e92010d68",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/providers/mirror",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "providers--schema": {
+     "built": "a18c05f37cd5a0599dccc8d9a11235e5c804331d10b73953ad2ddd797f566cda",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-providers-schema.md",
+       "title": "Command: terraform providers schema"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-providers-schema-2.md",
+       "title": "Command: terraform providers schema: Block Representation"
+      }
+     ],
+     "sha256": "a18c05f37cd5a0599dccc8d9a11235e5c804331d10b73953ad2ddd797f566cda",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/providers/schema",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "push": {
+     "built": "68b547ea3fd20c1ed7c567793eda08cc761da9fab80823162f380c8a78ab1fe0",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-push.md",
+       "title": "Command: push"
+      }
+     ],
+     "sha256": "68b547ea3fd20c1ed7c567793eda08cc761da9fab80823162f380c8a78ab1fe0",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/push",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "refresh": {
+     "built": "258ac5976329da91a278f7ff8952e4b81ff1298a0fa62aaf3f3324def230e2ab",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-refresh.md",
+       "title": "Command: refresh"
+      }
+     ],
+     "sha256": "258ac5976329da91a278f7ff8952e4b81ff1298a0fa62aaf3f3324def230e2ab",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/refresh",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "show": {
+     "built": "1978d1602603cf56018418794df65a4fff56c5497b50b3da00f5add961f6b1c4",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-show.md",
+       "title": "Command: show"
+      }
+     ],
+     "sha256": "1978d1602603cf56018418794df65a4fff56c5497b50b3da00f5add961f6b1c4",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/show",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "state": {
+     "built": "0d52155616c3471d3af7fa34dcaf6aecea704bc5d6b2b76d2a27d391fe39fddb",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-state.md",
+       "title": "State Command"
+      }
+     ],
+     "sha256": "0d52155616c3471d3af7fa34dcaf6aecea704bc5d6b2b76d2a27d391fe39fddb",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/state",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "state--list": {
+     "built": "73d05f98113b55334c6be04e5d32ef157afe3a837ece41ffb7d3e73e330e307c",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-state-list.md",
+       "title": "Command: state list"
+      }
+     ],
+     "sha256": "73d05f98113b55334c6be04e5d32ef157afe3a837ece41ffb7d3e73e330e307c",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/state/list",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "state--mv": {
+     "built": "5919c74031c9dfb8efba3957a3aa62cf22a094bf0dc20ebf80f834a1b47c2e35",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-state-mv.md",
+       "title": "Command: state mv"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-state-mv-2.md",
+       "title": "Command: state mv: Example: Move a Resource Into a Module"
+      }
+     ],
+     "sha256": "5919c74031c9dfb8efba3957a3aa62cf22a094bf0dc20ebf80f834a1b47c2e35",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/state/mv",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "state--pull": {
+     "built": "0ab35ed2e168f7ec6d4c61187f94333350266305344b7a2af015476757a16270",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-state-pull.md",
+       "title": "Command: state pull"
+      }
+     ],
+     "sha256": "0ab35ed2e168f7ec6d4c61187f94333350266305344b7a2af015476757a16270",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/state/pull",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "state--push": {
+     "built": "d4ea935d2407b17f00fd96d5dafbc3430d58333db9f2c5ce48167ad1018c3bde",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-state-push.md",
+       "title": "Command: state push"
+      }
+     ],
+     "sha256": "d4ea935d2407b17f00fd96d5dafbc3430d58333db9f2c5ce48167ad1018c3bde",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/state/push",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "state--replace-provider": {
+     "built": "2be2354e8c2846f57f03d5391adcc4a4e9af034ab379143d8b305d9cbbf41753",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-state-replace-provider.md",
+       "title": "Command: state replace-provider"
+      }
+     ],
+     "sha256": "2be2354e8c2846f57f03d5391adcc4a4e9af034ab379143d8b305d9cbbf41753",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/state/replace-provider",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "state--rm": {
+     "built": "38aa55534cc9a19aea1adcf2b1711b65a3842da446fccadee214a57becc3aae1",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-state-rm.md",
+       "title": "Command: state rm"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-state-rm-2.md",
+       "title": "Command: state rm: Example: Remove a Particular Instance of a Resource using for_each"
+      }
+     ],
+     "sha256": "38aa55534cc9a19aea1adcf2b1711b65a3842da446fccadee214a57becc3aae1",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/state/rm",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "state--show": {
+     "built": "55f4fe6d89d3646b31000bde20f6086f0ee288b45a83b1a00a3adff74c91cc36",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-state-show.md",
+       "title": "Command: state show"
+      }
+     ],
+     "sha256": "55f4fe6d89d3646b31000bde20f6086f0ee288b45a83b1a00a3adff74c91cc36",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/state/show",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "taint": {
+     "built": "d1565d4bf6b705bd84cb768dd136f4304593b5e4e1ab0fb53d6fa97313de237d",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-taint.md",
+       "title": "Command: taint"
+      }
+     ],
+     "sha256": "d1565d4bf6b705bd84cb768dd136f4304593b5e4e1ab0fb53d6fa97313de237d",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/taint",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "test": {
+     "built": "4d9755441a54f57aa149977f153112fdd581294a241c1d29fcb27cd4151677f5",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-test.md",
+       "title": "Command: test"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-test-2.md",
+       "title": "Command: test: Example: Test Directory Structure and Commands"
+      }
+     ],
+     "sha256": "4d9755441a54f57aa149977f153112fdd581294a241c1d29fcb27cd4151677f5",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/test",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "untaint": {
+     "built": "0ed239f992141217ba727211306d96dbfe40e86337608b4853b8c61cb1553928",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-untaint.md",
+       "title": "Command: untaint"
+      }
+     ],
+     "sha256": "0ed239f992141217ba727211306d96dbfe40e86337608b4853b8c61cb1553928",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/untaint",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "validate": {
+     "built": "b2e24f14cfcec8c974f7c13f6bee34bd03ffc0924e5057d216756583eb0491e0",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-validate.md",
+       "title": "Command: validate"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-validate-2.md",
+       "title": "Command: validate: JSON Output Format (cont. 1)"
+      },
+      {
+       "path": "terraform-cli/general/terraform-cli-validate-3.md",
+       "title": "Command: validate: JSON Output Format (cont. 4)"
+      }
+     ],
+     "sha256": "b2e24f14cfcec8c974f7c13f6bee34bd03ffc0924e5057d216756583eb0491e0",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/validate",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "version": {
+     "built": "f498520a7cb7b58bb7d801e2587a998e1643193ff0cb73ef80fd48cc63ca242c",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-version.md",
+       "title": "Command: version"
+      }
+     ],
+     "sha256": "f498520a7cb7b58bb7d801e2587a998e1643193ff0cb73ef80fd48cc63ca242c",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/version",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "workspace": {
+     "built": "a897b1a0afcbf65fd9d33be9f311194790eb966fee3f4c0aaf98fcbb808cc256",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-workspace.md",
+       "title": "Command: workspace"
+      }
+     ],
+     "sha256": "a897b1a0afcbf65fd9d33be9f311194790eb966fee3f4c0aaf98fcbb808cc256",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/workspace",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "workspace--delete": {
+     "built": "4e3230f7f068a8ed93abc9c4f8408908c67d4eb5212004db18055ddcf1c40788",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-workspace-delete.md",
+       "title": "Command: workspace delete"
+      }
+     ],
+     "sha256": "4e3230f7f068a8ed93abc9c4f8408908c67d4eb5212004db18055ddcf1c40788",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/workspace/delete",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "workspace--list": {
+     "built": "229395bbd5b62790f74785ae424dc5c74ca1e942eb16881f36809662d50cee07",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-workspace-list.md",
+       "title": "Command: workspace list"
+      }
+     ],
+     "sha256": "229395bbd5b62790f74785ae424dc5c74ca1e942eb16881f36809662d50cee07",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/workspace/list",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "workspace--new": {
+     "built": "75047ea55e271fd43b4c41da0bfbfc9d08ae5fc56a7014cf1b066cd8b81a9b8b",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-workspace-new.md",
+       "title": "Command: workspace new"
+      }
+     ],
+     "sha256": "75047ea55e271fd43b4c41da0bfbfc9d08ae5fc56a7014cf1b066cd8b81a9b8b",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/workspace/new",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "workspace--select": {
+     "built": "45433162550d56908cc00a626b6a127b3ee61e6f31c9efa49158bf36c2ff8c39",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-workspace-select.md",
+       "title": "Command: workspace select"
+      }
+     ],
+     "sha256": "45433162550d56908cc00a626b6a127b3ee61e6f31c9efa49158bf36c2ff8c39",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/workspace/select",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    },
+    "workspace--show": {
+     "built": "c085bfd6278ba5af3ca1f0b9568d92768e9cb0944113c05cc2523dd34673fbe3",
+     "outputs": [
+      {
+       "path": "terraform-cli/general/terraform-cli-workspace-show.md",
+       "title": "Command: workspace show"
+      }
+     ],
+     "sha256": "c085bfd6278ba5af3ca1f0b9568d92768e9cb0944113c05cc2523dd34673fbe3",
+     "url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands/workspace/show",
+     "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+    }
+   },
+   "version": "Terraform CLI v1.9.x command reference snapshot 2026-12-10"
+  },
   "vscode-docs": {
    "changed": "2026-11-25",
    "checked": "2026-11-25",

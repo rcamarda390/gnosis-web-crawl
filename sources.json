@@ -344,6 +344,13 @@
         "^/docs"
       ],
       "version_label": "tailscale.com/docs latest"
+    },
+    {
+      "name": "terraform-cli",
+      "type": "local_snapshot",
+      "base_url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands",
+      "version_label": "Terraform CLI v1.9.x command reference snapshot",
+      "snapshot_date": "2026-12-10"
     }
   ]
 }
