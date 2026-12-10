@@ -1,0 +1,12 @@
+{
+ "name": "kubectl",
+ "type": "local_snapshot",
+ "source_url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated",
+ "source_version": "kubectl v1.35 command reference snapshot 2026-12-10",
+ "capture": "snapshot",
+ "snapshot_date": "2026-12-10",
+ "last_checked": "2026-12-10",
+ "last_changed": "2026-12-10",
+ "pages": 112,
+ "files": 233
+}

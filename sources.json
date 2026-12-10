@@ -351,6 +351,13 @@
       "base_url": "https://developer.hashicorp.com/terraform/cli/v1.9.x/commands",
       "version_label": "Terraform CLI v1.9.x command reference snapshot",
       "snapshot_date": "2026-12-10"
+    },
+    {
+      "name": "kubectl",
+      "type": "local_snapshot",
+      "base_url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated",
+      "version_label": "kubectl v1.35 command reference snapshot",
+      "snapshot_date": "2026-12-10"
     }
   ]
 }
