@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Environment Variables (cont. 3)"
+title: "agentmemory README: Lessons"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Environment Variables (cont. 3)."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Lessons."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-24.md
@@ -15,47 +15,28 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Environment Variables (cont. 3).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Lessons.
 
-## Environment Variables (cont. 3)
+## Lessons
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | /agentmemory/health | Health check (always public) |
-| GET | /agentmemory/status | What is wrong and how to fix it (HTML for browsers, JSON otherwise) |
-| GET | /agentmemory/viewer/snapshot | Everything the viewer shows, in one response |
-| POST | /agentmemory/session/start | Start session + get context |
-| POST | /agentmemory/session/end | End session; final: false (per-turn hooks) defers completion until the session is idle |
-| POST | /agentmemory/observe | Capture observation (see capture delivery below) |
-| GET | /agentmemory/capture | Capture inbox, dead letters and offline spool |
-| POST | /agentmemory/capture/retry | Retry dead-letter captures |
-| POST | /agentmemory/capture/drain | Send the local offline spool now |
-| POST | /agentmemory/smart-search | Hybrid search |
-| POST | /agentmemory/context | Generate context |
-| POST | /agentmemory/remember | Save to long-term memory |
-| POST | /agentmemory/forget | Delete observations |
-| POST | /agentmemory/enrich | File context + memories + bugs |
-| GET | /agentmemory/profile | Project profile |
-| GET | /agentmemory/export | Export all data |
-| POST | /agentmemory/import | Import from JSON |
-| POST | /agentmemory/graph/query | Knowledge graph query |
-| POST | /agentmemory/graph/reset | Start an empty graph generation; retain observations and memories |
-| POST | /agentmemory/graph/compact | Trim oversized graph provenance |
-| POST | /agentmemory/team/share | Share with team |
-| GET | /agentmemory/audit | Audit trail |
+Save a correction with memory_lesson_save. Saving the same lesson text reinforces the existing record. memory_lesson_recall ranks matches by text relevance, confidence and recency. Scheduled decay lowers confidence over time and can retire unreinforced lessons. Set LESSON_DECAY_ENABLED=false to disable the sweep.
 
-Full endpoint list: [generated REST reference](https://github.com/rohitg00/agentmemory/blob/HEAD/plugin/skills/agentmemory-rest-api/REFERENCE.md)
+## Actions
 
-</details>
+Create a work item with memory_action_create. Dependencies can leave it blocked until its prerequisites are done. Use memory_frontier to find available work, then memory_action_update to mark it active, record a result when done or mark it cancelled. For scheduled work with token permissions, use [workspace jobs](by-subject/agentmemory/docs/agentmemory-docs-workspaces.md).
 
-## Environment Variables (cont. 4)
+## Crystals
 
-Capture delivery. Hooks send each observation once to POST /agentmemory/observe with an eventId. It is the host's own id for the call when the payload has one (for example Claude Code's tool_use_id), otherwise a hash of the session, hook type, tool name, input, output and host timestamp. The server writes the event to a capture inbox in the state store, stores the observation, then removes the inbox entry. The status code says what happened:
+A crystal summarizes finished actions into a narrative, outcomes, affected files and lessons. Pass comma-separated actionIds to memory_crystallize with a model provider configured. All selected actions must be done or cancelled. Check the linked source actions before relying on a summary.
 
-| Status | status field | Meaning |
-|---|---|---|
-| 201 | accepted | Stored. observationId is the new observation. |
-| 202 | accepted (state: "retrying") | Accepted, but storing failed. The server retries it, also after a restart. |
-| 200 | duplicate | This eventId was already accepted. observationId is the existing observation; nothing new is stored. |
-| 400 / 422 | rejected | Invalid payload, or storing failed for good (the event is kept as a dead letter). |
-| 503 | rejected (retryable: true) | The inbox is full (AGENTMEMORY_CAPTURE_INBOX_MAX). Hooks spool the event and send it later. |
+## Viewer access
+
+Open [the local viewer](http://localhost:3113) in a browser.
+
+The viewer server binds to 127.0.0.1 by default and attaches the server secret when it forwards requests to the REST API. On a non-loopback bind, the HTML shell remains public but every proxy request requires the bearer; the viewer prompts for it and keeps it for the browser tab, or in the browser's local storage when Remember on this device is ticked (forget saved secret in the viewer footer removes it, and a rejected secret is removed automatically). Configure explicit host/origin allowlists and TLS before exposing a viewer. The REST-served /agentmemory/viewer endpoint follows the normal bearer-token rules and redirects browsers without a token to the viewer port. CSP headers use a per-response script nonce and disable inline handler attributes (script-src-attr 'none').
+
+<h2 id="configuration"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-config.svg"><img src="assets/tags/section-config.svg" alt="Configuration" height="32" /></picture></h2>
+
+## LLM Providers
+
+agentmemory sends session content to an LLM only after you select a provider with AGENTMEMORY_LLM_PROVIDER, or turn on the Claude Agent SDK fallback with AGENTMEMORY_ALLOW_AGENT_SDK=true. A key that exists in your environment for another tool is never enough. A selected provider makes LLM-backed operations available (session summaries, consolidation, reflection), but it does not enable LLM-written observation compression on its own. That path also requires AGENTMEMORY_AUTO_COMPRESS=true.

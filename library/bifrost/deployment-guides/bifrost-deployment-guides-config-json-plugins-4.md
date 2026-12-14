@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/plugins.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Plugins: Plugin Array Structure (cont. 5)."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-plugins.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Plugins
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/plugins.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Plugins: Plugin Array Structure (cont. 5).
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/plugins.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Plugins: Plugin Array Structure (cont. 5).
 
 ## Plugin Array Structure (cont. 5)
 
@@ -92,7 +92,7 @@ WASM plugin:
 }
 ```
 
-See [Writing Go Plugins](https://docs.getbifrost.ai/plugins/writing-go-plugin.md) for new plugin development. The [WASM plugin guide](https://docs.getbifrost.ai/plugins/writing-wasm-plugin.md) is deprecated and retained for existing deployments while webhook-based plugins are being added.
+See [Writing Go Plugins](by-subject/bifrost/plugins/bifrost-plugins-writing-go-plugin.md) for new plugin development. The [WASM plugin guide](by-subject/bifrost/plugins/bifrost-plugins-writing-wasm-plugin.md) is deprecated and retained for existing deployments while webhook-based plugins are being added.
 
 Placement and ordering (DB-backed only):
 

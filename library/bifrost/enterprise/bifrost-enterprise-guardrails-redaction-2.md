@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails/redaction.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Redaction Modes: Bifrost-Managed vs Provider-Managed Rewrites (cont. 1)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-redaction.md
@@ -14,11 +14,13 @@ relates_to:
 
 # Redaction Modes
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails/redaction.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Redaction Modes: Bifrost-Managed vs Provider-Managed Rewrites (cont. 1).
+> Source: https://docs.getbifrost.ai/enterprise/guardrails/redaction.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Redaction Modes: Bifrost-Managed vs Provider-Managed Rewrites (cont. 1).
 
 ## Bifrost-Managed vs Provider-Managed Rewrites (cont. 1)
 
 Noma Security uses Noma-controlled, Bifrost-applied redaction. The Runtime Protection profile assigned to the Noma application decides when content is masked. For a mask decision, Noma reports the sensitive values it found, and Bifrost replaces every occurrence of them in the masked message, tool-call argument, or tool result using the profile's redaction_strategy and redaction_mode. A masked value Bifrost cannot locate in the content fails closed instead of forwarding the original content.
+
+Dash Security uses provider-managed transformation. A Redact data action in a Dash Interactions policy returns the masked prompt or response text, and Bifrost applies it to the request or response. Dash profiles do not expose Bifrost action, strategy, or mode settings. See [Dash Security](by-subject/bifrost/integrations/bifrost-integrations-guardrails-dash-security.md).
 
 ## Actions
 
@@ -39,7 +41,7 @@ Strategies control the replacement value used by the non-reversible runtime mode
 | Strategy | Example | Notes |
 | - | - | - |
 | replace | alex@example.com -> [EMAIL] | Default strategy. Keeps only the entity type. |
-| mask | alex@example.com -> [EMAIL:****************] | Preserves approximate value length with *. |
+| mask | alex@example.com -> `[EMAIL:****************]` | Preserves approximate value length with *. |
 | hash | alex@example.com -> [EMAIL:8c7dd922ad47494f] | Uses a deterministic short hash for the detected value. |
 
 Reversible modes use numbered placeholders such as [EMAIL-1] so a permitted user can reveal the original values in Bifrost logs.
@@ -68,19 +70,3 @@ The same modes apply at both guardrail targets:
 | MCP | Parsed tool arguments before execution | Text-bearing tool results after execution | Arguments, result, and related error fields |
 
 For reversible MCP redaction, the MCP tool log stores phase-scoped input and output mappings just like an LLM log. A caller with Logs:Reveal can use those mappings on the MCP log detail view; callers without that permission receive only the placeholderized content.
-
-## Runtime (runtime)
-
-Use runtime when sensitive text should not reach the model provider or the caller. Bifrost rewrites detected text in the live request or response and stores the already-redacted value in Bifrost logs.
-
-Example with redaction_strategy: "replace":
-
-```text theme={null}
-Contact alex@example.com
-```
-
-becomes:
-
-```text theme={null}
-Contact [EMAIL]
-```

@@ -4,8 +4,8 @@ category: features
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/features/observability/otel.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use OpenTelemetry (OTel): Configuration."
 relates_to:
   - by-subject/bifrost/features/bifrost-features-observability-otel.md
@@ -15,7 +15,7 @@ relates_to:
 
 # OpenTelemetry (OTel)
 
-> Source: https://docs.getbifrost.ai/features/observability/otel.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use OpenTelemetry (OTel): Configuration.
+> Source: https://docs.getbifrost.ai/features/observability/otel.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use OpenTelemetry (OTel): Configuration.
 
 ## Configuration
 
@@ -26,6 +26,7 @@ relates_to:
 | metrics_push_interval | integer | ❌ No | Push interval in seconds (default: 15, range: 1-300) |
 | metrics_headers | object | ❌ No | Extra headers sent only to the metrics endpoint, overlaid on headers. See Per-signal headers |
 | overhead_breakdown_enabled | boolean | ❌ No | Export the per-component overhead histogram bifrost_overhead_component_microseconds. Requires metrics_enabled: true (no metric is exported otherwise). Default false. See Overhead breakdown |
+| custom_labels | string[] | ❌ No | Extra label names added to the pushed metrics, filled per request. Requires metrics_enabled: true. See Custom labels |
 
 > [!NOTE]
 >
@@ -159,7 +160,3 @@ To push metrics without exporting any traces, set traces_enabled: false on the p
   ]
 }
 ```
-
-## Pushed Metrics
-
-These are the same Prometheus-style metrics from the telemetry plugin, pushed via OTLP protocol to a central collector:

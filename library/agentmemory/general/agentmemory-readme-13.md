@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Other agents (cont. 3)"
+title: "agentmemory README: Other agents"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Other agents (cont. 3)."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Other agents."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-12.md
@@ -15,26 +15,48 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Other agents (cont. 3).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Other agents.
 
-## Other agents (cont. 3)
+## Other agents
 
-| Agent | Config file | Notes |
-|---|---|---|
-| GitHub Copilot CLI (MCP only) | ~/.copilot/mcp-config.json | agentmemory connect copilot-cli merges mcpServers.agentmemory; Copilot picks it up on next launch or /mcp. |
-| GitHub Copilot CLI (full plugin) | Copilot plugin install | copilot plugin install rohitg00/agentmemory:plugin for the plugin from the GitHub subdir. |
-| OpenClaw | ~/.openclaw/openclaw.json | openclaw plugins install clawhub:agentmemory installs the [ClawHub listing](https://clawhub.ai/plugins/agentmemory); agentmemory connect openclaw installs the same plugin and also selects plugins.slots.memory and grants hooks.allowConversationAccess, without which capture is blocked. Add --with-mcp for the full tool set. See [integrations/openclaw](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/openclaw/). |
-| Codex CLI (MCP only) | .codex/config.toml | TOML shape: codex mcp add agentmemory -- npx -y @agentmemory/mcp, or add [mcp_servers.agentmemory] manually. |
-| Codex CLI (skills, official listing) | [OpenAI plugin directory](https://chatgpt.com/plugins/plugins_6ac50a1b89948191906ff15c72357972) | Adds the 17 skills. Pair it with agentmemory connect codex for the MCP server. |
-| Codex CLI (full plugin) | Codex plugin marketplace | codex plugin marketplace add rohitg00/agentmemory then codex plugin add agentmemory@agentmemory. Registers MCP + 6 lifecycle hooks + 17 skills. Trust hooks and verify capture in your host; see [Codex setup and validation](by-subject/agentmemory/docs/agentmemory-docs-plugins-codex-local.md). |
-| OpenCode (MCP only) | opencode.json | Different shape: top-level mcp key, command as array: {"mcp": {"agentmemory": {"type": "local", "command": ["npx", "-y", "@agentmemory/mcp"], "enabled": true}}}. |
+Start the memory server: npx -y @agentmemory/agentmemory@latest
 
-## Other agents (cont. 4)
+#### Native skills via npx skills add
 
-| Agent | Config file | Notes |
-|---|---|---|
-| OpenCode (full plugin) | plugin/opencode/ | 22 auto-capture hooks covering session lifecycle, messages, tools, errors. Project attribution is per-session, so one OpenCode process spanning several repositories files each session under its own project. Two slash commands (/recall, /remember). Copy plugin/opencode/ into your OpenCode workspace and add the plugin entry to opencode.json. See [plugin/opencode/README.md](https://github.com/rohitg00/agentmemory/blob/HEAD/plugin/opencode/README.md) for the full hook table + gap analysis. |
-| pi | Active Pi agent directory, default ~/.pi/agent | agentmemory connect pi --with-mcp installs native recall/capture, offline replay, 17 skills and the full MCP toolset. Or build integrations/pi and use pi install ./integrations/pi; after npm publication, pi install npm:@agentmemory/pi. Use one method and run /reload. See [setup and migration](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/pi/). |
-| Oh My Pi (OMP) | Active OMP agent directory, default ~/.omp/agent/config.yml | agentmemory connect omp --with-mcp installs native recall/capture, offline replay, 17 skills and the full MCP toolset. Restart OMP and run /agentmemory-status. See [setup, profiles and commands](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/omp/). |
-| Hermes Agent | $HERMES_HOME/config.yaml, default ~/.hermes/config.yaml | hermes plugins install agentmemory installs the [Hermes catalog entry](https://hermes-agent.nousresearch.com/marketplace/agentmemory) at its reviewed commit. agentmemory connect hermes installs the native provider and skills. Configure its scoped credentials with hermes memory setup. Add --with-mcp for the wider tool surface. See [setup and scope](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/hermes/). |
-| Qwen Code | ~/.qwen/settings.json | agentmemory connect qwen writes the standard mcpServers block. Hook payload is field-compatible with Claude Code, so the existing 12-hook scripts work without modification; wire them via the hooks section in the same settings.json. |
+The repository includes 18 skills. Install them once per host. Skip the separate install when a plugin already supplies them or you used the Hermes, OpenClaw, Pi or Oh My Pi connector. To choose a host and skills interactively, run the first command. The second targets one host directly.
+
+```bash
+npx skills add rohitg00/agentmemory
+npx skills add rohitg00/agentmemory -y -a warp
+```
+
+Restart or reload the host and check its skill picker. Skills teach the agent when to use a tool. Connect MCP or a native provider separately. If you copy skills manually, include the supporting files in each [skill directory](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/).
+
+| Task | Skills |
+| --- | --- |
+| Save and recover a decision | [remember](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/remember/SKILL.md), [recall](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/recall/SKILL.md), [forget](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/forget/SKILL.md) |
+| Continue a session or record a correction | [session-history](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/session-history/SKILL.md), [recap](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/recap/SKILL.md), [handoff](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/handoff/SKILL.md), [lesson](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/lesson/SKILL.md) |
+| Trace a change | [commit-context](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/commit-context/SKILL.md), [commit-history](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/commit-history/SKILL.md) |
+| Decide what to keep or verify | [memory-discipline](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/memory-discipline/SKILL.md) |
+| Extend the system | [Architecture](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-architecture/SKILL.md), [writing a skill](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/write-agentmemory-skill/SKILL.md) |
+| Share a decision or resume a leased job | [agentmemory-workspaces](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-workspaces/SKILL.md) |
+| Check setup or available tools | [Connectors](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-agents/REFERENCE.md), [hooks](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-hooks/REFERENCE.md), [config](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-config/REFERENCE.md), [MCP](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-mcp-tools/REFERENCE.md), [REST](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-rest-api/REFERENCE.md) |
+
+## Other agents (cont. 1)
+
+#### Standard MCP block
+
+For hosts with an mcpServers object, merge just the agentmemory entry. Preserve existing servers. For Codex, OpenCode and other hosts with a different schema, use the connector or the corresponding setup below.
+
+```json
+{
+  "mcpServers": {
+    "agentmemory": {
+      "command": "npx",
+      "args": ["-y", "@agentmemory/mcp"]
+    }
+  }
+}
+```
+
+The shim defaults to http://localhost:3111 and can use the generated local secret. For a remote personal server, pass AGENTMEMORY_URL and AGENTMEMORY_SECRET through the host's environment or credential store. Environment placeholder syntax varies by host. For delegated access, configure [workspace MCP](by-subject/agentmemory/docs/agentmemory-docs-workspaces.md) instead.

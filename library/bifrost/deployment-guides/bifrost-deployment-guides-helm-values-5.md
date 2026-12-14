@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/values.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Values Reference: Values Examples."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-values.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Values Reference
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/values.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Values Reference: Values Examples.
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/values.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Values Reference: Values Examples.
 
 ## Values Examples
 
@@ -86,7 +86,7 @@ A quick-reference table of the most commonly used top-level parameters:
 | storage.persistence.size | PVC size for SQLite | 10Gi |
 | postgresql.enabled | Deploy embedded PostgreSQL | false |
 | vectorStore.enabled | Enable vector store | false |
-| vectorStore.type | Vector store type (weaviate, redis, qdrant) | none |
+| vectorStore.type | Vector store type (weaviate, redis, qdrant, pinecone, chromem, pgvector) | none |
 | bifrost.encryptionKey | Optional encryption key (use encryptionKeySecret in production). If omitted, data is stored in plaintext. | "" |
 | bifrost.loadBalancer.enabled | Render load_balancer_config from the bifrost.loadBalancer.* keys *(enterprise only)*. See [Adaptive Routing settings](by-subject/bifrost/enterprise/bifrost-enterprise-adaptive-routing-overview.md) | false |
 | bifrost.circuitBreakerConfig | Circuit breaker policies, rendered as circuit_breaker_config *(enterprise only)*. See [Circuit Breaker](by-subject/bifrost/enterprise/bifrost-enterprise-circuit-breaker.md) | unset |

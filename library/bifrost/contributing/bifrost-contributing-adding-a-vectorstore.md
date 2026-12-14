@@ -4,8 +4,8 @@ category: contributing
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/contributing/adding-a-vectorstore.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Adding a vector store."
 relates_to:
   - by-subject/bifrost/contributing/bifrost-contributing-adding-a-vectorstore-2.md
@@ -13,13 +13,13 @@ relates_to:
 
 # Adding a vector store
 
-> Source: https://docs.getbifrost.ai/contributing/adding-a-vectorstore.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Adding a vector store.
+> Source: https://docs.getbifrost.ai/contributing/adding-a-vectorstore.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Adding a vector store.
 
 > Learn how to contribute a backend for the vector store in Bifrost
 
 The Vector store in Bifrost is designed to be extensible, allowing support for different vector database backends. This guide outlines the philosophy, architecture, and steps to add support for a new vector database.
 
-This guide will help you add a new custom backend for the vector store. Currently, Bifrost supports Weaviate, Redis and Qdrant.
+This guide will help you add a new custom backend for the vector store. Currently, Bifrost supports Weaviate, Redis (and Valkey-compatible stores), Qdrant, Pinecone, pgvector, and the in-process Chromem store.
 
 ## Setup
 

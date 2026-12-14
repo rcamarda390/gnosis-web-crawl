@@ -3,9 +3,9 @@ title: "State storage: Moving between backends"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/state-storage.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/state-storage.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use State storage: Moving between backends."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-reliability-state-storage.md
@@ -13,7 +13,7 @@ relates_to:
 
 # State storage
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/state-storage.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use State storage: Moving between backends.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/state-storage.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use State storage: Moving between backends.
 
 ## Moving between backends
 
@@ -68,3 +68,5 @@ Continue only after that block exits successfully. Stop AgentMemory, update the 
 Check import-result.json, confirm representative old memories are recalled, and allow the configured persistence window before testing a restart. Keep the export private: it contains memory contents. Once verified, resume capture and writes.
 
 For larger stores, /agentmemory/export accepts maxSessions and offset for sessions; collectionLimit and collectionOffset for other collections; and collections for a named subset. Collect every page before switching backends and import each with merge. The single-export validation above deliberately rejects paginated or selected exports. Import also supports skip and replace; replace requires a complete export and deletes destination records.
+
+Access logs follow each exported memory, lesson or observation. Selecting accessLogs alone returns no rows. For large backups, page collections=memories,lessons,accessLogs with collectionLimit and collectionOffset, then page collections=sessions,accessLogs with maxSessions and offset to include observation logs. Export other collections separately. The accessLogs total counts all stored logs. Continue until the target collections report no more pages. With skip, existing targets keep their local access history. If an import saves a target but fails to save its log, retry the same backup page with skip. The importer can finish the interrupted pair without rewriting the target or replacing any local history recorded since the failure.

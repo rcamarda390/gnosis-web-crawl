@@ -4,8 +4,8 @@ category: features
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/features/observability/prometheus.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Prometheus: Overhead Breakdown."
 relates_to:
   - by-subject/bifrost/features/bifrost-features-observability-prometheus.md
@@ -15,13 +15,13 @@ relates_to:
 
 # Prometheus
 
-> Source: https://docs.getbifrost.ai/features/observability/prometheus.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Prometheus: Overhead Breakdown.
+> Source: https://docs.getbifrost.ai/features/observability/prometheus.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Prometheus: Overhead Breakdown.
 
 ## Overhead Breakdown
 
 bifrost_overhead_component_microseconds decomposes the same overhead measured by bifrost_overhead_latency_microseconds into per-component histograms. It carries the same base labels as bifrost_overhead_latency_microseconds (see Default Labels) plus an overhead_component label naming the internal component, and shares the same bucket boundaries. Summing every component for a given label set reconstructs the scalar total.
 
-overhead_component takes one of a fixed set of ten values. Each rolls the individual pipeline spans up into a category, matching the categories the Bifrost UI's [log-detail overhead breakdown](https://docs.getbifrost.ai/features/observability/latency-breakdown.md) groups into, so the metric and the UI agree:
+overhead_component takes one of a fixed set of ten values. Each rolls the individual pipeline spans up into a category, matching the categories the Bifrost UI's [log-detail overhead breakdown](by-subject/bifrost/features/bifrost-features-observability-latency-breakdown.md) groups into, so the metric and the UI agree:
 
 ## Overhead Breakdown (cont. 1)
 

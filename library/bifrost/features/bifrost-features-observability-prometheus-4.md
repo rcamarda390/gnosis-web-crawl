@@ -4,8 +4,8 @@ category: features
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/features/observability/prometheus.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Prometheus: Error Types."
 relates_to:
   - by-subject/bifrost/features/bifrost-features-observability-prometheus.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Prometheus
 
-> Source: https://docs.getbifrost.ai/features/observability/prometheus.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Prometheus: Error Types.
+> Source: https://docs.getbifrost.ai/features/observability/prometheus.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Prometheus: Error Types.
 
 ## Error Types
 
@@ -55,7 +55,7 @@ The set is closed, so this list is exhaustive. Declared values are stated by the
 | caller_cancelled | The caller hung up before the response completed | Declared or Inferred (status 499) |
 | policy_model_blocked | The grant does not permit this model on this provider | Declared |
 | policy_provider_blocked | The grant does not permit this provider | Declared |
-| policy_access_denied | The credential did not resolve, or the grant refuses the caller | Declared |
+| policy_access_denied | No credential was presented where one is required, the credential did not resolve, or the grant refuses the caller | Declared |
 | policy_budget_exceeded | A configured budget is spent | Declared |
 | policy_rate_limited | A configured governance limit refused the request | Declared |
 | policy_tool_blocked | The grant does not permit this MCP tool | Declared |

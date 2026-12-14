@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails/redaction.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Redaction Modes: LLM Tool-Call Arguments."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-redaction.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Redaction Modes
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails/redaction.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Redaction Modes: LLM Tool-Call Arguments.
+> Source: https://docs.getbifrost.ai/enterprise/guardrails/redaction.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Redaction Modes: LLM Tool-Call Arguments.
 
 ## LLM Tool-Call Arguments
 
@@ -34,6 +34,7 @@ MCP-targeted rules continue to evaluate actual MCP execution arguments and resul
 * Bifrost-managed redaction cannot be combined with provider-managed transformed output for the same request or response phase.
 * Check Point tool-call arguments are screened but are not rewritten from Check Point message-content spans. A flagged argument that cannot be mapped safely fails closed in redact mode.
 * Singulr tool-call arguments and tool-result content can be blocked but are never redacted.
+* Dash tool-call arguments can be blocked but are not redacted.
 * Noma tool-call arguments are masked by locating each flagged value in the raw arguments; a value that does not appear verbatim, for example because it is JSON-escaped, fails closed.
 * Input redaction cannot safely run together with raw-body passthrough transformations; Bifrost fails closed rather than forwarding an inconsistent payload.
 * If a request uses both input and output redaction, Bifrost carries replacements forward so raw log fields and exported trace content are redacted consistently.

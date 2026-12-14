@@ -1,12 +1,12 @@
 ---
-title: "Overview: Creating Profiles"
+title: "Overview: Profile Properties"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Overview: Creating Profiles."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Overview: Profile Properties."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-9.md
@@ -15,7 +15,18 @@ relates_to:
 
 # Overview
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Overview: Creating Profiles.
+> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Overview: Profile Properties.
+
+## Profile Properties
+
+| Property | Type | Required | Description |
+| - | - | - | - |
+| id | integer | Yes | Unique identifier for the profile |
+| provider_name | string | Yes | Provider type: regex, secrets, prompt-guardrail, presidio, azure-pii, bedrock, azure, model-armor, crowdstrike-aidr, grayswan, patronus-ai, lakera, repelloai-argus, singulr-ai, noma-security, dash-security, or a10 |
+| policy_name | string | Yes | Descriptive name for the policy |
+| enabled | boolean | Yes | Whether the profile is active |
+| timeout | integer | No | Provider call timeout in seconds. Over the API, send it inside config |
+| config | object | No | Provider-specific configuration |
 
 ## Creating Profiles
 
@@ -42,7 +53,9 @@ relates_to:
 
 > [tab] API
 >
-> Profiles are managed per provider type at /api/guardrails/{provider}, where {provider} is one of secrets, regex, prompt-guardrail, presidio, azure-pii, bedrock, azure, model-armor, crowdstrike-aidr, grayswan, patronus-ai, lakera, repelloai-argus, singulr-ai, noma-security, or a10. The API assigns the configuration ID after creation.
+> Profiles are managed per provider type at /api/guardrails/{provider}, where {provider} is one of secrets, regex, prompt-guardrail, presidio, azure-pii, bedrock, azure, model-armor, crowdstrike-aidr, grayswan, patronus-ai, lakera, repelloai-argus, singulr-ai, noma-security, dash-security, or a10. The API assigns the configuration ID after creation.
+>
+> The request body holds name, enabled, and config, plus id when updating. Every provider setting goes inside config, including action, timeout (in seconds), and sampling_rate. List and get responses return each profile's settings flattened next to id, name, and enabled, so nest them under config again when you send an update.
 >
 > Create a Profile:
 >
@@ -93,6 +106,9 @@ relates_to:
 > curl -X PUT http://localhost:8080/api/guardrails/bedrock \
 >   -H "Content-Type: application/json" \
 >   -d '{
+
+## Creating Profiles (cont. 2)
+
 >     "id": 1,
 >     "name": "PII Detection Profile",
 >     "enabled": false

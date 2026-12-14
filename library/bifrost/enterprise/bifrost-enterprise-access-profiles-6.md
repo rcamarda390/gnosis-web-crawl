@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/access-profiles.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Access Profiles: Automatic virtual key rotation."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-access-profiles.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Access Profiles
 
-> Source: https://docs.getbifrost.ai/enterprise/access-profiles.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Access Profiles: Automatic virtual key rotation.
+> Source: https://docs.getbifrost.ai/enterprise/access-profiles.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Access Profiles: Automatic virtual key rotation.
 
 ## Automatic virtual key rotation
 
@@ -62,7 +62,7 @@ In the Allowed Providers section, add providers. For each provider:
 Provider configuration in an access profile
 
 * Allowed Models - Toggle All Models, or pick specific models. An empty selection allows no models from that provider.
-* Provider Budget - One or more budget lines, each with a max limit and a reset duration (1h, 1d, 1w, 1M, 1Q, 1Y). Stack lines with different durations, for example a hard hourly cap plus a softer monthly cap. A quarterly line can follow your fiscal quarters - see [Quarterly budgets](https://docs.getbifrost.ai/features/governance/budget-and-limits.md#quarterly-budgets-and-fiscal-quarters).
+* Provider Budget - One or more budget lines, each with a max limit and a reset duration (1h, 1d, 1w, 1M, 1Q, 1Y). Stack lines with different durations, for example a hard hourly cap plus a softer monthly cap. A quarterly line can follow your fiscal quarters - see [Quarterly budgets](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits.md).
 * Maximum Tokens / Maximum Requests - Per-provider rate limits.
 * Per-model budgets - Optionally cap individual models under this provider. Each holder of the profile gets its own copy: one per user, or one shared copy per team, business unit, or customer.
 

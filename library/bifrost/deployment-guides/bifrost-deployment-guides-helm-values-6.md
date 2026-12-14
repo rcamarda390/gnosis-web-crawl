@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/values.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Values Reference: Secret Reference Parameters."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-values.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Values Reference
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/values.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Values Reference: Secret Reference Parameters.
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/values.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Values Reference: Secret Reference Parameters.
 
 ## Secret Reference Parameters
 
@@ -33,6 +33,10 @@ Use existing Kubernetes Secrets instead of plain-text values. Every sensitive fi
 | vectorStore.weaviate.external.apiKeyKey | Key within the secret | "api-key" |
 | vectorStore.qdrant.external.existingSecret | Secret name for Qdrant API key | "" |
 | vectorStore.qdrant.external.apiKeyKey | Key within the secret | "api-key" |
+| vectorStore.pinecone.external.existingSecret | Secret name for Pinecone API key | "" |
+| vectorStore.pinecone.external.apiKeyKey | Key within the secret | "api-key" |
+| vectorStore.pgvector.external.existingSecret | Secret name for the pgvector database password | "" |
+| vectorStore.pgvector.external.passwordKey | Key within the secret | "password" |
 | bifrost.plugins.maxim.secretRef.name | Secret name for Maxim API key | "" |
 | bifrost.plugins.maxim.secretRef.key | Key within the secret | "api-key" |
 | bifrost.providerSecrets.<provider>.existingSecret | Secret name for provider API key | "" |
@@ -130,24 +134,3 @@ deploymentAnnotations:
 podAnnotations:
   ad.datadoghq.com/bifrost.logs: '[{"source":"bifrost","service":"bifrost"}]'
 ```
-
-## Common Patterns
-
-Ready-made values files for the most common deployment scenarios. Each pattern builds on the [quickstart](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm.md).
-
-> [tab] Development
->
-> Simple setup for local testing. SQLite, single replica, no autoscaling.
->
-> ```bash theme={null}
-> helm install bifrost bifrost/bifrost \
->   --set image.tag=v1.4.11 \
->   --set 'bifrost.providers.openai.keys[0].name=dev-key' \
->   --set 'bifrost.providers.openai.keys[0].value=sk-your-key' \
->   --set 'bifrost.providers.openai.keys[0].weight=1'
-> ```
->
-> ```bash theme={null}
-> # Access
-> kubectl port-forward svc/bifrost 8080:8080
-> ```

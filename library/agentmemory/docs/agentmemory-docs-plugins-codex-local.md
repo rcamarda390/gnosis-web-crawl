@@ -3,9 +3,9 @@ title: "Agent Memory for local Codex"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/codex-local.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/codex-local.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Agent Memory for local Codex."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-plugins-codex-local-2.md
@@ -13,23 +13,30 @@ relates_to:
 
 # Agent Memory for local Codex
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/codex-local.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Agent Memory for local Codex.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/codex-local.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Agent Memory for local Codex.
 
-The plugin connects Codex to your running Agent Memory daemon through a bundled
-stdio MCP bridge. It uses the same store as your configured Claude Code client.
-It includes 17 shared skills, the daemon's enabled tools, three fixed resources,
-three resource templates, and three prompts. The default daemon exposes 54 tools;
-features such as embeddings, reflection, and team operations still need their
-normal runtime configuration. Six optional hooks provide automatic capture on
-Codex versions that support and trust them.
+The local plugin connects Codex to a running Agent Memory daemon through a bundled
+stdio MCP bridge. Agents configured against that daemon share its personal store.
+The plugin includes skills, the daemon's enabled tools, resources and prompts.
+The local package includes optional capture hooks. The review package omits them.
+
+The daemon controls tool discovery. AGENTMEMORY_TOOLS=core limits the list.
+Slot tools require AGENTMEMORY_SLOTS=true and the full tool mode. Reconnect
+after restarting the daemon with new settings. For team data and scheduled jobs,
+set up a [workspace connection](https://github.com/rohitg00/agentmemory/blob/main/docs/workspaces.md)
+with a separate token. The bundled bridge serves personal tools.
 
 ## Official listing
 
-Agent Memory is listed in the [OpenAI plugin directory](https://chatgpt.com/plugins/plugins_6ac50a1b89948191906ff15c72357972). The listed package contains the 17 skills only. Run agentmemory connect codex to wire the MCP server so the skills can call the memory tools. The plugin described below adds the MCP bridge and hooks in one package.
+The [OpenAI plugin directory](https://chatgpt.com/plugins/plugins_6ac50a1b89948191906ff15c72357972)
+package contains skills only and can lag this checkout. Start the daemon in one
+terminal, then run agentmemory connect codex in another and restart Codex.
+Choose the repository plugin instead if you want the bridge and hooks bundled.
 
 ## Build and try the current source
 
-Use Node.js 20+ and the system zip utility on macOS or Linux. From the repository:
+Use Node.js 20 or later. Packaging uses zip on macOS and Linux and the system
+tar.exe on Windows. Run these commands from the repository root.
 
 ```sh
 npm install --legacy-peer-deps --no-audit --no-fund
@@ -64,7 +71,7 @@ Local installation copies the plugin into Codex's cache. After changing source,
 rebuild and refresh or reinstall the preview; editing the source folder alone
 does not update an installed copy.
 
-After the feature is released in the repository, marketplace installation is:
+To install the repository plugin from main, use the repository marketplace.
 
 ```sh
 codex plugin marketplace add rohitg00/agentmemory

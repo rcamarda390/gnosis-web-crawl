@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Key Capabilities (cont. 2)"
+title: "agentmemory README: Windows (cont. 1)"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Key Capabilities (cont. 2)."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Windows (cont. 1)."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-17.md
@@ -15,37 +15,63 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Key Capabilities (cont. 2).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Windows (cont. 1).
 
-## Key Capabilities (cont. 2)
+## Windows (cont. 1)
 
-Vectors survive a crash or force-kill. The vector index is saved in buckets at most every AGENTMEMORY_INDEX_SAVE_INTERVAL_MS (10 minutes). Every vector added or removed in between is also written right away to a small pending log in the state store, and the next start replays it without calling the embedding provider. Each successful save empties the log. For older documents without vectors, AGENTMEMORY_VECTOR_BACKFILL=all opts into a bounded backfill at startup, capped by AGENTMEMORY_VECTOR_BACKFILL_MAX (500). Keep the opt-in set across restarts to process more documents. See [source and vector recovery](by-subject/agentmemory/docs/agentmemory-docs-reliability-source-and-vector-recovery.md). /agentmemory/status and the viewer show the pending log size and the backfill state. Keyless installs write nothing.
+<p>
+  <a href="https://fly.io/launch?repo=https://github.com/rohitg00/agentmemory"><img src="https://img.shields.io/badge/Deploy%20to-fly.io-8b5cf6?style=for-the-badge&logo=fly.io&logoColor=white" alt="Deploy to fly.io" /></a>
+  <a href="https://railway.com/new/template?template=https%3A%2F%2Fgithub.com%2Frohitg00%2Fagentmemory"><img src="https://img.shields.io/badge/Deploy%20to-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white" alt="Deploy to Railway" /></a>
+</p>
 
-BM25 tokenizes Greek, Cyrillic, Hebrew, Arabic, and accented Latin out of the box. For Chinese / Japanese / Korean memories, install the optional segmenters (npm install @node-rs/jieba tiny-segmenter) to split CJK runs into word-level tokens; without them, agentmemory soft-falls to whole-run tokenization and prints a one-time hint on stderr.
+Render's one-click deploy button requires render.yaml at the repository root, which we deliberately keep clean. Use the Render Blueprint flow documented in [deploy/render/](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/render/README.md) to point at the in-repo blueprint manually.
 
-## Embedding providers
+Full setup details (bearer authentication, viewer access, rotation and backups)
+live in [deploy/](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/README.md):
 
-Keyless installs disable vector embeddings: mem::search uses BM25, while smart-search can also use existing structural graph data. To opt into free on-device semantic embeddings, add this to ~/.agentmemory/.env and restart agentmemory:
+- [deploy/fly](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/fly/README.md): single machine with
+  auto_stop_machines = "stop" and a persistent volume.
+- [deploy/railway](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/railway/README.md): REST service with
+  a volume attached in the dashboard.
+- [deploy/render](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/render/README.md): Blueprint flow with
+  a persistent disk.
+- [deploy/coolify](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/coolify/README.md): self-hosted on your
+  own VPS via [Coolify](https://coolify.io/self-hosted); same Docker
+  Compose stack, you own the host and the data.
 
-```env
-EMBEDDING_PROVIDER=local
+REST uses port 3111; the viewer uses 3113. Keep both private or protect them with authentication and TLS. Platform-specific exposure settings and [legacy Docker migration](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/README.md#migrating-from-the-legacy-cli-docker-mode) are covered in the deployment guide.
+
+<h2 id="why-agentmemory"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-why.svg"><img src="assets/tags/section-why.svg" alt="Why agentmemory" height="32" /></picture></h2>
+
+Project knowledge gets scattered across chats and instruction files. AgentMemory makes past decisions, fixes and lessons searchable from the agent you are using now.
+
+## Windows (cont. 2)
+
+```text
+Session 1: "Add auth to the API"
+  Agent writes code, runs tests, fixes bugs
+  Connected hooks capture supported tool events
+  Observations become searchable project history
+
+Session 2: "Now add rate limiting"
+  Agent recalls:
+    - Auth uses JWT middleware in src/middleware/auth.ts
+    - Tests in test/auth.test.ts cover token validation
+    - You chose jose over jsonwebtoken for Edge compatibility
+  Continues with the earlier decisions in context.
 ```
 
-The normal npm install includes the optional @huggingface/transformers runtime. The first embedding request downloads Xenova/all-MiniLM-L6-v2, so it needs network access and can take longer; subsequent inference runs on-device. Remote embedding providers run only when EMBEDDING_PROVIDER names one of them (gemini, openai, voyage, cohere, openrouter) and its key is set. A key on its own never turns on remote embeddings.
+## vs built-in agent memory
 
-| Provider | Model | Cost | Notes |
-|---|---|---|---|
-| Local (recommended opt-in) | all-MiniLM-L6-v2 | Free | On-device after the first model download |
-| Gemini | gemini-embedding-001 | Free tier | 100+ languages, 768/1536/3072 dims (MRL), 2048-token input. Replaces text-embedding-004 ([deprecated, shutdown Jan 14, 2026](https://ai.google.dev/gemini-api/docs/deprecations)) |
-| OpenAI | text-embedding-3-small | [Provider pricing](https://openai.com/api/pricing/) | Remote embeddings |
-| Voyage AI | voyage-code-3 | Paid | Optimized for code |
-| Cohere | embed-english-v3.0 | Free trial | General purpose |
-| OpenRouter | Any model | Varies | Multi-model proxy |
+Agent instructions and memory files remain useful for stable project guidance. AgentMemory adds searchable session history, source-linked memories and coordination across connected agents.
 
-<h2 id="mcp-server"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-mcp.svg"><img src="assets/tags/section-mcp.svg" alt="MCP Server" height="32" /></picture></h2>
+| | Built-in (CLAUDE.md) | agentmemory |
+|---|---|---|
+| Upkeep | Manually curated instructions | Indexed session history and memories |
+| Search | Loads everything into context | BM25 + vector + graph (top-K only) |
+| Context budget | Depends on the files included | Configurable recall budget with source expansion |
+| Cross-agent | Per-agent files | MCP + REST (any agent) |
+| Coordination | Depends on the agent | Leases, signals, actions, routines |
+| Observability | Read files manually | Real-time viewer on :3113 |
 
-54 tools, 6 resources, 3 prompts, and 17 skills.
-
-## Embedding providers (cont. 1)
-
-> MCP shim vs full server: the published @agentmemory/mcp package is a thin shim. It exposes the full 54-tool surface only when it can reach a running agentmemory server via AGENTMEMORY_URL (proxy mode). With no server reachable, the shim falls back to a 7-tool local set (memory_save, memory_recall, memory_smart_search, memory_sessions, memory_export, memory_audit, memory_governance_delete). The AGENTMEMORY_TOOLS=core|all env var is a *server-side* flag; setting it in the shim's env block has no effect. If you see only 7 tools in Cursor / OpenCode / Gemini CLI, start npx -y @agentmemory/agentmemory@latest (or connect to a self-hosted server) and set AGENTMEMORY_URL=http://localhost:3111.
+<h2 id="how-it-works"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-how.svg"><img src="assets/tags/section-how.svg" alt="How It Works" height="32" /></picture></h2>

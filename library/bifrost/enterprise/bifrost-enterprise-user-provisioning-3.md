@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/user-provisioning.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use User Provisioning (OIDC + SCIM): Capabilities."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md
@@ -15,7 +15,7 @@ relates_to:
 
 # User Provisioning (OIDC + SCIM)
 
-> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use User Provisioning (OIDC + SCIM): Capabilities.
+> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use User Provisioning (OIDC + SCIM): Capabilities.
 
 ## Capabilities
 
@@ -46,27 +46,6 @@ relates_to:
 
 Bifrost's lifecycle model combines session refresh, background directory sync, and real-time SCIM push.
 
-* Session refresh - When a user's session expires, Bifrost refreshes it with the IdP and re-applies the fresh claims. If a refresh fails and the IdP reports the user inactive, Bifrost removes the user.
+* Session refresh - A sign-in session lasts the longer of the IdP token's lifetime and the Minimum session lifetime (minSessionDuration, default 30m, from 5m to 7d). When it expires, Bifrost refreshes it with the IdP and re-applies the fresh claims. If a refresh fails and the IdP reports the user inactive, Bifrost removes the user. A longer lifetime means fewer IdP calls, but role changes and IdP-side disables take longer to reach a signed-in user. SCIM deprovisioning still signs the user out right away.
 * Directory sync - With directory API credentials configured, Bifrost re-reads users from the IdP every Directory sync interval (bulkSyncInterval, default 24h, from 1h to 30d). It updates mapped roles, teams, business units, access profiles, and projects, and removes users that are disabled, unassigned, or no longer listed.
 * SCIM push - When SCIM Provisioning is on, your IdP pushes every change, including deactivations and deletes, in real time.
-
-## Configuration reference
-
-All providers share the same outer config shape in config.json:
-
-```json theme={null}
-{
-  "scim_config": {
-    "enabled": true,
-    "provider": "okta | entra | zitadel | keycloak | google | auth0 | generic | sailpoint",
-    "config": {
-      "...": "provider-specific fields - see each IdP guide"
-    },
-    "trusted_networks": [{ "cidr": "10.20.0.0/16", "description": "On-prem Keycloak" }]
-  }
-}
-```
-
-trusted_networks is the private IP/CIDR allowlist the SSRF guard consults before outbound discovery calls, so a self-hosted IdP on an internal network is reachable - see [Generic OIDC](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-generic-oidc-oidc.md) for when you need it. Entries are { cidr, description }; a bare IP is a single host and hostnames are rejected. Declaring the key makes config.json own the whole list (an explicit [] clears ranges added from the dashboard); omit it to leave them untouched.
-
-Shared fields across providers:

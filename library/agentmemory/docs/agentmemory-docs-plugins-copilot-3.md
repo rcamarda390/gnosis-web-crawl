@@ -3,9 +3,9 @@ title: "GitHub Copilot setup and capture: Maintainer checks"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/copilot.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/copilot.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use GitHub Copilot setup and capture: Maintainer checks."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-plugins-copilot.md
@@ -14,7 +14,7 @@ relates_to:
 
 # GitHub Copilot setup and capture
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/copilot.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use GitHub Copilot setup and capture: Maintainer checks.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/copilot.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use GitHub Copilot setup and capture: Maintainer checks.
 
 ## Maintainer checks
 

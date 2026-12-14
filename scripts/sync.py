@@ -73,8 +73,8 @@ def clean(text):
             if k.strip() == "title":
                 meta["title"] = v.strip().strip("\"'")
         text = text[m.end():]
-    # Mintlify prepends a "Documentation Index ... llms.txt" blockquote
-    text = re.sub(r"\A(?:>[^\n]*\n)+\s*",
+    # Mintlify prepends a "Documentation Index ... llms.txt" blockquote, after a blank line when an agent: front matter precedes it
+    text = re.sub(r"\A\s*(?:>[^\n]*\n)+\s*",
                   lambda m: "" if "llms.txt" in m.group(0) else m.group(0), text)
     text = strip_comments(text)
     text = "\n".join(l.rstrip() for l in text.split("\n"))
@@ -650,11 +650,14 @@ def plain(text):
     """Vault rule: no bold, no inline backticks. Fenced blocks untouched. Bold may span lines inside a paragraph.
     ponytail: regex pass, an inline span holding ** or a stray single backtick can slip through; validate.py catches it."""
     def fix(t):
-        t = re.sub(r"\*\*(?=\S)((?:(?!\*\*|\n[ \t]*\n).)+?)\*\*", r"\1", t, flags=re.S)
+        # code spans are matched first and kept, so a ** inside one (`john****.com`) never pairs with a real bold marker
+        t = re.sub(r"(`{1,2}[^`\n]+?`{1,2})|\*\*(?=\S)((?:(?!\*\*|\n[ \t]*\n).)+?)\*\*",
+                   lambda m: m.group(1) or m.group(2), t, flags=re.S)
         # literal [[x]] outside code spans (raw <code> tags in vscode-api) would read as a wikilink: space the brackets apart
         t = re.sub(r"(`{1,2}[^`\n]+?`{1,2})|\[\[|\]\]", lambda m: m.group(1) or ("[ [" if m.group(0) == "[[" else "] ]"), t)
-        # keep spans holding [[ ]]: bare, gnosis would auto-link them as wikilinks
-        return re.sub(r"`{1,2}([^`\n]+?)`{1,2}", lambda m: m.group(0) if "[[" in m.group(1) else m.group(1), t)
+        # keep spans holding [[ ]] or **: bare, gnosis would auto-link [[x]] as a wikilink and ** (globs like /v1/**) reads as bold
+        return re.sub(r"`{1,2}([^`\n]+?)`{1,2}",
+                      lambda m: m.group(0) if "[[" in m.group(1) or "**" in m.group(1) else m.group(1), t)
     out, buf = [], []
     for l, inside, _ in fenced(text.split("\n")):
         if inside:

@@ -4,8 +4,8 @@ category: architecture
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/architecture/framework/model-catalog.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Model Catalog: Model Discovery (cont. 1)."
 relates_to:
   - by-subject/bifrost/architecture/bifrost-architecture-framework-model-catalog.md
@@ -15,14 +15,14 @@ relates_to:
 
 # Model Catalog
 
-> Source: https://docs.getbifrost.ai/architecture/framework/model-catalog.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Model Catalog: Model Discovery (cont. 1).
+> Source: https://docs.getbifrost.ai/architecture/framework/model-catalog.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Model Catalog: Model Discovery (cont. 1).
 
 ## Model Discovery (cont. 1)
 
 > [!NOTE]
 >
 > This cross-provider logic powers Bifrost's intelligent routing capabilities.
-> See [Provider Routing](https://docs.getbifrost.ai/providers/provider-routing.md#the-model-catalog) for
+> See [Provider Routing](by-subject/bifrost/providers/bifrost-providers-provider-routing.md) for
 > detailed examples of how this enables features like weighted routing via proxy
 > providers.
 

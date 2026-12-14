@@ -4,8 +4,8 @@ category: cli-agents
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/cli-agents/claude-code.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Claude Code."
 relates_to:
   - by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # Claude Code
 
-> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Claude Code.
+> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Claude Code.
 
 > Route Claude Code through Bifrost with a static virtual key or dynamically issued credentials, then verify that every request is governed by Bifrost.
 
@@ -60,7 +60,7 @@ You need:
 
 ## Launch through Bifrost CLI
 
-[Bifrost CLI](https://docs.getbifrost.ai/quickstart/cli/getting-started.md) starts Claude Code with the gateway URL, credential, and model already set for that session. It does not modify ~/.claude/settings.json.
+[Bifrost CLI](by-subject/bifrost/quickstart/bifrost-quickstart-cli-getting-started.md) starts Claude Code with the gateway URL, credential, and model already set for that session. It does not modify ~/.claude/settings.json.
 
 ```bash theme={null}
 bifrost context add production --base-url https://bifrost.example.com --use
@@ -76,4 +76,4 @@ bifrost claude --model anthropic/claude-sonnet-4-6
 
 With Enterprise SSO, Bifrost CLI passes Claude Code a temporary --settings file whose apiKeyHelper runs bifrost auth print-token. The token is never written to Claude settings, and the temporary file is removed when Claude Code exits. With a virtual key, the key is set in the child process environment only.
 
-See [Coding harness integrations](https://docs.getbifrost.ai/quickstart/cli/coding-agents.md) for model selection, persistent configuration, and removal.
+See [Coding harness integrations](by-subject/bifrost/quickstart/bifrost-quickstart-cli-coding-agents.md) for model selection, persistent configuration, and removal.

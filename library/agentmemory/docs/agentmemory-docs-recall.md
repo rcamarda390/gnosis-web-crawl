@@ -3,9 +3,9 @@ title: "Retrieving saved knowledge"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/recall.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/recall.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Retrieving saved knowledge."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-recall-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # Retrieving saved knowledge
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/recall.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Retrieving saved knowledge.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/recall.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Retrieving saved knowledge.
 
 Use targetLayer: "memory" when you want records created by memory_save,
 including their latest versions. Captured tool activity remains available through
@@ -41,57 +41,66 @@ Its optional lesson list accompanies mixed search only. Use memory_lesson_recall
 for lessons and memory_insight_list for insights. Layer selection is separate
 from project and agentId; preserve scope filters when expanding results.
 
-## Original memory types
+## Hand off a decision to a cloud worker or scheduled bot
 
-Saved memories have their own type, such as fact, preference, or
-architecture. Search adapts them to the observation format, where type
-remains decision. Read memoryType for the original saved-memory type.
+Use [workspace tokens](by-subject/agentmemory/docs/agentmemory-docs-workspaces.md) to grant a worker access to a team’s
+records or scheduled jobs. A team writer uses workspace_save, then the
+reader calls workspace_search with the same team and project. Follow
+a result’s sourceId with workspace_get. The workspace and personal
+stores are separate.
 
-Compact search returns memoryType beside type. Expanded search and full
-recall put it inside observation. Compact and narrative recall retain it,
-including shortened previews. Ordinary observations and lessons omit it.
+The following example is for agents you trust with the same personal
+daemon. The caller selects the project and agent filters. These filters
+give a useful view of shared history but cannot enforce team permissions.
 
-For example, a saved fact appears as:
+Use a stable project name across machines. A checkout path can change on every
+job. Give each writer a distinct agentId. For example, a local coding agent
+can send this to memory_save or POST it to /agentmemory/remember.
 
 ```json
 {
-  "type": "decision",
-  "memoryType": "fact"
+  "content": "Quartz handoff requires a database snapshot before the maintenance window.",
+  "project": "demo/atlas",
+  "agentId": "developer"
 }
 ```
 
-Older persisted indexes need no migration: compact smart search resolves the
-type from the authorized saved record. Stored memory types and the observation
-type enum do not change. The reduced local MCP fallback adds memoryType while
-retaining its existing compact response fields.
+A cloud worker can read the developer's decisions with agentId: "developer".
+A scheduled bot that needs notes from every writer in this trusted project can
+explicitly request a shared read through memory_recall or /agentmemory/search.
 
-## Budgeted recall
+```json
+{
+  "query": "quartz handoff",
+  "project": "demo/atlas",
+  "agentId": "*",
+  "targetLayer": "memory",
+  "format": "narrative",
+  "token_budget": 400
+}
+```
 
-All three memory_recall formats (full, compact, narrative) return structured
-JSON through both REST and MCP. Narrative output includes its readable text
-field alongside results and budget metadata. Clients that previously consumed
-raw narrative MCP text should parse the JSON and read text.
+Read results for each source's obsId and optional agentId. Expand a clipped
+note before relying on it. A bot should check live state before acting on an
+old decision, including whether the work is already complete.
 
-- matched_count counts scoped, ranked matches within the requested limit.
-  It is not a corpus-wide count.
-- content_truncated: true on a result marks a shortened preview. Its ID remains
-  intact. Full previews can omit facts, concepts, files, and optional fields to
-  fit the budget; available agent identity, confidence, and origin channel/time
-  are retained. The stored record remains unchanged.
-- excluded_by_budget counts matched records that were not returned.
-- excluded_results contains up to ten recovery references with IDs, session
-  IDs, and short titles. excluded_results_truncated indicates more omissions.
-- minimum_budget appears when the budget cannot fit even the top result's
-  smallest identity-bearing preview. Increase the budget or expand the reference.
-- truncated covers either shortened content or omitted results.
+For a scheduled handoff on the full server, the writer can call
+memory_signal_send with from, to, type: "handoff" and the saved ID as
+content. On its next run, the recipient can call memory_signal_read with
+its own agentId and unreadOnly: "true". Reading marks the signal read.
+Use a durable task for work that needs retries. Validate the sender and expand
+the ID under the recipient's configured project and allowed writer scope.
+A signal alone grants no permission to act.
 
-The highest-ranked match is kept first, with a preview when necessary. Packing
-preserves rank order; it does not replace a long top match with smaller,
-lower-ranked records. matched_count: 0 means no selected matches. Empty results
-with a positive matched_count mean the budget prevented a preview.
+## Hand off a decision to a cloud worker or scheduled bot (cont. 1)
 
-tokens_used is a heuristic: the sum of each returned result's serialized JSON
-length divided by three, rounded up. token_budget caps that estimate. It is not
-an exact model-token count or a cap on the whole response. The JSON envelope,
-recovery metadata, and narrative text copy add overhead outside that estimate.
-Use compact recall followed by selective expansion when response size matters.
+Point the standalone MCP client at the same server with AGENTMEMORY_URL and
+supply AGENTMEMORY_SECRET through the host's secret manager. Set
+AGENTMEMORY_FORCE_PROXY=1 if an unavailable server should fail the job
+instead of letting it write to a local fallback. Use HTTPS for remote access.
+Keep personal credentials out of clients with restricted access.
+
+Keyword and vector searches now apply known agent IDs and explicit saved
+memory projects before candidate limits. Older index entries without those
+fields and session-derived projects still rely on stored-record checks after
+ranking. Those checks also run for entries with known scope.

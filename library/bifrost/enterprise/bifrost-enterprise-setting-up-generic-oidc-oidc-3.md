@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/setting-up-generic-oidc/oidc.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use SSO using OIDC: Step 5: Configure Bifrost (cont. 2)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-generic-oidc-oidc.md
@@ -14,7 +14,7 @@ relates_to:
 
 # SSO using OIDC
 
-> Source: https://docs.getbifrost.ai/enterprise/setting-up-generic-oidc/oidc.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use SSO using OIDC: Step 5: Configure Bifrost (cont. 2).
+> Source: https://docs.getbifrost.ai/enterprise/setting-up-generic-oidc/oidc.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use SSO using OIDC: Step 5: Configure Bifrost (cont. 2).
 
 ## Step 5: Configure Bifrost (cont. 2)
 
@@ -61,7 +61,7 @@ Review & Enable - confirm your connection and mappings before activating the pro
 
 ## How background sync works
 
-Bifrost refreshes each OIDC session when it expires (sessions last at least 30 minutes). If a session cannot be refreshed, Bifrost checks with your IdP whether the user is still active; if the IdP reports the user as inactive, Bifrost decommissions that user locally.
+Bifrost refreshes each OIDC session when it expires (sessions last at least the configured [minimum session lifetime](by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md), 30 minutes by default). If a session cannot be refreshed, Bifrost checks with your IdP whether the user is still active; if the IdP reports the user as inactive, Bifrost decommissions that user locally.
 
 For providers that support it, see [SCIM with Generic OIDC](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-generic-oidc-scim.md) to enable real-time user and group provisioning.
 

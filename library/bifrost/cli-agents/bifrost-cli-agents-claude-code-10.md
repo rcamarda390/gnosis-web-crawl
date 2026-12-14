@@ -1,12 +1,12 @@
 ---
-title: "Claude Code: Auto mode classifier compatibility"
+title: "Claude Code: Names and descriptions in the /model picker"
 category: cli-agents
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/cli-agents/claude-code.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Claude Code: Auto mode classifier compatibility."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Claude Code: Names and descriptions in the /model picker."
 relates_to:
   - by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code.md
   - by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-9.md
@@ -15,7 +15,38 @@ relates_to:
 
 # Claude Code
 
-> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Claude Code: Auto mode classifier compatibility.
+> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Claude Code: Names and descriptions in the /model picker.
+
+## Names and descriptions in the /model picker
+
+Each model Bifrost lists has an id, a display_name and an optional description. Claude Code shows the name on the left of the picker and the description on the right. A model without a description reads "From gateway".
+
+Bifrost picks the name in this order:
+
+1. A display_name attribute set on the model in the model catalog.
+2. The name the provider reports, unless Bifrost generated it from the ID (for example "Claude Fable 5 1").
+3. The catalog name for the base model, such as "Claude Fable 5.1".
+
+The description comes from the catalog description attribute first, then from the provider.
+
+To set them, open Model Catalog, pick the model and click Edit Model Attributes. Fill in Description, and add a row under Other Attributes with the key display_name for a custom name. You can also write both through the API. PUT /api/models/catalog replaces the model's whole additional_attributes map, so include every attribute you want to keep, such as existing tags, in the request:
+
+```bash theme={null}
+curl -X PUT http://localhost:8080/api/models/catalog \
+  -H "Content-Type: application/json" \
+  -d '[{
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "additional_attributes": {
+      "display_name": "Opus 5.5",
+      "description": "Best for long refactors and hard debugging"
+    }
+  }]'
+```
+
+Bifrost reloads the catalog after each save, so the next /v1/models call returns the new values. Claude Code caches the list in ~/.claude/cache/gateway-models.json and refreshes it at startup, so restart Claude Code to see a change.
+
+Attributes are stored per provider. When several providers serve the same model ID, Bifrost returns one row for that ID. A catalog display_name or description on any of those providers beats the provider-reported values, so setting them on one provider is enough. If you set different values on two providers, the one listed first wins, so keep them the same or set them on one provider only.
 
 ## Auto mode classifier compatibility
 
@@ -43,21 +74,3 @@ To verify the active session, run /status in Claude Code. Auto mode server shoul
 2. Confirm the provider key maps that alias to a callable deployment or inference profile.
 3. Check whether the upstream response contains delta.safeguard_results.
 4. Make sure CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS is not set to 1.
-
-## Auto mode classifier compatibility (cont. 1)
-
-If the upstream platform does not support server-side checks, set CLAUDE_CODE_AUTO_MODE_SERVER=0 to suppress the notice and use Claude Code's local classifier. Those classifier requests remain billable. Anthropic documents the current behavior and version requirements in [Auto mode classifier request charges](https://code.claude.com/docs/en/auto-mode-classifier-billing).
-
-## Provider compatibility
-
-Bifrost lets Claude Code talk to any model on any provider it's configured for. The only hard requirement is that the model you pick properly supports tool calling for the operations you intend to perform. Claude Code relies heavily on tool use for file edits, bash, code editing, web search, computer use, and citations.
-
-* Claude-specific server-side tools (web_search, computer_use, citations) are only available on Claude-family models on providers that expose them. Non-Claude models might silently lack these capabilities.
-* Streaming tool-call arguments must be implemented correctly by the upstream. Some providers (notably OpenRouter at the time of writing) do not stream function-call arguments properly. Tool calls arrive with empty arguments fields and Claude Code fails on file operations. If this happens, switch to a different provider in your Bifrost configuration.
-* Azure-hosted models must explicitly support tool use; verify before pinning.
-
-If a tool call isn't executing as expected, swap to a known-good model (for example claude-sonnet-4-6 direct from Anthropic) to confirm the issue is provider- or model-specific rather than Bifrost configuration.
-
-## Using Bifrost as an MCP Gateway
-
-Bifrost can also act as an [MCP server](https://docs.getbifrost.ai/mcp/overview.md#bifrost-as-an-mcp-gateway), aggregating every MCP tool you've connected (filesystem, GitHub, web search, databases, etc.) behind a single /mcp endpoint. Pointing Claude Code at it means one config entry instead of N, plus per-VK tool filtering, centralized governance, and observability for every tool call.

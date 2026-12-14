@@ -196,6 +196,11 @@ assert sync.drop_before_h1(t) == t
 # 9c. commented-out fence does not leave an unclosed fence; comment inside a fence is kept
 t = sync.clean("# A\n\n<!--\n```\n#%%\n``` -->\n\ntext\n\n```html\n<!-- keep -->\n```\n")
 assert "#%%" not in t and "<!-- keep -->" in t and [o for *_, o in sync.fenced(t.split("\n"))][-1:] == [False], t
+# 9f. ** inside a code span does not pair with a later bold marker, and the span is kept (bare ** reads as bold)
+assert sync.plain("| **A** | for example `j****.com`. |\n| **B** | x |") == "| A | for example `j****.com`. |\n| B | x |"
+# 9e. Mintlify agent: front matter, blank line, then the llms.txt blockquote: blockquote dropped, page H1 kept
+t = sync.clean("---\nagent:\n  method: GET\n---\n\n> ## Documentation Index\n> Fetch: https://x/llms.txt\n\n# Real\n\nbody\n")
+assert t.startswith("# Real\n") and "Documentation Index" not in t, t
 # 9d. literal [[x]] outside code spans is spaced apart, inside spans kept
 assert sync.plain("<code>[[a, [b]]]</code> `[[k]]`") == "<code>[ [a, [b] ]]</code> `[[k]]`"
 # 10. plain(): bold and inline backticks gone outside fences, kept inside; [[ ]] spans kept

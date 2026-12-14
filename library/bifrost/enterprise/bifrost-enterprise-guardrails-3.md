@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Overview: Guardrail Targets."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Overview
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Overview: Guardrail Targets.
+> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Overview: Guardrail Targets.
 
 ## Guardrail Targets
 
@@ -26,7 +26,7 @@ Every rule has one execution target. Existing rules and rules that omit target d
 | llm | Before the request reaches the model provider | After the model provider responds | model, provider, params, service_tier |
 | mcp | Before the MCP tool executes; guardrails can inspect or redact its arguments | After the tool returns; guardrails can inspect or redact its result | mcp_client, mcp_tool, mcp_arguments |
 
-Both targets also expose headers, virtual_key, customer, team, and user. Target-specific CEL variables are intentionally isolated: an MCP rule cannot reference model, and an LLM rule cannot reference mcp_tool.
+Both targets also expose headers, virtual_key, customer, team, teams, user, and business_units. The identity variables hold IDs, not names: virtual_key is the virtual key's ID, and teams and business_units list the IDs of every team and business unit the request belongs to. A rule that compares one of them to a name never matches. The rule builder lets you pick each entity by name and writes its ID into the expression. Target-specific CEL variables are intentionally isolated: an MCP rule cannot reference model, and an LLM rule cannot reference mcp_tool.
 
 service_tier is the tier the request asks for, such as auto, default, flex, priority, fast, or ultrafast, in Bifrost's naming (Anthropic's standard_only arrives as default). It is "" when the request sets no tier or has no tier concept, such as embeddings. Rules are selected before the provider call, so it reflects the requested tier, not the one the provider served.
 

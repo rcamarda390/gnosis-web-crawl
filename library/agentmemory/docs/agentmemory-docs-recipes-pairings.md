@@ -3,9 +3,9 @@ title: "Pairings"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/recipes/pairings.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/recipes/pairings.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Pairings."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-recipes-pairings-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # Pairings
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/recipes/pairings.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Pairings.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/recipes/pairings.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Pairings.
 
 Open-source projects shipping the rest of the AI coding agent context layer. agentmemory ships persistent session memory. The projects below ship code-graph indexing, multi-agent build pipelines with dashboards, and broader knowledge graphs across non-code assets. Stack them and your agent gets a fuller picture in fewer tool calls.
 

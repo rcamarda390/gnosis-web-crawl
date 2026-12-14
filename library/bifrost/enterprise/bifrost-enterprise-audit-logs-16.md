@@ -1,20 +1,75 @@
 ---
-title: "Audit Logs: Configuration (cont. 1)"
+title: "Audit Logs: How Archival Works (cont. 3)"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/audit-logs.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Audit Logs: Configuration (cont. 1)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Audit Logs: How Archival Works (cont. 3)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs-15.md
+  - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs-17.md
 ---
 
 # Audit Logs
 
-> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Audit Logs: Configuration (cont. 1).
+> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Audit Logs: How Archival Works (cont. 3).
+
+## How Archival Works (cont. 3)
+
+* archive_interval trades archive freshness against object count. Longer windows mean fewer, larger objects and a longer lag before events reach the bucket; shorter windows mean fresher data and more objects. The job wakes at least hourly regardless, so a window that closes shortly after a tick is not left waiting a full 24h.
+* archive_max_object_bytes bounds peak memory: a part is buffered in memory before upload, so expect roughly 2× this value per archiving node when compress is enabled (compression allocates a second buffer). The 128 MiB default implies a \~256 MiB peak. Raise it for fewer, larger objects on nodes with headroom; lower it on memory-constrained nodes.
+* archive_grace_period rarely needs changing. Raise it if you run with meaningful clock skew across nodes.
+
+## Configuration
+
+> [tab] S3 / MinIO / R2
+>
+> ```json theme={null}
+> {
+>   "audit_logs": {
+>     "hmac_key": "env.AUDIT_HMAC_KEY",
+>     "retention_days": 365,
+>     "archive_interval": "24h",
+>     "archive_grace_period": "15m",
+>     "archive_max_object_bytes": 134217728,
+>     "object_storage": {
+>       "type": "s3",
+>       "bucket": "acme-audit-archive",
+>       "prefix": "acme-prod",
+>       "compress": true,
+>       "region": "us-east-1",
+>       "access_key_id": "env.AUDIT_S3_KEY",
+>       "secret_access_key": "env.AUDIT_S3_SECRET"
+>     }
+>   }
+> }
+> ```
+
+> [tab] GCS
+>
+> ```json theme={null}
+> {
+>   "audit_logs": {
+>     "hmac_key": "env.AUDIT_HMAC_KEY",
+>     "retention_days": 365,
+>     "archive_interval": "24h",
+>     "archive_grace_period": "15m",
+>     "archive_max_object_bytes": 134217728,
+>     "object_storage": {
+>       "type": "gcs",
+>       "bucket": "acme-audit-archive",
+>       "prefix": "acme-prod",
+>       "compress": true,
+>       "credentials_json": "env.AUDIT_GCS_CREDENTIALS"
+>     }
+>   }
+> }
+> ```
+
+#### Object Storage Fields
 
 ## Configuration (cont. 1)
 
@@ -41,13 +96,3 @@ relates_to:
 If the object store cannot be reached at startup, Bifrost logs the error and continues without archival — audit logging to the database is never blocked by object-storage problems.
 
 The watermark is persisted, not held in memory, so archival resumes where it left off after a restart or an outage: windows that closed while the archiver was down are archived on subsequent passes until it catches up. Nothing is skipped — provided the rows are still in the database, which is what the retention_days guidance above protects.
-
-## Configuration (cont. 2)
-
-Catch-up is paced, though: each pass enqueues one window, and passes run every archive_interval (capped at hourly). After a long outage, expect a backlog of *N* windows to take roughly *N* passes to drain — so a multi-day outage with a 24h interval clears at about one window per hour, not all at once.
-
-On shutdown the archiver stops before the object store is released, and an in-flight window is allowed to finish rather than being cancelled, so parts are never left behind without a manifest.
-
-## API Reference
-
-For the exact request and response contract, see the [API Reference](https://docs.getbifrost.ai/api-reference/audit-logs/list-audit-logs.md).

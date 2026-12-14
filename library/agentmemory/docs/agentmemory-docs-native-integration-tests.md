@@ -3,9 +3,9 @@ title: "Native integration tests"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/native-integration-tests.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/native-integration-tests.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Native integration tests."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-native-integration-tests-2.md
@@ -13,24 +13,26 @@ relates_to:
 
 # Native integration tests
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/native-integration-tests.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Native integration tests.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/native-integration-tests.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Native integration tests.
 
-Build and install the candidate before testing. Use fresh output directories and isolated host installations; do not run the fixtures against a personal daemon or host profile. The gates use synthetic content and local deterministic model responses. They do not need an external model key.
+Build and install the candidate from the repository root after [installing dependencies](https://github.com/rohitg00/agentmemory/blob/v0.9.36/CONTRIBUTING.md#before-you-open-a-pr). Use fresh output directories and isolated host installations. Keep personal daemons and profiles out of the fixtures. Only the optional live conversations require an external model account.
 
 ```bash
 npm run build
-npm run skills:gen
-npm run docs:sync
 npm run skills:check
+npm run docs:check
 npm test
-npm pack --pack-destination /path/to/artifacts
-npm pack ./packages/mcp --pack-destination /path/to/artifacts
-npm install --prefix /path/to/isolated-runtime --no-package-lock \
-  /path/to/artifacts/agentmemory-agentmemory-<version>.tgz \
-  /path/to/artifacts/agentmemory-mcp-<version>.tgz
+candidate="$(mktemp -d)"
+version="$(node -p 'require("./package.json").version')"
+npm pack --pack-destination "$candidate"
+npm pack ./packages/mcp --pack-destination "$candidate"
+npm install --prefix "$candidate/runtime" --no-package-lock --legacy-peer-deps \
+  "$candidate/agentmemory-agentmemory-$version.tgz" \
+  "$candidate/agentmemory-mcp-$version.tgz"
+packages="$candidate/runtime/node_modules/@agentmemory"
 ```
 
-The root tarball must include integrations/hermes, integrations/openclaw and plugin/skills; the OpenClaw directory also contains its own 17 skills and supporting files. npm pack prepares those resources automatically. npm run plugin:pack:openclaw creates the standalone plugin archive for native installation. Python cache files must not be included. Install both tarballs together so the MCP shim resolves the candidate package rather than an older registry release. The pinned iii engine can be cached by the standard release gate.
+Keep this terminal open for the following commands. Replace the paths to external tools with your local paths. The root tarball includes integrations/hermes, integrations/openclaw and plugin/skills. npm pack prepares the bundled OpenClaw skills and supporting files. npm run plugin:pack:openclaw creates the standalone plugin archive for native installation. Check for stray Python cache files. Install both tarballs together so the MCP shim resolves the candidate package. The standard release gate can cache the pinned iii engine.
 
 ## Skills and HTTP/MCP contracts
 
@@ -38,14 +40,16 @@ Use an installed skills CLI supporting the hermes-agent and openclaw targets. Th
 
 ```bash
 npm run test:skills:packaged -- \
-  --package-root /path/to/isolated-runtime/node_modules/@agentmemory/agentmemory \
-  --mcp-cli /path/to/isolated-runtime/node_modules/@agentmemory/mcp/bin.mjs \
+  --package-root "$packages/agentmemory" \
+  --mcp-cli "$packages/mcp/bin.mjs" \
   --skills-cli /path/to/skills/bin/cli.mjs \
   --engine /path/to/iii \
-  --out /tmp/agentmemory-skills-gate
+  --out "$candidate/skills-gate"
 ```
 
 The wire checks cover generated-secret authentication, advertised tool arguments, durable save/recall, agent and project filtering, actual deletion counts, and session pagination through REST, daemon MCP and stdio MCP. They compare returned IDs and cursor pages, not just successful exit codes.
+
+Test the workspace connection separately using node --import tsx eval/runner/workspace-mcp.ts from a built checkout. It exercises authenticated HTTP and stdio tools with disposable credentials. A successful personal tool call does not verify team permissions.
 
 ## Hermes
 
@@ -53,11 +57,11 @@ Use a real Hermes checkout with its Python dependencies installed. Run once for 
 
 ```bash
 python3 test/hermes-native-e2e.py \
-  --package /path/to/isolated-runtime/node_modules/@agentmemory/agentmemory \
+  --package "$packages/agentmemory" \
   --host /path/to/hermes-agent \
   --python /path/to/hermes-venv/bin/python \
   --engine /path/to/iii \
-  --out /tmp/agentmemory-hermes-gate
+  --out "$candidate/hermes-gate"
 ```
 
 The harness runs the packaged connect hermes command with dry-run and repeat-install checks, loads its installed provider through Hermes, invokes native memory tools and lifecycle dispatch, runs its actual CLI against a deterministic model, and verifies full recalled content in model requests and captured records in the daemon. It also checks skills and the optional --with-mcp connection, missing and incorrect credentials, rotation and endpoint changes, session switching, compression, replacement and restart. Gateway tests isolate two authors within one session and reject anonymous writes. Use --python-path if the host needs an additional isolated dependency directory.

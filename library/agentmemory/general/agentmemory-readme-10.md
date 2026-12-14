@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Codex CLI (Codex plugin platform) (cont. 1)"
+title: "agentmemory README: Upgrade / Maintenance"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Codex CLI (Codex plugin platform) (cont. 1)."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Upgrade / Maintenance."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-9.md
@@ -15,71 +15,38 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Codex CLI (Codex plugin platform) (cont. 1).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Upgrade / Maintenance.
 
-## Codex CLI (Codex plugin platform) (cont. 1)
+## Upgrade / Maintenance
 
-If your host requires global hooks, mirror the commands into ~/.codex/hooks.json. When MCP is already wired, the current connector needs --force to reach hook installation:
-
-```bash
-agentmemory connect codex --with-hooks --force
-```
-
-This merges global hooks and rewrites the agentmemory MCP entry, preserving unrelated entries. Review any custom agentmemory endpoint settings before using --force. Re-run after upgrading to refresh script paths. Enable either native plugin hooks or global copies to avoid duplicate capture.
-
-## GitHub Copilot CLI
-
-For VS Code agent mode, use the [Copilot MCP and automatic-capture guide](by-subject/agentmemory/docs/agentmemory-docs-plugins-copilot.md). The CLI connector does not configure VS Code.
+Use the maintenance command when you intentionally want to update your local runtime:
 
 ```bash
-# MCP-only wiring
-agentmemory connect copilot-cli
-
-# Alternatively, full hooks/skills plugin from the GitHub subdir
-copilot plugin install rohitg00/agentmemory:plugin
+npx -y @agentmemory/agentmemory@latest upgrade
 ```
 
-agentmemory connect copilot-cli merges mcpServers.agentmemory into ~/.copilot/mcp-config.json (or $COPILOT_HOME/mcp-config.json when COPILOT_HOME is set) and preserves existing servers. WSL connect is supported only when the target agent is installed in that same WSL environment. Copilot picks up the MCP server on next launch or after /mcp. Install the plugin as well when you want the full hook/skill experience.
+The command offers to reinstall the engine. It refreshes JavaScript dependencies only when the current package.json identifies AgentMemory, depends on @agentmemory/agentmemory, or declares both iii-sdk and @iii-dev/helpers. To replace a global CLI, follow the [upgrade guide](by-subject/agentmemory/docs/agentmemory-docs-upgrades-iii-0-25.md). Back up your data first.
 
-## Cursor
+## Claude Code (one block, paste it)
+
+```text
+Install agentmemory: run `npx -y @agentmemory/agentmemory@latest` in a separate terminal to start the memory server. Then run `/plugin marketplace add rohitg00/agentmemory` and `/plugin install agentmemory`. The plugin registers 12 hooks, 18 skills and its bundled stdio MCP bridge through `.mcp.json`. It lists the running daemon's enabled tools. Verify the daemon with `curl -fsS http://localhost:3111/agentmemory/livez`. The real-time viewer is at http://localhost:3113. Set `EMBEDDING_PROVIDER=local` in `~/.agentmemory/.env` and restart to opt into on-device semantic recall.
+```
+
+#### Claude Code without the plugin install (MCP-standalone path)
+
+If you wire agentmemory's MCP server directly through the default ~/.claude.json file instead of using /plugin install, Claude Code never resolves ${CLAUDE_PLUGIN_ROOT} and you have to point hook scripts at absolute paths in the default ~/.claude/settings.json file. Those paths can include a package version, so an upgrade can leave hooks pointing at a missing directory.
+
+Workaround:
 
 ```bash
-# MCP wiring
-agentmemory connect cursor
+agentmemory connect claude-code --with-hooks
 ```
 
-Then add the native hooks: Settings → Plugins → Add marketplace → select an agentmemory checkout (the directory containing .cursor-plugin/plugin.json), enable the agentmemory plugin, and reload the window.
+## Claude Code (one block, paste it) (cont. 1)
 
-The plugin provides lifecycle capture, workspace-aware project attribution, skills and MCP. Enable either the plugin hooks or manual hooks in ~/.cursor/hooks.json to avoid duplicate capture.
+This command configures the MCP server and merges the bundled hooks into Claude Code’s user configuration. When CLAUDE_CONFIG_DIR is unset, empty, or whitespace-only, it uses ~/.claude.json for MCP and ~/.claude/settings.json for hooks. Other directory values are used exactly as provided, including leading and trailing whitespace. For a custom directory, set CLAUDE_CONFIG_DIR to the same non-empty value for this command and Claude Code; the files are then $CLAUDE_CONFIG_DIR/.claude.json and $CLAUDE_CONFIG_DIR/settings.json, respectively. Claude Code must receive this value in its launch environment, even if the connector reads it from AgentMemory’s .env. Create the custom directory before running this command; otherwise, the connector skips Claude Code as not detected. If the shell value is whitespace-only, unset CLAUDE_CONFIG_DIR before launching Claude Code so it also uses the default profile. Use an absolute path. Relative paths are resolved from the working directory, so both commands must run from the same directory.
 
-Full guide: [integrations/cursor/](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/cursor/)
+Hook commands use absolute paths to the installed package’s bundled plugin/ directory. Re-run the command after upgrading agentmemory to refresh those paths. User entries in the configuration files are preserved; only previous agentmemory entries are replaced. Using /plugin install remains the recommended approach.
 
-## Pi, Oh My Pi and DeepSeek Harness
-
-```bash
-agentmemory connect pi --with-mcp
-agentmemory connect omp --with-mcp
-agentmemory connect dsh --with-hooks
-```
-
-Choose the command for your host. Pi and OMP install native recall/capture, offline replay and 17 skills; --with-mcp adds the full toolset. Run /reload in Pi or restart OMP, then check /agentmemory-status. DSH installs MCP and the bundled capture plugin; restart DSH after connecting.
-
-Pi also supports an installable @agentmemory/pi package. See the [Pi package guide](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/pi/) for local installation and npm availability. Use one installation method per host.
-
-Guides: [Pi](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/pi/), [Oh My Pi](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/omp/), [DSH](by-subject/agentmemory/docs/agentmemory-docs-dsh.md).
-
-## OpenClaw (ClawHub)
-
-agentmemory is listed on ClawHub: [clawhub.ai/plugins/agentmemory](https://clawhub.ai/plugins/agentmemory).
-
-```bash
-# 1. start the memory server in a separate terminal
-npx -y @agentmemory/agentmemory@latest
-
-# 2. install the plugin from ClawHub
-openclaw plugins install clawhub:agentmemory
-```
-
-Then select agentmemory as the memory plugin and allow it to read conversations in ~/.openclaw/openclaw.json: set plugins.slots.memory to "agentmemory" and plugins.entries.agentmemory.hooks.allowConversationAccess to true. Without conversation access, capture is blocked. Restart OpenClaw and run openclaw config validate.
-
-agentmemory connect openclaw does the same from an installed package: it installs the plugin and skills, selects the memory slot and grants conversation access. Add --with-mcp for the full MCP tool set. Full guide: [integrations/openclaw/](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/openclaw/).
+For a remote server with the plugin, enter its https:// URL and secret in the plugin settings that Claude Code asks for when you enable the plugin. The hooks and the bundled MCP server read both from there. With the URL setting empty, they use AGENTMEMORY_URL from your environment, then http://localhost:3111; with the secret setting empty, they send only the local server's own secret, and only to a loopback address. With agentmemory connect claude-code there are no plugin settings: set AGENTMEMORY_URL and AGENTMEMORY_SECRET in the environment that starts Claude Code.

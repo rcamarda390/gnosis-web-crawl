@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Standalone MCP"
+title: "agentmemory README: Key Capabilities"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Standalone MCP."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Key Capabilities."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-19.md
@@ -15,76 +15,44 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Standalone MCP.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Key Capabilities.
 
-## Standalone MCP
+## Key Capabilities
 
-Run without the full server, for any MCP client. Either of these works:
+| Capability | Description |
+|---|---|
+| Automatic capture | Supported session and tool events recorded by native integrations |
+| Semantic search | BM25 + vector + knowledge graph with RRF fusion |
+| Memory evolution | Versioning, supersession, relationship graphs |
+| Recall hygiene | Superseded memory versions leave the search indexes; the version chain in KV keeps full history |
+| Near-duplicate hints | Saves report an advisory similarTo match when new content closely resembles an existing memory |
+| Per-agent scoping | agentId threads through save and recall across REST, MCP, and the search index, in shared or isolated mode |
+| Write-time provenance | Every observation and memory carries an immutable origin channel (user, agent, tool, import, or shared) stamped at capture, save, and import |
+| Auto-forgetting | TTL expiry, contradiction detection, importance eviction |
+| Privacy first | API keys, secrets, <private> tags stripped before storage |
+| Self-healing | Circuit breaker, provider fallback chain, health monitoring |
+| Claude bridge | Read MEMORY.md and export project memories without replacing existing files |
+| Knowledge graph | Entity extraction + BFS traversal |
+| Team memory | [Workspace token grants](by-subject/agentmemory/docs/agentmemory-docs-workspaces.md) separate personal records from team records and scheduled jobs |
+| Citation provenance | Trace any memory back to source observations |
+| Git snapshots | Version, rollback, and diff memory state |
 
-```bash
-npx -y @agentmemory/agentmemory@latest mcp   # canonical (always available)
-npx -y @agentmemory/mcp                # shim package alias
-```
+The Claude bridge is opt-in: set CLAUDE_MEMORY_BRIDGE=true and CLAUDE_PROJECT_PATH to your project directory, then restart agentmemory. memory_claude_bridge_sync exports only the latest memories scoped to that project, excluding unscoped memories. The read direction continues to read existing MEMORY.md content.
 
-Or add to your agent's MCP config:
+## Key Capabilities (cont. 1)
 
-Most agents (Cursor, Claude Desktop, Cline, Roo Code, Gemini CLI):
-```json
-{
-  "mcpServers": {
-    "agentmemory": {
-      "command": "npx",
-      "args": ["-y", "@agentmemory/mcp"],
-      "env": {
-        "AGENTMEMORY_URL": "http://localhost:3111"
-      }
-    }
-  }
-}
-```
+Export creates MEMORY.md only when it is absent. Existing files are preserved, including previous generated exports and edits made by you or Claude Code. Identical content returns changed: false; different content returns an error. To regenerate deliberately, move the existing file to a backup location (or remove it if no longer needed), then run the tool again. See the bridge settings in [.env.example](https://github.com/rohitg00/agentmemory/blob/v0.9.36/.env.example).
 
-Merge the agentmemory entry into your host's existing mcpServers object rather than replacing the file. For sandboxed clients that can't reach the host's localhost, add "AGENTMEMORY_FORCE_PROXY": "1" to the env block and set AGENTMEMORY_URL to a route the sandbox can reach.
+<h2 id="search"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-search.svg"><img src="assets/tags/section-search.svg" alt="Search" height="32" /></picture></h2>
 
-OpenCode (opencode.json):
-```json
-{
-  "mcp": {
-    "agentmemory": {
-      "type": "local",
-      "command": ["npx", "-y", "@agentmemory/mcp"],
-      "enabled": true
-    }
-  },
-  "plugin": ["./plugins/agentmemory-capture.ts"]
-}
-```
+Triple-stream retrieval combining three signals:
 
-Copy the plugin file from the repo:
-```bash
-mkdir -p ~/.config/opencode/plugins
-cp plugin/opencode/agentmemory-capture.ts ~/.config/opencode/plugins/
-cp plugin/opencode/commands/*.md ~/.config/opencode/commands/
-```
+| Stream | What it does | When |
+|---|---|---|
+| BM25 | Stemmed keyword matching with synonym expansion | Always on |
+| Vector | Cosine similarity over dense embeddings | Embedding provider configured |
+| Graph | Knowledge graph traversal via entity matching or expansion from vector hits | A usable graph index exists and graph weight is nonzero |
 
-<h2 id="real-time-viewer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-viewer.svg"><img src="assets/tags/section-viewer.svg" alt="Real-Time Viewer" height="32" /></picture></h2>
+Fused with Reciprocal Rank Fusion (RRF, k=60). Ranking initially prefers up to 3 observations per session, then backfills from the remaining results; saved memories are exempt.
 
-## Standalone MCP (cont. 1)
-
-Auto-starts on port 3113. The viewer loads one snapshot when it connects (GET /agentmemory/viewer/snapshot) and then applies live events over SSE at /agentmemory/viewer/events on the REST worker: new memories, lessons, observations, audit entries, graph changes and health updates appear without polling or page reloads. The only other requests are the actions you click, "load more" pages and searches. When the stream drops, the viewer shows how old its numbers are, reconnects with backoff and resyncs from one snapshot.
-
-- 12 tabs in four groups with live counts, deep links (#memories/<id>, #sessions/<id>?obs=<id>, #graph/<id>, #health/consolidation), keyboard shortcuts and a mobile menu.
-- Memories: server-side search, filters by project, agent and type, a detail panel with the version chain and a word diff, provenance links, copy buttons for the id, the MCP call and a curl command, edit (a new version), forget with confirmation, bulk forget and JSON export.
-- Sessions: an inline observation timeline with readable tool input and output, filters and paging, and the memories and lessons each session produced.
-- Graph: search, node detail with relations and sources, a legend that does not rely on colour alone, and zoom controls.
-- Health: the live version of GET /agentmemory/status. Every problem comes with its fix, plus the state backend, index save state, graph provenance compaction progress and a consolidation explainer with the real thresholds.
-- Audit, Activity, Profile, Replay, Lessons, Actions and Crystals pages, each with an empty state that says what the section is, why it is empty and the command that fills it, and a ? glossary tooltip on every term and number.
-
-```bash
-open http://localhost:3113
-```
-
-## Standalone MCP (cont. 2)
-
-The viewer server binds to 127.0.0.1 by default and attaches the server secret when it forwards requests to the REST API. On a non-loopback bind, the HTML shell remains public but every proxy request requires the bearer; the viewer prompts for it and stores it in session storage. Configure explicit host/origin allowlists and TLS before exposing a viewer. The REST-served /agentmemory/viewer endpoint follows the normal bearer-token rules and redirects browsers without a token to the viewer port. CSP headers use a per-response script nonce and disable inline handler attributes (script-src-attr 'none').
-
-<h2 id="configuration"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-config.svg"><img src="assets/tags/section-config.svg" alt="Configuration" height="32" /></picture></h2>
+mem::search (behind memory_recall) and smart-search both use the hybrid ranker. Without embeddings they can still fuse BM25 with structural graph matches; when neither optional stream contributes, results come from BM25. Lesson recall runs on a dedicated in-memory BM25 index instead of scanning the whole corpus per query. Superseded memory versions are excluded from recall; the version chain keeps their history.

@@ -1,12 +1,12 @@
 ---
-title: "Overview: Creating Profiles (cont. 5)"
+title: "Overview: Creating Profiles (cont. 6)"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Overview: Creating Profiles (cont. 5)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Overview: Creating Profiles (cont. 6)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-11.md
@@ -15,9 +15,9 @@ relates_to:
 
 # Overview
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Overview: Creating Profiles (cont. 5).
+> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Overview: Creating Profiles (cont. 6).
 
-## Creating Profiles (cont. 5)
+## Creating Profiles (cont. 6)
 
 > [tab] Helm
 >
@@ -76,7 +76,7 @@ relates_to:
 >         config:
 >           auth_type: "default_credential"
 
-## Creating Profiles (cont. 6)
+## Creating Profiles (cont. 7)
 
 >           project_id: "env.GCP_PROJECT_ID"
 >           location: "env.GCP_LOCATION"

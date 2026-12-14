@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Schema Reference: agents."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference.md
@@ -15,11 +15,11 @@ relates_to:
 
 # Schema Reference
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Schema Reference: agents.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Schema Reference: agents.
 
 ## agents
 
-Declare A2A registrations in the top-level agents array. Registrations are reconciled by name at startup; see [registration and source-of-truth behavior](https://docs.getbifrost.ai/features/agent-gateway/registration.md#register-from-deployment-configuration).
+Declare A2A registrations in the top-level agents array. Registrations are reconciled by name at startup; see [registration and source-of-truth behavior](by-subject/bifrost/features/bifrost-features-agent-gateway-registration.md).
 
 | Field | Type | Default | Description |
 | - | - | - | - |
@@ -53,7 +53,7 @@ For a card at https://cards.example.com/.well-known/agent-card.json advertising 
 
 ## agents (cont. 1)
 
-Origin approval applies even without configured runtime credentials. It does not grant private-network access. See [Additional agent endpoints](https://docs.getbifrost.ai/features/agent-gateway/authentication.md#additional-agent-endpoints) for authentication examples and the dashboard equivalent.
+Origin approval applies even without configured runtime credentials. It does not grant private-network access. See [Additional agent endpoints](by-subject/bifrost/features/bifrost-features-agent-gateway-authentication.md) for authentication examples and the dashboard equivalent.
 
 ## providers
 

@@ -1,12 +1,12 @@
 ---
-title: "Audit Logs: How Archival Works"
+title: "Audit Logs: Archiving to Object Storage"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/audit-logs.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Audit Logs: How Archival Works."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Audit Logs: Archiving to Object Storage."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs-13.md
@@ -15,7 +15,33 @@ relates_to:
 
 # Audit Logs
 
-> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Audit Logs: How Archival Works.
+> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Audit Logs: Archiving to Object Storage.
+
+## Archiving to Object Storage
+
+By default, audit events live only in the database, which is the source of truth for everything you see in the dashboard (viewing, filtering, HMAC verification, and export). Databases, however, are not ideal for multi-year compliance retention or off-box durability.
+
+When you configure object_storage, a background job additionally copies every audit event to an S3-compatible bucket (S3, GCS, MinIO, R2), one time window at a time. This is a copy, not an offload: the full event ends up in both the database and object storage, so each store holds a complete, independent copy.
+
+> [!NOTE]
+>
+> This differs from [Log Exports](by-subject/bifrost/enterprise/bifrost-enterprise-log-exports.md), where object storage *offloads* the heavy request/response payload out of the database. For audit logs, object storage is a complete mirror — the database is never trimmed of data by enabling it.
+
+## Database vs. Object Storage
+
+| Concern | Database | Object Storage |
+| - | - | - |
+| Role | Source of truth | Durable archive |
+| Used by dashboard / API / export / HMAC verify | Yes | No |
+| Contents | Full event | Full event (identical copy) |
+| Retention | Governed by retention_days | Governed by your bucket's lifecycle rules |
+| When populated | Immediately (buffered, sub-second) | Only when object_storage is configured, going forward (no backfill), and only once a window closes — so the archive trails the database by at least archive_interval + archive_grace_period |
+
+Because the two are decoupled, the archive can outlive the database: once retention_days deletes an old row, its object in the bucket is left untouched. Use S3 Object Lock / WORM and bucket lifecycle rules to govern how long the archive is kept.
+
+> [!WARNING]
+>
+> Retention and archival are independent loops — the cleaner deletes by age and does not wait for a window to be archived. Keep retention_days comfortably larger than archive_interval + archive_grace_period, or rows may be deleted from the database before they are ever copied to the bucket. With the defaults (24h window, 15m grace) the shortest safe setting is retention_days: 2; retention_days: 1 races the archiver.
 
 ## How Archival Works
 
@@ -40,38 +66,3 @@ acme-prod/audit-logs/2026/07/14/20260714T000000Z-20260715T000000Z/part-00000.jso
 acme-prod/audit-logs/2026/07/14/20260714T000000Z-20260715T000000Z/part-00001.jsonl.gz
 acme-prod/audit-logs/2026/07/14/20260714T000000Z-20260715T000000Z/manifest.json.gz
 ```
-
-## How Archival Works (cont. 1)
-
-| Key segment | Meaning |
-| - | - |
-| {prefix} | The configurable base path from object_storage.prefix (default bifrost). |
-| audit-logs | Fixed segment so audit objects never collide with request logs (logs/, mcp-logs/). |
-| {YYYY}/{MM}/{DD} | UTC date of the window's start — enables lifecycle rules and prefix-scoped queries (Athena, SIEM ingestion). |
-| {start}-{end} | The window's UTC bounds in compact ISO-8601 (20060102T150405Z), so windows sort chronologically in a bucket listing. |
-| part-00000 | Zero-padded part index, ordered. A window has as many parts as archive_max_object_bytes requires. |
-| manifest.json | The window's commit record. Written last; see below. |
-| .gz | Present only when compress is enabled. |
-
-Every object also carries tags (type, window_start, window_end, count, and part/parts) so lifecycle rules and consumers can select objects without listing and pattern-matching keys. Manifests are tagged type=audit-logs-manifest, parts type=audit-logs.
-
-#### Reading the Archive
-
-Always read a window through its manifest, and ignore any object the manifest does not list. A retried window can leave behind an orphaned part from an earlier attempt; the manifest lists exactly the parts that belong to the window, which is what makes it authoritative.
-
-```json theme={null}
-{
-  "version": 1,
-  "window_start": "2026-07-14T00:00:00Z",
-  "window_end": "2026-07-15T00:00:00Z",
-  "event_count": 128402,
-  "compressed": true,
-  "completed_at": "2026-07-15T00:15:04Z",
-  "parts": [
-    { "key": "acme-prod/audit-logs/2026/07/14/.../part-00000.jsonl.gz", "event_count": 96311, "bytes": 134217508 },
-    { "key": "acme-prod/audit-logs/2026/07/14/.../part-00001.jsonl.gz", "event_count": 32091, "bytes": 44821904 }
-  ]
-}
-```
-
-A window that contained no events still gets a manifest, with an empty parts array — a positive record that the window was examined and held nothing. The absence of a manifest means the window is not yet committed, not that it was empty.

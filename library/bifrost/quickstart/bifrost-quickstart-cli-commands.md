@@ -1,0 +1,92 @@
+---
+title: "Commands"
+category: quickstart
+audience: agent
+tags: ["bifrost"]
+source_url: https://docs.getbifrost.ai/quickstart/cli/commands.md
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Commands."
+relates_to:
+  - by-subject/bifrost/quickstart/bifrost-quickstart-cli-commands-2.md
+---
+
+# Commands
+
+> Source: https://docs.getbifrost.ai/quickstart/cli/commands.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Commands.
+
+> Use Bifrost CLI to inspect the gateway, send inference requests, administer resources, call any API endpoint, and script against stable output formats and exit codes.
+
+Commands use the current [context](by-subject/bifrost/quickstart/bifrost-quickstart-cli-contexts.md) and load only the credentials they need: inference commands use the virtual key or SSO session, and administrative commands use the management credential. Run bifrost help for the full command list and bifrost <command> --help for details.
+
+## Project-scoped inference
+
+```bash theme={null}
+bifrost chat --model anthropic/claude-sonnet-4-6 --message "Hello" --project-name customer-alpha
+bifrost infer responses --file request.json --project-id PROJECT_ID --stream
+bifrost request POST /anthropic/v1/messages --file message.json --project-id PROJECT_ID
+```
+
+The chat, infer, and request commands accept mutually exclusive --project-id and --project-name flags. request requires inference authentication for these flags (automatic for non-management paths, or explicit with --auth inference). The selected header replaces any project ID or name supplied through --header, and applies to buffered and streaming requests. Unrelated headers and authentication are preserved. Project flags are command options, not global options for management commands.
+
+For harness launches and reversible native configuration, see [project selection](by-subject/bifrost/quickstart/bifrost-quickstart-cli-coding-agents.md).
+
+bifrost auth print-token --format claude-desktop --project-id PROJECT_ID emits a Desktop credential-helper JSON object containing token and headers. It validates the SSO credential against the project-scoped model endpoint before printing. Keep stdout private: it contains a credential. The default text format remains token-only and does not accept project selectors.
+
+## Inspect the gateway and your access
+
+```bash theme={null}
+bifrost status --output json      # health, version, management auth status
+bifrost doctor                    # health, management auth, model discovery
+bifrost auth status --output json # stored credential types for the context
+bifrost models list
+bifrost usage                     # Enterprise SSO: budgets, rate limits, top models and apps
+bifrost usage budgets --output json
+```
+
+## Send inference requests
+
+```bash theme={null}
+bifrost chat anthropic/claude-sonnet-4-6 --message "user:Summarize Bifrost in one sentence"
+bifrost infer responses --file request.json --stream
+```
+
+## Administer the gateway
+
+```bash theme={null}
+bifrost providers list
+bifrost credentials list openai
+bifrost virtual-keys list
+bifrost virtual-keys create --file vk.json --dry-run
+bifrost virtual-keys create --file vk.json
+bifrost virtual-keys rotate <vk-id> --yes
+bifrost teams list
+bifrost users list                 # Enterprise
+bifrost roles list                 # Enterprise
+bifrost logs list --limit 20
+bifrost rss-feeds list
+bifrost jobs list
+bifrost agent-gateway list
+bifrost adaptive-routing get       # Enterprise
+bifrost budget-requests list        # Enterprise
+bifrost identity-providers list     # Enterprise
+bifrost provisioning filters        # Enterprise
+```
+
+Each resource lists its actions with bifrost <resource> --help. Mutations accept --body JSON or --file PATH. --dry-run previews a mutation, and destructive actions require --yes.
+
+For endpoints without a resource command, use the operation catalog or a raw request. The catalog combines public OpenAPI
+with audited OSS and Enterprise management routes, including routes not yet
+documented in public OpenAPI:
+
+```bash theme={null}
+bifrost api list --search virtual
+bifrost api list --search access-profile
+bifrost api describe getVirtualKey
+bifrost api call getVirtualKey --param vk_id="$VIRTUAL_KEY_ID"
+
+bifrost request GET /api/version --auth none
+bifrost request POST /v1/responses --auth inference --file request.json --stream
+```
+
+bifrost request is a low-level escape hatch and does not add --dry-run or --yes safeguards.

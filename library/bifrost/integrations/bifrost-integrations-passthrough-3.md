@@ -4,8 +4,8 @@ category: integrations
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/integrations/passthrough.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Passthrough: SageMaker Passthrough."
 relates_to:
   - by-subject/bifrost/integrations/bifrost-integrations-passthrough.md
@@ -15,13 +15,13 @@ relates_to:
 
 # Passthrough
 
-> Source: https://docs.getbifrost.ai/integrations/passthrough.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Passthrough: SageMaker Passthrough.
+> Source: https://docs.getbifrost.ai/integrations/passthrough.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Passthrough: SageMaker Passthrough.
 
 ## SageMaker Passthrough
 
 * Uses sagemaker as the default provider.
 
-* Covers containers the [SageMaker provider](https://docs.getbifrost.ai/providers/supported-providers/sagemaker.md) has no native route for, such as TEI, LMI's native format and custom images. The request body and the response are whatever the container defines.
+* Covers containers the [SageMaker provider](by-subject/bifrost/providers/bifrost-providers-supported-providers-sagemaker.md) has no native route for, such as TEI, LMI's native format and custom images. The request body and the response are whatever the container defines.
 
 * Not a general AWS proxy. Only these two operations are forwarded. Any other method, path or malformed name is refused with a 400 before anything reaches AWS:
 
@@ -32,7 +32,7 @@ relates_to:
 
 * Endpoint and component names follow SageMaker's naming rules (up to 63 letters, digits and hyphens, starting and ending with a letter or digit). The inference component is sent to AWS in the X-Amzn-SageMaker-Inference-Component header, since /invocations has no inference-component path form.
 
-* The endpoint in the path is the model. Bifrost uses {endpoint} (or {endpoint}/{component}) for key selection, governance and logs, in the same shape as a [SageMaker model id](https://docs.getbifrost.ai/providers/supported-providers/sagemaker.md#model-ids) without the region prefix. Key models lists and virtual-key model restrictions apply to it. A model field in the body is the container's own served name and is never used for routing.
+* The endpoint in the path is the model. Bifrost uses {endpoint} (or {endpoint}/{component}) for key selection, governance and logs, in the same shape as a [SageMaker model id](by-subject/bifrost/providers/bifrost-providers-supported-providers-sagemaker.md) without the region prefix. Key models lists and virtual-key model restrictions apply to it. A model field in the body is the container's own served name and is never used for routing.
 
 * The runtime host comes from the key's region (or its endpoints.runtime override). Requests are always SigV4-signed with the key's AWS credentials. A key that holds only a bearer token is refused with a 400, so select a key with an access key and secret key, a role, or inherited credentials (for example with x-bf-api-key).
 

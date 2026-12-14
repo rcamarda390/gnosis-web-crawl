@@ -4,8 +4,8 @@ category: architecture
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/architecture/framework/model-catalog.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Model Catalog: Pricing Data Structure (cont. 1)."
 relates_to:
   - by-subject/bifrost/architecture/bifrost-architecture-framework-model-catalog.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Model Catalog
 
-> Source: https://docs.getbifrost.ai/architecture/framework/model-catalog.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Model Catalog: Pricing Data Structure (cont. 1).
+> Source: https://docs.getbifrost.ai/architecture/framework/model-catalog.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Model Catalog: Pricing Data Structure (cont. 1).
 
 ## Pricing Data Structure (cont. 1)
 
@@ -116,6 +116,10 @@ type PricingEntry struct {
     OutputCostPerStandardSpeechAudioTokenVoiceLive *float64 `json:"output_cost_per_standard_speech_audio_token_voice_live,omitempty"`
     InputCostPerCustomSpeechAudioTokenVoiceLive    *float64 `json:"input_cost_per_custom_speech_audio_token_voice_live,omitempty"`
     OutputCostPerCustomSpeechAudioTokenVoiceLive   *float64 `json:"output_cost_per_custom_speech_audio_token_voice_live,omitempty"`
+
+    // Realtime avatar rates, per billable second an avatar runs
+    OutputCostPerAvatarSecond       *float64 `json:"output_cost_per_avatar_second,omitempty"`
+    OutputCostPerCustomAvatarSecond *float64 `json:"output_cost_per_custom_avatar_second,omitempty"`
 
     OutputCostPerVideoPerSecond480p  *float64 `json:"output_cost_per_video_per_second_480p,omitempty"`
     OutputCostPerVideoPerSecond720p  *float64 `json:"output_cost_per_video_per_second_720p,omitempty"`

@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/setting-up-entra/oidc.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use SSO using OIDC: Step 9: Configure Bifrost."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-entra-oidc.md
@@ -15,7 +15,7 @@ relates_to:
 
 # SSO using OIDC
 
-> Source: https://docs.getbifrost.ai/enterprise/setting-up-entra/oidc.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use SSO using OIDC: Step 9: Configure Bifrost.
+> Source: https://docs.getbifrost.ai/enterprise/setting-up-entra/oidc.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use SSO using OIDC: Step 9: Configure Bifrost.
 
 ## Step 9: Configure Bifrost
 
@@ -108,4 +108,4 @@ Review your configuration on the final screen, then click Enable.
 
 If you granted the API permissions in Step 5, Bifrost uses them to sync users in the background every Directory sync interval (default 24 hours). During that sync, Bifrost reconciles imported users, role mappings, team mappings, and business-unit mappings from Entra. Background sync is turned off while SCIM Provisioning is on, because your IdP pushes changes instead.
 
-Bifrost also refreshes each OIDC session when it expires (sessions last at least 30 minutes). If a session cannot be refreshed, Bifrost checks with Entra whether the user is still active; if Entra reports the user as inactive, Bifrost decommissions that user locally.
+Bifrost also refreshes each OIDC session when it expires (sessions last at least the configured [minimum session lifetime](by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md), 30 minutes by default). If a session cannot be refreshed, Bifrost checks with Entra whether the user is still active; if Entra reports the user as inactive, Bifrost decommissions that user locally.

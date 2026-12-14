@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Schema Reference: server (cont. 2)."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Schema Reference
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Schema Reference: server (cont. 2).
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Schema Reference: server (cont. 2).
 
 ## server (cont. 2)
 
@@ -67,7 +67,7 @@ The settings from the dashboard's Warp page: the models Warp runs on, its behavi
 }
 ```
 
-Full documentation: [Warp → Configure Warp](https://docs.getbifrost.ai/features/warp.md#configure-warp).
+Full documentation: [Warp → Configure Warp](by-subject/bifrost/features/bifrost-features-warp.md).
 
 ## Minimal Valid Config
 

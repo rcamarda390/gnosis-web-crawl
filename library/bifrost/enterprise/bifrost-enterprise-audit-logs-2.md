@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/audit-logs.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Audit Logs: Configuration Fields (cont. 1)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs.md
@@ -14,12 +14,14 @@ relates_to:
 
 # Audit Logs
 
-> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Audit Logs: Configuration Fields (cont. 1).
+> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Audit Logs: Configuration Fields (cont. 1).
 
 ## Configuration Fields (cont. 1)
 
 | Field | Type | Description |
 | - | - | - |
+| archive_interval | string | Archival window size, as a Go duration string (e.g. "6h"). Also the nominal period of the archival job. Default: "24h". Minimum: "5m" (lower values are clamped up). |
+| archive_grace_period | string | How long a window is held open past its end before it may be archived, absorbing clock skew and late inserts. Must be strictly less than archive_interval. Default: "15m". |
 | archive_max_object_bytes | integer | Uncompressed JSONL size at which a new part object is started. Default: 134217728 (128 MiB). Minimum 1 MiB, maximum 4 GiB. |
 
 > [!NOTE]
@@ -40,11 +42,13 @@ Every create, update and delete on the management API writes an audit event, inc
 
 Reads are not recorded by default, since dashboard polling would bury the changes. These reads are still recorded:
 
-* Revealing or copying a virtual key (/reveal, /copy).
+* Revealing or copying a virtual key (/reveal, /copy), named virtual_key.secret_revealed and virtual_key.secret_copied.
 * Exporting audit logs and downloading skill bundles.
 * SSO login callbacks, and any request a handler tags with an explicit action or a high severity.
 
 Set include_reads to true to record every GET as before.
+
+Messages to the Bifrost MCP on POST /v1/mcp are reads too. A tool call runs as a request to the route the tool maps to, and that request is recorded under its own event name with the caller as initiator, so calling createVirtualKey through the Bifrost MCP writes a virtual_key.created row. With include_reads on, each message also gets a row of its own: bifrost_mcp.initialized, bifrost_mcp.tools_listed, bifrost_mcp.tool_called (action access, the tool's name as target ID) or bifrost_mcp.message_received for any other method.
 
 Each event also carries what changed, who acted and how:
 

@@ -1,12 +1,12 @@
 ---
-title: "Client Configuration: Agent Gateway and Skills Marketplace URLs"
+title: "Client Configuration: Compat Shims"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/client.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Client Configuration: Agent Gateway and Skills Marketplace URLs."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Client Configuration: Compat Shims."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client-4.md
@@ -15,7 +15,32 @@ relates_to:
 
 # Client Configuration
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/client.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Client Configuration: Agent Gateway and Skills Marketplace URLs.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/client.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Client Configuration: Compat Shims.
+
+## Compat Shims
+
+Compatibility flags that let Bifrost silently adapt request/response shapes for SDK integrations.
+
+| Field | Type | Default | Description |
+| - | - | - | - |
+| compat.convert_text_to_chat | boolean | false | Wrap legacy /v1/completions text requests as chat messages |
+| compat.convert_chat_to_responses | boolean | false | Translate chat completions to Responses API format |
+| compat.should_drop_params | boolean | false | Silently drop unsupported parameters instead of erroring |
+| compat.should_convert_params | boolean | false | Auto-convert parameter values across provider schemas |
+| compat.azure_deepseek | boolean | false | Convert Azure DeepSeek responses requests to chat completions so reasoning is preserved for coding harnesses |
+| compat.force_reasoning_only_models_to_responses | boolean | true | Convert chat completion requests to Responses for models whose datasheet sets supports_reasoning_with_tool_calls: false, so reasoning is kept instead of forced off |
+| compat.convert_decision_to_responses | boolean | false | Answer decision requests for models without a native decisions endpoint through the Responses API. See [Decision-to-Responses Emulation](by-subject/bifrost/features/bifrost-features-compat-plugin.md) |
+
+```json theme={null}
+{
+  "client": {
+    "compat": {
+      "should_drop_params": true,
+      "convert_text_to_chat": true
+    }
+  }
+}
+```
 
 ## Agent Gateway and Skills Marketplace URLs
 
@@ -43,22 +68,4 @@ Without a resolved Agent Gateway URL, HTTP protocol endpoints return 503 and A2A
 
 ## Agent Gateway and Skills Marketplace URLs (cont. 1)
 
-Use Agents → Agent Settings or Skills → Skills Settings to update the corresponding URL in the dashboard. See [Agent Gateway configuration](https://docs.getbifrost.ai/features/agent-gateway/configuration.md#set-the-public-base-url) and [Skills Repository marketplace access](https://docs.getbifrost.ai/features/skills-repository.md#configure-marketplace-access).
-
-## Agent Gateway destination permissions
-
-| Field | Type | Default | Description |
-| - | - | - | - |
-| a2a_private_allowlist | array of strings | [] | Private or loopback hosts, IP addresses, or CIDR ranges permitted for agent card discovery, OAuth, and runtime HTTP or gRPC connections. Entries have no scheme, port, or path. Link-local and cloud metadata addresses are always blocked. |
-
-```json theme={null}
-{
-  "client": {
-    "a2a_private_allowlist": ["research.internal", "auth.internal"]
-  }
-}
-```
-
-Changing this setting through the dashboard or API requires dashboard authentication. Agents registered while dashboard authentication is bypassed cannot use these private permissions. Operator declarations in config.json can use them.
-
-Network permission does not authorize runtime calls to another service. Set agents[].credential_origins when the agent card advertises a runtime origin different from the card's origin. Every runtime endpoint needs origin approval, including requests without configured authentication, because callers can supply upstream credential headers. See [Additional agent endpoints](https://docs.getbifrost.ai/features/agent-gateway/authentication.md#additional-agent-endpoints) for a complete example.
+Use Agents → Agent Settings or Skills → Skills Settings to update the corresponding URL in the dashboard. See [Agent Gateway configuration](by-subject/bifrost/features/bifrost-features-agent-gateway-configuration.md) and [Skills Repository marketplace access](by-subject/bifrost/features/bifrost-features-skills-repository.md).

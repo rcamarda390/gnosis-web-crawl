@@ -3,9 +3,9 @@ title: "Agent Memory for local Codex: Connection and capture"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/codex-local.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/codex-local.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Agent Memory for local Codex: Connection and capture."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-plugins-codex-local.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Agent Memory for local Codex
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/codex-local.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Agent Memory for local Codex: Connection and capture.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/codex-local.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Agent Memory for local Codex: Connection and capture.
 
 ## Connection and capture
 

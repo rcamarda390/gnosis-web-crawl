@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Other agents (cont. 5)"
+title: "agentmemory README: Other agents (cont. 2)"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Other agents (cont. 5)."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Other agents (cont. 2)."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-13.md
@@ -15,43 +15,30 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Other agents (cont. 5).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Other agents (cont. 2).
 
-## Other agents (cont. 5)
-
-| Agent | Config file | Notes |
-|---|---|---|
-| Antigravity IDE / 2.0 | ~/.gemini/config/mcp_config.json | agentmemory connect antigravity --with-hooks installs MCP and capture hooks in the shared customization directory. See [Antigravity setup and limits](by-subject/agentmemory/docs/agentmemory-docs-plugins-antigravity.md). |
-| Antigravity CLI (agy) | ~/.gemini/config/mcp_config.json | agentmemory connect antigravity-cli --with-hooks uses the same MCP and hook configuration as current IDE versions. Existing installations should refresh with --force; see the [upgrade notes](by-subject/agentmemory/docs/agentmemory-docs-plugins-antigravity.md). |
-| Kiro | ~/.kiro/settings/mcp.json | agentmemory connect kiro writes the user-level config. Workspace overrides go in .kiro/settings/mcp.json next to your code. |
-| Warp | ~/.warp/.mcp.json | agentmemory connect warp writes the standard mcpServers block. Warp also auto-discovers skills from .claude/skills/; once the Claude Code plugin is installed the 9 agentmemory skills (remember, recall, recap, handoff, forget, lesson, commit-context, commit-history, session-history) appear natively in Warp's slash-command palette. |
-| Cline (CLI) | ~/.cline/data/settings/cline_mcp_settings.json | agentmemory connect cline writes the standard mcpServers block. Set CLINE_MCP_SETTINGS_PATH to use another settings file. VS Code extension users: paste the same block via Cline Settings → MCP Servers → Edit JSON. |
-| Continue.dev | ~/.continue/config.yaml (preferred) or config.json (legacy) | agentmemory connect continue creates config.yaml from scratch when neither exists, or modifies existing config.json. If you already have config.yaml the adapter prints the exact block to paste under mcpServers:; it won't silently rewrite your yaml so your existing comments and anchors are preserved. Continue uses array form (not object) for mcpServers. |
-| Zed | ~/.config/zed/settings.json | agentmemory connect zed writes under context_servers (Zed's key, NOT mcpServers). Remote MCP servers can be wired via {"url": "..."} instead. |
-
-## Other agents (cont. 6)
+## Other agents (cont. 2)
 
 | Agent | Config file | Notes |
 |---|---|---|
-| Droid (Factory.ai) | ~/.factory/mcp.json | agentmemory connect droid writes the standard mcpServers block. Project-scoped overrides go in <repo>/.factory/mcp.json. Pass --with-hooks for native auto-capture. |
-| DeepSeek Harness | $DSH_HOME/cordis.patch.yml | agentmemory connect dsh enables MCP tools. Add --with-hooks to load the native capture plugin bundled with AgentMemory. No separate plugin package is needed. [DSH](by-subject/agentmemory/docs/agentmemory-docs-dsh.md). |
-| Goose | Goose MCP settings UI | Same mcpServers block; use goose configure → Add Extension → MCP. Direct YAML edit at ~/.config/goose/config.yaml is supported but the schema uses extensions: + cmd (not mcpServers: + command). |
-| Aider | n/a | Use the authenticated REST examples to save and search memory from scripts. |
-| Supported agents | Skills only | npx skills add rohitg00/agentmemory; choose the skills and agents to install to. |
+| Grok Build desktop / Cursor (MCP only) | ~/.cursor/mcp.json | Merge into mcpServers, or agentmemory connect cursor. One-click deeplink also available on the website. |
+| Grok Build desktop / Cursor (full plugin) | .cursor-plugin/ | Cursor Marketplace listing or Settings → Plugins → local checkout. Registers lifecycle hooks via a thin adapter that delegates to the canonical plugin/scripts/*.mjs, plus skills and MCP. The adapter resolves the workspace Cursor does not reliably report. See Cursor. Works in the Cursor IDE and cursor-agent CLI. |
+| Claude Desktop | claude_desktop_config.json (Application Support) | Merge into mcpServers. Restart Claude Desktop after editing. |
+| Cline / Roo Code | MCP settings | Merge the agentmemory server entry. |
+| Kilo Code | kilo.json | Add "agentmemory": {"type":"local","command":["npx","-y","@agentmemory/mcp"]} under mcp. |
+| Devin CLI (MCP + hooks) | ~/.config/devin/config.json | agentmemory connect devin merges the MCP entry; --with-hooks adds six native auto-capture hooks (SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Stop, SessionEnd) with Devin's lowercase tool matchers. Verify with devin mcp list and /hooks inside devin. |
+| Devin CLI (full plugin) | plugin/.devin-plugin/ | devin plugins install ./plugin from a checkout registers the bundled skills and the MCP server. Devin plugin hooks cannot fire SessionStart/SessionEnd, so pair it with connect devin --with-hooks for full session capture. |
+| Devin (cloud) | Settings → Connections → MCP servers | Run npx -y @agentmemory/mcp@latest with AGENTMEMORY_URL pointing at a reachable HTTPS [deployment](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/). For scoped access set AGENTMEMORY_WORKSPACE_TOKEN via Devin Secrets and verify workspace_search. A trusted client with full personal access can instead use AGENTMEMORY_SECRET and AGENTMEMORY_FORCE_PROXY=1 to require a live daemon. |
 
-Sandboxed MCP clients (Flatpak / Snap / restrictive containers) that can't reach the host's localhost: also set "AGENTMEMORY_FORCE_PROXY": "1" in the env block, and point AGENTMEMORY_URL at a route the sandbox can actually reach (e.g. your LAN IP).
+## Other agents (cont. 3)
 
-## Programmatic access
-
-Use the REST API from any language or the MCP tools from an agent. REST requests use JSON and bearer authentication; see the save and search example.
-
-For direct runtime integration, see the [Python examples](https://github.com/rohitg00/agentmemory/blob/HEAD/examples/python/).
-
-## From source
-
-```bash
-git clone https://github.com/rohitg00/agentmemory.git && cd agentmemory
-npm install && npm run build && npm start
-```
-
-npm start launches the same local server as the installed CLI. Dependencies for automatic setup are listed under Install; the API and viewer bind to 127.0.0.1.
+| Agent | Config file | Notes |
+|---|---|---|
+| Grok Build TUI | [Terminal plugin](by-subject/agentmemory/docs/agentmemory-docs-plugins-terminal.md) | Review the plugin before running grok plugin install rohitg00/agentmemory#integrations/grok --trust. For MCP alone, use grok mcp add agentmemory -- npx -y @agentmemory/mcp. |
+| Kimi Code CLI | [Kimi plugin](by-subject/agentmemory/docs/agentmemory-docs-plugins-terminal.md) | Run /plugins install https://github.com/rohitg00/agentmemory/tree/main inside Kimi, then /reload. |
+| Gemini CLI (legacy) | ~/.gemini/settings.json | agentmemory connect gemini-cli. For agy use antigravity-cli. |
+| GitHub Copilot CLI (MCP only) | ~/.copilot/mcp-config.json | agentmemory connect copilot-cli merges mcpServers.agentmemory; Copilot picks it up on next launch or /mcp. |
+| GitHub Copilot CLI (full plugin) | Copilot plugin install | copilot plugin install rohitg00/agentmemory:plugin for the plugin from the GitHub subdir. |
+| OpenClaw | ~/.openclaw/openclaw.json | openclaw plugins install clawhub:agentmemory installs the [ClawHub listing](https://clawhub.ai/rohitg00/plugins/agentmemory). Alternatively, agentmemory connect openclaw installs the bundled native plugin and skills, selects plugins.slots.memory and grants hooks.allowConversationAccess, without which capture is blocked. Add --with-mcp to the connector for the MCP tool set. See [integrations/openclaw](https://github.com/rohitg00/agentmemory/blob/v0.9.36/integrations/openclaw/). |
+| Codex CLI (MCP only) | ~/.codex/config.toml | TOML shape: codex mcp add agentmemory -- npx -y @agentmemory/mcp, or add [mcp_servers.agentmemory] manually. |
+| Codex CLI (skills, official listing) | [OpenAI plugin directory](https://chatgpt.com/plugins/plugins_6ac50a1b89948191906ff15c72357972) | Skills only. Pair it with agentmemory connect codex for the MCP server. |

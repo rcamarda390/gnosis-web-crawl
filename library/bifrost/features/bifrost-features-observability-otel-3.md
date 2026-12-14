@@ -4,8 +4,8 @@ category: features
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/features/observability/otel.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use OpenTelemetry (OTel): Grouping Traces by Session."
 relates_to:
   - by-subject/bifrost/features/bifrost-features-observability-otel.md
@@ -15,7 +15,7 @@ relates_to:
 
 # OpenTelemetry (OTel)
 
-> Source: https://docs.getbifrost.ai/features/observability/otel.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use OpenTelemetry (OTel): Grouping Traces by Session.
+> Source: https://docs.getbifrost.ai/features/observability/otel.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use OpenTelemetry (OTel): Grouping Traces by Session.
 
 ## Grouping Traces by Session
 
@@ -35,13 +35,13 @@ When enabled, requests sharing a session ID adopt a deterministic trace ID deriv
 >
 > Because all requests in a session share one trace, very long-lived sessions produce large traces. Use a session scope that matches how you want to view activity in your backend.
 
-To send a session ID, pass the [x-bf-session-id](https://docs.getbifrost.ai/providers/request-options) header on each request you want grouped together.
+To send a session ID, pass the [x-bf-session-id](by-subject/bifrost/providers/bifrost-providers-request-options.md) header on each request you want grouped together.
 
 > [!NOTE]
 >
 > Coding-harness session header fallback is available in Bifrost v2.0.0 and above.
 
-Requests from a coding harness need no Bifrost-specific header: when x-bf-session-id is absent, Bifrost adopts the harness's own session header (Claude Code, Codex CLI, and OpenCode are recognized). That populates session.id on every request in the run; enable group_traces_by_session to collapse the run into a single trace. See [Coding Harness Headers](https://docs.getbifrost.ai/providers/request-options.md#session-stickiness-session-id) for the full list.
+Requests from a coding harness need no Bifrost-specific header: when x-bf-session-id is absent, Bifrost adopts the harness's own session header (Claude Code, Codex CLI, and OpenCode are recognized). That populates session.id on every request in the run; enable group_traces_by_session to collapse the run into a single trace. See [Coding Harness Headers](by-subject/bifrost/providers/bifrost-providers-request-options.md) for the full list.
 
 ## Setup
 

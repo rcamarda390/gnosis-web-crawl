@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/audit-logs.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Audit Logs: MCP (cont. 1)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Audit Logs
 
-> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Audit Logs: MCP (cont. 1).
+> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Audit Logs: MCP (cont. 1).
 
 ## MCP (cont. 1)
 
@@ -76,21 +76,3 @@ relates_to:
 | agent.deleted | An agent is removed. |
 | agent_push_config.deleted | A push notification config for an agent task is removed. |
 | agent_logs.deleted | Agent gateway history is deleted. |
-
-## Edge
-
-| Event | What it means and when it occurs |
-| - | - |
-| device.deleted | An enrolled device is removed. |
-| edge_config.updated | Edge settings change. Severity high when the legacy CA key cutoff changes. |
-| edge_config.domain_added | A domain is added to the Edge domain list. |
-| edge_config.domain_removed | A domain is removed from the Edge domain list. |
-| edge_config.interception_updated | The interception kill switch is turned on or off, or its scope changes. |
-| edge_config.virtual_key_auth_updated | Virtual key authentication for Edge traffic is turned on or off. |
-| edge_ca.generated | A new Edge CA certificate is generated. |
-| edge_ca.imported | An existing CA certificate is imported for Edge. |
-| edge_ca.rotated | The Edge CA certificate is rotated. |
-| network_trust.added | A network range is added to the trusted networks list. Severity high. |
-| network_trust.removed | A network range is removed from the trusted networks list. Severity high. |
-| app.approval_updated | An app is approved or blocked for Edge devices, one at a time or in a batch. Severity high. |
-| mcp_server.approval_updated | An MCP server is approved or blocked for Edge devices, one at a time or in a batch. |

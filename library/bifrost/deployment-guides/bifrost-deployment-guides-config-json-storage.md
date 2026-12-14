@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Storage."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # Storage
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Storage.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Storage.
 
 > Configure Bifrost storage backends in config.json - config_store, logs_store, vector_store, and object storage for logs
 
@@ -23,11 +23,11 @@ Bifrost persists two types of data - config (providers, virtual keys, governance
 | - | - | - |
 | config_store | Provider configs, virtual keys, governance rules | SQLite, PostgreSQL |
 | logs_store | Request/response logs shown in UI | SQLite, PostgreSQL, ClickHouse + optional S3/GCS/Azure Blob offload |
-| vector_store | Semantic response caching | Weaviate, Redis, Valkey, Qdrant, Pinecone |
+| vector_store | Semantic response caching | Weaviate, Redis, Valkey, Qdrant, Pinecone, pgvector, Chromem |
 
 > [!NOTE]
 >
-> If you use PostgreSQL for any store, the target database must be UTF8 encoded. See [PostgreSQL UTF8 Requirement](https://docs.getbifrost.ai/quickstart/gateway/setting-up.md#postgresql-utf8-requirement).
+> If you use PostgreSQL for any store, the target database must be UTF8 encoded. See [PostgreSQL UTF8 Requirement](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up.md).
 
 ## config\_store
 

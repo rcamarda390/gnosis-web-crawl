@@ -1,12 +1,12 @@
 ---
-title: "User Provisioning (OIDC + SCIM): Authenticate inference requests"
+title: "User Provisioning (OIDC + SCIM): claimScimAttributes field (cont. 1)"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/user-provisioning.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use User Provisioning (OIDC + SCIM): Authenticate inference requests."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use User Provisioning (OIDC + SCIM): claimScimAttributes field (cont. 1)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning-8.md
@@ -15,49 +15,74 @@ relates_to:
 
 # User Provisioning (OIDC + SCIM)
 
-> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use User Provisioning (OIDC + SCIM): Authenticate inference requests.
+> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use User Provisioning (OIDC + SCIM): claimScimAttributes field (cont. 1).
 
-## Authenticate inference requests
+## claimScimAttributes field (cont. 1)
 
-With a provider configured, inference requests can authenticate as an individual user, not only with a virtual key. Bifrost accepts these credentials on inference routes:
-
-| Credential | Sent as | Governed by |
-| - | - | - |
-| Virtual key (sk-bf-*) | Authorization: Bearer, x-bf-vk, x-api-key, x-goog-api-key, or api-key | The virtual key |
-| Identity-provider access token | Authorization: Bearer <token> | The user the token identifies |
-| Bifrost session token, from [Bifrost CLI](https://docs.getbifrost.ai/quickstart/cli/getting-started.md) or [Bifrost Edge](by-subject/bifrost/edge/bifrost-edge-overview.md) sign-in | Authorization: Bearer ck-bf-agent-… | The signed-in user |
-
-Bifrost validates an identity-provider token with the configured provider on every request. When [enforce_auth_on_inference](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client.md) is on:
-
-* An invalid or expired token is rejected with 401. Bifrost does not refresh tokens sent in a header; the client must send a current one.
-* A valid token for a user Bifrost does not know yet provisions that user, the same way an SSO sign-in does. The request is rejected with 403 if the token maps to no role or the user was deprovisioned.
-
-When enforcement is off, a token that fails validation does not block the request, and the request continues without a user identity.
-
-## Requests with both an identity token and a virtual key
-
-A request can carry an identity-provider token in Authorization and a virtual key in another header, for example x-bf-vk. Dual Credential Conflict Behavior decides which one Bifrost uses. Set it in the dashboard under Settings → Security, or with client.dual_credential_conflict_behavior in config.json.
-
-| Value | Dashboard label | Behavior | Use when |
-| - | - | - | - |
-| prefer_idp (default) | Prefer IDP token | Bifrost validates the token and attributes the request to the user. The virtual key is ignored for that request. | Usage, budgets, and rate limits should follow the individual user |
-| prefer_vk | Prefer virtual key | Bifrost authenticates and governs the request with the virtual key. The identity token is used only for [MCP token exchange](https://docs.getbifrost.ai/mcp/auth/token-exchange.md). | A shared application authenticates with its own virtual key but forwards each user's token for MCP token exchange |
-| error | Reject request | Bifrost rejects the request with 400. | You require exactly one credential per request |
+A role mapping can use attributeType: "group" too, so you can assign a role from group membership alone. "value": "*" works here and matches any group, which is useful as a catch-all giving every SCIM-provisioned group member a baseline role:
 
 ```json theme={null}
 {
-  "client": {
-    "dual_credential_conflict_behavior": "prefer_idp"
-  }
+  "attribute": "groups",
+  "value": "*",
+  "role": "developer",
+  "attributeType": "group"
 }
 ```
 
-With Helm, set bifrost.client.dualCredentialConflictBehavior.
+```json theme={null}
+{
+  "attribute": "displayName",
+  "value": "platform-team",
+  "team": "Platform",
+  "attributeType": "group"
+}
+```
 
-> [!NOTE]
->
-> Under prefer_idp, the virtual key is not a fallback. If the identity token is invalid or expired and inference authentication is enforced, the request fails with 401 even though it also carries a valid virtual key.
+A mapping rule then references the claim by its normal attribute name — e.g. { "attribute": "groups", "value": "platform-team", "team": "Platform" } — and Bifrost consults claimScimAttributes["groups"] to know it should match SCIM Group displayName rather than a SCIM User attribute.
 
-The setting applies only when the bearer token is an identity-provider JWT and another header carries a virtual key. Sending the same virtual key in both Authorization and x-bf-vk is not a conflict. Bifrost session tokens (ck-bf-agent-…) are also not subject to this setting.
+If you only use OIDC (no inbound SCIM push), claimScimAttributes has no effect.
 
-You cannot choose error while any MCP client uses token_exchange authentication, because token exchange relies on requests that carry both credentials. Bifrost rejects the change until those clients are removed.
+## Team and business unit membership
+
+A user can belong to any number of teams and business units at once. Bifrost remembers how each membership was granted — by an admin, by SCIM, or from a sign-in claim — and uses that to decide what a later sync is allowed to change.
+
+| Granted by | How it is added | How it is removed |
+| - | - | - |
+| An admin | Assigned from the dashboard or the API | By an admin. A sync removes it only if your IdP has taken it over (see below). |
+| SCIM | A SCIM user attribute or group push | By SCIM, when the attribute or group no longer points at that team or business unit |
+| A sign-in claim | A mapping matching a claim in the user's token | At a later sign-in or session refresh where the attribute is present and no longer matches |
+
+What this means in practice:
+
+* Each sync keeps its own assignments up to date. Memberships the user still matches are kept, and ones they no longer match are removed.
+* A missing attribute is not a removal. If a refreshed token leaves out the attribute entirely, Bifrost uses the value it last saw. Only an attribute that is present and no longer matches removes the membership.
+* Your IdP takes over matching manual memberships. If an admin added a user to a business unit by hand and a mapping later grants the same one, the membership follows the IdP from then on, including removal.
+* Turning SCIM on later is safe. SCIM takes over managing an assignment that came from a claim rather than adding a duplicate.
+
+To view or change memberships from the API, use GET and POST /api/governance/business-units/{id}/users and DELETE /api/governance/business-units/{id}/users/{user_id}. The list response tells you how each member was granted, so you can tell an admin assignment from one your identity provider manages.
+
+## SCIM attribute suggestions
+
+When configuring attribute mappings for SCIM-provisioned users, the following attributes are available from the user payload:
+
+Core attributes — sent by all SCIM-capable providers:
+
+| Attribute | Description |
+| - | - |
+| userName | The user's unique identifier (usually email) at the provider. |
+| displayName | The user's display name. |
+| title | Job title. |
+| userType | User category (e.g. "Employee", "Contractor"). |
+
+Enterprise extension attributes — sent by most providers via urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:
+
+| Attribute | Description |
+| - | - |
+| department | Department name. |
+| costCenter | Cost center code. |
+| organization | Organization name. |
+| division | Division name. |
+| employeeNumber | Employee ID. |
+
+Custom extension attributes — any additional attributes sent under custom URNs are flattened and made available by their field name for use in mappings.

@@ -1,12 +1,12 @@
 ---
-title: "Guardrails: Rules"
+title: "Guardrails: Secrets"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Guardrails: Rules."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Guardrails: Secrets."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-guardrails.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-guardrails-9.md
@@ -15,7 +15,31 @@ relates_to:
 
 # Guardrails
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Guardrails: Rules.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Guardrails: Secrets.
+
+## Secrets
+
+| Field | Required | env.\* supported | Notes |
+| - | - | - | - |
+| ignored_secret_keywords | No | Plain only | String array of substrings used to suppress known false-positive secret matches |
+| disabled_rules | No | Plain only | String array of rule IDs to turn off for this provider. See [Rule Overrides](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-secrets-detection.md) |
+| rule_entropy | No | Plain only | Map of rule ID to an entropy threshold from 0 to 6 that replaces the rule's default; 0 turns off the entropy check |
+| action | No | Plain only | detect_only \| block \| redact (default: block) |
+| redaction_strategy | No | Plain only | replace \| mask \| hash (default: replace) |
+| redaction_mode | No | Plain only | runtime \| logs_only \| runtime_reversible (default: runtime) |
+
+## Prompt Guardrails
+
+| Field | Required | env.\* supported | Notes |
+| - | - | - | - |
+| judge_type | No | Plain only | llm \| decision (default: llm). See [Decision Model Judges](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-prompt-guardrails.md) |
+| judge_provider | Yes | Plain only | Configured Bifrost provider used for the judge request |
+| judge_model | Yes | Plain only | llm: a model that supports Chat Completions or the Responses API. decision: a native decision model |
+| rule | Yes | Plain only | Natural-language policy to evaluate |
+| prompt_template | No | Plain only | llm only. Custom system-prompt template; must contain {{rule}} and must not contain {{content}}. Bifrost appends the required JSON output format |
+| timeout | No | Plain only | Judge-request timeout in seconds (default: 30) |
+| max_output_tokens | No | Plain only | llm only. Judge response limit from 1 to 1024, including reasoning tokens (default: 1000) |
+| block_threshold | No | Plain only | decision only. Blocks when the violation probability is at or above this value; greater than 0 and at most 1 (default: 0.9) |
 
 ## Rules
 
@@ -50,63 +74,3 @@ MCP rules additionally expose:
 | mcp_arguments | map<string,dyn> | Parsed tool arguments, with values preserving their JSON types |
 
 Target-specific variables are isolated. For example, model is unavailable to MCP rules, and mcp_tool is unavailable to LLM rules.
-
-## Rules (cont. 1)
-
-```json theme={null}
-{
-  "guardrails_config": {
-    "guardrail_rules": [
-      {
-        "id": 101,
-        "name": "block-secrets-input",
-        "description": "Block prompts containing credentials",
-        "enabled": true,
-        "target": "llm",
-        "cel_expression": "true",
-        "apply_to": "input",
-        "sampling_rate": 100,
-        "timeout": 10,
-        "provider_config_ids": [1]
-      },
-      {
-        "id": 102,
-        "name": "content-safety-gpt4o-output",
-        "enabled": true,
-        "target": "llm",
-        "cel_expression": "model == 'gpt-4o'",
-        "apply_to": "output",
-        "sampling_rate": 100,
-        "timeout": 15,
-        "send_all_conversation_turns": false,
-        "max_turns_to_send": 8,
-        "evaluation_mode": "per_turn",
-        "stream_replay_event_interval_ms": 25,
-        "provider_config_ids": [3]
-      },
-      {
-        "id": 103,
-        "name": "grayswan-openai-partial",
-        "enabled": true,
-        "target": "llm",
-        "cel_expression": "provider == 'openai'",
-        "apply_to": "input",
-        "sampling_rate": 50,
-        "timeout": 20,
-        "provider_config_ids": [5]
-      },
-      {
-        "id": 104,
-        "name": "protect-github-issue-creation",
-        "enabled": true,
-        "target": "mcp",
-        "cel_expression": "mcp_client == 'github' && mcp_tool == 'create_issue'",
-        "apply_to": "input",
-        "sampling_rate": 100,
-        "timeout": 10,
-        "provider_config_ids": [1]
-      }
-    ]
-  }
-}
-```

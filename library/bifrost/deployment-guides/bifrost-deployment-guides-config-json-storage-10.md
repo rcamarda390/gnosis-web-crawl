@@ -1,12 +1,12 @@
 ---
-title: "Storage: vector\\_store"
+title: "Storage: Object Storage for Logs (cont. 4)"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Storage: vector\\_store."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Storage: Object Storage for Logs (cont. 4)."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-9.md
@@ -15,133 +15,67 @@ relates_to:
 
 # Storage
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Storage: vector\_store.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Storage: Object Storage for Logs (cont. 4).
 
-## vector\_store
-
-A vector store is required for [semantic caching](https://docs.getbifrost.ai/features/semantic-caching.md). Choose from Weaviate, Redis/Valkey, Qdrant, or Pinecone.
-
-## Weaviate
+## Object Storage for Logs (cont. 4)
 
 ```json theme={null}
 {
-  "vector_store": {
-    "enabled": true,
-    "type": "weaviate",
-    "config": {
-      "scheme": "http",
-      "host": "localhost:8080",
-      "api_key": "env.WEAVIATE_API_KEY",
-      "grpc_config": {
-        "host": "localhost:50051",
-        "secured": false
-      }
-    }
+  "object_storage": {
+    "type": "s3",
+    "bucket": "bifrost-logs",
+    "prefix": "bifrost",
+    "compress": false,
+    "region": "us-east-1",
+    "endpoint": "http://minio.internal:9000",
+    "access_key_id": "env.MINIO_ACCESS_KEY",
+    "secret_access_key": "env.MINIO_SECRET_KEY",
+    "force_path_style": true
   }
 }
 ```
 
-| Field | Required | Description |
-| - | - | - |
-| scheme | Yes | "http" or "https" |
-| host | Yes | Weaviate server host and port |
-| api_key | No | Weaviate API key (supports env. prefix) |
-| grpc_config.host | No | gRPC host for faster vector operations |
-| grpc_config.secured | No | Use TLS for gRPC connection |
+#### Object tags
 
-## Redis / Valkey
+Every log object Bifrost uploads carries tags. On S3 they are object tags, so lifecycle rules, replication filters, IAM conditions and S3 Metadata Tables can select objects by them without listing keys. GCS stores the same pairs as object metadata and Azure as blob metadata. Neither service filters lifecycle rules on custom metadata, so there the pairs describe an object you already hold rather than select objects for a rule.
 
-```json theme={null}
-{
-  "vector_store": {
-    "enabled": true,
-    "type": "redis",
-    "config": {
-      "addr": "env.REDIS_ADDR",
-      "password": "env.REDIS_PASSWORD",
-      "db": 0,
-      "use_tls": false
-    }
-  }
-}
-```
+Azure stores them as blob metadata, whose names must be identifiers, so the pairs change on the way in. Each character in a key other than an ASCII letter, digit or _ becomes _, a key starting with a digit gets a leading _, and values are URL-query-escaped. A tag team-name: platform ops is stored as team_name: platform+ops. Azure also ignores case in metadata names, so two keys that would end up with the same name, such as cost.center and Cost_Center, are rejected when you save them.
 
-AWS MemoryDB (cluster mode):
+By default each log table writes these tags. A tag whose field is empty on a row, such as virtual_key_id on a request without a virtual key, is left off.
 
-```json theme={null}
-{
-  "vector_store": {
-    "enabled": true,
-    "type": "redis",
-    "config": {
-      "addr": "env.MEMORYDB_ENDPOINT",
-      "password": "env.MEMORYDB_PASSWORD",
-      "use_tls": true,
-      "cluster_mode": true
-    }
-  }
-}
-```
-
-| Field | Default | Description |
-| - | - | - |
-| addr | - | Redis/Valkey address host:port (supports env. prefix) |
-| password | - | Redis AUTH password (supports env. prefix) |
-| db | 0 | Redis database number |
-| use_tls | false | Enable TLS |
-| cluster_mode | false | Enable cluster mode (required for MemoryDB; db must be 0) |
-| pool_size | - | Maximum socket connections |
-
-## Qdrant
-
-```json theme={null}
-{
-  "vector_store": {
-    "enabled": true,
-    "type": "qdrant",
-    "config": {
-      "host": "env.QDRANT_HOST",
-      "port": 6334,
-      "api_key": "env.QDRANT_API_KEY",
-      "use_tls": false
-    }
-  }
-}
-```
-
-| Field | Default | Description |
-| - | - | - |
-| host | - | Qdrant server host (supports env. prefix) |
-| port | 6334 | gRPC port |
-| api_key | - | API key (supports env. prefix) |
-| use_tls | false | Enable TLS |
-
-## Pinecone
-
-Pinecone is external-only.
-
-```json theme={null}
-{
-  "vector_store": {
-    "enabled": true,
-    "type": "pinecone",
-    "config": {
-      "api_key": "env.PINECONE_API_KEY",
-      "index_host": "env.PINECONE_INDEX_HOST"
-    }
-  }
-}
-```
-
-| Field | Description |
+| Table | Default tags |
 | - | - |
-| api_key | Pinecone API key (supports env. prefix) |
-| index_host | Index host from Pinecone console (e.g. your-index.svc.us-east1-gcp.pinecone.io) |
+| logs | provider, model, status, object_type, virtual_key_id, selected_key_id, routing_rule_id, stream, has_error, date |
+| mcp_logs | tool_name, server_label, status, virtual_key_id, has_error, date |
+| agent_logs | agent_name, operation, record_kind, status, virtual_key_id, has_error, date |
+| relay_logs | relay_name, kind, status, virtual_key_id, has_error, date |
 
-## Mixed Backend Examples
+## Object Storage for Logs (cont. 5)
 
-Each store is configured independently, so you can run the config store and logs store on different backends — or even different database instances. This is useful when config and logs have different scaling, cost, or retention profiles.
+To change them, set object_storage_tags in the client section, or edit Object storage tags under Logs Settings in the UI. A save from the UI or the API applies to the next upload without a restart, on every node of a cluster. Bifrost reads config.json at startup, so an edit to the file takes effect when the node restarts.
 
-> [!NOTE]
->
-> In config.json each store carries its own config block, so the two stores can point at entirely separate hosts. The Helm chart shares one PostgreSQL connection across both stores by default; set storage.logsStore.postgres.enabled: true to point the logs store at a separate PostgreSQL instance. See [Separate PostgreSQL for Logs](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-storage.md).
+```json theme={null}
+{
+  "client": {
+    "object_storage_tags": {
+      "logs": [
+        { "key": "provider", "field": "provider" },
+        { "key": "model", "field": "model" },
+        { "key": "status", "field": "status" },
+        { "key": "virtual_key", "field": "virtual_key_name" },
+        { "key": "date", "field": "date" },
+        { "key": "team", "value": "platform" },
+        { "key": "environment", "value": "env.DEPLOY_ENV" }
+      ]
+    }
+  }
+}
+```
+
+* A table you list replaces its default tags. A table you leave out keeps them, and an empty list writes no tags.
+* Each tag sets field, read from the log row, or value. A value is a literal or env.VAR_NAME, read from the environment of the node that writes the object. Vault references are not supported.
+* S3 allows at most 10 tags per object, so each table takes at most 10.
+* Keys are up to 128 characters and values up to 256, using letters, digits, spaces and + - = . _ : / @. Lengths are counted as S3 counts them, in UTF-16, so a character outside the Basic Multilingual Plane counts as two. Keys cannot start with aws:. Characters outside that set in a field's value, such as & in a team name, are written as _.
+* Saving through the API or UI rejects an env. value that is unset on the node handling the save. A node where it is unset writes the object without that tag and logs a warning.
+
+Fields each table can use:

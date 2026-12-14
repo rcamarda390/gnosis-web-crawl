@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Guardrails: Providers (cont. 10)."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-guardrails.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Guardrails
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Guardrails: Providers (cont. 10).
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Guardrails: Providers (cont. 10).
 
 ## Providers (cont. 10)
 
@@ -42,6 +42,28 @@ relates_to:
 > ```
 >
 > base_url is optional and defaults to https://api.noma.security. Use your Noma regional endpoint or broker URL when needed. See [Noma Security](by-subject/bifrost/integrations/bifrost-integrations-guardrails-noma-security.md) for setup, streaming behavior, and supported content.
+
+> [tab] Dash Security
+>
+> Calls Dash Security at <base_url>/guardrail. The Interactions policies in your Dash console decide whether content is allowed, redacted, or blocked.
+>
+> ```yaml theme={null}
+> bifrost:
+>   guardrails:
+>     providers:
+>       - id: 12
+>         provider_name: "dash-security"
+>         policy_name: "dash-production"
+>         enabled: true
+>         timeout: 30
+>         config:
+>           base_url: "env.DASH_BASE_URL"
+>           api_key: "env.DASH_API_KEY"
+> ```
+>
+> base_url is the full base URL of your Bifrost integration from the Dash console, ending in the integration ID. See [Dash Security](by-subject/bifrost/integrations/bifrost-integrations-guardrails-dash-security.md) for setup and supported content.
+
+## Providers (cont. 11)
 
 > [tab] A10 Guardrails
 >

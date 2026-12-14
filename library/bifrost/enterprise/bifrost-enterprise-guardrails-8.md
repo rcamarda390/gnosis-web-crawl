@@ -1,12 +1,12 @@
 ---
-title: "Overview: Creating Rules (cont. 3)"
+title: "Overview: Creating Rules (cont. 4)"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Overview: Creating Rules (cont. 3)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Overview: Creating Rules (cont. 4)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-7.md
@@ -15,9 +15,9 @@ relates_to:
 
 # Overview
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Overview: Creating Rules (cont. 3).
+> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Overview: Creating Rules (cont. 4).
 
-## Creating Rules (cont. 3)
+## Creating Rules (cont. 4)
 
 > [tab] Helm
 >
@@ -86,7 +86,13 @@ provider == "openai" && ("x-environment" in headers) && headers["x-environment"]
 Apply to a Team:
 
 ```cel theme={null}
-team == "team-platform"
+team == "<team-id>"
+```
+
+Apply to Virtual Keys:
+
+```cel theme={null}
+virtual_key in ["<virtual-key-id>", "<another-virtual-key-id>"]
 ```
 
 Skip Fast-Tier OpenAI Traffic:

@@ -1,12 +1,12 @@
 ---
-title: "Audit Logs: How Archival Works (cont. 2)"
+title: "Audit Logs: How Archival Works (cont. 1)"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/audit-logs.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Audit Logs: How Archival Works (cont. 2)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Audit Logs: How Archival Works (cont. 1)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs-14.md
@@ -15,7 +15,42 @@ relates_to:
 
 # Audit Logs
 
-> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Audit Logs: How Archival Works (cont. 2).
+> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Audit Logs: How Archival Works (cont. 1).
+
+## How Archival Works (cont. 1)
+
+| Key segment | Meaning |
+| - | - |
+| {prefix} | The configurable base path from object_storage.prefix (default bifrost). |
+| audit-logs | Fixed segment so audit objects never collide with request logs (logs/, mcp-logs/). |
+| {YYYY}/{MM}/{DD} | UTC date of the window's start — enables lifecycle rules and prefix-scoped queries (Athena, SIEM ingestion). |
+| {start}-{end} | The window's UTC bounds in compact ISO-8601 (20060102T150405Z), so windows sort chronologically in a bucket listing. |
+| part-00000 | Zero-padded part index, ordered. A window has as many parts as archive_max_object_bytes requires. |
+| manifest.json | The window's commit record. Written last; see below. |
+| .gz | Present only when compress is enabled. |
+
+Every object also carries tags (type, window_start, window_end, count, and part/parts) so lifecycle rules and consumers can select objects without listing and pattern-matching keys. Manifests are tagged type=audit-logs-manifest, parts type=audit-logs.
+
+#### Reading the Archive
+
+Always read a window through its manifest, and ignore any object the manifest does not list. A retried window can leave behind an orphaned part from an earlier attempt; the manifest lists exactly the parts that belong to the window, which is what makes it authoritative.
+
+```json theme={null}
+{
+  "version": 1,
+  "window_start": "2026-07-14T00:00:00Z",
+  "window_end": "2026-07-15T00:00:00Z",
+  "event_count": 128402,
+  "compressed": true,
+  "completed_at": "2026-07-15T00:15:04Z",
+  "parts": [
+    { "key": "acme-prod/audit-logs/2026/07/14/.../part-00000.jsonl.gz", "event_count": 96311, "bytes": 134217508 },
+    { "key": "acme-prod/audit-logs/2026/07/14/.../part-00001.jsonl.gz", "event_count": 32091, "bytes": 44821904 }
+  ]
+}
+```
+
+A window that contained no events still gets a manifest, with an empty parts array — a positive record that the window was examined and held nothing. The absence of a manifest means the window is not yet committed, not that it was empty.
 
 ## How Archival Works (cont. 2)
 
@@ -34,57 +69,3 @@ relates_to:
 > Unlike the earlier per-flush implementation, archival is no longer best-effort — a failed upload is retried rather than logged and dropped, and the watermark will not advance past a window that did not commit. The database nevertheless remains the source of truth: it is what the dashboard, API, export, and HMAC verification read, and it is written independently of whether the bucket is reachable. Object-storage problems delay the archive; they never block audit logging or request handling.
 
 #### Tuning
-
-## How Archival Works (cont. 3)
-
-* archive_interval trades archive freshness against object count. Longer windows mean fewer, larger objects and a longer lag before events reach the bucket; shorter windows mean fresher data and more objects. The job wakes at least hourly regardless, so a window that closes shortly after a tick is not left waiting a full 24h.
-* archive_max_object_bytes bounds peak memory: a part is buffered in memory before upload, so expect roughly 2× this value per archiving node when compress is enabled (compression allocates a second buffer). The 128 MiB default implies a \~256 MiB peak. Raise it for fewer, larger objects on nodes with headroom; lower it on memory-constrained nodes.
-* archive_grace_period rarely needs changing. Raise it if you run with meaningful clock skew across nodes.
-
-## Configuration
-
-> [tab] S3 / MinIO / R2
->
-> ```json theme={null}
-> {
->   "audit_logs": {
->     "hmac_key": "env.AUDIT_HMAC_KEY",
->     "retention_days": 365,
->     "archive_interval": "24h",
->     "archive_grace_period": "15m",
->     "archive_max_object_bytes": 134217728,
->     "object_storage": {
->       "type": "s3",
->       "bucket": "acme-audit-archive",
->       "prefix": "acme-prod",
->       "compress": true,
->       "region": "us-east-1",
->       "access_key_id": "env.AUDIT_S3_KEY",
->       "secret_access_key": "env.AUDIT_S3_SECRET"
->     }
->   }
-> }
-> ```
-
-> [tab] GCS
->
-> ```json theme={null}
-> {
->   "audit_logs": {
->     "hmac_key": "env.AUDIT_HMAC_KEY",
->     "retention_days": 365,
->     "archive_interval": "24h",
->     "archive_grace_period": "15m",
->     "archive_max_object_bytes": 134217728,
->     "object_storage": {
->       "type": "gcs",
->       "bucket": "acme-audit-archive",
->       "prefix": "acme-prod",
->       "compress": true,
->       "credentials_json": "env.AUDIT_GCS_CREDENTIALS"
->     }
->   }
-> }
-> ```
-
-#### Object Storage Fields

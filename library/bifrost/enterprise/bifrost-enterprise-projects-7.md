@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/projects.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Projects: Configuration."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-projects.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Projects
 
-> Source: https://docs.getbifrost.ai/enterprise/projects.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Projects: Configuration.
+> Source: https://docs.getbifrost.ai/enterprise/projects.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Projects: Configuration.
 
 ## Configuration
 
@@ -41,7 +41,7 @@ relates_to:
 > 5. Access rule. Choose Restrict or Extend. The card explains the consequence of each, including that a Restrict project with no providers permits nothing.
 > 6. Providers. Add a provider, then choose all models or an explicit allowlist, optionally a denylist, which keys may serve it, a weight, and any per-provider or per-model money.
 > 7. MCP configurations. Choose which tools the project may execute under MCP servers, and assign any Virtual MCPs it should reach.
-> 8. Relay access. Under Relays, pick each [relay](https://docs.getbifrost.ai/relays/overview.md) the project may call. See Relays.
+> 8. Relay access. Under Relays, pick each [relay](by-subject/bifrost/relays/bifrost-relays-overview.md) the project may call, and keep All routes or pick its routes. See Relays.
 
 ## Configuration (cont. 1)
 

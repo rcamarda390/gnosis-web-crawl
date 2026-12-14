@@ -1,12 +1,12 @@
 ---
-title: "Client Configuration: Global Proxy"
+title: "Client Configuration: Authentication"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/client.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Client Configuration: Global Proxy."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Client Configuration: Authentication."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client-6.md
@@ -14,7 +14,50 @@ relates_to:
 
 # Client Configuration
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/client.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Client Configuration: Global Proxy.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/client.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Client Configuration: Authentication.
+
+## Authentication
+
+governance.auth_config protects the Bifrost dashboard and management API with username/password auth.
+
+| Field | Type | Default | Description |
+| - | - | - | - |
+| is_enabled | boolean | false | Enable username/password auth |
+| admin_username | string | - | Admin username |
+| admin_password | string | - | Admin password (use env. reference) |
+| disable_auth_on_inference | boolean | false | Skip auth check on /v1/* inference routes |
+
+```json theme={null}
+{
+  "governance": {
+    "auth_config": {
+      "is_enabled": true,
+      "admin_username": "env.BIFROST_ADMIN_USERNAME",
+      "admin_password": "env.BIFROST_ADMIN_PASSWORD",
+      "disable_auth_on_inference": false
+    }
+  }
+}
+```
+
+> [!NOTE]
+>
+> A top-level auth_config is also accepted for backwards compatibility, but governance.auth_config is the preferred location.
+
+## Encryption Key
+
+```json theme={null}
+{
+  "encryption_key": "env.BIFROST_ENCRYPTION_KEY"
+}
+```
+
+| Notes |
+| - |
+| Accepts any string; Bifrost derives a 32-byte AES-256 key using Argon2id |
+| Can also be set via the BIFROST_ENCRYPTION_KEY environment variable |
+| Once set and the database is populated, the key cannot be changed without clearing the database |
+| Omitting the key stores data in plain text - not recommended for production |
 
 ## Global Proxy
 

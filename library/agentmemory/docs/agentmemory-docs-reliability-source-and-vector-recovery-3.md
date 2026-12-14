@@ -3,9 +3,9 @@ title: "Source retention and vector recovery: Verification"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/source-and-vector-recovery.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/source-and-vector-recovery.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Source retention and vector recovery: Verification."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-reliability-source-and-vector-recovery.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Source retention and vector recovery
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/source-and-vector-recovery.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Source retention and vector recovery: Verification.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/source-and-vector-recovery.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Source retention and vector recovery: Verification.
 
 ## Verification
 

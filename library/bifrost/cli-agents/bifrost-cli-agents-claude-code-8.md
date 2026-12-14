@@ -4,8 +4,8 @@ category: cli-agents
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/cli-agents/claude-code.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Claude Code: Troubleshooting."
 relates_to:
   - by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Claude Code
 
-> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Claude Code: Troubleshooting.
+> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Claude Code: Troubleshooting.
 
 ## Troubleshooting
 
@@ -33,7 +33,11 @@ relates_to:
 
 > [!TIP]
 >
-> Claude Code sends x-claude-code-session-id on every request, so a session sticks to the provider and key that served it and keeps hitting the same prompt cache, with nothing to configure. See [Session Affinity](https://docs.getbifrost.ai/providers/session-affinity.md).
+> Claude Code sends x-claude-code-session-id on every request, so a session sticks to the provider and key that served it and keeps hitting the same prompt cache, with nothing to configure. See [Session Affinity](by-subject/bifrost/providers/bifrost-providers-session-affinity.md).
+
+> [!TIP]
+>
+> When a [model router](by-subject/bifrost/features/bifrost-features-routers.md) classifies Claude Code's requests, set CLAUDE_CODE_GATEWAY_HINT_HEADERS=1 in the same env block. Claude Code then labels each request with x-claude-code-request-class, and the router keeps side requests (compaction, titles, suggestions, auto mode classifier checks) from changing the conversation's tier. See [Claude Code side requests](by-subject/bifrost/features/bifrost-features-routers.md).
 
 Claude Code maps its sonnet, opus, and haiku aliases through ANTHROPIC_DEFAULT_SONNET_MODEL, ANTHROPIC_DEFAULT_OPUS_MODEL, and ANTHROPIC_DEFAULT_HAIKU_MODEL. ANTHROPIC_MODEL or --model selects the session model. A model value in settings that names a specific model ID overrides the alias mapping for new sessions, so remove it or set it to an alias when you manage models through these variables.
 
@@ -41,7 +45,7 @@ The env snippets below show only the model variables. Add them to the same env b
 
 ## Using alias
 
-This approach uses Bifrost's [dynamic aliasing via routing rules](https://docs.getbifrost.ai/providers/aliasing-models.md#dynamic-aliasing). The names sonnet-model and haiku-model are arbitrary labels that Claude Code sends, and a routing rule rewrites them to whatever provider and model you want at request time. Because the rewrite is rule-based, you can route the same alias to different targets per scope, per header, or per other request attributes.
+This approach uses Bifrost's [dynamic aliasing via routing rules](by-subject/bifrost/providers/bifrost-providers-aliasing-models.md). The names sonnet-model and haiku-model are arbitrary labels that Claude Code sends, and a routing rule rewrites them to whatever provider and model you want at request time. Because the rewrite is rule-based, you can route the same alias to different targets per scope, per header, or per other request attributes.
 
 1. Add these routing rules in Bifrost.
 

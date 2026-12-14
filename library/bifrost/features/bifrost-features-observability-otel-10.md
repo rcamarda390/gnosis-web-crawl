@@ -4,8 +4,8 @@ category: features
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/features/observability/otel.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use OpenTelemetry (OTel): Caller-Supplied Headers."
 relates_to:
   - by-subject/bifrost/features/bifrost-features-observability-otel.md
@@ -15,13 +15,13 @@ relates_to:
 
 # OpenTelemetry (OTel)
 
-> Source: https://docs.getbifrost.ai/features/observability/otel.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use OpenTelemetry (OTel): Caller-Supplied Headers.
+> Source: https://docs.getbifrost.ai/features/observability/otel.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use OpenTelemetry (OTel): Caller-Supplied Headers.
 
 ## Caller-Supplied Headers
 
 Headers Bifrost forwards to the upstream provider — both x-bf-eh-* prefixed headers and headers matched by the [direct allowlist](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client.md) — are also surfaced on the llm.call span as gen_ai.request.extra_header.<name> attributes. This makes it easy to filter or correlate traces by caller context (session ID, tenant ID, correlation IDs) without standing up extra plumbing.
 
-For example, sending x-bf-eh-session-id: sess-abc-123 produces the span attribute gen_ai.request.extra_header.session-id = "sess-abc-123". See [Extra Headers](https://docs.getbifrost.ai/providers/request-options.md#extra-headers-x-bf-eh) for the full request format.
+For example, sending x-bf-eh-session-id: sess-abc-123 produces the span attribute gen_ai.request.extra_header.session-id = "sess-abc-123". See [Extra Headers](by-subject/bifrost/providers/bifrost-providers-request-options.md) for the full request format.
 
 ## Example Span
 

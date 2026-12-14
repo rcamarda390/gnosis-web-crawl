@@ -1,12 +1,12 @@
 ---
-title: "Client Configuration: Authentication"
+title: "Client Configuration: Header Filtering"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/client.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Client Configuration: Authentication."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Client Configuration: Header Filtering."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-client.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-client-3.md
@@ -14,7 +14,34 @@ relates_to:
 
 # Client Configuration
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/client.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Client Configuration: Authentication.
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/client.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Client Configuration: Header Filtering.
+
+## Header Filtering
+
+Controls which x-bf-eh-* headers are forwarded to upstream LLM providers.
+
+| Parameter | Description | Default |
+| - | - | - |
+| bifrost.client.headerFilterConfig.allowlist | Only these headers are forwarded (whitelist mode) | [] |
+| bifrost.client.headerFilterConfig.denylist | These headers are always blocked | [] |
+| bifrost.client.requiredHeaders | Headers that must be present on every request | [] |
+| bifrost.client.allowedHeaders | Additional headers permitted for CORS and WebSocket | [] |
+
+When both lists are empty, all x-bf-eh-* headers pass through. Specifying an allowlist enables strict whitelist mode - only listed headers are forwarded.
+
+The same lists apply to a caller's own headers on [relays](by-subject/bifrost/relays/bifrost-relays-configuration.md) (/relay/*). Baseline headers such as Content-Type, Accept and User-Agent are always forwarded there.
+
+```yaml theme={null}
+bifrost:
+  client:
+    headerFilterConfig:
+      allowlist:
+        - "x-bf-eh-anthropic-version"
+        - "x-bf-eh-openai-beta"
+      denylist: []
+    requiredHeaders:
+      - "x-request-id"
+```
 
 ## Authentication
 
@@ -85,37 +112,3 @@ helm install bifrost bifrost/bifrost \
 | - | - | - |
 | bifrost.client.disableDbPingsInHealth | Exclude DB connectivity from /health checks | false |
 | bifrost.client.asyncJobResultTTL | TTL (seconds) for async job results | 3600 |
-
-## Compat Shims
-
-Compatibility flags that let Bifrost silently adapt request/response shapes for SDK integrations:
-
-| Parameter | Description | Default |
-| - | - | - |
-| bifrost.client.compat.convertTextToChat | Wrap legacy text completions as chat messages | false |
-| bifrost.client.compat.convertChatToResponses | Translate chat completions to Responses API format | false |
-| bifrost.client.compat.shouldDropParams | Silently drop unsupported parameters instead of erroring | false |
-| bifrost.client.compat.shouldConvertParams | Auto-convert parameter names across provider schemas | false |
-| bifrost.client.compat.forceReasoningOnlyModelsToResponses | Route chat completions to the Responses API for models that cannot reason with tool calls, so reasoning is kept instead of forced off | true |
-
-```yaml theme={null}
-bifrost:
-  client:
-    compat:
-      shouldDropParams: true     # Useful when proxying mixed SDK traffic
-      convertTextToChat: true    # For clients using the legacy /v1/completions endpoint
-```
-
-## Prometheus Labels
-
-Add custom labels to every Prometheus metric emitted by Bifrost:
-
-```yaml theme={null}
-bifrost:
-  client:
-    prometheusLabels:
-      - name: "environment"
-        value: "production"
-      - name: "region"
-        value: "us-east-1"
-```

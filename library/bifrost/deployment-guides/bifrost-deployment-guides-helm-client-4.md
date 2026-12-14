@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/client.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Client Configuration: Agent Gateway destination permissions."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-client.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Client Configuration
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/client.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Client Configuration: Agent Gateway destination permissions.
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/client.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Client Configuration: Agent Gateway destination permissions.
 
 ## Agent Gateway destination permissions
 
@@ -41,6 +41,6 @@ bifrost:
         - https://research.internal:9000
 ```
 
-Adding an origin does not grant private-network access, and adding a host to the network allowlist does not approve a different runtime origin. If the card or OAuth server is also private, include its destination in a2aPrivateAllowlist too. See [Agent Gateway authentication](https://docs.getbifrost.ai/features/agent-gateway/authentication.md#additional-agent-endpoints) for credentials and TLS examples.
+Adding an origin does not grant private-network access, and adding a host to the network allowlist does not approve a different runtime origin. If the card or OAuth server is also private, include its destination in a2aPrivateAllowlist too. See [Agent Gateway authentication](by-subject/bifrost/features/bifrost-features-agent-gateway-authentication.md) for credentials and TLS examples.
 
 Agent entries use the config.json field names unchanged, including credential_origins; the client value uses the chart's camelCase name. Registrations are reconciled at startup. See [source-of-truth behavior](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-source-of-truth.md) before managing the same agent through Helm and the dashboard.

@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/projects.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Projects: MCP servers and virtual MCPs."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-projects.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Projects
 
-> Source: https://docs.getbifrost.ai/enterprise/projects.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Projects: MCP servers and virtual MCPs.
+> Source: https://docs.getbifrost.ai/enterprise/projects.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Projects: MCP servers and virtual MCPs.
 
 ## MCP servers and virtual MCPs
 
@@ -29,13 +29,13 @@ Tool allowlists union within the project, and then compose with the caller's own
 
 ## Relays
 
-A project can grant [relays](https://docs.getbifrost.ai/relays/overview.md), one by one. A project with no relays grants none. The grants compose with the caller's own relay access through the project's access rule, the same way MCP access does. A refused call names the project, for example Relay 'web-search' is not allowed for project 'q3-research'.
+A project can grant [relays](by-subject/bifrost/relays/bifrost-relays-overview.md), one by one, on all of their routes or only some (see [route IDs](by-subject/bifrost/relays/bifrost-relays-routes.md)). A project with no relays grants none. Over the API and in config.json, set them with relay_configs, which works as on a [virtual key](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md); the deprecated relay_grants still grants each named relay on every route and is ignored when relay_configs is set. The grants compose with the caller's own relay access through the project's access rule, the same way MCP access does. A refused call names the project, for example Relay 'web-search' is not allowed for project 'q3-research'.
 
 Where a relay call's cost lands follows the project's accounting mode: the project's budgets, the caller's, or both. The project's detail view lists its relays on the Relays tab.
 
 ## Budgets, limits and splits
 
-A project's budgets and rate limits are ordinary governance rows. They share every mechanic described in [Budgets and Limits](https://docs.getbifrost.ai/features/governance/budget-and-limits.md): reset durations, quarterly and fiscal windows, cluster-wide accounting and refusal behaviour. This section covers only what is specific to projects.
+A project's budgets and rate limits are ordinary governance rows. They share every mechanic described in [Budgets and Limits](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits.md): reset durations, quarterly and fiscal windows, cluster-wide accounting and refusal behaviour. This section covers only what is specific to projects.
 
 ## Budget tiers
 
