@@ -1,12 +1,12 @@
 ---
-title: "Overview: Creating Rules (cont. 1)"
+title: "Overview: Creating Rules (cont. 2)"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Overview: Creating Rules (cont. 1)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Overview: Creating Rules (cont. 2)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-6.md
@@ -15,9 +15,9 @@ relates_to:
 
 # Overview
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Overview: Creating Rules (cont. 1).
+> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Overview: Creating Rules (cont. 2).
 
-## Creating Rules (cont. 1)
+## Creating Rules (cont. 2)
 
 > [tab] API
 >
@@ -81,7 +81,7 @@ relates_to:
 >     "description": "Inspect arguments before the GitHub tool creates an issue",
 >     "enabled": false,
 
-## Creating Rules (cont. 2)
+## Creating Rules (cont. 3)
 
 >     "target": "mcp",
 >     "celExpression": "mcp_client == \"github\" && mcp_tool == \"create_issue\"",

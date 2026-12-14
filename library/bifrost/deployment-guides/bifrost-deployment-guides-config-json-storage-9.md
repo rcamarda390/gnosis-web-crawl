@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Storage: Object Storage for Logs (cont. 2)."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Storage
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Storage: Object Storage for Logs (cont. 2).
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Storage: Object Storage for Logs (cont. 2).
 
 ## Object Storage for Logs (cont. 2)
 
@@ -106,21 +106,3 @@ Azure supports JSON/gzip and Parquet for logs, and also stores skills files. See
 > Restart after changing storage configuration or credentials; identity tokens refresh automatically. Apply lifecycle expiry only to log paths, not skills/. Before switching stores, copy existing objects with their keys and content headers intact. See [Azure operations](by-subject/bifrost/enterprise/bifrost-enterprise-log-exports.md).
 
 #### MinIO (Self-Hosted)
-
-## Object Storage for Logs (cont. 4)
-
-```json theme={null}
-{
-  "object_storage": {
-    "type": "s3",
-    "bucket": "bifrost-logs",
-    "prefix": "bifrost",
-    "compress": false,
-    "region": "us-east-1",
-    "endpoint": "http://minio.internal:9000",
-    "access_key_id": "env.MINIO_ACCESS_KEY",
-    "secret_access_key": "env.MINIO_SECRET_KEY",
-    "force_path_style": true
-  }
-}
-```

@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/projects.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Projects: Configuration (cont. 6)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-projects.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Projects
 
-> Source: https://docs.getbifrost.ai/enterprise/projects.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Projects: Configuration (cont. 6).
+> Source: https://docs.getbifrost.ai/enterprise/projects.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Projects: Configuration (cont. 6).
 
 ## Configuration (cont. 6)
 
@@ -71,4 +71,4 @@ curl -X PUT "$BIFROST_URL/api/governance/projects/$PROJECT_ID" \
   -d '{ "disable_content_logging": null }'
 ```
 
-See [Content Logging](https://docs.getbifrost.ai/features/observability/content-logging.md) for how the gateway, virtual key, project, header and connector settings compose.
+See [Content Logging](by-subject/bifrost/features/bifrost-features-observability-content-logging.md) for how the gateway, virtual key, project, header and connector settings compose.

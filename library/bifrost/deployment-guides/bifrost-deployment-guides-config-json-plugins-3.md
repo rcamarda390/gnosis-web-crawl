@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/plugins.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Plugins: Plugin Array Structure (cont. 3)."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-plugins.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Plugins
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/plugins.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Plugins: Plugin Array Structure (cont. 3).
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/plugins.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Plugins: Plugin Array Structure (cont. 3).
 
 ## Plugin Array Structure (cont. 3)
 
@@ -35,6 +35,7 @@ relates_to:
 > | config.metrics_enabled | No | false | Enable push-based OTLP metrics export |
 > | config.metrics_endpoint | Yes (if metrics_enabled) | - | OTLP metrics endpoint URL |
 > | config.metrics_push_interval | No | 15 | Metrics push interval in seconds |
+> | config.custom_labels | No | - | Extra label names added to pushed metrics, filled per request from the x-bf-dim-<label> header or a plugin-set value. Requires metrics_enabled |
 > | config.headers | No | - | Custom headers sent to both the trace and metrics endpoints (supports env. prefix) |
 > | config.trace_headers | No | - | Extra headers sent only to the trace endpoint, overlaid on headers (supports env. prefix) |
 > | config.metrics_headers | No | - | Extra headers sent only to the metrics endpoint, overlaid on headers (supports env. prefix) |
@@ -48,13 +49,13 @@ relates_to:
 >     {
 >       "name": "otel",
 >       "enabled": true,
+
+## Plugin Array Structure (cont. 4)
+
 >       "config": {
 >         "collector_url": "http://otel-collector:4318",
 >         "trace_type": "genai_extension",
 >         "protocol": "http",
-
-## Plugin Array Structure (cont. 4)
-
 >         "service_name": "bifrost-gateway"
 >       }
 >     }

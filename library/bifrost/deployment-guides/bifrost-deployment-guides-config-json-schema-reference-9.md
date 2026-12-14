@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Schema Reference: framework."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Schema Reference
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Schema Reference: framework.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Schema Reference: framework.
 
 ## framework
 
@@ -82,9 +82,9 @@ Global fields on the mcp object:
 | Field | Type | Description |
 | - | - | - |
 | client_configs | array | MCP servers to connect to (fields below) |
-| tool_manager_config | object | Tool execution timeout, agent depth, code mode binding level, and auto tool injection. See [Global Tool Manager Settings](https://docs.getbifrost.ai/mcp/connecting-to-servers.md#global-tool-manager-settings). |
+| tool_manager_config | object | Tool execution timeout, agent depth, code mode binding level, and auto tool injection. See [Global Tool Manager Settings](by-subject/bifrost/mcp/bifrost-mcp-connecting-to-servers.md). |
 | virtual_mcps | array | See mcp.virtual_mcps |
 | tool_sync_interval | string \| integer | Global tool-list sync interval as a Go duration string in whole minutes (for example "10m"). "0s"/omitted uses the default of 10 minutes. |
-| max_protocol_version | string | Newest MCP protocol version Bifrost offers MCP servers: "auto" (newest supported, currently "2026-07-28"), "2026-07-28", "2025-11-25", or "2025-06-18". Servers can still negotiate an older version. Omitted keeps the stored value: upgraded deployments with existing MCP servers start at "2025-06-18", fresh installs and deployments without a config store at "auto". See [Max Protocol Version](https://docs.getbifrost.ai/mcp/connecting-to-servers.md#max-protocol-version). |
+| max_protocol_version | string | Newest MCP protocol version Bifrost offers MCP servers: "auto" (newest supported, currently "2026-07-28"), "2026-07-28", "2025-11-25", or "2025-06-18". Servers can still negotiate an older version. Omitted keeps the stored value: upgraded deployments with existing MCP servers start at "2025-06-18", fresh installs and deployments without a config store at "auto". See [Max Protocol Version](by-subject/bifrost/mcp/bifrost-mcp-connecting-to-servers.md). |
 
 Common fields on each client_configs entry:

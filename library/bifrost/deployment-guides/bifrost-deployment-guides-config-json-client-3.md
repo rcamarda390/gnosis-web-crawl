@@ -1,12 +1,12 @@
 ---
-title: "Client Configuration: Security & CORS"
+title: "Client Configuration: Example"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/client.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Client Configuration: Security & CORS."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Client Configuration: Example."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client-2.md
@@ -15,7 +15,31 @@ relates_to:
 
 # Client Configuration
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/client.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Client Configuration: Security & CORS.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/client.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Client Configuration: Example.
+
+## Example
+
+```json theme={null}
+{
+  "client": {
+    "mcp_external_client_url": "env.BIFROST_EXTERNAL_URL"
+  }
+}
+```
+
+Or as a plain URL:
+
+```json theme={null}
+{
+  "client": {
+    "mcp_external_client_url": "https://oauth.yourcompany.com"
+  }
+}
+```
+
+When left empty, the redirect_uri falls back to the request's Host header - correct for development or when no reverse proxy fronts Bifrost.
+
+This setting is also configurable via the UI (MCP Gateway → MCP Settings) and the management API, with no restart required.
 
 ## Security & CORS
 
@@ -32,8 +56,8 @@ relates_to:
 | - | - | - | - |
 | whitelisted_routes | array of strings | [] | Routes that bypass auth middleware. Matched after any server.base_path prefix is stripped, so list them without the prefix. |
 | allowed_headers | array of strings | [] | Additional headers permitted for CORS and WebSocket |
-| allow_direct_keys | boolean | false | Allow callers to bypass the registered key pool by sending x-bf-direct-key: true and a raw provider key in Authorization / x-api-key / x-goog-api-key. See [Direct API Key](https://docs.getbifrost.ai/providers/request-options.md#direct-api-key) |
-| delete_expired_virtual_keys | boolean | false | Delete expired virtual keys with a daily cleanup job. A key can override this with its own delete_after_expire. See [Virtual key expiry](https://docs.getbifrost.ai/features/governance/virtual-keys.md#key-expiry) |
+| allow_direct_keys | boolean | false | Allow callers to bypass the registered key pool by sending x-bf-direct-key: true and a raw provider key in Authorization / x-api-key / x-goog-api-key. See [Direct API Key](by-subject/bifrost/providers/bifrost-providers-request-options.md) |
+| delete_expired_virtual_keys | boolean | false | Delete expired virtual keys with a daily cleanup job. A key can override this with its own delete_after_expire. See [Virtual key expiry](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) |
 
 ```json theme={null}
 {

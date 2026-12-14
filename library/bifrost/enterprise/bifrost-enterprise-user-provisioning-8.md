@@ -1,12 +1,12 @@
 ---
-title: "User Provisioning (OIDC + SCIM): claimScimAttributes field (cont. 1)"
+title: "User Provisioning (OIDC + SCIM): Access profile mappings"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/user-provisioning.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use User Provisioning (OIDC + SCIM): claimScimAttributes field (cont. 1)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use User Provisioning (OIDC + SCIM): Access profile mappings."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning-7.md
@@ -15,74 +15,53 @@ relates_to:
 
 # User Provisioning (OIDC + SCIM)
 
-> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use User Provisioning (OIDC + SCIM): claimScimAttributes field (cont. 1).
+> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use User Provisioning (OIDC + SCIM): Access profile mappings.
 
-## claimScimAttributes field (cont. 1)
+## Access profile mappings
 
-A role mapping can use attributeType: "group" too, so you can assign a role from group membership alone. "value": "*" works here and matches any group, which is useful as a catch-all giving every SCIM-provisioned group member a baseline role:
-
-```json theme={null}
-{
-  "attribute": "groups",
-  "value": "*",
-  "role": "developer",
-  "attributeType": "group"
-}
-```
+attributeAccessProfileMappings grant [access profiles](by-subject/bifrost/enterprise/bifrost-enterprise-access-profiles.md) from claim values, using the same rule shape as team and business unit mappings:
 
 ```json theme={null}
 {
-  "attribute": "displayName",
-  "value": "platform-team",
-  "team": "Platform",
-  "attributeType": "group"
+  "attribute": "department",
+  "value": "Engineering",
+  "accessProfile": "Engineering Baseline"
 }
 ```
 
-A mapping rule then references the claim by its normal attribute name — e.g. { "attribute": "groups", "value": "platform-team", "team": "Platform" } — and Bifrost consults claimScimAttributes["groups"] to know it should match SCIM Group displayName rather than a SCIM User attribute.
+Every matching rule applies. A user matching three rules holds all three profiles at once, and what they can reach is the sum of what each grants. A rule never replaces a profile granted by another rule, or one you assigned by hand — it only adds. See [Multiple profiles](by-subject/bifrost/enterprise/bifrost-enterprise-access-profiles.md) for how a user's profiles behave once they hold several.
 
-If you only use OIDC (no inbound SCIM push), claimScimAttributes has no effect.
+Write one rule per profile. To grant two profiles from the same claim value, write two rules with the same attribute and value and different accessProfile names. In the dashboard you do this in one row by picking several profiles; config.json stores them as separate rules, so the file will have more entries than the screen shows.
 
-## Team and business unit membership
+Every sync re-checks these rules. A profile the user still matches is left alone, keeping its budget and accumulated usage; newly matched profiles are added, and ones they no longer match are removed. Profiles they hold through their role are not affected. If an admin assigned the same profile by hand, the mapping takes it over, and from then on it is removed when the user stops matching. A profile granted this way cannot be detached from the user directly — change the mapping or the underlying attribute instead.
 
-A user can belong to any number of teams and business units at once. Bifrost remembers how each membership was granted — by an admin, by SCIM, or from a sign-in claim — and uses that to decide what a later sync is allowed to change.
+## claimScimAttributes field
 
-| Granted by | How it is added | How it is removed |
-| - | - | - |
-| An admin | Assigned from the dashboard or the API | By an admin. A sync removes it only if your IdP has taken it over (see below). |
-| SCIM | A SCIM user attribute or group push | By SCIM, when the attribute or group no longer points at that team or business unit |
-| A sign-in claim | A mapping matching a claim in the user's token | At a later sign-in or session refresh where the attribute is present and no longer matches |
+attribute in a role/team/business-unit mapping rule is always an OIDC JWT claim name, and supports dotted paths into nested objects (e.g. realm_access.roles). By default Bifrost also uses that same name to look up the attribute in a SCIM-provisioned user's stored profile (a flat key-value map) — so for standard SCIM attributes (department, title, userType, costCenter, etc.) mapping rules work unchanged across both the OIDC and SCIM paths.
 
-What this means in practice:
+claimScimAttributes is a separate, top-level config field (a sibling of attributeTeamMappings / attributeBusinessUnitMappings, not a field on each rule) for the two cases where that default isn't enough:
 
-* Each sync keeps its own assignments up to date. Memberships the user still matches are kept, and ones they no longer match are removed.
-* A missing attribute is not a removal. If a refreshed token leaves out the attribute entirely, Bifrost uses the value it last saw. Only an attribute that is present and no longer matches removes the membership.
-* Your IdP takes over matching manual memberships. If an admin added a user to a business unit by hand and a mapping later grants the same one, the membership follows the IdP from then on, including removal.
-* Turning SCIM on later is safe. SCIM takes over managing an assignment that came from a claim rather than adding a duplicate.
+* The claim is sourced from a SCIM Group, not a SCIM User attribute — e.g. your IdP pushes group membership via SCIM rather than embedding group names in the user token.
+* The OIDC claim path differs from the SCIM storage key — e.g. a custom attribute sent under profile.jobFunction in the JWT but stored as jobFunction in the SCIM profile.
 
-To view or change memberships from the API, use GET and POST /api/governance/business-units/{id}/users and DELETE /api/governance/business-units/{id}/users/{user_id}. The list response tells you how each member was granted, so you can tell an admin assignment from one your identity provider manages.
+It maps each claim name to its SCIM source type and lookup key:
 
-## SCIM attribute suggestions
+```json theme={null}
+{
+  "claimScimAttributes": {
+    "groups": {
+      "attributeType": "group",
+      "attributeValue": "displayName"
+    },
+    "profile.jobFunction": {
+      "attributeType": "user",
+      "attributeValue": "jobFunction"
+    }
+  }
+}
+```
 
-When configuring attribute mappings for SCIM-provisioned users, the following attributes are available from the user payload:
-
-Core attributes — sent by all SCIM-capable providers:
-
-| Attribute | Description |
+| Field | Meaning |
 | - | - |
-| userName | The user's unique identifier (usually email) at the provider. |
-| displayName | The user's display name. |
-| title | Job title. |
-| userType | User category (e.g. "Employee", "Contractor"). |
-
-Enterprise extension attributes — sent by most providers via urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:
-
-| Attribute | Description |
-| - | - |
-| department | Department name. |
-| costCenter | Cost center code. |
-| organization | Organization name. |
-| division | Division name. |
-| employeeNumber | Employee ID. |
-
-Custom extension attributes — any additional attributes sent under custom URNs are flattened and made available by their field name for use in mappings.
+| attributeType | "user" (default) matches JWT claims or SCIM User resource attributes. "group" matches the displayName of SCIM Group resources instead — use this when the claim key (e.g. groups) corresponds to group membership pushed via SCIM. |
+| attributeValue | The SCIM lookup key for this claim — a SCIM User attribute key when attributeType is "user", or the group match field (typically displayName) when attributeType is "group". Defaults to the claim name when not set. |

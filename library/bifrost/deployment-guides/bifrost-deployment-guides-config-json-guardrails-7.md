@@ -1,12 +1,12 @@
 ---
-title: "Guardrails: Azure Content Safety"
+title: "Guardrails: AWS Bedrock"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Guardrails: Azure Content Safety."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Guardrails: AWS Bedrock."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-guardrails.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-guardrails-6.md
@@ -15,7 +15,24 @@ relates_to:
 
 # Guardrails
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Guardrails: Azure Content Safety.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Guardrails: AWS Bedrock.
+
+## AWS Bedrock
+
+| Field | Required | env.\* supported | Notes |
+| - | - | - | - |
+| guardrail_arn | Yes | Yes | ARN of the Bedrock guardrail |
+| guardrail_version | Yes | Yes | "DRAFT" or a published version number |
+| region | Yes | Yes | AWS region (e.g. "us-east-1") |
+| auth_type | No | Yes | "keys" (default) \| "api_key" \| "iam_role" |
+| access_key | Conditional | Yes | Required when auth_type="keys" |
+| secret_key | Conditional | Yes | Required when auth_type="keys" |
+| session_token | No | Yes | Optional temporary session token |
+| bedrock_api_key | Conditional | Yes | Required when auth_type="api_key" |
+| role_arn | No | Yes | IAM role ARN to assume (optional, auth_type="iam_role") |
+| external_id | No | Yes | External ID for role assumption |
+| session_name | No | Yes | Session name for role assumption |
+| timeout | No | Plain only | Execution timeout in seconds |
 
 ## Azure Content Safety
 
@@ -49,39 +66,4 @@ relates_to:
 | action | No | Plain only | detect_only \| block \| redact (default: detect_only) |
 | redaction_strategy | No | Plain only | replace \| mask \| hash (default: replace) |
 | redaction_mode | No | Plain only | runtime \| logs_only \| runtime_reversible (default: runtime) |
-| timeout | No | Plain only | Execution timeout in seconds |
-
-## Azure AI Language PII
-
-| Field | Required | env.\* supported | Notes |
-| - | - | - | - |
-| endpoint | Yes | Yes | Azure AI Language endpoint |
-| auth_type | No | Yes | api_key \| default_credential \| entra_id (default: api_key) |
-| api_key | Conditional | Yes | Required when auth_type="api_key" |
-| client_id | Conditional | Yes | Required when auth_type="entra_id" |
-| client_secret | Conditional | Yes | Required when auth_type="entra_id" |
-| tenant_id | Conditional | Yes | Required when auth_type="entra_id" |
-| scopes | No | Plain only | OAuth scopes for token authentication |
-| api_version | No | Plain only | Azure Language API version (default: 2026-05-01) |
-| language | No | Plain only | Document language (default: en) |
-| model_version | No | Plain only | Azure model version (default: latest) |
-| domain | No | Plain only | none \| phi (default: none) |
-| pii_categories | No | Plain only | Azure PII categories to detect |
-| action | No | Plain only | detect_only \| block \| redact (default: detect_only) |
-| redaction_strategy | No | Plain only | replace \| mask \| hash (default: replace) |
-| redaction_mode | No | Plain only | runtime \| logs_only \| runtime_reversible (default: runtime) |
-| logging_opt_out | No | Plain only | Requests Azure not to log input text when supported |
-| string_index_type | No | Plain only | Must be UnicodeCodePoint |
-| timeout | No | Plain only | Execution timeout in seconds |
-
-## Google Model Armor
-
-| Field | Required | env.\* supported | Notes |
-| - | - | - | - |
-| project_id | Yes | Yes | Google Cloud project ID that owns the Model Armor template |
-| location | Yes | Yes | Model Armor template location |
-| template_id | Yes | Yes | Model Armor template ID |
-| auth_type | No | Yes | "default_credential" (default) \| "service_account_json" |
-| service_account_json | Conditional | Yes | Required when auth_type="service_account_json"; full service account key JSON or env reference |
-| base_url | No | Yes | Custom endpoint or proxy. Defaults to the regional Model Armor endpoint for location |
 | timeout | No | Plain only | Execution timeout in seconds |

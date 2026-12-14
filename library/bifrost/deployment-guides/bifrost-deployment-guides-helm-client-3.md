@@ -1,12 +1,12 @@
 ---
-title: "Client Configuration: MCP Agent Settings"
+title: "Client Configuration: Compat Shims"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/client.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Client Configuration: MCP Agent Settings."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Client Configuration: Compat Shims."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-client.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-client-2.md
@@ -15,7 +15,41 @@ relates_to:
 
 # Client Configuration
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/client.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Client Configuration: MCP Agent Settings.
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/client.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Client Configuration: Compat Shims.
+
+## Compat Shims
+
+Compatibility flags that let Bifrost silently adapt request/response shapes for SDK integrations:
+
+| Parameter | Description | Default |
+| - | - | - |
+| bifrost.client.compat.convertTextToChat | Wrap legacy text completions as chat messages | false |
+| bifrost.client.compat.convertChatToResponses | Translate chat completions to Responses API format | false |
+| bifrost.client.compat.shouldDropParams | Silently drop unsupported parameters instead of erroring | false |
+| bifrost.client.compat.shouldConvertParams | Auto-convert parameter names across provider schemas | false |
+| bifrost.client.compat.forceReasoningOnlyModelsToResponses | Route chat completions to the Responses API for models that cannot reason with tool calls, so reasoning is kept instead of forced off | true |
+
+```yaml theme={null}
+bifrost:
+  client:
+    compat:
+      shouldDropParams: true     # Useful when proxying mixed SDK traffic
+      convertTextToChat: true    # For clients using the legacy /v1/completions endpoint
+```
+
+## Prometheus Labels
+
+Add custom labels to every Prometheus metric emitted by Bifrost:
+
+```yaml theme={null}
+bifrost:
+  client:
+    prometheusLabels:
+      - name: "environment"
+        value: "production"
+      - name: "region"
+        value: "us-east-1"
+```
 
 ## MCP Agent Settings
 
@@ -26,7 +60,7 @@ relates_to:
 | bifrost.mcp.toolManagerConfig.codeModeBindingLevel | Code mode binding level (server or tool) | server |
 | bifrost.mcp.toolManagerConfig.disableAutoToolInject | Disable automatic MCP tool injection | false |
 | bifrost.mcp.toolSyncInterval | Global tool sync interval as a Go duration string in whole minutes (for example 10m). Use 0s to use the runtime default of 10 minutes; periodic sync cannot be turned off. Legacy bifrost.client.mcpToolSyncInterval: 0 means the same default. | 10m |
-| bifrost.mcp.maxProtocolVersion | Newest MCP protocol version Bifrost offers MCP servers: auto (newest supported), 2026-07-28, 2025-11-25, or 2025-06-18. Unset keeps the stored value. Override per server with maxProtocolVersion on a bifrost.mcp.clientConfigs[] entry. See [Max Protocol Version](https://docs.getbifrost.ai/mcp/connecting-to-servers.md#max-protocol-version). | unset |
+| bifrost.mcp.maxProtocolVersion | Newest MCP protocol version Bifrost offers MCP servers: auto (newest supported), 2026-07-28, 2025-11-25, or 2025-06-18. Unset keeps the stored value. Override per server with maxProtocolVersion on a bifrost.mcp.clientConfigs[] entry. See [Max Protocol Version](by-subject/bifrost/mcp/bifrost-mcp-connecting-to-servers.md). | unset |
 
 ```yaml theme={null}
 bifrost:

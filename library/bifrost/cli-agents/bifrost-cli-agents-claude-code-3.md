@@ -4,8 +4,8 @@ category: cli-agents
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/cli-agents/claude-code.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Claude Code: How Claude Code uses the helper."
 relates_to:
   - by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Claude Code
 
-> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Claude Code: How Claude Code uses the helper.
+> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Claude Code: How Claude Code uses the helper.
 
 ## How Claude Code uses the helper
 
@@ -34,7 +34,7 @@ bifrost auth print-token prints a current Bifrost session token for the signed-i
 
 1. Install Bifrost CLI and sign in
 
-Follow [Install the CLI](https://docs.getbifrost.ai/quickstart/cli/getting-started.md#install-the-cli), then:
+Follow [Install the CLI](by-subject/bifrost/quickstart/bifrost-quickstart-cli-getting-started.md), then:
 
 ```bash theme={null}
 bifrost context add production --base-url https://bifrost.example.com --use

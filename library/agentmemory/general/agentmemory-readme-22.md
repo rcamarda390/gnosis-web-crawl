@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Local models (Ollama / LM Studio / vLLM) (cont. 1)"
+title: "agentmemory README: 54 Tools"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Local models (Ollama / LM Studio / vLLM) (cont. 1)."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: 54 Tools."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-21.md
@@ -15,48 +15,78 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Local models (Ollama / LM Studio / vLLM) (cont. 1).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: 54 Tools.
 
-## Local models (Ollama / LM Studio / vLLM) (cont. 1)
+## 54 Tools
 
-Qwen 3 models think by default and can burn the whole token budget on reasoning before any output. Set AGENTMEMORY_LLM_NOTHINK=1 to append /no_think to graph-extraction prompts, and raise MAX_TOKENS (16384 works) if extractions come back empty.
+The daemon advertises 48 tools by default. Set AGENTMEMORY_SLOTS=true on the daemon to include memory_slot_* tools in AGENTMEMORY_TOOLS=all. Select AGENTMEMORY_TOOLS=core for 9 essentials (memory_save, memory_recall, memory_consolidate, memory_smart_search, memory_sessions, memory_diagnose, memory_lesson_save, memory_lesson_recall, memory_reflect). Restart the daemon and reconnect the host after changes.
 
-Reasoning-class models (o1-style with <think> blocks) can return empty content with a reasoning field your local server may not surface. If extractions come back blank, switch to a non-reasoning model first. The OPENAI_REASONING_EFFORT=none env can also disable thinking on Ollama Cloud thinking models that mirror the OpenAI reasoning schema.
+<details>
+<summary>Base tools (14)</summary>
 
-Local embeddings ship as an optional dependency but are not enabled by default. Set EMBEDDING_PROVIDER=local to opt into Xenova/all-MiniLM-L6-v2 (384-dim). The first embedding request downloads the model; inference is on-device afterward. Without that setting or a remote embedding key, vectors stay disabled, mem::search uses BM25, and smart-search can still add existing graph matches.
+| Tool | Description |
+|------|-------------|
+| memory_recall | Search saved memories, captured observations or both |
+| memory_compress_file | Compress markdown files while preserving structure |
+| memory_save | Save an insight, decision, or pattern |
+| memory_file_history | Past observations about specific files |
+| memory_patterns | Detect recurring patterns |
+| memory_sessions | List recent sessions |
+| memory_smart_search | Hybrid semantic + keyword search |
+| memory_vision_search | Search image observations |
+| memory_timeline | Chronological observations |
+| memory_profile | Project profile (concepts, files, patterns) |
+| memory_export | Export memory data, in pages or selected collections on a large store |
+| memory_relations | Query relationship graph |
+| memory_commit_lookup | Sessions behind a git commit |
+| memory_commits | Commits recorded for a session |
 
-## Cost-aware model selection
+</details>
 
-Start keyless for capture and keyword recall. Enable EMBEDDING_PROVIDER=local for on-device semantic search after the initial model download. LLM-written compression requires a provider and AGENTMEMORY_AUTO_COMPRESS=true; it can make a request for each captured observation, so check your provider's current pricing before enabling it.
+memory_save accepts concepts and files as comma-separated strings or arrays of strings. Use sourceObservationIds (an array) to attach observation provenance and ttlDays (a positive number of days, including fractions) to set expiry. Invalid lists, non-positive TTLs and unrepresentable expiry dates are rejected. These fields also work through POST /agentmemory/remember and standalone MCP. In the standalone local fallback, expired memories are pruned during recall, smart search and export, with a deletion audit entry.
 
-The viewer and agentmemory status show the active providers. Local OpenAI-compatible servers work with the same configuration shape as hosted providers.
+<details>
+<summary>Selected extended tools</summary>
 
-## Multi-agent memory (AGENT_ID + AGENTMEMORY_AGENT_SCOPE)
+## 54 Tools (cont. 1)
 
-In multi-agent setups where several roles share one agentmemory server (architect / developer / reviewer / researcher / support-agent), AGENT_ID tags every write with the role that made it. AGENTMEMORY_AGENT_SCOPE controls whether recall filters by that tag.
+| Tool | Description |
+|------|-------------|
+| memory_graph_query | Knowledge graph traversal |
+| memory_consolidate | Run 4-tier consolidation |
+| memory_claude_bridge_sync | Read MEMORY.md or create a project export, preserving existing files |
+| memory_team_share | Share with team members |
+| memory_team_feed | Recent shared items |
+| memory_audit | Audit trail of operations |
+| memory_governance_delete | Delete selected saved memories with an audit trail |
+| memory_snapshot_create | Git-versioned snapshot; state read failures return an error instead of saving an incomplete snapshot |
+| memory_action_create | Create work items with dependencies |
+| memory_action_update | Update action status |
+| memory_frontier | Unblocked actions ranked by priority |
+| memory_next | Single most important next action |
+| memory_lease | Exclusive action leases (multi-agent) |
+| memory_routine_run | Instantiate workflow routines |
+| memory_signal_send | Inter-agent messaging |
+| memory_signal_read | Read messages with receipts |
+| memory_checkpoint | External condition gates |
+| memory_mesh_sync | P2P sync between instances |
+| memory_sentinel_create | Event-driven watchers |
+| memory_sentinel_trigger | Fire sentinels externally |
+| memory_sketch_create | Ephemeral action graphs |
+| memory_sketch_promote | Promote to permanent |
+| memory_crystallize | Compact action chains |
+| memory_diagnose | Health checks |
+| memory_heal | Auto-fix stuck state |
+| memory_facet_tag | Dimension:value tags |
+| memory_facet_query | Query by facet tags |
+| memory_verify | Trace provenance |
 
-```env
-TEAM_ID=company
-USER_ID=engineering-team
-AGENT_ID=architect
-AGENTMEMORY_AGENT_SCOPE=isolated  # optional; default "shared"
-```
+</details>
 
-Two modes:
+See the [generated MCP tool reference](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-mcp-tools/REFERENCE.md) for the full registry and arguments.
 
-| Mode | Tag writes | Filter recall | When to use |
-|------|------------|---------------|-------------|
-| shared (default) | yes | no | Cross-agent context with audit trail. Architect can see what developer noted, but every row records who said it. |
-| isolated | yes | yes | Strict separation. Architect never sees developer's observations / memories / sessions. |
+#### Memory slots
 
-What gets tagged when AGENT_ID is set: Session.agentId, RawObservation.agentId, CompressedObservation.agentId, Memory.agentId. The role flows from api::session::start → mem::observe → mem::compress → KV.
+## 54 Tools (cont. 2)
 
-GET /agentmemory/sessions also filters by time with startedAfter, startedBefore, endedAfter and endedBefore (ISO 8601, for example 2026-10-09 or 2026-10-09T12:00:00Z; a value without a zone is read as UTC, and a + in an offset must be URL-encoded as %2B; after is inclusive, before is exclusive). Sessions with no value for the filtered field are excluded, and an invalid timestamp returns 400.
-
-What gets filtered in isolated mode: mem::smart-search, /agentmemory/memories, /agentmemory/observations, /agentmemory/sessions. Each endpoint accepts ?agentId=<role> to override per-request, and ?agentId=* to opt out of the env scope entirely. /memories also accepts ?includeOrphans=true to surface pre-AGENT_ID memories whose agentId is undefined.
-
-## Multi-agent memory (AGENT_ID + AGENTMEMORY_AGENT_SCOPE) (cont. 1)
-
-Per-call override at the SDK / REST layer: every mutating endpoint (/session/start, /remember) accepts an agentId field in the request body that wins over the env. Useful for runtimes routing many roles through one server process. The MCP memory_save tool exposes the same agentId field, the standalone stdio server forwards both agentId and project, and saved memories carry agentId into the search index, so agent-scoped search covers memories as well as observations.
-
-When AGENT_ID is unset, memory remains unscoped (legacy behavior, no tags, no filters).
+Slots hold editable, size-limited notes such as tool guidelines or user preferences. Pinned notes can enter session context. Set AGENTMEMORY_SLOTS=true in the server's ~/.agentmemory/.env, keep AGENTMEMORY_TOOLS=all, restart and reconnect. Use memory_slot_list to check labels and size limits before editing. Automatic slot reflection requires the separate AGENTMEMORY_REFLECT=true setting.

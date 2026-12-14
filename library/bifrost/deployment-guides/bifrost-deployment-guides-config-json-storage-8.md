@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Storage: Object Storage for Logs."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Storage
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Storage: Object Storage for Logs.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Storage: Object Storage for Logs.
 
 ## Object Storage for Logs
 
@@ -90,6 +90,7 @@ IAM role (instance profile / IRSA) - omit access_key_id and secret_access_key:
 
 | Field | Description |
 | - | - |
+| id | Names this bucket on the log rows it holds. Required when object_storage_peers is set (see below) |
 | bucket | S3 bucket name (supports env. prefix) |
 | prefix | Key prefix for stored objects (default: "bifrost") |
 | compress | Legacy gzip switch, same as "compression": "gzip" (default: false) |

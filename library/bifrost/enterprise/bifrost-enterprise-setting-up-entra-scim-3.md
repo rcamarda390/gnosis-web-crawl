@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/setting-up-entra/scim.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Setup SCIM: Step 2: Configure Entra provisioning (cont. 1)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-entra-scim.md
@@ -15,9 +15,13 @@ relates_to:
 
 # Setup SCIM
 
-> Source: https://docs.getbifrost.ai/enterprise/setting-up-entra/scim.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Setup SCIM: Step 2: Configure Entra provisioning (cont. 1).
+> Source: https://docs.getbifrost.ai/enterprise/setting-up-entra/scim.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Setup SCIM: Step 2: Configure Entra provisioning (cont. 1).
 
 ## Step 2: Configure Entra provisioning (cont. 1)
+
+Open Attribute mapping to review or adjust how Entra user and group attributes are mapped to SCIM fields that Bifrost receives.
+
+The default mappings cover standard fields (name, email, active status, groups). Skip this step unless you need to sync custom attributes.
 
 > [accordion] Syncing custom profile attributes (e.g. employeeId, department, costCenter)
 >
@@ -67,6 +71,10 @@ To provision a specific user immediately without waiting for the next cycle, go 
 
 Search for the user, select them, and click Provision.
 
+> [!NOTE]
+>
+> Entra ignores the aadOptscim062020 flag for on-demand provisioning, so an on-demand run only adds roles and does not remove them. Role removals are applied on the next scheduled cycle. To start one immediately, click Restart provisioning on the provisioning Overview page.
+
 Entra Provision on demand screen with a user selected and Provision button
 
 Provision on demand - push a specific user to Bifrost immediately for testing or urgent onboarding.
@@ -80,11 +88,3 @@ Once provisioning is active, confirm everything is syncing correctly.
 * Go to Governance → Business Units to see business units resolved from group or attribute mappings
 
 Changes in Entra - new assignments, group membership updates, deactivations - will reflect in Bifrost within the provisioning cycle (typically 40 minutes for incremental cycles, up to 4 hours for the initial cycle).
-
-## How sync works
-
-Initial cycle - on first enable, Entra performs a full sync of all in-scope users and groups. This can take up to 4 hours for large directories.
-
-Incremental cycles - after the initial sync, Entra pushes only changes (new users, deactivations, attribute updates, group membership changes) every \~40 minutes.
-
-No background reconciliation while SCIM Provisioning is on - Bifrost's scheduled directory sync from the Microsoft Graph API is turned off while SCIM Provisioning is enabled, so make sure Entra's provisioning job pushes every change, including deactivations.

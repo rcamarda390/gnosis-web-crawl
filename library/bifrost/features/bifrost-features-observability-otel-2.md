@@ -4,8 +4,8 @@ category: features
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/features/observability/otel.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use OpenTelemetry (OTel): Environment Variable Substitution."
 relates_to:
   - by-subject/bifrost/features/bifrost-features-observability-otel.md
@@ -14,7 +14,7 @@ relates_to:
 
 # OpenTelemetry (OTel)
 
-> Source: https://docs.getbifrost.ai/features/observability/otel.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use OpenTelemetry (OTel): Environment Variable Substitution.
+> Source: https://docs.getbifrost.ai/features/observability/otel.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use OpenTelemetry (OTel): Environment Variable Substitution.
 
 ## Environment Variable Substitution
 
@@ -88,4 +88,4 @@ This is useful for:
 
 ## Session Tracking
 
-Whenever a request carries the [x-bf-session-id](https://docs.getbifrost.ai/providers/request-options) header, Bifrost tags the trace's root span with the OTEL-conventional session.id attribute. This happens regardless of the group_traces_by_session setting, so you can always filter and correlate traces by session in your backend even when each request remains its own trace.
+Whenever a request carries the [x-bf-session-id](by-subject/bifrost/providers/bifrost-providers-request-options.md) header, Bifrost tags the trace's root span with the OTEL-conventional session.id attribute. This happens regardless of the group_traces_by_session setting, so you can always filter and correlate traces by session in your backend even when each request remains its own trace.

@@ -1,153 +1,123 @@
 ---
-title: "Storage: Config on PostgreSQL #1, Logs on PostgreSQL #2"
+title: "Storage: Object Storage for Logs (cont. 6)"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Storage: Config on PostgreSQL #1, Logs on PostgreSQL #2."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Storage: Object Storage for Logs (cont. 6)."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-10.md
+  - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-12.md
 ---
 
 # Storage
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Storage: Config on PostgreSQL #1, Logs on PostgreSQL #2.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Storage: Object Storage for Logs (cont. 6).
 
-## Config on PostgreSQL #1, Logs on PostgreSQL #2
+## Object Storage for Logs (cont. 6)
 
-Keep configuration on a small, highly-available Postgres while sending high-volume logs to a separate Postgres instance sized for write throughput — so log traffic never competes with config reads:
+| Table | Fields |
+| - | - |
+| logs | provider, model, status, object_type, virtual_key_id, virtual_key_name, selected_key_id, selected_key_name, routing_rule_id, routing_rule_name, alias, app, stream, has_error, date, team_id, team_name, customer_id, customer_name |
+| mcp_logs | tool_name, server_label, status, virtual_key_id, virtual_key_name, app, has_error, date, team_id, team_name, customer_id, customer_name |
+| agent_logs | agent_name, operation, record_kind, status, virtual_key_id, virtual_key_name, has_error, date, team_id, team_name, customer_id, customer_name |
+| relay_logs | relay_name, kind, status, method, model, app, virtual_key_id, virtual_key_name, has_error, date, team_id, team_name, customer_id, customer_name |
+
+On Bifrost Enterprise every table can also use user_id, user_name, business_unit_id, business_unit_name, project_id and project_name.
+
+Tags are written when an object is uploaded. Objects already in the bucket keep the tags they were written with.
+
+#### Several regions, one logs database
+
+When deployments in different regions share a logs database and each uploads to its own bucket, give each bucket an id and list the other regions' buckets under object_storage_peers. Each log row records which bucket holds its payload, so every region can open and delete every log. A node reads from and deletes in peer buckets but never writes to them; the reachability check at startup is a single read under the peer's prefix.
 
 ```json theme={null}
 {
-  "$schema": "https://www.getbifrost.ai/schema",
-  "encryption_key": "env.BIFROST_ENCRYPTION_KEY",
-
-  "config_store": {
-    "enabled": true,
-    "type": "postgres",
-    "config": {
-      "host": "env.PG_CONFIG_HOST",
-      "port": "5432",
-      "user": "env.PG_CONFIG_USER",
-      "password": "env.PG_CONFIG_PASSWORD",
-      "db_name": "bifrost_config",
-      "ssl_mode": "require",
-      "max_idle_conns": 5,
-      "max_open_conns": 50
-    }
-  },
-
   "logs_store": {
-    "enabled": true,
-    "type": "postgres",
-    "config": {
-      "host": "env.PG_LOGS_HOST",
-      "port": "5432",
-      "user": "env.PG_LOGS_USER",
-      "password": "env.PG_LOGS_PASSWORD",
-      "db_name": "bifrost_logs",
-      "ssl_mode": "require",
-      "max_idle_conns": 10,
-      "max_open_conns": 200
-    },
-    "retention_days": 90
+    "object_storage": { "id": "ap-south-1", "type": "s3", "bucket": "bifrost-logs-mumbai", "region": "ap-south-1" },
+    "object_storage_peers": [
+      { "id": "ap-southeast-1", "type": "s3", "bucket": "bifrost-logs-singapore", "region": "ap-southeast-1" }
+    ]
   }
 }
 ```
 
-## Config on PostgreSQL, Logs on ClickHouse
+See [Multiple regions with one logs database](by-subject/bifrost/enterprise/bifrost-enterprise-log-exports.md) for permissions, retention and the rules for ids.
 
-Run configuration on PostgreSQL (transactional, backs the Web UI) while sending logs to ClickHouse for high-volume ingestion and fast analytics. ClickHouse is a logs-store-only backend, so this pairing is the recommended shape for analytics-heavy deployments:
+## vector\_store
 
-```json theme={null}
-{
-  "$schema": "https://www.getbifrost.ai/schema",
-  "encryption_key": "env.BIFROST_ENCRYPTION_KEY",
+A vector store is required for [semantic caching](by-subject/bifrost/features/bifrost-features-semantic-caching.md). Choose from Weaviate, Redis/Valkey, Qdrant, Pinecone, pgvector, or Chromem.
 
-  "config_store": {
-    "enabled": true,
-    "type": "postgres",
-    "config": {
-      "host": "env.PG_HOST",
-      "port": "5432",
-      "user": "env.PG_USER",
-      "password": "env.PG_PASSWORD",
-      "db_name": "bifrost",
-      "ssl_mode": "require"
-    }
-  },
-
-  "logs_store": {
-    "enabled": true,
-    "type": "clickhouse",
-    "config": {
-      "host": "env.CLICKHOUSE_HOST",
-      "port": "9000",
-      "database": "bifrost",
-      "username": "env.CLICKHOUSE_USER",
-      "password": "env.CLICKHOUSE_PASSWORD"
-    },
-    "retention_days": 30
-  }
-}
-```
-
-## Full Storage Example
+## Weaviate
 
 ```json theme={null}
 {
-  "$schema": "https://www.getbifrost.ai/schema",
-  "encryption_key": "env.BIFROST_ENCRYPTION_KEY",
-
-  "config_store": {
-    "enabled": true,
-    "type": "postgres",
-    "config": {
-      "host": "env.PG_HOST",
-      "port": "5432",
-      "user": "env.PG_USER",
-      "password": "env.PG_PASSWORD",
-      "db_name": "bifrost",
-      "ssl_mode": "require",
-      "max_idle_conns": 5,
-      "max_open_conns": 50
-    }
-  },
-
-  "logs_store": {
-    "enabled": true,
-    "type": "postgres",
-    "config": {
-      "host": "env.PG_HOST",
-      "port": "5432",
-      "user": "env.PG_USER",
-      "password": "env.PG_PASSWORD",
-      "db_name": "bifrost",
-      "ssl_mode": "require",
-      "max_idle_conns": 10,
-      "max_open_conns": 100
-    },
-    "retention_days": 90,
-    "object_storage": {
-      "type": "s3",
-      "bucket": "env.S3_BUCKET",
-      "region": "us-east-1",
-      "compress": true,
-      "access_key_id": "env.S3_ACCESS_KEY_ID",
-      "secret_access_key": "env.S3_SECRET_ACCESS_KEY"
-    }
-  },
-
   "vector_store": {
     "enabled": true,
     "type": "weaviate",
     "config": {
       "scheme": "http",
-      "host": "weaviate:8080"
+      "host": "localhost:8080",
+      "api_key": "env.WEAVIATE_API_KEY",
+      "grpc_config": {
+        "host": "localhost:50051",
+        "secured": false
+      }
     }
   }
 }
 ```
+
+| Field | Required | Description |
+| - | - | - |
+| scheme | Yes | "http" or "https" |
+| host | Yes | Weaviate server host and port |
+| api_key | No | Weaviate API key (supports env. prefix) |
+| grpc_config.host | No | gRPC host for faster vector operations |
+| grpc_config.secured | No | Use TLS for gRPC connection |
+
+## Redis / Valkey
+
+```json theme={null}
+{
+  "vector_store": {
+    "enabled": true,
+    "type": "redis",
+    "config": {
+      "addr": "env.REDIS_ADDR",
+      "password": "env.REDIS_PASSWORD",
+      "db": 0,
+      "use_tls": false
+    }
+  }
+}
+```
+
+AWS MemoryDB (cluster mode):
+
+```json theme={null}
+{
+  "vector_store": {
+    "enabled": true,
+    "type": "redis",
+    "config": {
+      "addr": "env.MEMORYDB_ENDPOINT",
+      "password": "env.MEMORYDB_PASSWORD",
+      "use_tls": true,
+      "cluster_mode": true
+    }
+  }
+}
+```
+
+| Field | Default | Description |
+| - | - | - |
+| addr | - | Redis/Valkey address host:port (supports env. prefix) |
+| password | - | Redis AUTH password (supports env. prefix) |
+| db | 0 | Redis database number |
+| use_tls | false | Enable TLS |
+| cluster_mode | false | Enable cluster mode (required for MemoryDB; db must be 0) |
+| pool_size | - | Maximum socket connections |

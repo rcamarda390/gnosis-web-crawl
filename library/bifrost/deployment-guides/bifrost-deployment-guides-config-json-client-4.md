@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/client.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Client Configuration: Security & CORS (cont. 2)."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Client Configuration
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/client.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Client Configuration: Security & CORS (cont. 2).
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/client.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Client Configuration: Security & CORS (cont. 2).
 
 ## Security & CORS (cont. 2)
 
@@ -37,6 +37,8 @@ Controls which x-bf-eh-* extra headers are forwarded to upstream LLM providers.
 
 When both allowlist and denylist are empty, all x-bf-eh-* headers pass through. Specifying an allowlist enables strict whitelist mode - only listed headers are forwarded.
 
+The same lists apply to a caller's own headers on [relays](by-subject/bifrost/relays/bifrost-relays-configuration.md) (/relay/*). Baseline headers such as Content-Type, Accept and User-Agent are always forwarded there.
+
 ```json theme={null}
 {
   "client": {
@@ -48,31 +50,6 @@ When both allowlist and denylist are empty, all x-bf-eh-* headers pass through. 
       "denylist": []
     },
     "required_headers": ["x-request-id"]
-  }
-}
-```
-
-## Compat Shims
-
-Compatibility flags that let Bifrost silently adapt request/response shapes for SDK integrations.
-
-| Field | Type | Default | Description |
-| - | - | - | - |
-| compat.convert_text_to_chat | boolean | false | Wrap legacy /v1/completions text requests as chat messages |
-| compat.convert_chat_to_responses | boolean | false | Translate chat completions to Responses API format |
-| compat.should_drop_params | boolean | false | Silently drop unsupported parameters instead of erroring |
-| compat.should_convert_params | boolean | false | Auto-convert parameter values across provider schemas |
-| compat.azure_deepseek | boolean | false | Convert Azure DeepSeek responses requests to chat completions so reasoning is preserved for coding harnesses |
-| compat.force_reasoning_only_models_to_responses | boolean | true | Convert chat completion requests to Responses for models whose datasheet sets supports_reasoning_with_tool_calls: false, so reasoning is kept instead of forced off |
-| compat.convert_decision_to_responses | boolean | false | Answer decision requests for models without a native decisions endpoint through the Responses API. See [Decision-to-Responses Emulation](https://docs.getbifrost.ai/features/compat-plugin.md#4-decision-to-responses-emulation) |
-
-```json theme={null}
-{
-  "client": {
-    "compat": {
-      "should_drop_params": true,
-      "convert_text_to_chat": true
-    }
   }
 }
 ```

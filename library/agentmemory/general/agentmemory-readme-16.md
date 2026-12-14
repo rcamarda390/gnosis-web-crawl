@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Windows (cont. 2)"
+title: "agentmemory README: Other agents (cont. 6)"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Windows (cont. 2)."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Other agents (cont. 6)."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-15.md
@@ -15,90 +15,41 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Windows (cont. 2).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Other agents (cont. 6).
 
-## Windows (cont. 2)
+## Other agents (cont. 6)
 
-```text
-Session 1: "Add auth to the API"
-  Agent writes code, runs tests, fixes bugs
-  Connected hooks capture supported tool events
-  Observations become searchable project history
-
-Session 2: "Now add rate limiting"
-  Agent recalls:
-    - Auth uses JWT middleware in src/middleware/auth.ts
-    - Tests in test/auth.test.ts cover token validation
-    - You chose jose over jsonwebtoken for Edge compatibility
-  Continues with the earlier decisions in context.
-```
-
-## vs built-in agent memory
-
-Agent instructions and memory files remain useful for stable project guidance. AgentMemory adds searchable session history, source-linked memories and coordination across connected agents.
-
-| | Built-in (CLAUDE.md) | agentmemory |
+| Agent | Config file | Notes |
 |---|---|---|
-| Upkeep | Manually curated instructions | Indexed session history and memories |
-| Search | Loads everything into context | BM25 + vector + graph (top-K only) |
-| Context budget | Depends on the files included | Configurable recall budget with source expansion |
-| Cross-agent | Per-agent files | MCP + REST (any agent) |
-| Coordination | Depends on the agent | Leases, signals, actions, routines |
-| Observability | Read files manually | Real-time viewer on :3113 |
+| Continue.dev | ~/.continue/config.yaml (preferred) or config.json (legacy) | agentmemory connect continue creates config.yaml from scratch when neither exists, or modifies existing config.json. If you already have config.yaml the adapter prints the exact block to paste under mcpServers:; it won't silently rewrite your yaml so your existing comments and anchors are preserved. Continue uses array form (not object) for mcpServers. |
+| Zed | ~/.config/zed/settings.json | agentmemory connect zed writes under context_servers (Zed's key, NOT mcpServers). Remote MCP servers can be wired via {"url": "..."} instead. |
+| Droid (Factory.ai) | ~/.factory/mcp.json | agentmemory connect droid writes the standard mcpServers block. Project-scoped overrides go in <repo>/.factory/mcp.json. Pass --with-hooks for native auto-capture. |
+| DeepSeek Harness | $DSH_HOME/cordis.patch.yml | agentmemory connect dsh enables MCP tools. Add --with-hooks to load the native capture plugin bundled with AgentMemory. No separate plugin package is needed. [DSH](https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/dsh.md). |
+| Goose | Settings → Extensions | Add a custom stdio extension that runs npx -y @agentmemory/mcp. |
+| OpenHuman | Manual REST integration | connect openhuman prints guidance. A host-side Memory implementation is required. |
+| Aider | n/a | Use the authenticated REST examples to save and search memory from scripts. |
+| Supported agents | Skills only | npx skills add rohitg00/agentmemory; choose the skills and agents to install to. |
 
-<h2 id="how-it-works"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-how.svg"><img src="assets/tags/section-how.svg" alt="How It Works" height="32" /></picture></h2>
+## Other agents (cont. 7)
 
-## Memory Pipeline
+Sandboxed MCP clients (Flatpak / Snap / restrictive containers) that can't reach the host's localhost: also set "AGENTMEMORY_FORCE_PROXY": "1" in the env block, and point AGENTMEMORY_URL at a route the sandbox can actually reach (e.g. your LAN IP). All bundled clients require HTTPS for remote memory servers, even without a token. To reach a server that only supports HTTP, use an SSH tunnel to a loopback address such as http://localhost:3111. Clients refuse redirects.
 
-The architecture diagrams show the same flow.
+<a id="workspaces"></a>
 
-```text
-PostToolUse hook fires
-  -> Stable event ID, durable capture inbox, offline spool when unavailable
-  -> Privacy filter (strip secrets, API keys)
-  -> Store raw observation
-  -> Synthetic compression by default
-     (LLM-written compression only with a provider + AGENTMEMORY_AUTO_COMPRESS=true)
-  -> Vector embedding when an embedding provider is active
-  -> Index in BM25, plus vectors when enabled
+## Teams, cloud agents and scheduled bots
 
-Stop / SessionEnd hook fires
-  -> Incremental summary when new observations are available
-  -> Knowledge graph extraction (if GRAPH_EXTRACTION_ENABLED=true)
-  -> Slot reflection (if AGENTMEMORY_SLOTS=true and AGENTMEMORY_REFLECT=true)
+A developer can save a decision privately, share a separate copy with a team, and let a bot read that team’s decisions without handing it the daemon secret. [Provision a workspace token](by-subject/agentmemory/docs/agentmemory-docs-workspaces.md) for each client. These examples use features on main. Build from source if your installed server or shim lacks workspace support.
 
-SessionStart hook fires
-  -> Load project profile (top concepts, files, patterns)
-  -> Hybrid search (BM25 + vector + graph)
-  -> Token budget (default: 2000 tokens)
-  -> Inject context when enabled by the integration
+| Client | Connection | First check |
+| --- | --- | --- |
+| Cloud agent with Streamable HTTP | /agentmemory/workspace/mcp and its own bearer token | List tools, then call workspace_search in an authorized project. |
+| Local stdio agent | Set AGENTMEMORY_URL and AGENTMEMORY_WORKSPACE_TOKEN in its MCP process. | Check for workspace_* tools. This mode disables personal tools and local fallback. |
+| Bot or service in any language | POST /agentmemory/workspace with its own bearer token | Use op: "search" or [claim a scheduled job](by-subject/agentmemory/docs/agentmemory-docs-workspaces.md). |
+
+For example, a client with read access to team atlas can call workspace_search with the following arguments.
+
+```json
+{"team":"atlas","project":"release","query":"billing decision","limit":3}
 ```
 
-## 4-Tier Memory Consolidation
-
-Modeled on how human brains process memory, including sleep consolidation.
-
-| Tier | What | Analogy |
-|------|------|---------|
-| Working | Raw observations from tool use | Short-term memory |
-| Episodic | Compressed session summaries | "What happened" |
-| Semantic | Extracted facts and patterns | "What I know" |
-| Procedural | Workflows and decision patterns | "How to do it" |
-
-Memories decay over time (Ebbinghaus curve). Frequently accessed memories strengthen. Stale memories auto-evict. Contradictions are detected and resolved.
-
-## What Gets Captured
-
-The table below describes the Claude Code hook surface. Other integrations capture the events their host provides; see the individual setup guides. Automatic context injection through the shared hooks is opt-in with AGENTMEMORY_INJECT_CONTEXT=true.
-
-| Hook | Captures |
-|------|----------|
-| SessionStart | Project path, session ID |
-| UserPromptSubmit | User prompts (privacy-filtered) |
-| PreToolUse | File access patterns + enriched context |
-| PostToolUse | Tool name, input, output |
-| PostToolUseFailure | Error context |
-| PreCompact | Re-injects memory before compaction |
-| SubagentStart/Stop | Sub-agent lifecycle |
-| Stop | Assistant's final reply of each turn (privacy-filtered) |
-| SessionEnd | Session complete marker |
+Omit team to search the token owner’s private records. Keep project stable across machines. For remote clients use HTTPS and expose only the required workspace endpoints. Workspace records are separate from personal memory_* records. A scheduler runs the bot, which checks its lease before acting and records progress for the next worker. See the [workspace guide](by-subject/agentmemory/docs/agentmemory-docs-workspaces.md) and [workspace skill](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-workspaces/SKILL.md).

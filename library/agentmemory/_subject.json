@@ -2,11 +2,11 @@
  "name": "agentmemory",
  "type": "github_docs",
  "source_url": "https://github.com/rohitg00/agentmemory.git",
- "source_version": "agentmemory@5c9e2e6 (2026-11-18)",
+ "source_version": "agentmemory@d82d75d (2026-12-13)",
  "capture": "crawled",
  "snapshot_date": null,
- "last_checked": "2026-11-25",
- "last_changed": "2026-11-25",
- "pages": 23,
- "files": 73
+ "last_checked": "2026-12-14",
+ "last_changed": "2026-12-14",
+ "pages": 26,
+ "files": 93
 }

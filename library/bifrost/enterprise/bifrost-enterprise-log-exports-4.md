@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/log-exports.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Log Exports: Payload format: JSON or Parquet (cont. 1)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-log-exports.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Log Exports
 
-> Source: https://docs.getbifrost.ai/enterprise/log-exports.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Log Exports: Payload format: JSON or Parquet (cont. 1).
+> Source: https://docs.getbifrost.ai/enterprise/log-exports.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Log Exports: Payload format: JSON or Parquet (cont. 1).
 
 ## Payload format: JSON or Parquet (cont. 1)
 
@@ -74,4 +74,4 @@ TBLPROPERTIES (
 );
 ```
 
-Payloads from before the switch stay readable through Bifrost but are left out of this table. Engines that can filter by file name do not need the cutoff. For example, DuckDB can read read_parquet('s3://<bucket>/<prefix>/logs/**/*.parquet'), and Spark can use spark.read.option("pathGlobFilter", "*.parquet").option("recursiveFileLookup", "true").parquet("s3://<bucket>/<prefix>/logs/").
+Payloads from before the switch stay readable through Bifrost but are left out of this table. Engines that can filter by file name do not need the cutoff. For example, DuckDB can read `read_parquet('s3://<bucket>/<prefix>/logs/**/*.parquet')`, and Spark can use spark.read.option("pathGlobFilter", "*.parquet").option("recursiveFileLookup", "true").parquet("s3://<bucket>/<prefix>/logs/").

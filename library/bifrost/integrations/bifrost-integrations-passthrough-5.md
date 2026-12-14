@@ -1,12 +1,12 @@
 ---
-title: "Passthrough: Azure Passthrough"
+title: "Passthrough: Anthropic Passthrough"
 category: integrations
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/integrations/passthrough.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Passthrough: Azure Passthrough."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Passthrough: Anthropic Passthrough."
 relates_to:
   - by-subject/bifrost/integrations/bifrost-integrations-passthrough.md
   - by-subject/bifrost/integrations/bifrost-integrations-passthrough-4.md
@@ -15,7 +15,42 @@ relates_to:
 
 # Passthrough
 
-> Source: https://docs.getbifrost.ai/integrations/passthrough.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Passthrough: Azure Passthrough.
+> Source: https://docs.getbifrost.ai/integrations/passthrough.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Passthrough: Anthropic Passthrough.
+
+## Anthropic Passthrough
+
+> [tab] Python SDK
+>
+> ```python theme={null}
+> import anthropic
+>
+> client = anthropic.Anthropic(
+>     base_url="http://localhost:8080/anthropic_passthrough",
+>     api_key="<YOUR-BIFROST-VIRTUAL-KEY>"  # Replace with your actual Bifrost virtual key.
+> )
+>
+> response = client.messages.create(
+>     model="claude-sonnet-4-20250514",
+>     max_tokens=1024,
+>     messages=[{"role": "user", "content": "hello from passthrough"}]
+> )
+>
+> print(response.content[0].text)
+> ```
+
+> [tab] cURL
+>
+> ```bash theme={null}
+> curl -X POST "http://localhost:8080/anthropic_passthrough/v1/messages" \
+>   -H "content-type: application/json" \
+>   -H "x-api-key: <YOUR-BIFROST-VIRTUAL-KEY>" \
+>   -H "anthropic-version: 2023-06-01" \
+>   -d '{
+>     "model": "claude-sonnet-4-20250514",
+>     "max_tokens": 1024,
+>     "messages": [{"role":"user","content":"hello from passthrough"}]
+>   }'
+> ```
 
 ## Azure Passthrough
 
@@ -117,35 +152,3 @@ curl -N -X POST "http://localhost:8080/sagemaker_passthrough/endpoints/my-endpoi
   -H "Content-Type: application/json" \
   -d '{"inputs":"hi","parameters":{"max_new_tokens":64},"stream":true}'
 ```
-
-## GenAI Passthrough (Gemini)
-
-> [tab] Python SDK
->
-> ```python theme={null}
-> from google import genai
-> from google.genai.types import HttpOptions
->
-> client = genai.Client(
->     api_key="<YOUR-BIFROST-VIRTUAL-KEY>",  # Replace with your actual Bifrost virtual key.
->     http_options=HttpOptions(base_url="http://localhost:8080/genai_passthrough")
-> )
->
-> response = client.models.generate_content(
->     model="gemini-2.5-flash",
->     contents="hello from passthrough"
-> )
->
-> print(response.text)
-> ```
-
-> [tab] cURL
->
-> ```bash theme={null}
-> curl -X POST "http://localhost:8080/genai_passthrough/v1beta/models/gemini-2.5-flash:generateContent" \
->   -H "content-type: application/json" \
->   -H "x-goog-api-key: <YOUR-BIFROST-VIRTUAL-KEY>" \
->   -d '{
->     "contents":[{"parts":[{"text":"hello from passthrough"}]}]
->   }'
-> ```

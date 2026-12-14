@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/access-profiles.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Access Profiles: Schedule automatic key rotation."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-access-profiles.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Access Profiles
 
-> Source: https://docs.getbifrost.ai/enterprise/access-profiles.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Access Profiles: Schedule automatic key rotation.
+> Source: https://docs.getbifrost.ai/enterprise/access-profiles.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Access Profiles: Schedule automatic key rotation.
 
 ## Schedule automatic key rotation
 
@@ -40,11 +40,13 @@ Access Profiles MCP configuration
 
 Relays picker in the access profile form with two granted relays
 
-Under Relays, pick each [relay](https://docs.getbifrost.ai/relays/overview.md) that holders of the profile may call at /relay/<name>/.... A profile with no relays allows none. Each call's cost is charged to the profile's budgets, like model usage — unless the call is scoped to an Enterprise [project](by-subject/bifrost/enterprise/bifrost-enterprise-projects.md) with accounting_mode: project_only, in which case the project's budget answers for the call and the profile's budgets are not touched.
+Under Relays, pick each [relay](by-subject/bifrost/relays/bifrost-relays-overview.md) that holders of the profile may call at /relay/<name>/..., then keep All routes or pick only the [routes](by-subject/bifrost/relays/bifrost-relays-routes.md) they may call. A profile with no relays allows none. Each call's cost is charged to the profile's budgets, like model usage — unless the call is scoped to an Enterprise [project](by-subject/bifrost/enterprise/bifrost-enterprise-projects.md) with accounting_mode: project_only, in which case the project's budget answers for the call and the profile's budgets are not touched.
 
 A virtual key governed by the profile takes its relays from here, so the key's own relay grants are not used. A call the profile does not allow is refused with 403, naming the profile: Relay 'web-search' is not allowed for access profile 'contractors'.
 
-Through the API, relay_grants on [Update access profile](https://docs.getbifrost.ai/api-reference/access-profiles/update-access-profile.md) replaces the list; leave it out to keep the current grants, or send [] to remove them all. See relay\_grants in config.json and Helm.
+Through the API, relay_configs on [Update access profile](https://docs.getbifrost.ai/api-reference/access-profiles/update-access-profile.md) replaces the list; leave it out to keep the current access, or send [] to remove it all. Each entry names a relay and its routes, which work as on a [virtual key](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md): ["*"] for every route, route IDs for only those, and omitted or [] for none. To push a change to the users' copies, include relay_configs in the propagation fields. See relay\_configs in config.json and Helm.
+
+relay_grants is deprecated but still accepted: each relay it names is granted on every route, and it is ignored when relay_configs is also sent. Responses still list relay_grants, with only the relays the profile allows on every route.
 
 ## Assign the profile to users
 
@@ -67,15 +69,3 @@ Attaching an access profile to a role
 To switch an entity to a different profile, detach the current one first.
 
 You need Update permission on the entity and View on Access Profiles to attach, and Create on Access Profiles to migrate.
-
-## Migrate legacy budgets to a profile
-
-Teams, business units, and customers created before access profiles may have budgets and a rate limit of their own. Migrate to access profile opens a wizard that moves the entity onto a profile:
-
-* Choose which providers the profile allows: All providers, Specific providers, or none.
-* Budgets with a matching reset window carry their current spend across, so nobody's month restarts at zero.
-* Anything that can't carry across is listed before you confirm.
-
-## See what a user is charged
-
-Open a user and go to the Usage tab. Team, Business Unit and Customer Limits lists every group profile and legacy group limit their requests are charged against, alongside their own profiles.

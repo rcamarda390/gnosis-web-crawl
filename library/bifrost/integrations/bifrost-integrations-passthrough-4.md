@@ -4,8 +4,8 @@ category: integrations
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/integrations/passthrough.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Passthrough: GenAI Passthrough."
 relates_to:
   - by-subject/bifrost/integrations/bifrost-integrations-passthrough.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Passthrough
 
-> Source: https://docs.getbifrost.ai/integrations/passthrough.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Passthrough: GenAI Passthrough.
+> Source: https://docs.getbifrost.ai/integrations/passthrough.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Passthrough: GenAI Passthrough.
 
 ## GenAI Passthrough
 
@@ -26,6 +26,8 @@ relates_to:
   * OAuth token pattern typically used for Vertex (Bearer ya29...)
 
 #### Interactions and agents
+
+The Interactions API is also a typed route, /genai/v1beta/interactions, which adds fallbacks and can run on providers other than Google. See [Interactions API](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-interactions.md).
 
 An Interactions create (POST .../interactions) can name an agent, such as deep-research-preview-04-2026, instead of a model. Bifrost treats the agent as the request's model for key selection, virtual-key model restrictions, and pricing. Polling, cancelling, or deleting a run (GET, DELETE, or POST .../cancel on /interactions/{id}) starts nothing new, so a virtual key with an allowed-models list can still do them.
 
@@ -76,41 +78,6 @@ Billing a run needs a config store, the same as batch and video accounting. A ru
 >   -H "authorization: Bearer <YOUR-BIFROST-VIRTUAL-KEY>" \
 >   -d '{
 >     "model": "gpt-4o-mini",
->     "messages": [{"role":"user","content":"hello from passthrough"}]
->   }'
-> ```
-
-## Anthropic Passthrough
-
-> [tab] Python SDK
->
-> ```python theme={null}
-> import anthropic
->
-> client = anthropic.Anthropic(
->     base_url="http://localhost:8080/anthropic_passthrough",
->     api_key="<YOUR-BIFROST-VIRTUAL-KEY>"  # Replace with your actual Bifrost virtual key.
-> )
->
-> response = client.messages.create(
->     model="claude-sonnet-4-20250514",
->     max_tokens=1024,
->     messages=[{"role": "user", "content": "hello from passthrough"}]
-> )
->
-> print(response.content[0].text)
-> ```
-
-> [tab] cURL
->
-> ```bash theme={null}
-> curl -X POST "http://localhost:8080/anthropic_passthrough/v1/messages" \
->   -H "content-type: application/json" \
->   -H "x-api-key: <YOUR-BIFROST-VIRTUAL-KEY>" \
->   -H "anthropic-version: 2023-06-01" \
->   -d '{
->     "model": "claude-sonnet-4-20250514",
->     "max_tokens": 1024,
 >     "messages": [{"role":"user","content":"hello from passthrough"}]
 >   }'
 > ```

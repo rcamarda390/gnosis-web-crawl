@@ -4,8 +4,8 @@ category: cli-agents
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/cli-agents/claude-code.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Claude Code: Using provider-specific model pinning."
 relates_to:
   - by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code.md
@@ -15,11 +15,11 @@ relates_to:
 
 # Claude Code
 
-> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Claude Code: Using provider-specific model pinning.
+> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Claude Code: Using provider-specific model pinning.
 
 ## Using provider-specific model pinning
 
-This approach pins Claude Code's model aliases to specific provider and model identifiers. It behaves like Bifrost's [static aliasing](https://docs.getbifrost.ai/providers/aliasing-models.md#static-aliasing): the value you set is the exact target Bifrost forwards to. You can pin any model on any provider configured in Bifrost, as long as the model supports the tool calling Claude Code needs.
+This approach pins Claude Code's model aliases to specific provider and model identifiers. It behaves like Bifrost's [static aliasing](by-subject/bifrost/providers/bifrost-providers-aliasing-models.md): the value you set is the exact target Bifrost forwards to. You can pin any model on any provider configured in Bifrost, as long as the model supports the tool calling Claude Code needs.
 
 > [tab] Anthropic
 >

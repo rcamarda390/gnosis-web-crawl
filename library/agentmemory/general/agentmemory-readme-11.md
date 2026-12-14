@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Hermes Agent (Hermes plugin catalog)"
+title: "agentmemory README: Codex CLI (Codex plugin platform)"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Hermes Agent (Hermes plugin catalog)."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Codex CLI (Codex plugin platform)."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-10.md
@@ -15,58 +15,71 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Hermes Agent (Hermes plugin catalog).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Codex CLI (Codex plugin platform).
 
-## Hermes Agent (Hermes plugin catalog)
+## Codex CLI (Codex plugin platform)
 
-agentmemory is listed in the Hermes plugin catalog: [hermes-agent.nousresearch.com/marketplace/agentmemory](https://hermes-agent.nousresearch.com/marketplace/agentmemory).
+Agent Memory is listed in the [OpenAI plugin directory](https://chatgpt.com/plugins/plugins_6ac50a1b89948191906ff15c72357972). That listing installs skills only and may trail the repository. Start the memory server and wire its MCP server with agentmemory connect codex so the skills can call the memory tools. For the MCP server, hooks and skills in one plugin, use the repository marketplace below.
 
 ```bash
 # 1. start the memory server in a separate terminal
 npx -y @agentmemory/agentmemory@latest
 
-# 2. install the reviewed catalog entry, then select it as the memory provider
-hermes plugins install agentmemory
-hermes memory setup
-hermes memory status
+# 2. register the agentmemory marketplace and install the plugin
+codex plugin marketplace add rohitg00/agentmemory
+codex plugin add agentmemory@agentmemory
 ```
 
-In hermes memory setup, select AgentMemory and enter the server URL and its secret. Hermes Desktop can install it from the link hermes://plugin/install?catalog=agentmemory. The catalog installs the commit that Hermes reviewed, so it can lag the latest npm release.
+The Codex plugin ships from the same plugin/ directory as the Claude Code plugin. It registers:
 
-agentmemory connect hermes installs the provider and the bundled skills from the installed package instead. Add --with-mcp for the full MCP tool set. Full guide: [integrations/hermes/](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/hermes/).
+- A bundled stdio MCP bridge to the running daemon, with no npm download or fallback store. See the [local Codex guide](by-subject/agentmemory/docs/agentmemory-docs-plugins-codex-local.md) to test an unreleased build.
+- 6 lifecycle hooks: SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, PreCompact, Stop
+- Action and reference skills, including saved-memory recall and workspace guidance.
 
-## Orca (plugin panel)
+Codex's hook engine injects CLAUDE_PLUGIN_ROOT into hook subprocesses (per [codex-rs/hooks/src/engine/discovery.rs](https://github.com/openai/codex/blob/main/codex-rs/hooks/src/engine/discovery.rs)), so the same hook scripts work across both hosts without duplication. Subagent / SessionEnd / Notification / TaskCompleted / PostToolUseFailure events are Claude-Code-only and are not registered for Codex.
 
-The Orca plugin adds an agentmemory panel to Orca's sidebar: server status and memory counts, the latest memories of the focused workspace, search, quick saves, Send to agent, and links that open a memory's files and the viewer inside Orca.
+#### Codex hook trust and compatibility
+
+Native plugin hook dispatch is verified with Codex CLI 0.150.1. Trust the plugin hooks before expecting capture. Desktop behavior depends on its bundled runtime; check /hooks and confirm a captured event before enabling a workaround.
+
+If your host requires global hooks, preview the change, then install them in ~/.codex/hooks.json.
+
+## Codex CLI (Codex plugin platform) (cont. 1)
 
 ```bash
-npx -y @agentmemory/agentmemory@latest
-orca plugin install https://github.com/rohitg00/agentmemory/tree/main/integrations/orca
+agentmemory connect codex --with-hooks --dry-run
+agentmemory connect codex --with-hooks
 ```
 
-Capture comes from each agent's own connection, so run agentmemory connect <agent> for the agents you launch in Orca. For an agent you cannot connect, turn on the plugin's Capture agent tool calls setting. Full guide: [integrations/orca/](https://github.com/rohitg00/agentmemory/blob/HEAD/integrations/orca/).
+The connector can refresh hooks even when MCP is already configured. Re-run it after upgrading to refresh script paths. Reserve --force for replacing the agentmemory MCP entry after reviewing any custom settings. Enable either native plugin hooks or global copies to avoid duplicate capture.
 
-## Other agents
+## GitHub Copilot CLI
 
-Start the memory server: npx -y @agentmemory/agentmemory@latest
-
-#### Native skills via npx skills add
-
-agentmemory ships 17 skills in the Claude-Code-style <dir>/SKILL.md format: 9 invocable action skills (remember, recall, recap, handoff, forget, lesson, commit-context, commit-history, session-history) and 8 reference skills the agent loads on demand (memory-discipline, agentmemory-mcp-tools, agentmemory-rest-api, agentmemory-config, agentmemory-agents, agentmemory-hooks, agentmemory-architecture, write-agentmemory-skill). The reference skills carry data tables generated from source, so they never drift. The [skills](https://npmjs.com/package/skills) CLI by vercel-labs auto-installs them into the calling agent's native skill directory across supported agents (Claude Code, Cursor, Cline, Continue, Droid, Warp, Codex, Antigravity, Kiro, OpenCode, Goose, Roo, Trae, Windsurf, and more):
+For VS Code agent mode, use the [Copilot MCP and automatic-capture guide](by-subject/agentmemory/docs/agentmemory-docs-plugins-copilot.md). The CLI connector does not configure VS Code.
 
 ```bash
-npx skills add rohitg00/agentmemory -y          # auto-detects the calling agent
-npx skills add rohitg00/agentmemory -y -a warp  # explicit agent
-npx skills add rohitg00/agentmemory -y -a '*'   # install to every installed agent
+# MCP-only wiring
+agentmemory connect copilot-cli
+
+# Alternatively, full hooks/skills plugin from the GitHub subdir
+copilot plugin install rohitg00/agentmemory:plugin
 ```
 
-This is complementary to agentmemory connect <agent>:
+agentmemory connect copilot-cli merges mcpServers.agentmemory into ~/.copilot/mcp-config.json (or $COPILOT_HOME/mcp-config.json when COPILOT_HOME is set) and preserves existing servers. WSL connect is supported only when the target agent is installed in that same WSL environment. Copilot picks up the MCP server on next launch or after /mcp. Choose the plugin for hooks and skills, and avoid enabling a duplicate MCP connection.
 
-- agentmemory connect <agent> normally writes the MCP server config. Hermes, OpenClaw, Pi and Oh My Pi install their native integration and bundled skills by default; MCP is opt-in with --with-mcp.
-- npx skills add rohitg00/agentmemory installs skills for agents without native bundled skills. Skip this step for Hermes, OpenClaw, Pi and Oh My Pi; their native connectors already install the skills.
+<a id="cursor"></a>
 
-For the few agents the skills CLI doesn't cover yet (Zed v1.3.x and below), drop the 17 SKILL.md files under the agent's native skill directory yourself; the same format works everywhere.
+## Grok Build desktop (Cursor)
 
-#### Standard MCP block
+The desktop integration keeps the cursor connector name and config path. For the terminal app, use the [Grok Build TUI plugin](by-subject/agentmemory/docs/agentmemory-docs-plugins-terminal.md) or its own ~/.grok/config.toml.
 
-The agentmemory entry is the same MCP server block across every host that uses the mcpServers shape (Cursor, Claude Desktop, Cline, Roo Code, Gemini CLI, OpenClaw):
+```bash
+# Desktop MCP wiring
+agentmemory connect cursor
+```
+
+Then add the native hooks: Settings → Plugins → Add marketplace → select an agentmemory checkout (the directory containing .cursor-plugin/plugin.json), enable the agentmemory plugin, and reload the window.
+
+The plugin provides lifecycle capture, workspace-aware project attribution, skills and MCP. Enable either the plugin hooks or manual hooks in ~/.cursor/hooks.json to avoid duplicate capture.
+
+Full guide: [integrations/cursor/](https://github.com/rohitg00/agentmemory/blob/v0.9.36/integrations/cursor/)

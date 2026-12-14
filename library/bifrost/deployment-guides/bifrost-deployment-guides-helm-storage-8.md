@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/storage.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Storage: Azure Blob Storage."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-storage.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Storage
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Storage: Azure Blob Storage.
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Storage: Azure Blob Storage.
 
 ## Azure Blob Storage
 
@@ -82,7 +82,7 @@ helm upgrade bifrost bifrost/bifrost \
 
 ## Vector Store
 
-A vector store is required for [semantic caching](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-plugins.md). Choose from Weaviate, Redis, or Qdrant (embedded or external), or Pinecone (external only).
+A vector store is required for [semantic caching](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-plugins.md). Choose from Weaviate, Redis, or Qdrant (embedded or external), Pinecone (external only), pgvector (the chart's PostgreSQL or an external one), or Chromem (in-process).
 
 ## Weaviate
 

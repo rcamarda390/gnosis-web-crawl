@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/user-provisioning.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use User Provisioning (OIDC + SCIM)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # User Provisioning (OIDC + SCIM)
 
-> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use User Provisioning (OIDC + SCIM).
+> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use User Provisioning (OIDC + SCIM).
 
 > Authenticate users, sync teams, and provision roles, business units, and access profiles from your identity provider using OAuth 2.0 / OIDC, background directory sync, and inbound SCIM 2.0.
 
@@ -44,7 +44,7 @@ Once configured, users sign in to Bifrost with their corporate credentials and i
 >
 > OIDC or SCIM satisfies dashboard authentication. Bifrost Enterprise treats the dashboard and admin API as
 > authenticated when OAuth 2.0 / OIDC login or inbound SCIM 2.0 provisioning is configured. You do not need to
-> additionally enable [basic dashboard authentication](https://docs.getbifrost.ai/quickstart/gateway/setting-up-auth.md) with an admin username
+> additionally enable [basic dashboard authentication](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up-auth.md) with an admin username
 > and password. Anywhere the docs require "dashboard auth to be configured", such as creating a custom-path plugin
 > in [v2.0.0](by-subject/bifrost/enterprise/bifrost-enterprise-migration-guides-v2-0-0.md), an OIDC or SCIM deployment already meets that requirement.
 

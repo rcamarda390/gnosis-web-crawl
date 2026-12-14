@@ -3,9 +3,9 @@ title: "State storage"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/state-storage.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/state-storage.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use State storage."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-reliability-state-storage-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # State storage
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/state-storage.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use State storage.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/state-storage.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use State storage.
 
 AgentMemory stores sessions, observations, memories and related records in a file-backed key-value store by default. Redis is an optional backend. agentmemory status and the viewer's Health page report the active backend and whether it responds, without exposing its connection URL.
 
@@ -22,6 +22,8 @@ AgentMemory stores sessions, observations, memories and related records in a fil
 The default store holds records in memory and periodically writes them to state_store.db under the selected data directory. CLI and Docker deployments use a two-second save interval. AGENTMEMORY_STATE_SAVE_INTERVAL_MS changes that interval, from 100 to 3,600,000 milliseconds.
 
 An accepted write is not necessarily on disk yet. Capture clients retain acknowledged events for the configured save interval plus a safety margin and replay them after a restart when needed. This does not establish power-loss durability for every API write. Stop AgentMemory cleanly before taking a filesystem backup, and preserve the entire data directory.
+
+For a managed engine, agentmemory status prints State store: <path> for a configured file store (or State store: redis for Redis), prints State store: unverified (...) without failing if the Worker Compose file cannot be read, and logs an error and exits 1 when the Compose config is not persistent (an adapter other than redis or file-backed kv, a missing or relative file_path, or no store file on disk after the worker runs past the flush window). When the managed server's health endpoint answers, agentmemory doctor runs the same check and reports a non-persistent store as state-store-not-persistent; if the health endpoint does not answer, doctor skips the Compose file inspection and leaves the check unverified.
 
 ## Redis
 
@@ -32,7 +34,7 @@ AGENTMEMORY_STATE_BACKEND=redis
 AGENTMEMORY_REDIS_URL=redis://localhost:6379/0
 ```
 
-AGENTMEMORY_STATE_BACKEND accepts file or redis; an unknown value stops startup. Redis requires a connection URL. See the [deployment guide](https://github.com/rohitg00/agentmemory/blob/HEAD/deploy/README.md) for Docker configuration.
+AGENTMEMORY_STATE_BACKEND accepts file or redis; an unknown value stops startup. Redis requires a connection URL. See the [deployment guide](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/README.md) for Docker configuration.
 
 - Transport: the pinned state worker supports plain redis://, not rediss://. Use a local/private network or an encrypted tunnel for a TLS-only service. Percent-encode reserved characters in URL credentials.
 - Isolation: give each AgentMemory instance its own Redis database or server. Application locks coordinate one process, not multiple instances sharing a database.

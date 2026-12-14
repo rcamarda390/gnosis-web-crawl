@@ -3,32 +3,27 @@ title: "Bounded graph indexes and legacy migration: Bounded graph indexes and le
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/graph-index-migration.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/graph-index-migration.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Bounded graph indexes and legacy migration: Bounded graph indexes and legacy migration (continued 2)."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-reliability-graph-index-migration.md
+  - by-subject/agentmemory/docs/agentmemory-docs-reliability-graph-index-migration-3.md
 ---
 
 # Bounded graph indexes and legacy migration
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/graph-index-migration.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Bounded graph indexes and legacy migration: Bounded graph indexes and legacy migration (continued 2).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/graph-index-migration.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Bounded graph indexes and legacy migration: Bounded graph indexes and legacy migration (continued 2).
 
 ## Bounded graph indexes and legacy migration (continued 2)
 
+A sealed build with a missing control cannot resume; it requires a new explicit migration so orphaned journals are never reused. A corrupt derived index control can be replaced by a new explicit migrate --allow-legacy-scan build. Storage failures do not authorize replacement. Missing or corrupt manifest pages stop the build before publication. Restore the saved manifest before resuming. A paused index caused by an unsupported canonical ID requires repairing the source record and starting migrate --allow-legacy-scan again. Graph reset or replacement supersedes an older migration; its late writes stay in the old generation. Reset deliberately clears the logical graph and is not a migration shortcut.
+
+Progress and recovery journals use the configured state backend. An acknowledged state write is not a filesystem flush guarantee: the engine's persistence window still applies. Crash recovery tests wait for the sealed manifest to reach disk before terminating the worker and engine. They do not establish power-loss atomicity across separate state scopes.
+
 Oversized source fields remain in canonical storage. Bounded projections record partial coverage when they cannot represent a field fully, and status exposes the affected record count. A ready index with partial coverage does not claim every graph fact is searchable. Search budgets and pagination can also truncate a request; callers should check its graph diagnostics.
-
-Indexes add storage and write overhead. A replacement build isolates previous derived records by build ID; it does not reclaim their disk space. Repeated rebuilds and graph generations can therefore accumulate retained data. Bounded records and reads do not imply bounded total storage.
-
-The CLI honors AGENTMEMORY_URL, local --port and --instance selection, and the existing credential resolution. Named instances sharing a home directory share its saved API credential by default. To use separate credentials, set a different AGENTMEMORY_SECRET for each instance and its clients, or use separate home directories. Equivalent authenticated endpoints are GET /agentmemory/graph/index, POST /agentmemory/graph/index/migrate, and POST /agentmemory/graph/index/resume. Mutation bodies accept only the boolean allowLegacyScan flag. Repeated start requests join the running job. Use one AgentMemory graph worker per state store; the writer lock coordinates operations within that worker.
-
-The local packaged gate runs the installed CLI against the pinned native engine. It checks separate data directories for named instances sharing a home with explicit separate credentials, and generated credentials across separate homes:
-
-```sh
-npm run test:graph-index:packaged -- --tarball /path/to/agentmemory.tgz --engine /path/to/iii
-```
 
 ## Bounded graph indexes and legacy migration (continued 3)
 
-It starts with 100 nodes and 300 edges. Use --nodes 1000 for a larger run after checking the smaller run's timing and graph scope file sizes. --dependencies /path/to/node_modules explicitly reuses cached dependencies without modifying the archive or installed CLI. The report distinguishes that mode from a fresh dependency installation. It records native migration throughput, disk sizes, bounded read latency and wire requests, and tests sealed crash recovery, writer reconciliation, credential isolation and restart recall using synthetic memories with model calls disabled.
+Indexes add storage and write overhead. A replacement build isolates previous derived records by build ID. Before it discovers or indexes anything, it removes the build it replaces one record at a time: it walks the old build's node, edge and history inventory lists and deletes each record with its posting entries. Records that no inventory list reaches, such as stale nodes, are deleted later: while the build indexes each manifest ID, it also deletes that ID's old record if one is left. The walk never lists an index data scope, so each request stays far below the engine frame limit, and the old data shrinks before the migration indexes any record. Graph writes made while it runs are still indexed into the new build at once, so the new build can grow a little during the removal. A 0.9.34 or earlier index (schema 2 or 3) also kept empty posting roots that no record points to any more, and an explicit migration may replace a build whose half-done write could not be finished. For those builds, after the walk, the removal lists the keys of each of that build's data scopes once and deletes the old build's leftovers. At that point the scopes hold only those leftovers and the few keys that live graph writes have already added to the new build. If a listing fails, for example because it exceeds the frame limit, the leftovers in that scope stay, and graph-index status says how many scopes it could not list. The removal saves its progress with the job and resumes after a restart. Old graph generations are not removed. Bounded records and reads do not imply bounded total storage.

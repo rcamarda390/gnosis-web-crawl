@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/log-exports.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Log Exports: What gets deleted."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-log-exports.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Log Exports
 
-> Source: https://docs.getbifrost.ai/enterprise/log-exports.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Log Exports: What gets deleted.
+> Source: https://docs.getbifrost.ai/enterprise/log-exports.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Log Exports: What gets deleted.
 
 ## What gets deleted
 
@@ -85,3 +85,9 @@ Changing backends does not move existing data. Before switching:
 ## Manual deletes still cascade
 
 Single and batch deletes triggered explicitly (via the UI's Delete log action or the underlying DeleteLog / DeleteLogs APIs) do remove the associated objects from S3, GCS, or Azure Blob Storage at the same time. Only the time-based retention sweep is bucket-blind.
+
+A delete removes the object from the store the row names. When a row has moved between regions, the copy its previous region kept is not deleted: another region can move the row back and rewrite that key at any time, and a delete cannot rule that out first. Lifecycle rules on every peer bucket expire those copies, which is one more reason to set them on each region's bucket and not only on the local one.
+
+## Multiple regions with one logs database
+
+Run one Bifrost deployment per region against a shared logs database, and each region can upload payloads to a bucket in its own region. Give every bucket an id and list the other regions' buckets under object_storage_peers. Any region can then open, reprice and delete any log, wherever its payload was written.

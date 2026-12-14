@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Key Capabilities"
+title: "agentmemory README: Programmatic access"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Key Capabilities."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Programmatic access."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-16.md
@@ -15,46 +15,45 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Key Capabilities.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Programmatic access.
 
-## Key Capabilities
+## Programmatic access
 
-| Capability | Description |
-|---|---|
-| Automatic capture | Supported session and tool events recorded by native integrations |
-| Semantic search | BM25 + vector + knowledge graph with RRF fusion |
-| Memory evolution | Versioning, supersession, relationship graphs |
-| Recall hygiene | Superseded memory versions leave the search indexes; the version chain in KV keeps full history |
-| Near-duplicate hints | Saves report an advisory similarTo match when new content closely resembles an existing memory |
-| Per-agent scoping | agentId threads through save and recall across REST, MCP, and the search index, in shared or isolated mode |
-| Write-time provenance | Every observation and memory carries an immutable origin channel (user, agent, tool, import, or shared) stamped at capture, save, and import |
-| Auto-forgetting | TTL expiry, contradiction detection, importance eviction |
-| Privacy first | API keys, secrets, <private> tags stripped before storage |
-| Self-healing | Circuit breaker, provider fallback chain, health monitoring |
-| Claude bridge | Read MEMORY.md and export project memories without replacing existing files |
-| Knowledge graph | Entity extraction + BFS traversal |
-| Team memory | Namespaced shared + private across team members |
-| Citation provenance | Trace any memory back to source observations |
-| Git snapshots | Version, rollback, and diff memory state |
+| What you want to do | Where to start |
+| --- | --- |
+| Save and search from any language | Authenticated REST with JSON |
+| Give an agent memory tools | MCP server |
+| Grant a cloud agent or scheduled bot private or team access | [Scoped workspace credentials](by-subject/agentmemory/docs/agentmemory-docs-workspaces.md) |
+| Call the local memory functions directly | [Python client examples](https://github.com/rohitg00/agentmemory/blob/v0.9.36/examples/python/) |
+| Register your own memory functions | [Python, Go and Rust workers](https://github.com/rohitg00/agentmemory/blob/v0.9.36/examples/workers/) |
 
-The Claude bridge is opt-in: set CLAUDE_MEMORY_BRIDGE=true and CLAUDE_PROJECT_PATH to your project directory, then restart agentmemory. memory_claude_bridge_sync exports only the latest memories scoped to that project, excluding unscoped memories. The read direction continues to read existing MEMORY.md content.
+Keep the iii engine socket private to trusted workers. Project and agent filters narrow search results. Use workspace credentials to enforce access permissions.
 
-## Key Capabilities (cont. 1)
+## From source
 
-Export creates MEMORY.md only when it is absent. Existing files are preserved, including previous generated exports and edits made by you or Claude Code. Identical content returns changed: false; different content returns an error. To regenerate deliberately, move the existing file to a backup location (or remove it if no longer needed), then run the tool again. See the bridge settings in [.env.example](https://github.com/rohitg00/agentmemory/blob/HEAD/.env.example).
+```bash
+git clone https://github.com/rohitg00/agentmemory.git && cd agentmemory
+npm install --legacy-peer-deps && npm run build && npm start
+```
 
-<h2 id="search"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-search.svg"><img src="assets/tags/section-search.svg" alt="Search" height="32" /></picture></h2>
+npm start launches the same local server as the installed CLI. Dependencies for automatic setup are listed under Install; the API and viewer bind to 127.0.0.1.
 
-Triple-stream retrieval combining three signals:
+## Windows
 
-| Stream | What it does | When |
-|---|---|---|
-| BM25 | Stemmed keyword matching with synonym expansion | Always on |
-| Vector | Cosine similarity over dense embeddings | Embedding provider configured |
-| Graph | Knowledge graph traversal via entity matching | Entities detected in query |
+agentmemory runs on Windows 10/11. WSL2 follows the Linux path and can install the pinned engine automatically. Native Windows also installs the pinned iii-engine v0.25.1 automatically: the CLI downloads the Windows ZIP, verifies its SHA-256 and extracts iii.exe into %USERPROFILE%\.agentmemory\bin. If that fails, download the matching archive from the [iii v0.25.1 release page](https://github.com/iii-hq/iii/releases/tag/iii%2Fv0.25.1), verify its checksum, and extract iii.exe into the same directory.
 
-Fused with Reciprocal Rank Fusion (RRF, k=60) and session-diversified (max 3 results per session).
+agentmemory connect <agent> works on native Windows. It writes the MCP server as cmd /c npx -y @agentmemory/mcp, because Windows cannot start npx without a shell, and it writes hook script paths as absolute paths with forward slashes, either quoted or passed as a separate argument, so a home folder with spaces is safe. Antigravity hooks cannot use quoted paths. When the install path has spaces, connect antigravity --with-hooks uses the Windows short (8.3) path. If the short path is not available, it prints the hook JSON to paste by hand, and the MCP wiring still applies. Run connect inside WSL only when the target agent is installed in that same WSL environment.
 
-When a vector index is populated, mem::search (behind memory_recall) uses the hybrid BM25 + vector ranker. Without embeddings it uses BM25. smart-search can additionally fuse structural graph matches when graph data exists, including in keyless mode. Lesson recall runs on a dedicated in-memory BM25 index instead of scanning the whole corpus per query. Superseded memory versions are excluded from every recall path; the version chain keeps their history.
+Standalone MCP only (no engine). If you only need MCP tools and do not need the REST API, viewer, or runtime services:
 
-Filtered memory_recall expands its ranked candidate window until it fills the requested result limit, exhausts the candidate source, or reaches 1,000 candidates. This bound limits work for queries with many unrelated matches. Results can contain fewer items when qualifying records rank below that budget.
+```powershell
+npx -y @agentmemory/agentmemory@latest mcp
+# or
+npx -y @agentmemory/mcp
+```
+
+Diagnostics: Run agentmemory doctor or restart with --verbose. Use --port <N> or --instance <N> if the default ports are occupied. See the [upgrade guide](by-subject/agentmemory/docs/agentmemory-docs-upgrades-iii-0-25.md) for runtime compatibility and recovery.
+
+<h2 id="deploy">Deploy</h2>
+
+Self-host with Docker Compose or the platform templates below. Persistent memory and credentials live on the /data volume. Back up and reuse that volume when upgrading. See the [deployment guide](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/README.md) for authentication, network access, backups and migration.

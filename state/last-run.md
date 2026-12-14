@@ -1,37 +1,92 @@
-# docs sync 2026-12-10
+# docs sync 2026-12-14
 
-## kubectl
-- added: 112
-  - index
-  - kubectl
-  - kubectl_alpha
-  - kubectl_alpha--kubectl_alpha_kuberc
-  - kubectl_alpha--kubectl_alpha_kuberc_set
-  - kubectl_alpha--kubectl_alpha_kuberc_view
-  - kubectl_annotate
-  - kubectl_api-resources
-  - kubectl_api-versions
-  - kubectl_apply
-  - kubectl_apply--kubectl_apply_edit-last-applied
-  - kubectl_apply--kubectl_apply_set-last-applied
-  - kubectl_apply--kubectl_apply_view-last-applied
-  - kubectl_attach
-  - kubectl_auth
-  - kubectl_auth--kubectl_auth_can-i
-  - kubectl_auth--kubectl_auth_reconcile
-  - kubectl_auth--kubectl_auth_whoami
-  - kubectl_autoscale
-  - kubectl_certificate
-  - kubectl_certificate--kubectl_certificate_approve
-  - kubectl_certificate--kubectl_certificate_deny
-  - kubectl_cluster-info
-  - kubectl_cluster-info--kubectl_cluster-info_dump
-  - kubectl_completion
-  - kubectl_config
-  - kubectl_config--kubectl_config_current-context
-  - kubectl_config--kubectl_config_delete-cluster
-  - kubectl_config--kubectl_config_delete-context
-  - kubectl_config--kubectl_config_delete-user
-  - ... +82 more
-- pages rebuilt: 112
+## agentmemory
+- added: 3
+  - docs/benchmarks/README
+  - docs/plugins/terminal
+  - docs/workspaces
+- changed: 16
+  - README
+  - docs/benchmarks/TEMPLATE
+  - docs/graph-search
+  - docs/native-integration-tests
+  - docs/plugins/antigravity
+  - docs/plugins/codex-local
+  - docs/plugins/codex-submission
+  - docs/plugins/copilot
+  - docs/recall
+  - docs/recipes/pairings
+  - docs/reliability/compression-recovery
+  - docs/reliability/graph-index-migration
+  - docs/reliability/graph-search-budget
+  - docs/reliability/source-and-vector-recovery
+  - docs/reliability/state-storage
+  - docs/upgrades/iii-0.25
+- pages rebuilt: 19
+
+
+## bifrost
+- added: 171
+  - enterprise/audit-log-connectors/overview
+  - enterprise/audit-log-connectors/security-lake
+  - enterprise/audit-log-connectors/splunk
+  - enterprise/audit-log-connectors/sumo-logic
+  - features/agent-gateway/access-control
+  - features/agent-gateway/authentication
+  - features/agent-gateway/configuration
+  - features/agent-gateway/connectors
+  - features/agent-gateway/integrating-your-agent
+  - features/agent-gateway/messages-and-tasks
+  - features/agent-gateway/observability
+  - features/agent-gateway/overview
+  - features/agent-gateway/push-notifications
+  - features/agent-gateway/registration
+  - features/agent-gateway/transports-and-recovery
+  - features/agent-gateway/troubleshooting
+  - features/async-inference
+  - features/bifrost-mcp-server
+  - features/compat-plugin
+  - features/complexity-router
+  - features/drop-in-replacement
+  - features/governance/budget-and-limits
+  - features/governance/mcp-tools
+  - features/governance/model-limits
+  - features/governance/required-headers
+  - features/governance/routing
+  - features/governance/virtual-keys
+  - features/keys-management
+  - features/news-feeds
+  - features/observability/content-logging
+  - ... +141 more
+- changed: 29
+  - architecture/framework/model-catalog
+  - architecture/framework/vector-store
+  - cli-agents/claude-code
+  - contributing/adding-a-vectorstore
+  - deployment-guides/config-json/client
+  - deployment-guides/config-json/guardrails
+  - deployment-guides/config-json/plugins
+  - deployment-guides/config-json/schema-reference
+  - deployment-guides/config-json/storage
+  - deployment-guides/helm/client
+  - deployment-guides/helm/guardrails
+  - deployment-guides/helm/storage
+  - deployment-guides/helm/values
+  - enterprise/access-profiles
+  - enterprise/audit-logs
+  - enterprise/data-access-control
+  - enterprise/guardrails
+  - enterprise/guardrails/redaction
+  - enterprise/log-exports
+  - enterprise/projects
+  - enterprise/setting-up-entra/oidc
+  - enterprise/setting-up-entra/scim
+  - enterprise/setting-up-generic-oidc/oidc
+  - enterprise/setting-up-google-workspace/oidc
+  - enterprise/setting-up-zitadel/oidc
+  - enterprise/user-provisioning
+  - features/observability/otel
+  - features/observability/prometheus
+  - integrations/passthrough
+- pages rebuilt: 200
 

@@ -3,18 +3,18 @@ title: "Upgrading the AgentMemory runtime to iii 0.25"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/upgrades/iii-0.25.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/upgrades/iii-0.25.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Upgrading the AgentMemory runtime to iii 0.25."
 relates_to:
 ---
 
 # Upgrading the AgentMemory runtime to iii 0.25
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/upgrades/iii-0.25.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Upgrading the AgentMemory runtime to iii 0.25.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/upgrades/iii-0.25.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Upgrading the AgentMemory runtime to iii 0.25.
 
-This release pins the engine, iii-sdk and @iii-dev/helpers to 0.25.0. Worker Compose starts the existing state@0.22.22 and http@0.22.8 registry workers with AgentMemory. Their versions are independent of the engine version.
+AgentMemory currently pins the engine, iii-sdk and @iii-dev/helpers to 0.25.1. Worker Compose starts the existing state@0.22.22 and http@0.22.8 registry workers with AgentMemory. Their versions are independent of the engine version.
 
 ## Before upgrading
 
@@ -24,12 +24,13 @@ Stop the running instance with its currently installed CLI before replacing the 
 agentmemory stop
 npm install -g @agentmemory/agentmemory@latest
 agentmemory
-agentmemory status
 ```
 
-Use the same --instance, --port and --data-dir flags you used to start it. Preserve the data directory and ~/.agentmemory, including its secret. The new CLI will not adopt a running engine with a different version or overwrite a user-managed global iii binary. On macOS and Linux it installs the verified engine under ~/.agentmemory/bin; native Windows still requires manual installation of the pinned binary.
+Leave the service running and open a second terminal. If you set AGENTMEMORY_SECRET only in the first terminal, export the same value in the second. Run agentmemory status with the same --instance, --port and --data-dir flags you used at startup. If you started the service with III_REST_PORT=3211, set it again in the second terminal or run agentmemory status --port 3211.
 
-Existing file state remains at state_store.db; this upgrade does not convert or delete it. Docker deployments keep their persistent /data volume and use the shared deploy/Dockerfile. AGENTMEMORY_USE_DOCKER is no longer a CLI startup mode. Stop a legacy Docker-managed runtime using the command printed by the CLI, then follow the [deployment guide](https://github.com/rohitg00/agentmemory/blob/HEAD/deploy/README.md). Keep AGENTMEMORY_STATE_BACKEND=redis and AGENTMEMORY_REDIS_URL together when using Redis.
+Preserve the data directory and ~/.agentmemory, including its secret. The new CLI will not adopt a running engine with a different version or overwrite a user-managed global iii binary. It can install the verified engine under ~/.agentmemory/bin on macOS, Linux and native Windows; see the [Windows setup](by-subject/agentmemory/general/agentmemory-readme.md) if automatic installation fails.
+
+Existing file state remains at state_store.db; this upgrade does not convert or delete it. Docker deployments keep their persistent /data volume and use the shared deploy/Dockerfile. AGENTMEMORY_USE_DOCKER is no longer a CLI startup mode. Stop a legacy Docker-managed runtime using the command printed by the CLI, then follow the [deployment guide](https://github.com/rohitg00/agentmemory/blob/v0.9.36/deploy/README.md). Keep AGENTMEMORY_STATE_BACKEND=redis and AGENTMEMORY_REDIS_URL together when using Redis.
 
 ## Capabilities and compatibility
 

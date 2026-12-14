@@ -4,8 +4,8 @@ category: architecture
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/architecture/framework/vector-store.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Vector Store."
 relates_to:
   - by-subject/bifrost/architecture/bifrost-architecture-framework-vector-store-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # Vector Store
 
-> Source: https://docs.getbifrost.ai/architecture/framework/vector-store.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Vector Store.
+> Source: https://docs.getbifrost.ai/architecture/framework/vector-store.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Vector Store.
 
 > Vector database implementations for semantic search, embeddings storage, and AI-powered features in Bifrost.
 
@@ -26,7 +26,7 @@ Key Capabilities:
 * Vector Similarity Search: Find semantically similar content using embeddings
 * Namespace Management: Organize data into separate collections with custom schemas
 * Flexible Filtering: Query data with complex filters and pagination
-* Multiple Backends: Support for Weaviate, Redis/Valkey-compatible, Qdrant, and Pinecone vector stores
+* Multiple Backends: Support for Weaviate, Redis/Valkey-compatible, Qdrant, Pinecone, pgvector, and the in-process Chromem store
 * High Performance: Optimized for production workloads
 * Scalable Storage: Handle millions of vectors with efficient indexing
 

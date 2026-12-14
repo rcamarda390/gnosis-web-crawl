@@ -1,12 +1,12 @@
 ---
-title: "Values Reference: Common Patterns (cont. 4)"
+title: "Values Reference: Common Patterns (cont. 3)"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/values.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Values Reference: Common Patterns (cont. 4)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Values Reference: Common Patterns (cont. 3)."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-values.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-values-7.md
@@ -14,7 +14,83 @@ relates_to:
 
 # Values Reference
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/values.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Values Reference: Common Patterns (cont. 4).
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/values.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Values Reference: Common Patterns (cont. 3).
+
+## Common Patterns (cont. 3)
+
+> [tab] AI Workloads
+>
+> Semantic response caching for high-volume AI inference.
+>
+> ```bash theme={null}
+> kubectl create secret generic bifrost-encryption \
+>   --from-literal=key='your-32-byte-encryption-key'
+>
+> kubectl create secret generic provider-keys \
+>   --from-literal=openai-api-key='sk-your-key'
+> ```
+>
+> ```yaml theme={null}
+> # ai-workload.yaml
+> image:
+>   tag: "v1.4.11"
+>
+> storage:
+>   mode: postgres
+>
+> postgresql:
+>   enabled: true
+>   auth:
+>     password: "secure-password"
+>   primary:
+>     persistence:
+>       size: 50Gi
+>
+> vectorStore:
+>   enabled: true
+>   type: weaviate
+>   weaviate:
+>     enabled: true
+>     persistence:
+>       size: 50Gi
+>
+> bifrost:
+>   encryptionKeySecret:
+>     name: "bifrost-encryption"
+>     key: "key"
+>
+>   providers:
+>     openai:
+>       keys:
+>         - name: "openai-primary"
+>           value: "env.OPENAI_API_KEY"
+>           weight: 1
+>
+>   providerSecrets:
+>     openai:
+>       existingSecret: "provider-keys"
+>       key: "openai-api-key"
+>       envVar: "OPENAI_API_KEY"
+>
+>   plugins:
+>     semanticCache:
+>       enabled: true
+>       config:
+>         provider: "openai"
+>         keys:
+>           - value: "env.OPENAI_API_KEY"
+>             weight: 1
+>         embedding_model: "text-embedding-3-small"
+>         dimension: 1536
+>         threshold: 0.85
+>         ttl: "1h"
+>         cache_by_model: true
+>         cache_by_provider: true
+> ```
+>
+> ```bash theme={null}
+> helm install bifrost bifrost/bifrost -f ai-workload.yaml
+> ```
 
 ## Common Patterns (cont. 4)
 

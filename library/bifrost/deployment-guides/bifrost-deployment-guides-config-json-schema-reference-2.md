@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Schema Reference: Top-Level Keys (cont. 1)."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Schema Reference
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Schema Reference: Top-Level Keys (cont. 1).
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Schema Reference: Top-Level Keys (cont. 1).
 
 ## Top-Level Keys (cont. 1)
 
@@ -26,7 +26,7 @@ relates_to:
 | circuit_breaker_config | object | Circuit breaker policies that move traffic from a primary provider and model to a fallback *(enterprise only)* | [Circuit Breaker](by-subject/bifrost/enterprise/bifrost-enterprise-circuit-breaker.md) |
 | config_store | object | Configuration database backend - SQLite, PostgreSQL, or disabled (file-only mode) | [Storage](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage.md) |
 | logs_store | object | Request/response log database - SQLite, PostgreSQL, ClickHouse + optional S3/GCS offload | [Storage](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage.md) |
-| vector_store | object | Vector database for semantic cache - Weaviate, Redis, Qdrant, Pinecone, Valkey | [Storage](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage.md) |
+| vector_store | object | Vector database for semantic cache - Weaviate, Redis, Valkey, Qdrant, Pinecone, pgvector, Chromem | [Storage](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage.md) |
 | plugins | array | Opt-in plugins: semantic_cache, otel, maxim, datadog, custom | [Plugins](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-plugins.md) |
 | framework | object | Model pricing catalog URL and sync interval | Framework |
 
@@ -34,12 +34,12 @@ relates_to:
 
 | Key | Type | Description | Guide |
 | - | - | - | - |
-| datasheet_overrides | array | Edits to the synced model datasheet (limits, capabilities, base prices) and custom models, re-applied after every sync | [Datasheet Editor](https://docs.getbifrost.ai/providers/datasheet-editor.md) |
+| datasheet_overrides | array | Edits to the synced model datasheet (limits, capabilities, base prices) and custom models, re-applied after every sync | [Datasheet Editor](by-subject/bifrost/providers/bifrost-providers-datasheet-editor.md) |
 | mcp | object | MCP server and tool configuration | MCP |
 | websocket | object | WebSocket / Realtime API connection pool tuning | WebSocket |
 | server | object | HTTP server settings read at startup: header buffer size, URL path prefix, body buffer pooling, plugin download allowlist, Agent Gateway gRPC | Server |
 | proxy_config | object | Global outbound proxy and which components use it (SCIM directory sync, inference, API) | [Client](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client.md) |
-| warp | object | Warp settings: models, behaviour and limits, log search, and topics | [Warp](https://docs.getbifrost.ai/features/warp.md#configure-warp) |
+| warp | object | Warp settings: models, behaviour and limits, log search, and topics | [Warp](by-subject/bifrost/features/bifrost-features-warp.md) |
 | auth_config | object | Deprecated - use governance.auth_config | [Client](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-client.md) |
 
 ## version

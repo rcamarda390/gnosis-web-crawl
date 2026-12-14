@@ -1,12 +1,12 @@
 ---
-title: "Guardrails: CrowdStrike AIDR"
+title: "Guardrails: Azure AI Language PII"
 category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Guardrails: CrowdStrike AIDR."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Guardrails: Azure AI Language PII."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-guardrails.md
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-guardrails-7.md
@@ -15,7 +15,42 @@ relates_to:
 
 # Guardrails
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Guardrails: CrowdStrike AIDR.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Guardrails: Azure AI Language PII.
+
+## Azure AI Language PII
+
+| Field | Required | env.\* supported | Notes |
+| - | - | - | - |
+| endpoint | Yes | Yes | Azure AI Language endpoint |
+| auth_type | No | Yes | api_key \| default_credential \| entra_id (default: api_key) |
+| api_key | Conditional | Yes | Required when auth_type="api_key" |
+| client_id | Conditional | Yes | Required when auth_type="entra_id" |
+| client_secret | Conditional | Yes | Required when auth_type="entra_id" |
+| tenant_id | Conditional | Yes | Required when auth_type="entra_id" |
+| scopes | No | Plain only | OAuth scopes for token authentication |
+| api_version | No | Plain only | Azure Language API version (default: 2026-05-01) |
+| language | No | Plain only | Document language (default: en) |
+| model_version | No | Plain only | Azure model version (default: latest) |
+| domain | No | Plain only | none \| phi (default: none) |
+| pii_categories | No | Plain only | Azure PII categories to detect |
+| action | No | Plain only | detect_only \| block \| redact (default: detect_only) |
+| redaction_strategy | No | Plain only | replace \| mask \| hash (default: replace) |
+| redaction_mode | No | Plain only | runtime \| logs_only \| runtime_reversible (default: runtime) |
+| logging_opt_out | No | Plain only | Requests Azure not to log input text when supported |
+| string_index_type | No | Plain only | Must be UnicodeCodePoint |
+| timeout | No | Plain only | Execution timeout in seconds |
+
+## Google Model Armor
+
+| Field | Required | env.\* supported | Notes |
+| - | - | - | - |
+| project_id | Yes | Yes | Google Cloud project ID that owns the Model Armor template |
+| location | Yes | Yes | Model Armor template location |
+| template_id | Yes | Yes | Model Armor template ID |
+| auth_type | No | Yes | "default_credential" (default) \| "service_account_json" |
+| service_account_json | Conditional | Yes | Required when auth_type="service_account_json"; full service account key JSON or env reference |
+| base_url | No | Yes | Custom endpoint or proxy. Defaults to the regional Model Armor endpoint for location |
+| timeout | No | Plain only | Execution timeout in seconds |
 
 ## CrowdStrike AIDR
 
@@ -52,34 +87,3 @@ relates_to:
 | policy_ids | No | Plain only | Multiple policy IDs (string array) |
 | rules | No | Plain only | Inline rule map ({ "rule_name": "description" }) |
 | timeout | No | Plain only | Execution timeout in seconds |
-
-## Check Point's AI Agent Security
-
-| Field | Required | env.\* supported | Notes |
-| - | - | - | - |
-| api_key | Yes | Yes | Check Point API key |
-| project_id | Yes | Plain only | Check Point project ID whose assigned policy controls screening |
-| base_url | No | Yes | Check Point API base. Defaults to https://api.lakera.ai |
-| action | No | Plain only | block \| detect_only \| redact (default: block) |
-| redaction_strategy | No | Plain only | replace \| mask \| hash (default: replace) |
-| redaction_mode | No | Plain only | runtime \| logs_only \| runtime_reversible (default: runtime) |
-| timeout | No | Plain only | Provider-level execution timeout in seconds |
-
-## Repello Argus
-
-| Field | Required | env.\* supported | Notes |
-| - | - | - | - |
-| api_key | Yes | Yes | Repello Argus API key |
-| asset_id | Yes | Plain only | Argus asset ID whose configured policies control evaluation |
-| base_url | No | Yes | Argus SDK API base URL. Defaults to https://argusapi.repello.ai/sdk/v1 |
-| timeout | No | Plain only | Provider execution timeout in seconds |
-
-## Singulr AI
-
-| Field | Required | env.\* supported | Notes |
-| - | - | - | - |
-| api_key | Yes | Yes | Singulr API key |
-| application_id | Yes | Plain only | Complete Application ID supplied by Singulr |
-| guardrail_id | Yes | Plain only | Singulr guardrail configuration ID |
-| base_url | No | Yes | Singulr API root. Defaults to https://dev-app6.ai-platform.singulr.ai |
-| timeout | No | Plain only | Provider execution timeout in seconds |

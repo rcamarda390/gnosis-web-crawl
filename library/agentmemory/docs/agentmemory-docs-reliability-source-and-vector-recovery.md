@@ -3,9 +3,9 @@ title: "Source retention and vector recovery"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/source-and-vector-recovery.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/source-and-vector-recovery.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Source retention and vector recovery."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-reliability-source-and-vector-recovery-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # Source retention and vector recovery
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/source-and-vector-recovery.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Source retention and vector recovery.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/source-and-vector-recovery.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Source retention and vector recovery.
 
 Compressed observations retain sanitized source fields for replay and export. The source lives in the same observation row and follows its deletion lifecycle. Search, context expansion, observation listings, shared feeds, and compressed live updates continue to return summaries without the retained source.
 
@@ -33,6 +33,6 @@ Retention adds storage and serialization work. It does not enable model compress
 
 A fresh vector index schedules its first checkpoint within five seconds of completed vector work, or sooner when the configured interval requires it. Subsequent checkpoints use the configured interval, which defaults to 600,000 ms. Saves write changed vector entries with bounded concurrency rather than rewriting the full index per observation.
 
-Five seconds is a scheduling bound, not a disk-durability guarantee. Completion depends on the storage service, and its persistence window still applies. A crash before a completed, persisted checkpoint can lose vectors. Later unsaved vectors remain subject to the normal batching window. Failed writes stay pending for retry at the normal interval.
+Five seconds is a scheduling bound, not a disk-durability guarantee. Pending vector changes are also recorded separately in the state store; startup can replay persisted entries without embedding them again. Checkpoint writes clear the pending entries they cover. Both the log and checkpoints are subject to the storage backend's persistence window, so a crash can still lose a change not yet persisted.
 
 Status distinguishes active vector backfill from backfill waiting for explicit opt-in. Missing vectors do not silently trigger unlimited embedding calls. Keyword recovery remains independent of vector coverage.

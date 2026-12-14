@@ -1,41 +1,71 @@
 ---
-title: "User Provisioning (OIDC + SCIM): Troubleshooting"
+title: "User Provisioning (OIDC + SCIM): Inbound SCIM 2.0 provisioning"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/user-provisioning.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use User Provisioning (OIDC + SCIM): Troubleshooting."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use User Provisioning (OIDC + SCIM): Inbound SCIM 2.0 provisioning."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning-10.md
+  - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning-12.md
 ---
 
 # User Provisioning (OIDC + SCIM)
 
-> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use User Provisioning (OIDC + SCIM): Troubleshooting.
+> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use User Provisioning (OIDC + SCIM): Inbound SCIM 2.0 provisioning.
 
-## Troubleshooting
+## Inbound SCIM 2.0 provisioning
 
-| Symptom | Likely cause |
-| - | - |
-| Access denied: no application role or group mapping is assigned to this user. | Make sure you have assigned the user to the Bifrost IdP application and they have a valid group/attribute mapping to a role in Bifrost. |
-| Redirect loop on login | Make sure you have restarted pods/Bifrost instance after changing OIDC configuration, or check for a redirect URI mismatch. Exact string match required — check trailing slashes and http vs https. |
-| invalid audience | audience field does not match the access token's aud claim. Use the same value your IdP issues. |
-| Empty roles / teams | Claim mapping is off. Verify the JWT at [jwt.io](https://jwt.io) and check rolesField / teamIdsField. |
-| Token refresh failing | offline_access scope missing or refresh token revoked. Re-enable the scope and re-authenticate. |
-| Can't sign in as the first admin | There is no default role, not even for the first user. Map an IdP group or attribute to the Admin role before signing in. |
-| "Provisioning is managed by SCIM" | The sync mode is SCIM only and your IdP hasn't pushed this user yet. Assign them to the Bifrost app in your IdP. |
-| SCIM 401 Unauthorized | The Authorization: Bearer <token> header is missing or the provisioning token has been rotated. Rotate a new token and update your IdP SCIM connector. |
-| SCIM writes not updating teams / roles | Ensure attributeTeamMappings / attributeRoleMappings reference the correct attribute name. SCIM attribute names and values are matched without regard to case; JWT claim names used at sign-in must match exactly. |
-| SCIM group push not placing users in teams | Make sure claimScimAttributes sets "attributeType": "group" for the claim your attributeTeamMappings rules reference. Without this, group displayName is not evaluated against team mappings. |
+Bifrost exposes a SCIM 2.0 endpoint that identity providers can use to push user and group changes in real time, without waiting for the next 24-hour reconciliation cycle.
 
-Provider-specific troubleshooting lives in each IdP's guide.
+### Base URL
 
-## Related
+```
+https://<your-bifrost-host>/scim/v2
+```
 
-* [Role-Based Access Control](by-subject/bifrost/enterprise/bifrost-enterprise-rbac.md) — permissions model and custom roles
-* [How identity sync works](by-subject/bifrost/enterprise/bifrost-enterprise-how-identity-sync-works.md) — what each sync changes, and how removals work
-* [Access Profiles](by-subject/bifrost/enterprise/bifrost-enterprise-access-profiles.md) — what users get from their profiles
-* [Audit Logs](by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs.md) — track authentication events and role changes
+### Authentication
+
+All SCIM requests must include a bearer token:
+
+```
+Authorization: Bearer <provisioning-token>
+```
+
+The provisioning token is generated per SCIM provider and can be rotated from the Bifrost dashboard under Governance → User Provisioning → SCIM Settings.
+
+### How SCIM writes trigger governance updates
+
+Every SCIM create, replace, or patch immediately re-evaluates the user's role, team, business unit, access profile, and project mappings against everything SCIM has pushed for that user. Changes are committed and broadcast to all cluster nodes before the SCIM response is returned. Group pushes with more than 500 members are applied in the background.
+
+* Roles follow SCIM: a matching rule sets the role, replacing the user's current one. When nothing maps to a role, the role is removed.
+* Teams and business units an admin assigned by hand are kept, unless SCIM grants the same one, in which case SCIM takes it over.
+* Deactivation (active: false) removes the user's keys, access profiles, and memberships but keeps their stored profile, so reactivating restores them. DELETE also clears the stored profile.
+
+See [How identity sync works](by-subject/bifrost/enterprise/bifrost-enterprise-how-identity-sync-works.md) for the full rules.
+
+## Bulk user provisioning
+
+There are two ways to get users into Bifrost, depending on what your IdP supports:
+
+Via API token (bulk import):
+
+Providers that support a directory API (Okta, Entra, Keycloak, Zitadel, Google Workspace) allow you to preview and import users in bulk from the dashboard:
+
+1. Go to Governance → User Provisioning → Import Users.
+2. Select a filter — groups, roles, departments, or a custom query depending on provider support.
+3. Click Preview to see up to 50 matching users.
+4. Click Import to create them in Bifrost with role / team / BU assignments applied.
+
+Preview of users matching an import filter
+
+Re-running an import reconciles existing users — role and team changes in the IdP are reflected on the next import. Bulk import is unavailable while SCIM Provisioning is on; your IdP pushes users instead.
+
+To apply edited mapping rules to existing users without re-importing, use Reconcile existing users, with a preview first. See [Applying rule changes to existing users](by-subject/bifrost/enterprise/bifrost-enterprise-how-identity-sync-works.md).
+
+Via SCIM push (real-time):
+
+If the IdP supports SCIM provisioning (e.g. Okta with a SCIM app), you can configure it to push users to Bifrost automatically — no manual import needed. Users are created, updated, and deactivated in Bifrost as they change in the IdP. See the Inbound SCIM 2.0 provisioning section and your IdP's setup guide for configuration steps.

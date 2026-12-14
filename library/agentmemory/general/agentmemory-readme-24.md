@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Environment Variables (cont. 1)"
+title: "agentmemory README: MCP over Streamable HTTP"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Environment Variables (cont. 1)."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: MCP over Streamable HTTP."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-23.md
@@ -15,23 +15,51 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Environment Variables (cont. 1).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: MCP over Streamable HTTP.
 
-## Environment Variables (cont. 1)
+## MCP over Streamable HTTP
 
-Authentication is on by default. When AGENTMEMORY_SECRET is not set (in the shell or in ~/.agentmemory/.env), the CLI generates a random secret on first start and stores it at ~/.agentmemory/secret, mirrored to the selected data directory as secret, with mode 0600 (the platform-specific default data directory is described above). Bundled clients read the canonical secret first when they talk to a local server: the CLI, the viewer, the hooks under plugin/scripts, the MCP server and the @agentmemory/mcp shim, the configs written by agentmemory connect, and the bundled OpenCode, Pi, OpenClaw, Hermes and filesystem-watcher integrations. The stored secret is only sent to loopback URLs (localhost, 127.0.0.0/8, ::1). An explicit AGENTMEMORY_SECRET always wins, and remote clients need the secret set in their environment. Repository-based Docker self-host deployments and the deploy/ entrypoints generate and export their own secret. To call the API by hand:
+The running server also speaks MCP at http://localhost:3111/agentmemory/mcp. A client that supports the Streamable HTTP transport connects to that URL and does not need the npx shim process.
 
 ```bash
-curl -H "Authorization: Bearer <secret-from-data-dir>" http://localhost:3111/agentmemory/health
+claude mcp add --transport http agentmemory http://localhost:3111/agentmemory/mcp \
+  --header "Authorization: Bearer <secret>"
 ```
 
-Request rules for writes. POST, PUT, PATCH and DELETE requests to the REST API and the viewer must send Content-Type: application/json (a charset parameter is fine) whenever they carry a body, and an Origin header, when present, must be a loopback origin for the configured REST or viewer port or be listed in VIEWER_ALLOWED_ORIGINS (comma-separated, e.g. https://memory.example.com). Clients that send no Origin header (CLI, hooks, MCP, curl, server-to-server) are unaffected. The viewer also accepts its own origin.
+For a host that reads a config file, the shape depends on the host. Most take a URL and headers:
 
-## Environment Variables (cont. 2)
+```json
+{
+  "mcpServers": {
+    "agentmemory": {
+      "type": "http",
+      "url": "http://localhost:3111/agentmemory/mcp",
+      "headers": { "Authorization": "Bearer <secret>" }
+    }
+  }
+}
+```
 
-File paths. Endpoints that read or write files (/compress-file, /replay/import-jsonl, /graph/import-graphify) only accept paths under ~/.agentmemory, the instance data directory, or a directory listed in AGENTMEMORY_IMPORT_ROOT (separate several with :, or ; on Windows). /replay/import-jsonl also accepts its default ~/.claude/projects. /obsidian/export stays inside AGENTMEMORY_EXPORT_ROOT and /migrate inside ~/.agentmemory. Symlinks are resolved before every check.
+<secret> is the value of AGENTMEMORY_SECRET, or the generated secret in ~/.agentmemory/secret.
 
-Secret scrubbing. API keys, bearer tokens, PEM private key blocks and credentials embedded in URLs (scheme://user:password@host) are redacted before text is stored, on every write path: observations, remember, evolve, slots, lessons, actions, sketches, signals, checkpoints, imports, jsonl replay, mesh sync, team shares, compression and summary output, crystals and graph nodes.
+- The path accepts POST and returns 405 for GET and DELETE. It serves the daemon's tools, resources and prompts. Its tool list respects AGENTMEMORY_TOOLS and the same slot gating as the daemon-backed stdio shim.
+- It accepts both protocol generations on the same path: the stateless requests of MCP revision 2026-07-28 (including server/discover), and the initialize handshake of revisions 2025-03-26 to 2025-11-25. JSON-RPC batches are accepted only from 2025-03-26 clients, the one revision that allows them. The server keeps no MCP session, issues no session id and opens no server-to-client stream, so any worker can answer any request.
+- It uses the bearer secret and the Origin check of the REST API. A browser-based client needs its origin in VIEWER_ALLOWED_ORIGINS; agentmemory start also adds those origins to the HTTP worker's CORS allowlist. In the Docker image, put the origin in both VIEWER_ALLOWED_ORIGINS and REST_ALLOWED_ORIGINS.
+- Keep the stdio shim for a host that supports only stdio, or that cannot send an Authorization header.
 
-<details>
-<summary>Key endpoints</summary>
+<h2 id="real-time-viewer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-viewer.svg"><img src="assets/tags/section-viewer.svg" alt="Real-Time Viewer" height="32" /></picture></h2>
+
+## MCP over Streamable HTTP (cont. 1)
+
+Auto-starts on port 3113. The viewer loads one snapshot when it connects (GET /agentmemory/viewer/snapshot) and then applies live events over SSE at /agentmemory/viewer/events on the REST worker: new memories, lessons, observations, audit entries, graph changes and health updates appear without polling or page reloads. The only other requests are the actions you click, "load more" pages and searches. When the stream drops, the viewer shows how old its numbers are, reconnects with backoff and resyncs from one snapshot.
+
+- 12 tabs in four groups with live counts, deep links (#memories/<id>, #sessions/<id>?obs=<id>, #graph/<id>, #health/consolidation), keyboard shortcuts and a mobile menu.
+- Memories: server-side search, filters by project, agent and type, a detail panel with the version chain and a word diff, provenance links, copy buttons for the id, the MCP call and a curl command, edit (a new version), forget with confirmation, bulk forget and JSON export.
+- Sessions: an inline observation timeline with readable tool input and output, filters and paging, and the memories and lessons each session produced.
+- Graph: search, node detail with relations and sources, a legend that does not rely on colour alone, and zoom controls.
+- Health: the live version of GET /agentmemory/status. Every problem comes with its fix, plus the state backend, index save state, graph provenance compaction progress and a consolidation explainer with the real thresholds.
+- Audit, Activity and Profile show recorded operations, recent changes and project context. Replay follows an individual session.
+
+## Memories
+
+Use memory_save for a decision you want to find again. The available types are pattern, preference, architecture, bug, workflow and fact. To find only saved decisions, set targetLayer: "memory" on [recall](by-subject/agentmemory/docs/agentmemory-docs-recall.md). Check the version history when a decision changes.

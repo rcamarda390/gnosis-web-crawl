@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/log-exports.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Log Exports."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-log-exports-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # Log Exports
 
-> Source: https://docs.getbifrost.ai/enterprise/log-exports.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Log Exports.
+> Source: https://docs.getbifrost.ai/enterprise/log-exports.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Log Exports.
 
 > Offload Bifrost request and response payloads to S3, GCS, or Azure Blob Storage while keeping searchable metadata in the logs database.
 
@@ -29,6 +29,7 @@ logs_store
 ├── type            (sqlite | postgres | clickhouse)
 ├── config          (SQLite path, or Postgres / ClickHouse connection)
 ├── object_storage              ← S3, GCS, or Azure payload offload (optional)
+├── object_storage_peers        ← other regions' buckets this node reads from (optional)
 ├── object_storage_exclude_fields
 └── object_storage_exclude_request_types
 ```

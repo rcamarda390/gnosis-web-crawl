@@ -1,12 +1,12 @@
 ---
-title: "Pairings: Question types each project handles best"
+title: "Pairings: How the four projects line up"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/recipes/pairings.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use Pairings: Question types each project handles best."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/recipes/pairings.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use Pairings: How the four projects line up."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-recipes-pairings.md
   - by-subject/agentmemory/docs/agentmemory-docs-recipes-pairings-2.md
@@ -14,7 +14,18 @@ relates_to:
 
 # Pairings
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/recipes/pairings.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Pairings: Question types each project handles best.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/recipes/pairings.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Pairings: How the four projects line up.
+
+## How the four projects line up
+
+Four planes, four consumers, four update models. None of them try to do what the others do.
+
+| Project | Plane | Surface | Consumer | Update model |
+|---|---|---|---|---|
+| [agentmemory](https://github.com/rohitg00/agentmemory) | session history (observations, decisions, preferences) | MCP + REST + hooks | agent | live (observations stream) |
+| [codegraph](https://github.com/colbymchenry/codegraph) | code structure (symbols, call edges, routes) | MCP server | agent | live (FS watcher) |
+| [Understand Anything](https://github.com/Lum1104/Understand-Anything) | code structure + business domain + architecture | plugin (slash commands) + web dashboard | human + agent | on-demand /understand |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | code + docs + PDFs + images + videos | skill (slash command) | human + agent | on-demand /graphify |
 
 ## Question types each project handles best
 
@@ -41,4 +52,4 @@ All four are local-first (no data leaves the machine for code-graph workloads). 
 
 eval/runner/adapters/ accepts new adapters against the same coding-agent-life-v1 corpus and the published LongMemEval _s benchmark. A codegraph adapter or an understand-anything adapter or a graphify adapter would let us publish a side-by-side scorecard showing which project owns which question class. The win for the ecosystem is precise framing: each project gets credit for what it does best, with reproducible numbers from a shared harness.
 
-If you build any of those adapters, open a PR against agentmemory with the adapter file under eval/runner/adapters/ and a scorecard under docs/benchmarks/. The scaffold and contract live in [eval/README.md](https://github.com/rohitg00/agentmemory/blob/HEAD/eval/README.md).
+If you build any of those adapters, open a PR against agentmemory with the adapter file under eval/runner/adapters/ and a scorecard under docs/benchmarks/. The scaffold and contract live in [eval/README.md](https://github.com/rohitg00/agentmemory/blob/v0.9.36/eval/README.md).

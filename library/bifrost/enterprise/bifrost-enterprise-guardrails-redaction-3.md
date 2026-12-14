@@ -1,12 +1,12 @@
 ---
-title: "Redaction Modes: Logs only (logs_only)"
+title: "Redaction Modes: Runtime (runtime)"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails/redaction.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Redaction Modes: Logs only (logs_only)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Redaction Modes: Runtime (runtime)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-redaction.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-redaction-2.md
@@ -15,7 +15,23 @@ relates_to:
 
 # Redaction Modes
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails/redaction.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Redaction Modes: Logs only (logs_only).
+> Source: https://docs.getbifrost.ai/enterprise/guardrails/redaction.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Redaction Modes: Runtime (runtime).
+
+## Runtime (runtime)
+
+Use runtime when sensitive text should not reach the model provider or the caller. Bifrost rewrites detected text in the live request or response and stores the already-redacted value in Bifrost logs.
+
+Example with redaction_strategy: "replace":
+
+```text theme={null}
+Contact alex@example.com
+```
+
+becomes:
+
+```text theme={null}
+Contact [EMAIL]
+```
 
 ## Logs only (logs_only)
 

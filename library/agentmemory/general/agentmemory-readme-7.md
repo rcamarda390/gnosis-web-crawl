@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Try it in 30 seconds"
+title: "agentmemory README: Docker Sandboxes (cont. 6)"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Try it in 30 seconds."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Docker Sandboxes (cont. 6)."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-6.md
@@ -15,64 +15,57 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Try it in 30 seconds.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Docker Sandboxes (cont. 6).
 
-## Try it in 30 seconds
+## Docker Sandboxes (cont. 6)
 
-```bash
-# Terminal 1: start the server
-npx -y @agentmemory/agentmemory@latest
+<p align="center">
+  <img src="assets/diagrams/pipeline.svg" alt="Memory pipeline: PostToolUse captures, filters, stores, compresses and indexes each tool call. Stop and SessionEnd write summaries. SessionStart builds a profile, runs hybrid search within a token budget and can inject context." width="100%" />
+</p>
 
-# Terminal 2: seed sample data and see recall in action
-npx -y @agentmemory/agentmemory@latest demo
-```
+<p align="center">
+  <img src="assets/diagrams/stack.svg" alt="agentmemory as layers: your agents, hooks, MCP and REST, the agentmemory server, four memory tiers, three recall streams, and the file state store on your machine." width="80%" />
+</p>
 
-demo seeds 3 realistic sessions (JWT auth, N+1 query fix, rate limiting) and runs searches against them. Keyless installs disable vectors, so the mem::search keyword queries should hit through BM25 while database performance optimization can return zero. smart-search may additionally return structural graph matches when graph data exists. To make the semantic query find the N+1 fix through vectors, set EMBEDDING_PROVIDER=local, restart, and allow the first model download to finish.
+## Data storage
 
-Open http://localhost:3113 to watch the memory build live.
+Memories stay outside your repository by default:
 
-## Validate a fresh install and restart persistence
+| Platform | Data directory |
+|---|---|
+| macOS | ~/Library/Application Support/agentmemory |
+| Linux | $XDG_DATA_HOME/agentmemory or ~/.local/share/agentmemory |
+| Windows | %APPDATA%\agentmemory |
 
-With the server running, check health, the viewer and status:
-
-```bash
-curl -fsS http://localhost:3111/agentmemory/livez
-curl -fsS http://localhost:3111/agentmemory/health
-curl -fsS -o /dev/null http://localhost:3113/
-npx -y @agentmemory/agentmemory@latest status
-```
-
-status reports server health, provider and embedding mode, capture delivery, and recovery state. Save a probe and confirm it is searchable. Protected REST requests require the daemon secret. If you configured AGENTMEMORY_SECRET, use that value in this terminal; otherwise load the generated local secret:
+For instance 0, an existing ./data/state_store.db is reused only while the platform directory holds no sessions or memories. Once it does, the platform directory is used and the CLI warns at startup. Choose another directory with --data-dir <path> or AGENTMEMORY_DATA_DIR. Keep the same directory when restarting or upgrading.
 
 ```bash
-read -r AGENTMEMORY_SECRET < "$HOME/.agentmemory/secret"
+agentmemory --data-dir ~/.agentmemory-projects/main
+agentmemory --instance 1
 ```
 
-```bash
-curl -fsS -X POST http://localhost:3111/agentmemory/remember \
-  -H "Authorization: Bearer $AGENTMEMORY_SECRET" \
-  -H 'Content-Type: application/json' \
-  -d '{"content":"agentmemory restart persistence probe","concepts":["install-check"]}'
+--instance 1 uses an instance-1 subdirectory, API port 3211 and viewer port 3213. See [storage and backups](by-subject/agentmemory/docs/agentmemory-docs-reliability-state-storage.md) for Redis and backend migration.
 
-curl -fsS -X POST http://localhost:3111/agentmemory/smart-search \
-  -H "Authorization: Bearer $AGENTMEMORY_SECRET" \
-  -H 'Content-Type: application/json' \
-  -d '{"query":"restart persistence probe","limit":5}'
-```
+Latest release notes: [CHANGELOG.md](https://github.com/rohitg00/agentmemory/blob/v0.9.36/CHANGELOG.md).
 
-Then run npx -y @agentmemory/agentmemory@latest stop, start the canonical command again in Terminal 1, wait for /agentmemory/livez, and repeat the search. The probe must still be returned. If you selected a custom --data-dir, pass the same directory on the restart.
+## What's new in 0.9.36
 
-## Everyday commands
+- Share a project across agents. [Workspaces](by-subject/agentmemory/docs/agentmemory-docs-workspaces.md) give each client its own credentials. Keep records private or grant a team access. Scheduled workers can claim jobs and report results.
+- Trace a search result to its source. Workspace search returns supporting passages. File history includes structured observations alongside Markdown.
+- Check the viewer connection. The viewer distinguishes a rejected secret from an offline server. Saving a secret across tabs is optional.
+- Test a handoff. Run the [eight-suite workspace smoke test](https://github.com/rohitg00/agentmemory/blob/v0.9.36/eval/README.md#test-workspaces-across-all-eight-benchmarks) with local fixtures and stubs.
 
-Install and setup live in Install above (the first run walks you through it). Day to day:
+[Upgrade notes and changes](https://github.com/rohitg00/agentmemory/blob/v0.9.36/CHANGELOG.md#0936--2026-12-13).
 
-```bash
-agentmemory                    # start the server
-agentmemory stop               # stop it cleanly
-agentmemory status             # health, providers and recovery state
-agentmemory capture            # inspect capture inbox and offline spool
-agentmemory capture --drain    # replay queued observations
-agentmemory connect <agent>    # connect another agent
-agentmemory doctor             # interactive diagnostics + fix prompts
-agentmemory remove             # uninstall everything we created
-```
+<h2 id="benchmarks"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-benchmarks.svg"><img src="assets/tags/section-benchmarks.svg" alt="Benchmarks" height="32" /></picture></h2>
+
+[Explore benchmarks](https://www.agent-memory.dev/benchmarks) or [run the suites from source](by-subject/agentmemory/docs/agentmemory-docs-benchmarks-readme.md). Compare the same dataset, retrieval budget and scoring rules. A source match measures retrieval. Answer quality requires a reader and scoring step.
+
+Useful recall without a model API. On LongMemEval-S, AgentMemory's keyless BM25 component found at least one relevant source for 96.2% of answerable questions and every required source for 84.7%.
+
+| LongMemEval-S, top 5 distinct sessions | AgentMemory BM25 | Lexical baseline |
+|---|---:|---:|
+| Every required source found (strict recall-all@5) | 84.7% | 72.1% |
+| At least one relevant source found (any-hit@5) | 96.2% | 88.7% |
+
+That is 12.6 percentage points higher complete-source retrieval than the lexical baseline on the same inputs, with no embedding model or paid API. Measured on 2026-10-28: 500 questions per adapter, 470 answerable, 30 excluded from retrieval scoring, zero execution failures.

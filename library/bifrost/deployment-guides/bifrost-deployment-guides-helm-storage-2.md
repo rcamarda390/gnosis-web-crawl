@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/storage.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Storage: Embedded PostgreSQL."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-storage.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Storage
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Storage: Embedded PostgreSQL.
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/storage.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Storage: Embedded PostgreSQL.
 
 ## Embedded PostgreSQL
 
@@ -33,7 +33,7 @@ The chart can deploy a PostgreSQL instance alongside Bifrost. Good for simple pr
 
 > [!NOTE]
 >
-> Ensure the database is created with UTF8 encoding. The embedded PostgreSQL deployment handles this automatically. See [PostgreSQL UTF8 Requirement](https://docs.getbifrost.ai/quickstart/gateway/setting-up.md#postgresql-utf8-requirement) for manual setups.
+> Ensure the database is created with UTF8 encoding. The embedded PostgreSQL deployment handles this automatically. See [PostgreSQL UTF8 Requirement](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up.md) for manual setups.
 
 ```yaml theme={null}
 # embedded-postgres-values.yaml

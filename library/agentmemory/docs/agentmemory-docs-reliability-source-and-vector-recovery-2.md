@@ -3,9 +3,9 @@ title: "Source retention and vector recovery: Resuming missing vector coverage"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/source-and-vector-recovery.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/source-and-vector-recovery.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Source retention and vector recovery: Resuming missing vector coverage."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-reliability-source-and-vector-recovery.md
@@ -14,13 +14,13 @@ relates_to:
 
 # Source retention and vector recovery
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/reliability/source-and-vector-recovery.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Source retention and vector recovery: Resuming missing vector coverage.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/reliability/source-and-vector-recovery.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Source retention and vector recovery: Resuming missing vector coverage.
 
 ## Resuming missing vector coverage
 
 A full-store recovery marker stays in StateKV until the planned recovery is complete and its vector checkpoint succeeds. The checkpoint retains the active cutoff and widens its fallback to full recovery before completion, so a crash during marker deletion cannot lose a queued record whose timestamp moved backwards. Coverage is checked again after deletion, including snapshot replacements that keep old timestamps. Dimension resets and unreadable or wrong-dimension pending entries require full recovery. They no longer reuse the discarded checkpoint's timestamp as a cutoff.
 
-Full recovery requires AGENTMEMORY_VECTOR_BACKFILL=all on each start. Each start processes at most AGENTMEMORY_VECTOR_BACKFILL_MAX missing records (default 500); remaining records stay pending and resume on the next start. Existing vectors are reused. After completion, the checkpoint conservatively retains full recovery intent until a later ordinary checkpoint clears it, including after incremental recovery. If the process restarts before then, newly missing historical vectors still require the full-recovery opt-in; already-covered records incur no embedding calls. Removing the opt-in pauses old-record embeddings, and keyword search remains available. Explicit all-mode also checks old missing records in checkpoints created before this recovery marker existed.
+Full recovery requires AGENTMEMORY_VECTOR_BACKFILL=all on each start. Each start processes at most AGENTMEMORY_VECTOR_BACKFILL_MAX missing records (default 500); remaining records stay pending and resume on the next start. A start means a new worker process: run agentmemory stop, then start it again. Starting the CLI while the daemon is running attaches to the running worker and does not resume the backfill. Status reports the backfill as paused with this reason until then. Existing vectors are reused. After completion, the checkpoint conservatively retains full recovery intent until a later ordinary checkpoint clears it, including after incremental recovery. If the process restarts before then, newly missing historical vectors still require the full-recovery opt-in; already-covered records incur no embedding calls. Removing the opt-in pauses old-record embeddings, and keyword search remains available. Explicit all-mode also checks old missing records in checkpoints created before this recovery marker existed.
 
 ## Resuming missing vector coverage (cont. 1)
 

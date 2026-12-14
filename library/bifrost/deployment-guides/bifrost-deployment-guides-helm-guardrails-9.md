@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Guardrails: Noma Security."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-guardrails.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Guardrails
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Guardrails: Noma Security.
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Guardrails: Noma Security.
 
 ## Noma Security
 
@@ -28,6 +28,14 @@ relates_to:
 | redaction_strategy | No | Plain only | replace (default), mask, or hash for masked values |
 | redaction_mode | No | Plain only | runtime (default), logs_only, or runtime_reversible |
 | timeout | No | Plain only | Provider execution timeout in seconds |
+
+## Dash Security
+
+| Field | Required | env.\* supported | Notes |
+| - | - | - | - |
+| base_url | Yes | Yes | Base URL of your Dash Bifrost integration, e.g. https://ddc.dashruntime.com/api/v1/bifrost/<integration_id> |
+| api_key | Yes | Yes | API key of the Dash integration |
+| timeout | No | Plain only | Seconds Bifrost waits for each Dash check. Defaults to 30 |
 
 ## A10 Guardrails
 

@@ -1,12 +1,12 @@
 ---
-title: "Claude Code: FAQs"
+title: "Claude Code: Using Bifrost as an MCP Gateway"
 category: cli-agents
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/cli-agents/claude-code.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Claude Code: FAQs."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Claude Code: Using Bifrost as an MCP Gateway."
 relates_to:
   - by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code.md
   - by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-11.md
@@ -15,48 +15,80 @@ relates_to:
 
 # Claude Code
 
-> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Claude Code: FAQs.
+> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Claude Code: Using Bifrost as an MCP Gateway.
 
-## FAQs
+## Using Bifrost as an MCP Gateway
 
-> [accordion] SDK auth failed: HTTP 405 ... after clicking Re-authenticate
->
-> The full error reads:
->
-> ```
-> SDK auth failed: HTTP 405: Invalid OAuth error response: SyntaxError: JSON Parse error:
-> Unexpected identifier "Method". Raw body: Method Not Allowed
-> ```
->
-> This appears whenever the [gateway auth mode](https://docs.getbifrost.ai/mcp/gateway-auth.md) is headers: clicking Re-authenticate makes Claude Code probe /register (RFC 7591 Dynamic Client Registration), but registration and discovery aren't served in that mode, so the SDK logs the parse error. The /mcp connection itself keeps working.
->
-> To make Re-authenticate work, switch mcp_server_auth_mode to both or oauth — Bifrost then serves real Dynamic Client Registration and the error disappears. If you're staying on headers, use Reconnect in the /mcp panel to refresh tools instead. See the upstream [Claude Code bug report](https://github.com/anthropics/claude-code/issues/46640) for context.
+Bifrost can also act as an [MCP server](by-subject/bifrost/mcp/bifrost-mcp-overview.md), aggregating every MCP tool you've connected (filesystem, GitHub, web search, databases, etc.) behind a single /mcp endpoint. Pointing Claude Code at it means one config entry instead of N, plus per-VK tool filtering, centralized governance, and observability for every tool call.
 
-> [accordion] Got new credentials, but bifrost rejected them on reconnect
->
-> Claude Code completed an OAuth flow, but the token it presented to /mcp was rejected. Two common causes:
->
-> 1. You recently switched mcp_server_auth_mode. Claude Code caches OAuth state per server, and tokens issued under the old mode are no longer accepted. Remove and re-add the server (claude mcp remove bifrost, then add it again).
-> 2. A VK header is being sent alongside the OAuth token. Bifrost rejects requests carrying two credential types at once (conflicting credentials). This typically happens in both mode when the VK is configured under a non-standard header: Claude Code only treats a configured Authorization header as "use header auth" — with x-bf-vk or X-Api-Key it may still run the OAuth flow and then send the OAuth token *and* your VK header together, which Bifrost rejects.
->
-> In both mode, configure the VK as Authorization: Bearer <vk> (not x-bf-vk / X-Api-Key), or drop the header entirely and authenticate via OAuth.
+## Adding Bifrost as an MCP server
 
-## FAQs (cont. 1)
+Use the claude mcp add CLI with the HTTP transport:
 
-> [accordion] Failed to reconnect to bifrost. and the MCP shows status failed
->
-> You'll see this when clicking Reconnect in /mcp if the request reaches Bifrost without a valid identity:
->
-> * No Authorization / x-bf-vk / X-Api-Key header and enforce_auth_on_inference=true
-> * Sending only x-bf-mcp-session-id while enforce_auth_on_inference=true
-> * A VK that doesn't exist or has been disabled
->
-> Fix: either send a valid active VK in your header config, or set enforce_auth_on_inference=false if you intend to use session-id (or unauthenticated) callers. After updating the header, re-add the server or click Reconnect again.
+```bash theme={null}
+claude mcp add --transport http bifrost http://localhost:8080/mcp \
+  --header "Authorization: Bearer your-virtual-key" \
+  --scope user
+```
 
-> [accordion] MCP is connected but no tools are showing up
+--scope controls where the entry is stored: local (default, current project only), project (writes a checked-in .mcp.json), or user (available across all your projects).
+
+Or write it directly into .mcp.json / ~/.claude.json:
+
+```json theme={null}
+{
+  "mcpServers": {
+    "bifrost": {
+      "type": "http",
+      "url": "http://localhost:8080/mcp",
+      "headers": {
+        "Authorization": "Bearer your-virtual-key"
+      }
+    }
+  }
+}
+```
+
+Bifrost also accepts X-Api-Key: <vk> or x-bf-vk: <vk> if the Authorization header conflicts with another tool in the chain.
+
+To remove the server later:
+
+```bash theme={null}
+claude mcp remove bifrost
+```
+
+## When you need an identity header
+
+For setups that only use global MCPs (auth type none, headers, or oauth), Claude Code can connect to /mcp without any header and get the full global tool set. Identity headers only become load-bearing when per-user MCPs (per_user_oauth or per_user_headers) are in the mix — and even then the connection itself still succeeds; only tool calls into the per-user server return an error until an identity is present.
+
+For a per-user-headers MCP without identity, the tool call returns:
+
+```
+per-user headers for <mcp-name> requires an identity: send a Virtual Key (x-bf-vk),
+authenticate as a user, or set x-bf-mcp-session-id to any opaque string you'll
+re-send on subsequent calls
+```
+
+Bifrost recognizes three [identity modes](by-subject/bifrost/mcp/bifrost-mcp-auth-overview.md):
+
+| Mode | Header | When to use |
+| - | - | - |
+| user | Enterprise SSO (attached by auth middleware), or a user-owned VK | Enterprise SSO setups |
+| vk | Authorization: Bearer <vk> (or X-Api-Key / x-bf-vk) | Typical Claude Code pattern |
+| session | x-bf-mcp-session-id: <opaque-string> (must be re-sent on every call) | No VK and no SSO available |
+
+> [!WARNING]
 >
-> Three things to check, in order:
->
-> 1. The upstream MCP is still connected in Bifrost. Bifrost's health monitor marks a server disconnected after 5 consecutive failed pings, and disconnected servers serve zero tools. Reconnect from the Bifrost MCP page or via POST /api/mcp/client/{id}/reconnect.
-> 2. The attached VK allows the tools. If you're sending a VK, its mcp_configs allowlist must include the MCP client name and the tools you expect to see. A VK with no entry for that MCP exposes none of its tools.
-> 3. The MCP isn't running in [Code Mode](https://docs.getbifrost.ai/mcp/code-mode.md). Code-mode MCPs don't expose their raw tools through tools/list — they're exposed as meta tools (list_tools, call_tool, etc.) that the LLM uses to discover and call the underlying tools indirectly. From a stock MCP client's perspective the server looks like it only has a handful of meta tools.
+> Session-mode (x-bf-mcp-session-id only) requires enforce_auth_on_inference=false on the Bifrost client config. With enforcement on, every request must carry a valid VK — session-only requests are rejected before identity resolution even runs.
+
+You can attach a VK even when you don't strictly need per-user auth — it's how Bifrost scopes tool filtering and governance per caller.
+
+## Recommended: disable auto tool injection
+
+When the same Claude Code instance routes inference through Bifrost's LLM gateway and connects to /mcp, the same tool can reach the model twice — once because the LLM gateway auto-injects every configured MCP tool, and once because Claude Code's own MCP client discovers it via /mcp. Bifrost auto-dedupes tools for Claude Code specifically, but turning the inject toggle off is still recommended — it cleanly separates the two paths and matches what other MCP-host clients expect.
+
+See [Recommended: disable auto tool injection](by-subject/bifrost/mcp/bifrost-mcp-overview.md) for the toggle.
+
+## Verifying
+
+Run /mcp inside Claude Code. bifrost should appear as connected with a tool count next to it. The same panel surfaces reconnect, re-authenticate, and disconnect actions.

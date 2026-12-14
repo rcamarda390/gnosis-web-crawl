@@ -4,8 +4,8 @@ category: cli-agents
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/cli-agents/claude-code.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Claude Code: Select a Bifrost project."
 relates_to:
   - by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Claude Code
 
-> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Claude Code: Select a Bifrost project.
+> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Claude Code: Select a Bifrost project.
 
 ## Select a Bifrost project
 
@@ -36,7 +36,7 @@ For direct Claude Code use, keep your gateway and user authentication configurat
 }
 ```
 
-Use one project header, either x-bf-project-id or x-bf-project-name. If other custom headers are needed, include them in the same string separated by \n; settings scopes replace this string rather than concatenate it. Never commit credentials. Start a new session after changing the selection, and verify the resolved project in Bifrost Logs. See [CLI project selection](https://docs.getbifrost.ai/quickstart/cli/coding-agents.md#attribute-requests-to-a-project) for supported harnesses and [Projects](by-subject/bifrost/enterprise/bifrost-enterprise-projects.md) for membership and accounting.
+Use one project header, either x-bf-project-id or x-bf-project-name. If other custom headers are needed, include them in the same string separated by \n; settings scopes replace this string rather than concatenate it. Never commit credentials. Start a new session after changing the selection, and verify the resolved project in Bifrost Logs. See [CLI project selection](by-subject/bifrost/quickstart/bifrost-quickstart-cli-coding-agents.md) for supported harnesses and [Projects](by-subject/bifrost/enterprise/bifrost-enterprise-projects.md) for membership and accounting.
 
 These settings apply to local Claude Code. Anthropic-hosted cloud sessions do not apply gateway environment variables; see [Anthropic's gateway surface coverage](https://code.claude.com/docs/en/llm-gateway-connect#slack-cloud-sessions-and-remote-control).
 

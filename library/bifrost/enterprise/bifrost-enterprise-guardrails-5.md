@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Overview: Monitor Mode."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Overview
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Overview: Monitor Mode.
+> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Overview: Monitor Mode.
 
 ## Monitor Mode
 
@@ -53,6 +53,6 @@ Guardrail rule editor showing LLM and MCP target options, input and output phase
 | timeout | integer | No | Execution timeout in seconds (default: 60) |
 | send_all_conversation_turns | boolean | No | true sends all input conversation turns. When false, max_turns_to_send selects the current input plus preceding turns. Omit it to preserve legacy behavior (0 sends all; a positive value limits history). |
 | max_turns_to_send | integer | No | Used when send_all_conversation_turns is false: number of preceding conversation turns to include. 0 sends only the current input. |
+| exclude_system_prompt | boolean | No | true keeps system messages away from the rule's providers, both as content to check and as conversation context; false (default) sends them. LLM rules only. See Excluding the System Prompt |
 | evaluation_mode | enum | No | bundled (default) sends selected turns in one guardrail call; per_turn evaluates each turn in isolation and uses more provider calls |
 | stream_replay_event_interval_ms | integer | No | Delay in milliseconds between buffered events after block-capable streaming output guardrails allow the response. 0 sends buffered events immediately; maximum 1000 |
-| output_mode | enum | No | enforce (default) acts on output matches; monitor delivers the response untouched and only logs what the output guardrails would do. Requires apply_to output or both. See Monitor Mode |

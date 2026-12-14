@@ -3,9 +3,9 @@ title: "Agent Memory for local Codex: Verify before distributing"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/codex-local.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/codex-local.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Agent Memory for local Codex: Verify before distributing."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-plugins-codex-local.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Agent Memory for local Codex
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/codex-local.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Agent Memory for local Codex: Verify before distributing.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/codex-local.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Agent Memory for local Codex: Verify before distributing.
 
 ## Verify before distributing
 
@@ -48,17 +48,23 @@ for that invocation through Codex's automation flag. No account credentials or
 paid model calls are used. Verified with Codex CLI 0.150.1; desktop trust UI and
 PreCompact dispatch are separate checks.
 
-The current connect codex --with-hooks path skips hook installation if MCP is
-already wired. The native plugin path above works. For global hooks, inspect your
-agentmemory MCP settings before using --force, which rewrites that MCP entry.
+If you use global hooks, agentmemory connect codex --with-hooks can install
+or refresh them even with MCP already configured. Preview with --dry-run.
+Reserve --force for replacing the agentmemory MCP entry after reviewing any
+custom settings.
+
+If the package moves, inspect ~/.codex/hooks.json before reconnecting.
+Remove only the AgentMemory handlers pointing to the old plugin/scripts/
+path. The installer replaces handlers for the current path only, so stale
+commands can fail or capture an event twice.
 
 After publishing the selected runtime and shim versions, run:
+
+## Verify before distributing (cont. 1)
 
 ```sh
 npm run plugin:verify:published
 ```
-
-## Verify before distributing (cont. 1)
 
 This read-only registry check rejects mismatched runtime, shim, and engine SDK
 versions, including a reused version whose published engine dependencies differ

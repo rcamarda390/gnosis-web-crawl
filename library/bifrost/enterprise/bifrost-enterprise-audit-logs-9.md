@@ -1,12 +1,12 @@
 ---
-title: "Audit Logs: Logs, alerts and webhooks"
+title: "Audit Logs: Edge"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/audit-logs.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Audit Logs: Logs, alerts and webhooks."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Audit Logs: Edge."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs-8.md
@@ -15,7 +15,26 @@ relates_to:
 
 # Audit Logs
 
-> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Audit Logs: Logs, alerts and webhooks.
+> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Audit Logs: Edge.
+
+## Edge
+
+| Event | What it means and when it occurs |
+| - | - |
+| device.deleted | An enrolled device is removed. |
+| edge_config.updated | Edge settings change. Severity high when the legacy CA key cutoff changes. |
+| edge_config.domain_added | A domain is added to the Edge domain list. |
+| edge_config.domain_removed | A domain is removed from the Edge domain list. |
+| edge_config.interception_updated | The interception kill switch is turned on or off, or its scope changes. |
+| edge_config.virtual_key_auth_updated | Virtual key authentication for Edge traffic is turned on or off. |
+| edge_ca.generated | A new Edge CA certificate is generated. |
+| edge_ca.imported | An existing CA certificate is imported for Edge. |
+| edge_ca.rotated | The Edge CA certificate is rotated. |
+| network_trust.added | A network range is added to the trusted networks list. Severity high. |
+| network_trust.removed | A network range is removed from the trusted networks list. Severity high. |
+| app.approval_updated | An app is approved or blocked for Edge devices, one at a time or in a batch. Severity high. |
+| mcp_server.approval_updated | An MCP server is approved or blocked for Edge devices, one at a time or in a batch. |
+| edge_app_setting.updated | A user changes one of their own Edge app settings, such as a default model. |
 
 ## Logs, alerts and webhooks
 
@@ -64,19 +83,3 @@ relates_to:
 | license.uploaded | A new license is uploaded. Severity high. |
 | cluster.ghost_nodes_removed | Nodes that stopped responding are removed from the cluster member list. |
 | sidekiq_job.cancelled | A background job is cancelled. |
-
-## Audit logging
-
-| Event | What it means and when it occurs |
-| - | - |
-| audit.settings_changed | System event. The audit_logs settings differ from the previous boot. Severity high. |
-| audit.logging_disabled | System event. Bifrost boots with audit logging turned off. Written once, on the first such boot. Severity high. |
-| audit.retention_purged | System event. Retention deletes audit rows older than the retention period. |
-
-## Signing keys
-
-Bifrost signs every audit row with HMAC-SHA256. New rows use the v2 format, v2:<key id>:<hex>, and the signature covers every field except tags, attachments and reason (handlers may set these after insert), the request IP and initiator host (omit_ip_addresses blanks these), and created_at. Rows written before v2 keep their v1 signatures and still verify.
-
-GET /api/governance/audit-logs/{id}/verify returns valid, the algorithm (hmac-sha256-v1 or hmac-sha256-v2), the key_id, and a reason when the check fails. It no longer returns the computed and stored signatures, since a reader holding the expected HMAC could forge a matching row.
-
-If you configure no key, Bifrost generates one, encrypts it, and stores it in the config store under the ID generated. Every node uses that key and it survives restarts. Earlier versions generated a random key per node on every boot, so signatures from before a restart never verified.

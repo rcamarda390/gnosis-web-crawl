@@ -4,8 +4,8 @@ category: cli-agents
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/cli-agents/claude-code.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Claude Code: Use your own credential script."
 relates_to:
   - by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Claude Code
 
-> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Claude Code: Use your own credential script.
+> Source: https://docs.getbifrost.ai/cli-agents/claude-code.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Claude Code: Use your own credential script.
 
 ## Use your own credential script
 
@@ -81,7 +81,7 @@ Instead of handing every developer a virtual key, you can let them sign in to Bi
 > }
 > ```
 
-issuer_url is required. It is the same issuer the [MCP OAuth server](https://docs.getbifrost.ai/mcp/gateway-auth.md) uses, but the gateway does not depend on mcp_server_auth_mode: /mcp can stay on header authentication.
+issuer_url is required. It is the same issuer the [MCP OAuth server](by-subject/bifrost/mcp/bifrost-mcp-gateway-auth.md) uses, but the gateway does not depend on mcp_server_auth_mode: /mcp can stay on header authentication.
 
 Claude Code only signs in to a gateway that:
 

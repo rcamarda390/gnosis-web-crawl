@@ -4,8 +4,8 @@ category: features
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/features/observability/prometheus.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Prometheus: Agent Gateway."
 relates_to:
   - by-subject/bifrost/features/bifrost-features-observability-prometheus.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Prometheus
 
-> Source: https://docs.getbifrost.ai/features/observability/prometheus.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Prometheus: Agent Gateway.
+> Source: https://docs.getbifrost.ai/features/observability/prometheus.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Prometheus: Agent Gateway.
 
 ## Agent Gateway
 
@@ -41,7 +41,7 @@ histogram_quantile(0.95,
 
 Prometheus exports metrics only. Request and response bodies, artifacts, stream events, and raw payloads belong in the trace or log connectors. A2A metrics use the existing scrape or Push Gateway setup without additional A2A configuration.
 
-See [Agent Gateway observability](https://docs.getbifrost.ai/features/agent-gateway/observability.md#export-to-observability-connectors) for operation coverage and the other export formats.
+See [Agent Gateway observability](by-subject/bifrost/features/bifrost-features-agent-gateway-observability.md) for operation coverage and the other export formats.
 
 ## Troubleshooting
 

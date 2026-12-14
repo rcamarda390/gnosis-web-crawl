@@ -87,7 +87,8 @@ for p in files:
         if len(text) > MAX_FILE:
             big = any(len(b) > CHUNK for b in re.findall(r"```[^\n]*\n(.*?)```", text, re.S))
             (warns if big or len(text) <= HARD_FILE else errors).append(f"{rel}: {len(text)} chars, over {MAX_FILE}")
-        if re.search(r"\*\*(?=\S)(?:(?!\*\*|\n[ \t]*\n).)+?\*\*", outside_fences(body), re.S):
+        # code spans dropped first: sync keeps spans holding ** (globs like /v1/**), they are not bold
+        if re.search(r"\*\*(?=\S)(?:(?!\*\*|\n[ \t]*\n).)+?\*\*", re.sub(r"`[^`\n]+`", "", outside_fences(body)), re.S):
             errors.append(f"{rel}: bold text (vault rule: no bold)")
         if re.search(r"`[^`\n]+`", outside_fences(body)):
             warns.append(f"{rel}: inline backticks left (vault rule: use code blocks)")  # warn: [[ ]] spans are kept on purpose

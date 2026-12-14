@@ -1,12 +1,12 @@
 ---
-title: "User Provisioning (OIDC + SCIM): Configuration reference (cont. 1)"
+title: "User Provisioning (OIDC + SCIM): Configuration reference"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/user-provisioning.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use User Provisioning (OIDC + SCIM): Configuration reference (cont. 1)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use User Provisioning (OIDC + SCIM): Configuration reference."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning-3.md
@@ -15,7 +15,28 @@ relates_to:
 
 # User Provisioning (OIDC + SCIM)
 
-> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use User Provisioning (OIDC + SCIM): Configuration reference (cont. 1).
+> Source: https://docs.getbifrost.ai/enterprise/user-provisioning.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use User Provisioning (OIDC + SCIM): Configuration reference.
+
+## Configuration reference
+
+All providers share the same outer config shape in config.json:
+
+```json theme={null}
+{
+  "scim_config": {
+    "enabled": true,
+    "provider": "okta | entra | zitadel | keycloak | google | auth0 | generic | sailpoint",
+    "config": {
+      "...": "provider-specific fields - see each IdP guide"
+    },
+    "trusted_networks": [{ "cidr": "10.20.0.0/16", "description": "On-prem Keycloak" }]
+  }
+}
+```
+
+trusted_networks is the private IP/CIDR allowlist the SSRF guard consults before outbound discovery calls, so a self-hosted IdP on an internal network is reachable - see [Generic OIDC](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-generic-oidc-oidc.md) for when you need it. Entries are { cidr, description }; a bare IP is a single host and hostnames are rejected. Declaring the key makes config.json own the whole list (an explicit [] clears ranges added from the dashboard); omit it to leave them untouched.
+
+Shared fields across providers:
 
 ## Configuration reference (cont. 1)
 
@@ -32,32 +53,16 @@ relates_to:
 | attributeProjectMappings | Optional | List of { attribute, value, project } rules (all matches apply). |
 | claimsSyncMode | Optional | Only used when SCIM Provisioning is on. both (default): sign-in claims and SCIM both update users. scim: SCIM alone; sign-in claims are ignored and new users must be pushed over SCIM. See [Choosing a sync mode](by-subject/bifrost/enterprise/bifrost-enterprise-how-identity-sync-works.md). |
 | bulkSyncInterval | Optional | How often directory sync runs, e.g. 12h or 7d (default 24h, from 1h to 30d). Not used when SCIM Provisioning is on or without directory API credentials. |
-| claimScimAttributes | Optional | Map of claim name -> { attributeType, attributeValue }, defining per-claim SCIM interpretation. See claimScimAttributes. |
+| minSessionDuration | Optional | Shortest lifetime of a sign-in session before Bifrost re-checks it with the IdP, e.g. 30m, 8h or 1d (default 30m, from 5m to 7d). A session lasts the longer of this and the IdP token's lifetime. Applies with SCIM Provisioning on or off. |
 
 ## Configuration reference (cont. 2)
+
+| Field | Required | Description |
+| - | - | - |
+| claimScimAttributes | Optional | Map of claim name -> { attributeType, attributeValue }, defining per-claim SCIM interpretation. See claimScimAttributes. |
 
 Provider-specific fields (domain, tenant ID, server URL, service-account credentials) are documented in each IdP's setup guide.
 
 > [!NOTE]
 >
 > Changing scim_config at runtime through the UI is applied after saving. For file-based configuration, restart the Bifrost server to pick up changes.
-
-## Environment variable support
-
-Fields marked env.\* supported accept "env.VAR_NAME" in addition to a literal value — Bifrost resolves the variable from the process environment at startup. Attribute mapping arrays are always plain JSON (they cannot reference env vars).
-
-## Okta
-
-| Field | JSON key | Required | env.\* supported | Notes |
-| - | - | - | - | - |
-| Issuer URL | issuerUrl | Yes | Yes | Org server: https://domain.okta.com; Custom: …/oauth2/default |
-| Client ID | clientId | Yes | Yes | Application Client ID |
-| Client Secret | clientSecret | No | Yes | Required for token revocation |
-| API Token | apiToken | No | Yes | Required for bulk user sync, team sync, and 24-hour Okta background reconciliation |
-| Audience | audience | No | Yes | Only applies to Custom Authorization Server |
-| Team IDs field | teamIdsField | No | Yes | JWT claim for group IDs (default: "groups") |
-| Role mappings | attributeRoleMappings | No | Plain only | Array of { attribute, value, role } objects |
-| Team mappings | attributeTeamMappings | No | Plain only | Array of { attribute, value, team, attributeType, attributeValue } objects |
-| Business unit mappings | attributeBusinessUnitMappings | No | Plain only | Array of { attribute, value, businessUnit, attributeType, attributeValue } objects |
-| Access profile mappings | attributeAccessProfileMappings | No | Plain only | Array of { attribute, value, accessProfile } objects. One rule per profile; all matching rules apply. |
-| Claim SCIM attributes | claimScimAttributes | No | Plain only | Map of claim name -> { attributeType, attributeValue } |

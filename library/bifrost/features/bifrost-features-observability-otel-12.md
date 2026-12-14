@@ -1,12 +1,12 @@
 ---
-title: "OpenTelemetry (OTel): Pushed Metrics (cont. 1)"
+title: "OpenTelemetry (OTel): Pushed Metrics"
 category: features
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/features/observability/otel.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use OpenTelemetry (OTel): Pushed Metrics (cont. 1)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use OpenTelemetry (OTel): Pushed Metrics."
 relates_to:
   - by-subject/bifrost/features/bifrost-features-observability-otel.md
   - by-subject/bifrost/features/bifrost-features-observability-otel-11.md
@@ -15,7 +15,11 @@ relates_to:
 
 # OpenTelemetry (OTel)
 
-> Source: https://docs.getbifrost.ai/features/observability/otel.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use OpenTelemetry (OTel): Pushed Metrics (cont. 1).
+> Source: https://docs.getbifrost.ai/features/observability/otel.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use OpenTelemetry (OTel): Pushed Metrics.
+
+## Pushed Metrics
+
+These are the same Prometheus-style metrics from the telemetry plugin, pushed via OTLP protocol to a central collector:
 
 ## Pushed Metrics (cont. 1)
 

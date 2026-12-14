@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/data-access-control.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Data Access Control (DAC): What each scope can see."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-data-access-control.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Data Access Control (DAC)
 
-> Source: https://docs.getbifrost.ai/enterprise/data-access-control.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Data Access Control (DAC): What each scope can see.
+> Source: https://docs.getbifrost.ai/enterprise/data-access-control.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Data Access Control (DAC): What each scope can see.
 
 ## What each scope can see
 
@@ -42,6 +42,7 @@ The table below describes what a person sees on each page.
 | Access profiles | Profiles on roles they can see, and profiles created by people they can see | Same | Same | Same |
 | Budgets and rate limits | Only those on a team, business unit, customer, key, or user they can see | Same | Same | Same |
 | Projects, API keys, guardrails, MCP servers, Virtual MCPs | Those created by, or shared with, people they can see | Same | Same | Same |
+| Agent Gateway agents | Agents created by people they can see, agents that allow every key by default, agents granted to keys they can see, and agents granted through access profiles of people they can see | Same | Same | Same |
 
 Requests made with a group's key stay with the group. A request made with a key owned by a team, business unit, or customer stays visible to that group's scope, even after the person who sent it leaves.
 

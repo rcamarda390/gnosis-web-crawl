@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Windows"
+title: "agentmemory README: Other agents (cont. 4)"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Windows."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: Other agents (cont. 4)."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-14.md
@@ -15,52 +15,26 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Windows.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: Other agents (cont. 4).
 
-## Windows
+## Other agents (cont. 4)
 
-agentmemory runs on Windows 10/11. WSL2 follows the Linux path and can install the pinned engine automatically. Native Windows also installs the pinned iii-engine v0.25.1 automatically: the CLI downloads the Windows ZIP, verifies its SHA-256 and extracts iii.exe into %USERPROFILE%\.agentmemory\bin. If that fails, download the matching archive from the [iii v0.25.1 release page](https://github.com/iii-hq/iii/releases/tag/iii%2Fv0.25.1), verify its checksum, and extract iii.exe into the same directory.
+| Agent | Config file | Notes |
+|---|---|---|
+| Codex CLI (full plugin) | Codex plugin marketplace | codex plugin marketplace add rohitg00/agentmemory then codex plugin add agentmemory@agentmemory. Registers MCP + 6 lifecycle hooks + 18 skills. Trust hooks and verify capture in your host; see [Codex setup and validation](by-subject/agentmemory/docs/agentmemory-docs-plugins-codex-local.md). |
+| OpenCode (MCP only) | opencode.json | Different shape: top-level mcp key, command as array: {"mcp": {"agentmemory": {"type": "local", "command": ["npx", "-y", "@agentmemory/mcp"], "enabled": true}}}. |
+| OpenCode (full plugin) | plugin/opencode/ | 22 auto-capture hooks covering session lifecycle, messages, tools, errors. Project attribution is per-session, so one OpenCode process spanning several repositories files each session under its own project. Two slash commands (/recall, /remember). Copy plugin/opencode/ into your OpenCode workspace and add the plugin entry to opencode.json. See [plugin/opencode/README.md](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/opencode/README.md) for the full hook table + gap analysis. |
+| pi | Active Pi agent directory, default ~/.pi/agent | agentmemory connect pi --with-mcp installs native recall/capture, offline replay, 18 skills and the full MCP toolset. Or build integrations/pi and use pi install ./integrations/pi; after npm publication, pi install npm:@agentmemory/pi. Use one method and run /reload. See [setup and migration](https://github.com/rohitg00/agentmemory/blob/v0.9.36/integrations/pi/). |
+| Oh My Pi (OMP) | Active OMP agent directory, default ~/.omp/agent/config.yml | agentmemory connect omp --with-mcp installs native recall/capture, offline replay, 18 skills and the full MCP toolset. Restart OMP and run /agentmemory-status. See [setup, profiles and commands](https://github.com/rohitg00/agentmemory/blob/v0.9.36/integrations/omp/). |
 
-agentmemory connect <agent> works on native Windows. It writes the MCP server as cmd /c npx -y @agentmemory/mcp, because Windows cannot start npx without a shell, and it writes hook script paths as absolute paths with forward slashes, either quoted or passed as a separate argument, so a home folder with spaces is safe. Antigravity hooks cannot use quoted paths. When the install path has spaces, connect antigravity --with-hooks uses the Windows short (8.3) path. If the short path is not available, it prints the hook JSON to paste by hand, and the MCP wiring still applies. Run connect inside WSL only when the target agent is installed in that same WSL environment.
+## Other agents (cont. 5)
 
-Standalone MCP only (no engine). If you only need MCP tools and do not need the REST API, viewer, or runtime services:
-
-```powershell
-npx -y @agentmemory/agentmemory@latest mcp
-# or
-npx -y @agentmemory/mcp
-```
-
-Diagnostics: Run agentmemory doctor or restart with --verbose. Use --port <N> or --instance <N> if the default ports are occupied. See the [upgrade guide](by-subject/agentmemory/docs/agentmemory-docs-upgrades-iii-0-25.md) for runtime compatibility and recovery.
-
-<h2 id="deploy">Deploy</h2>
-
-Self-host with Docker Compose or the platform templates below. Persistent memory and credentials live on the /data volume. Back up and reuse that volume when upgrading. See the [deployment guide](https://github.com/rohitg00/agentmemory/blob/HEAD/deploy/README.md) for authentication, network access, backups and migration.
-
-## Windows (cont. 1)
-
-<p>
-  <a href="https://fly.io/launch?repo=https://github.com/rohitg00/agentmemory"><img src="https://img.shields.io/badge/Deploy%20to-fly.io-8b5cf6?style=for-the-badge&logo=fly.io&logoColor=white" alt="Deploy to fly.io" /></a>
-  <a href="https://railway.com/new/template?template=https%3A%2F%2Fgithub.com%2Frohitg00%2Fagentmemory"><img src="https://img.shields.io/badge/Deploy%20to-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white" alt="Deploy to Railway" /></a>
-</p>
-
-Render's one-click deploy button requires render.yaml at the repository root, which we deliberately keep clean. Use the Render Blueprint flow documented in [deploy/render/](https://github.com/rohitg00/agentmemory/blob/HEAD/deploy/render/README.md) to point at the in-repo blueprint manually.
-
-Full setup details (HMAC capture, viewer SSH tunnel, rotation, backup,
-cost floors) live in [deploy/](https://github.com/rohitg00/agentmemory/blob/HEAD/deploy/README.md):
-
-- [deploy/fly](https://github.com/rohitg00/agentmemory/blob/HEAD/deploy/fly/README.md): single machine with
-  auto_stop_machines = "stop"; cheapest idle.
-- [deploy/railway](https://github.com/rohitg00/agentmemory/blob/HEAD/deploy/railway/README.md): Hobby plan flat fee,
-  volume in the dashboard.
-- [deploy/render](https://github.com/rohitg00/agentmemory/blob/HEAD/deploy/render/README.md): Blueprint flow,
-  automatic disk snapshots on paid plans.
-- [deploy/coolify](https://github.com/rohitg00/agentmemory/blob/HEAD/deploy/coolify/README.md): self-hosted on your
-  own VPS via [Coolify](https://coolify.io/self-hosted); same Docker
-  Compose stack, you own the host and the data.
-
-REST uses port 3111; the viewer uses 3113. Keep both private or protect them with authentication and TLS. Platform-specific exposure settings and [legacy Docker migration](https://github.com/rohitg00/agentmemory/blob/HEAD/deploy/README.md#migrating-from-the-legacy-cli-docker-mode) are covered in the deployment guide.
-
-<h2 id="why-agentmemory"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-why.svg"><img src="assets/tags/section-why.svg" alt="Why agentmemory" height="32" /></picture></h2>
-
-Project knowledge gets scattered across chats and instruction files. AgentMemory makes past decisions, fixes and lessons searchable from the agent you are using now.
+| Agent | Config file | Notes |
+|---|---|---|
+| Hermes Agent | $HERMES_HOME/config.yaml, default ~/.hermes/config.yaml | hermes plugins install agentmemory installs the [Hermes catalog entry](https://hermes-agent.nousresearch.com/marketplace/agentmemory) at its reviewed commit. agentmemory connect hermes installs the native provider and skills. Configure its scoped credentials with hermes memory setup. Add --with-mcp for the wider tool surface. See [setup and scope](https://github.com/rohitg00/agentmemory/blob/v0.9.36/integrations/hermes/). |
+| Qwen Code | ~/.qwen/settings.json | agentmemory connect qwen writes the standard mcpServers block. Configure the host’s hooks separately for automatic capture. |
+| Antigravity IDE / 2.0 | ~/.gemini/config/mcp_config.json | agentmemory connect antigravity --with-hooks installs MCP and capture hooks in the shared customization directory. See [Antigravity setup and limits](by-subject/agentmemory/docs/agentmemory-docs-plugins-antigravity.md). |
+| Antigravity CLI (agy) | ~/.gemini/config/mcp_config.json | agentmemory connect antigravity-cli --with-hooks uses the same MCP and hook configuration as current IDE versions. Existing installations should refresh with --force; see the [upgrade notes](by-subject/agentmemory/docs/agentmemory-docs-plugins-antigravity.md). |
+| Kiro | ~/.kiro/settings/mcp.json | agentmemory connect kiro writes the user-level config. Workspace overrides go in .kiro/settings/mcp.json next to your code. |
+| Warp | ~/.warp/.mcp.json | agentmemory connect warp writes the standard mcpServers block. Use npx skills add rohitg00/agentmemory -a warp for skills. |
+| Cline (CLI) | ~/.cline/data/settings/cline_mcp_settings.json | agentmemory connect cline writes the standard mcpServers block. Set CLINE_MCP_SETTINGS_PATH to use another settings file. VS Code extension users: paste the same block via Cline Settings → MCP Servers → Edit JSON. |

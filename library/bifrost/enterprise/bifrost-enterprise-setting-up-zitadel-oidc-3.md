@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/setting-up-zitadel/oidc.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use SSO using OIDC: Step 6: Configure Bifrost (cont. 1)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-zitadel-oidc.md
@@ -14,7 +14,7 @@ relates_to:
 
 # SSO using OIDC
 
-> Source: https://docs.getbifrost.ai/enterprise/setting-up-zitadel/oidc.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use SSO using OIDC: Step 6: Configure Bifrost (cont. 1).
+> Source: https://docs.getbifrost.ai/enterprise/setting-up-zitadel/oidc.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use SSO using OIDC: Step 6: Configure Bifrost (cont. 1).
 
 ## Step 6: Configure Bifrost (cont. 1)
 
@@ -61,7 +61,7 @@ Review & Enable - confirm your Zitadel domain, Client ID, and attribute mappings
 
 Bifrost uses the service account credentials from this setup to sync users in the background every Directory sync interval (default 24 hours). During that sync, Bifrost reconciles imported users, role mappings, team mappings, and business-unit mappings from Zitadel. Background sync is turned off while SCIM Provisioning is on, because your IdP pushes changes instead.
 
-Bifrost also refreshes each OIDC session when it expires (sessions last at least 30 minutes). If a session cannot be refreshed, Bifrost checks with Zitadel whether the user is still active; if Zitadel reports the user as inactive, Bifrost decommissions that user locally.
+Bifrost also refreshes each OIDC session when it expires (sessions last at least the configured [minimum session lifetime](by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md), 30 minutes by default). If a session cannot be refreshed, Bifrost checks with Zitadel whether the user is still active; if Zitadel reports the user as inactive, Bifrost decommissions that user locally.
 
 ## Troubleshooting
 

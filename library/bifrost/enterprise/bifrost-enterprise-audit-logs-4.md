@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/audit-logs.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Audit Logs: System events."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Audit Logs
 
-> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Audit Logs: System events.
+> Source: https://docs.getbifrost.ai/enterprise/audit-logs.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Audit Logs: System events.
 
 ## System events
 
@@ -66,3 +66,5 @@ Every event Bifrost records by name, grouped by area. Events marked "System even
 | virtual_key.user_detached | A user's access to a virtual key is removed. |
 | virtual_key.budget_override_updated | A temporary budget override is set on a virtual key. |
 | virtual_key.budget_override_removed | A virtual key's budget override is cleared. |
+| virtual_key.secret_revealed | Someone reveals a virtual key's value in the dashboard. |
+| virtual_key.secret_copied | Someone copies a virtual key's value from the dashboard. |

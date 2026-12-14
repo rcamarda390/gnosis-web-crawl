@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Overview: Core Concepts."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails.md
@@ -14,7 +14,7 @@ relates_to:
 
 # Overview
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Overview: Core Concepts.
+> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Overview: Core Concepts.
 
 ## Core Concepts
 
@@ -23,7 +23,7 @@ Bifrost Guardrails are built around two core concepts that work together to prov
 | Concept | Description |
 | - | - |
 | Rules | Custom policies defined using CEL (Common Expression Language) that determine which LLM requests or MCP tool executions to validate and when. Rules can apply to inputs, outputs, or both, and can be linked to one or more profiles for evaluation. |
-| Profiles | Configurations for guardrail providers, including Bifrost-managed providers (Prompt Guardrails, Custom Regex, Secrets Detection) and external providers (Presidio, Azure AI Language PII, AWS Bedrock, Azure Content Safety, Google Model Armor, CrowdStrike AIDR, Gray Swan, Patronus AI, Check Point's AI Agent Security, Repello Argus, Singulr AI, Noma Security, and A10 Guardrails). Profiles are reusable and can be shared across multiple rules. |
+| Profiles | Configurations for guardrail providers, including Bifrost-managed providers (Prompt Guardrails, Custom Regex, Secrets Detection) and external providers (Presidio, Azure AI Language PII, AWS Bedrock, Azure Content Safety, Google Model Armor, CrowdStrike AIDR, Gray Swan, Patronus AI, Check Point's AI Agent Security, Repello Argus, Singulr AI, Noma Security, Dash Security, and A10 Guardrails). Profiles are reusable and can be shared across multiple rules. |
 
 How They Work Together:
 
@@ -36,7 +36,7 @@ How They Work Together:
 
 | Feature | Description |
 | - | - |
-| Multi-Provider Support | Bifrost-managed Prompt Guardrails, Custom Regex, and Secrets Detection, plus Presidio, Azure AI Language PII, AWS Bedrock, Azure Content Safety, Google Model Armor, CrowdStrike AIDR, Gray Swan, Patronus AI, Check Point's AI Agent Security, Repello Argus, Singulr AI, Noma Security, and A10 Guardrails integrations |
+| Multi-Provider Support | Bifrost-managed Prompt Guardrails, Custom Regex, and Secrets Detection, plus Presidio, Azure AI Language PII, AWS Bedrock, Azure Content Safety, Google Model Armor, CrowdStrike AIDR, Gray Swan, Patronus AI, Check Point's AI Agent Security, Repello Argus, Singulr AI, Noma Security, Dash Security, and A10 Guardrails integrations |
 | Dual-Stage Validation | Guard LLM prompts and responses or MCP tool arguments and results |
 | Real-Time Processing | Synchronous and asynchronous validation modes |
 | CEL-Based Rules | Define custom policies using Common Expression Language |
@@ -55,6 +55,8 @@ Supported providers can redact detected text instead of only detecting or blocki
 * Runtime + reversible logs (runtime_reversible) redacts runtime content and logs with reversible placeholders.
 
 For the full behavior matrix, reveal permissions, and connector export caveats, see [Guardrail Redaction](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-redaction.md).
+
+[Semantic caching](by-subject/bifrost/features/bifrost-features-semantic-caching.md) runs before guardrails. In semantic mode, the cache embeds the request before any guardrail inspects it, so the embedding provider receives the request as the client sent it, including content a guardrail then redacts or blocks. Direct-only caching makes no embedding call.
 
 ## Navigating Guardrails in the UI
 

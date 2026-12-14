@@ -1,12 +1,12 @@
 ---
-title: "agentmemory README: Environment Variables (cont. 5)"
+title: "agentmemory README: LLM Providers (cont. 1)"
 category: general
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
-task: "Use agentmemory README: Environment Variables (cont. 5)."
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
+task: "Use agentmemory README: LLM Providers (cont. 1)."
 relates_to:
   - by-subject/agentmemory/general/agentmemory-readme.md
   - by-subject/agentmemory/general/agentmemory-readme-25.md
@@ -15,16 +15,21 @@ relates_to:
 
 # agentmemory README
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/README.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use agentmemory README: Environment Variables (cont. 5).
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use agentmemory README: LLM Providers (cont. 1).
 
-## Environment Variables (cont. 5)
+## LLM Providers (cont. 1)
 
-Failed events are retried every AGENTMEMORY_CAPTURE_RETRY_INTERVAL_MS (10 s) with doubling backoff, up to AGENTMEMORY_CAPTURE_MAX_ATTEMPTS (5). Events that still fail stay in the inbox as dead letters, are listed on /agentmemory/status and the viewer Health page, and can be retried with POST /agentmemory/capture/retry ({"eventId": "..."} or {"all": true}). Accepted event ids are remembered for AGENTMEMORY_CAPTURE_DEDUP_HOURS (168 hours, at most AGENTMEMORY_CAPTURE_EVENTS_MAX ids), so a hook replayed after a timeout or a restart is stored once, while two separate tool calls with their own host ids are stored twice even when their content is identical. When an observation is deleted (forget, session delete, eviction, auto-forget or an import that replaces the store), its event is marked as deleted before the observation is removed, so a replay of that event inside the same window is answered as a duplicate and stores nothing. The state store writes to disk every 2 seconds, so an answered event can still be only in memory for a moment. To cover that, every 2xx answer also carries the server's bootId (new at every start), acceptedAt and durableAfterMs (the save interval plus 1.5 s on the file store, 1.5 s on redis, where persistence is the operator's setting). Hooks keep the event in the local spool until that window has passed and delete it on a later call without another request. If the bootId has changed by then, the server restarted, so the hook sends the event again with the same eventId; an event that did reach the disk is not stored twice. The server also sends such events itself at start and every retry interval, so a restart loses nothing even when no hook runs afterwards. Older hooks ignore the extra fields, and new hooks against an older server discard the event on 2xx as before.
+| Provider | Config | Notes |
+|----------|--------|-------|
+| No-op (default) | No config needed | LLM-backed compress/summarize is disabled. Synthetic compression and BM25 recall still work. See AGENTMEMORY_ALLOW_AGENT_SDK below if you used to rely on the Claude-subscription fallback. |
+| Anthropic API | AGENTMEMORY_LLM_PROVIDER=anthropic + ANTHROPIC_API_KEY | Per-token billing |
+| MiniMax | AGENTMEMORY_LLM_PROVIDER=minimax + MINIMAX_API_KEY | Anthropic-compatible |
+| Gemini | AGENTMEMORY_LLM_PROVIDER=gemini + GEMINI_API_KEY or GOOGLE_API_KEY | Gemini embeddings require EMBEDDING_PROVIDER=gemini and GEMINI_API_KEY |
+| OpenRouter | AGENTMEMORY_LLM_PROVIDER=openrouter + OPENROUTER_API_KEY | Any model |
+| OpenAI API | AGENTMEMORY_LLM_PROVIDER=openai + OPENAI_API_KEY | Default gpt-5.6-luna, override with OPENAI_MODEL |
+| Local (Ollama / LM Studio / vLLM / llama.cpp) | AGENTMEMORY_LLM_PROVIDER=openai + OPENAI_API_KEY=local + OPENAI_BASE_URL=http://localhost:11434/v1 (Ollama) or http://localhost:1234/v1 (LM Studio) + OPENAI_MODEL=<your model> | Anything OpenAI-API-compatible. Zero cost, runs on your hardware. See Local models below. |
+| Claude subscription fallback | AGENTMEMORY_ALLOW_AGENT_SDK=true | Opt-in only. Spawns @anthropic-ai/claude-agent-sdk sessions; it used to cause unbounded Stop-hook recursion, so it is no longer the default. If an LLM provider key is also present and AGENTMEMORY_LLM_PROVIDER is unset, agentmemory does not pick either one and runs zero-LLM until you add AGENTMEMORY_LLM_PROVIDER=<provider> or AGENTMEMORY_LLM_PROVIDER=agent-sdk. A key claimed by EMBEDDING_PROVIDER does not count. |
 
-## Environment Variables (cont. 6)
+## LLM Providers (cont. 2)
 
-When the server is down, does not answer in time or returns a 5xx, the hook appends the observation to a local spool file, <data dir>/capture-spool/<host>-<port>.jsonl (override the folder with AGENTMEMORY_CAPTURE_SPOOL_DIR). The file is private to your user (mode 600), secrets are redacted the same way the server redacts them, it holds at most AGENTMEMORY_CAPTURE_SPOOL_MAX_BYTES (5 MiB) and drops entries older than AGENTMEMORY_CAPTURE_SPOOL_MAX_AGE_HOURS (168). When it is full, new entries are dropped and counted, and /agentmemory/status reports it. The hook still exits 0 within its time limit and adds no request when the server is healthy. The spool is sent at the next start and by the first hook that reaches the server again, in a background process so the agent does not wait. Event ids make this safe: an observation that did arrive before a timeout is not stored twice. npx @agentmemory/agentmemory capture shows the spool and the server inbox, --drain sends the spool now, and GET /agentmemory/capture returns the same as JSON. Set AGENTMEMORY_CAPTURE_SPOOL=false to turn the spool off.
-
-Resetting the graph. Call POST /agentmemory/graph/reset to start a new graph generation. The previous graph becomes inaccessible to graph queries, node lookups, statistics, and MCP reads; new imports and extraction populate the new generation. Existing observations and memories remain available. Old graph storage is retained.
-
-Upgrading from v0.9.30: if you already reset the graph before upgrading, run POST /agentmemory/graph/reset again after the upgrade. Earlier reset timestamps are not used to infer a completed generation reset.
+OpenRouter reasoning models can spend the whole MAX_TOKENS budget thinking and return a blank or cut-off answer. When that happens on OpenRouter, agentmemory retries once with max(4096, 2 × MAX_TOKENS) tokens, capped at 16384. The retry has to finish inside the same AGENTMEMORY_LLM_TIMEOUT_MS budget and at least 2 s before the caller's own timeout (compression, summary, reflection or consolidation), and is skipped when less than 1 s of that is left. A blank answer is not retried when another provider from FALLBACK_PROVIDERS comes next; that provider gets the time instead. The retry answer is used when it finished normally, or was cut off but is at least as long as the first one. Otherwise (blank, shorter and cut off, stopped for another reason such as a content filter, failed or out of time) the first partial answer is used, as before. The retry is billed like any other completion. Set OPENROUTER_RETRY_INCOMPLETE=false to turn it off, and OPENROUTER_REASONING_EFFORT=low (or none, minimal, medium, high, xhigh, max) to send OpenRouter's reasoning.effort so less of the budget goes to reasoning. Gemini does not get either.

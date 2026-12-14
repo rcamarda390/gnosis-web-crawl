@@ -3,9 +3,9 @@ title: "Local MCP submission preparation"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/codex-submission.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@007a1a7 (2026-10-06)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/codex-submission.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Local MCP submission preparation."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-plugins-codex-submission-2.md
@@ -13,11 +13,12 @@ relates_to:
 
 # Local MCP submission preparation
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/codex-submission.md · Verified against: agentmemory@007a1a7 (2026-10-06) · Last reviewed: 2026-11-25 · Task: Use Local MCP submission preparation.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/codex-submission.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Local MCP submission preparation.
 
-Status: local Codex package implemented; public directory eligibility, release
-version, policy URLs, accessible demo, and review execution remain to be completed.
-Nothing has been submitted or published by this workflow.
+This draft covers the local stdio bridge in agentmemory-codex-review. The
+[skills-only listing](by-subject/agentmemory/docs/agentmemory-docs-plugins-codex-local.md) and the
+[local plugin with hooks](by-subject/agentmemory/docs/agentmemory-docs-plugins-codex-local.md) have
+different contents. Confirm directory eligibility for the bridge separately.
 
 ## Brief for the OpenAI contact
 
@@ -37,7 +38,7 @@ Codex surfaces can install it, and how reviewers should receive and launch the
 local daemon. Please also confirm whether capture hooks require a separate review
 path. We can provide an isolated sample dataset and a recorded local walkthrough.
 
-This is a draft to send after release details are filled in. It has not been sent.
+Include the tested release version and archive hash with this brief.
 
 ## Reviewer scenarios
 

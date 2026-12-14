@@ -3,9 +3,9 @@ title: "Agent Memory for local Codex: Public directory submission"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/codex-local.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/codex-local.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use Agent Memory for local Codex: Public directory submission."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-plugins-codex-local.md
@@ -14,31 +14,26 @@ relates_to:
 
 # Agent Memory for local Codex
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/codex-local.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use Agent Memory for local Codex: Public directory submission.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/codex-local.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use Agent Memory for local Codex: Public directory submission.
 
 ## Public directory submission
 
-npm run plugin:pack:codex writes three archives. agentmemory-codex-skills
-carries the 17 skills and nothing else, which is what the directory's skills-only
-upload path accepts; its README tells users to run agentmemory connect codex
-so the skills find the memory tools. agentmemory-codex-review keeps MCP and
-skills but no lifecycle hooks. It is a preparation artifact, not a
-submission-ready claim. OpenAI's standard public flow currently expects a
-production HTTPS MCP server. Its guide directs authors who need local MCP to
-contact OpenAI for support. Confirm local stdio eligibility and the supported
-test environment before submitting that archive. Removing hooks does not remove
-that requirement.
+npm run plugin:pack:codex writes three versioned archives.
 
-Once eligibility is confirmed: select a verified developer identity in the
-[plugin dashboard](https://platform.openai.com/plugins), upload the complete MCP
-package, resolve validation findings, supply five positive and three negative
-tested scenarios plus an accessible demo, and submit for review. Publish after
-approval. Privacy, terms, support details, and any required review access must be
-real and accessible; this build does not invent those URLs or credentials.
+| Archive | Contents | Intended use |
+| --- | --- | --- |
+| agentmemory-codex-local | Skills, MCP bridge and hooks | Local plugin and native capture tests |
+| agentmemory-codex-review | Skills and MCP bridge | Local stdio review once eligibility is confirmed |
+| agentmemory-codex-skills | Skills with separate setup instructions | Skills-only distribution |
 
-See the repository's docs/plugins/codex-submission.md for the local-support brief
-and proposed reviewer scenarios. Rebuild against the final release commit after
-pending PRs merge, align runtime and manifest versions, and repeat artifact tests.
+Check the [submission guide](https://developers.openai.com/plugins/deploy/submission)
+before a new upload. Confirm local stdio support and the reviewer environment
+before sending the review archive. Approval for skills alone does not establish
+eligibility for a local server or hooks.
+
+Use the [submission checklist](https://github.com/rohitg00/agentmemory/blob/main/docs/plugins/codex-submission.md)
+for reviewer scenarios, privacy, terms, support and demo requirements. Rebuild
+and repeat the artifact tests on the release commit before distributing.
 
 Sources checked October 1, 2026:
 

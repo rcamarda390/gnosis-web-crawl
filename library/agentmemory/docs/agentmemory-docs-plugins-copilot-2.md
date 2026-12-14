@@ -3,9 +3,9 @@ title: "GitHub Copilot setup and capture: VS Code Copilot: local agent sessions"
 category: docs
 audience: agent
 tags: ["agentmemory"]
-source_url: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/copilot.md
-last_reviewed: 2026-11-25
-verified_against: "agentmemory@5c9e2e6 (2026-11-18)"
+source_url: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/copilot.md
+last_reviewed: 2026-12-14
+verified_against: "agentmemory@d82d75d (2026-12-13)"
 task: "Use GitHub Copilot setup and capture: VS Code Copilot: local agent sessions."
 relates_to:
   - by-subject/agentmemory/docs/agentmemory-docs-plugins-copilot.md
@@ -14,7 +14,7 @@ relates_to:
 
 # GitHub Copilot setup and capture
 
-> Source: https://github.com/rohitg00/agentmemory/blob/HEAD/docs/plugins/copilot.md · Verified against: agentmemory@5c9e2e6 (2026-11-18) · Last reviewed: 2026-11-25 · Task: Use GitHub Copilot setup and capture: VS Code Copilot: local agent sessions.
+> Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/plugins/copilot.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use GitHub Copilot setup and capture: VS Code Copilot: local agent sessions.
 
 ## VS Code Copilot: local agent sessions
 
@@ -80,6 +80,6 @@ Keep machine-specific absolute paths local, or adjust them for each machine. The
 1. Ask Copilot to save a unique synthetic fact with memory_save, then recall it with memory_smart_search in a new session.
 2. Ask Copilot to read a small project file. Check memory_sessions for that session and a nonzero observation count. MCP-only setups need explicit saves; they do not automatically capture reads.
 3. Run agentmemory capture --json to inspect offline spool records and failed capture delivery. agentmemory capture --drain requests recovery once the service is running.
-4. If an older MCP log says falling back to local InMemoryKV, check the running daemon and update the MCP configuration. That fallback does not provide durable cross-session memory.
+4. If the MCP log says falling back to local InMemoryKV, check the daemon URL and reachability. Fallback saves go to the shim's separate local store, not the daemon. Set AGENTMEMORY_FORCE_PROXY=1 in the MCP host environment if it should fail instead of falling back.
 
 References: [Copilot plugin configuration](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference), [Copilot hook payloads](https://docs.github.com/en/copilot/reference/hooks-reference), [VS Code local hooks](by-subject/vscode-docs/docs/vscode-docs-docs-agents-reference-hooks-reference.md), [VS Code hook configuration](by-subject/vscode-docs/docs/vscode-docs-docs-agent-customization-hooks.md).

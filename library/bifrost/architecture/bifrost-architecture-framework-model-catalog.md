@@ -4,8 +4,8 @@ category: architecture
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/architecture/framework/model-catalog.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Model Catalog."
 relates_to:
   - by-subject/bifrost/architecture/bifrost-architecture-framework-model-catalog-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # Model Catalog
 
-> Source: https://docs.getbifrost.ai/architecture/framework/model-catalog.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Model Catalog.
+> Source: https://docs.getbifrost.ai/architecture/framework/model-catalog.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Model Catalog.
 
 > A centralized system for managing model information, pricing, and capabilities across all supported AI providers.
 
@@ -22,7 +22,7 @@ The Model Catalog is a foundational component of Bifrost that provides a unified
 > [!NOTE]
 >
 > Related Documentation: The Model Catalog powers Bifrost's intelligent
-> routing system. See [Provider Routing](https://docs.getbifrost.ai/providers/provider-routing.md) for
+> routing system. See [Provider Routing](by-subject/bifrost/providers/bifrost-providers-provider-routing.md) for
 > detailed examples of how governance and load balancing use the catalog to make
 > routing decisions, including cross-provider scenarios and weighted routing via
 > proxy providers.

@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Schema Reference: governance.business_units."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference.md
@@ -15,7 +15,7 @@ relates_to:
 
 # Schema Reference
 
-> Source: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Schema Reference: governance.business_units.
+> Source: https://docs.getbifrost.ai/deployment-guides/config-json/schema-reference.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Schema Reference: governance.business_units.
 
 ## governance.business_units
 
@@ -77,6 +77,6 @@ Storage backends. Each has enabled (boolean), type (string), and config (object)
 | - | - |
 | config_store | "sqlite", "postgres" |
 | logs_store | "sqlite", "postgres", "clickhouse" (+ optional object_storage for LLM and MCP logs) |
-| vector_store | "weaviate", "redis", "qdrant", "pinecone" ("redis" also covers Valkey-compatible endpoints) |
+| vector_store | "weaviate", "redis", "qdrant", "pinecone", "pgvector", "chromem" ("redis" also covers Valkey-compatible endpoints) |
 
 Full documentation: [Storage](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage.md).

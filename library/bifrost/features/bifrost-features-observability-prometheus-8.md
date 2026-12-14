@@ -4,8 +4,8 @@ category: features
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/features/observability/prometheus.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Prometheus: Key Rotation Events <sup>v1.5.0-prerelease4+</sup>."
 relates_to:
   - by-subject/bifrost/features/bifrost-features-observability-prometheus.md
@@ -15,11 +15,11 @@ relates_to:
 
 # Prometheus
 
-> Source: https://docs.getbifrost.ai/features/observability/prometheus.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Prometheus: Key Rotation Events <sup>v1.5.0-prerelease4+</sup>.
+> Source: https://docs.getbifrost.ai/features/observability/prometheus.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Prometheus: Key Rotation Events <sup>v1.5.0-prerelease4+</sup>.
 
 ## Key Rotation Events <sup>v1.5.0-prerelease4+</sup>
 
-bifrost_key_rotation_events_total is incremented once per actual key rotation, i.e. when a per-key failure causes the next attempt to switch to a different key. Rotation-triggering failures are bound to the specific key/account rather than the request (see [how failures are classified](https://docs.getbifrost.ai/features/retries-and-fallbacks.md#how-failures-are-classified)):
+bifrost_key_rotation_events_total is incremented once per actual key rotation, i.e. when a per-key failure causes the next attempt to switch to a different key. Rotation-triggering failures are bound to the specific key/account rather than the request (see [how failures are classified](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks.md)):
 
 * rate_limit: this key is rate-limited; another may have capacity.
 * credential: bad / revoked key, or key lacks permission.

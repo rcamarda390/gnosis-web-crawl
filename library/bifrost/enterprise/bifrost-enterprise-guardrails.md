@@ -4,8 +4,8 @@ category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Overview."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-2.md
@@ -13,9 +13,9 @@ relates_to:
 
 # Overview
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Overview.
+> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Overview.
 
-> Enterprise-grade content safety and security validation with Prompt Guardrails, native regex, secrets detection, Presidio, Azure AI Language PII, AWS Bedrock Guardrails, Azure Content Safety, Google Model Armor, CrowdStrike AIDR, Gray Swan Cygnal, Patronus AI, Check Point's AI Agent Security, Repello Argus, Singulr AI, and Noma Security.
+> Enterprise-grade content safety and security validation with Prompt Guardrails, native regex, secrets detection, Presidio, Azure AI Language PII, AWS Bedrock Guardrails, Azure Content Safety, Google Model Armor, CrowdStrike AIDR, Gray Swan Cygnal, Patronus AI, Check Point's AI Agent Security, Repello Argus, Singulr AI, Noma Security, and Dash Security.
 
 ## Overview
 
@@ -86,6 +86,10 @@ Guardrails overview showing rules and profiles management
 > [card] [Noma Security](by-subject/bifrost/integrations/bifrost-integrations-guardrails-noma-security.md)
 >
 > AI-DR runtime protection profiles that allow, alert on, mask, or block prompts, responses, and tool activity.
+
+> [card] [Dash Security](by-subject/bifrost/integrations/bifrost-integrations-guardrails-dash-security.md)
+>
+> Interactions policies that monitor or block prompts, responses, and MCP tool calls, and redact prompt and response text.
 
 > [card] [A10 Guardrails](by-subject/bifrost/integrations/bifrost-integrations-guardrails-a10.md)
 >

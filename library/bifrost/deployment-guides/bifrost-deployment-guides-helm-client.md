@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/deployment-guides/helm/client.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
 task: "Use Client Configuration."
 relates_to:
   - by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-client-2.md
@@ -13,7 +13,7 @@ relates_to:
 
 # Client Configuration
 
-> Source: https://docs.getbifrost.ai/deployment-guides/helm/client.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Client Configuration.
+> Source: https://docs.getbifrost.ai/deployment-guides/helm/client.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Client Configuration.
 
 > Configure the Bifrost client: connection pool, logging, CORS, header filtering, compat shims, and MCP settings
 
@@ -104,29 +104,4 @@ bifrost:
 helm install bifrost bifrost/bifrost \
   --set image.tag=v1.4.11 \
   --set bifrost.client.enforceGovernanceHeader=true
-```
-
-## Header Filtering
-
-Controls which x-bf-eh-* headers are forwarded to upstream LLM providers.
-
-| Parameter | Description | Default |
-| - | - | - |
-| bifrost.client.headerFilterConfig.allowlist | Only these headers are forwarded (whitelist mode) | [] |
-| bifrost.client.headerFilterConfig.denylist | These headers are always blocked | [] |
-| bifrost.client.requiredHeaders | Headers that must be present on every request | [] |
-| bifrost.client.allowedHeaders | Additional headers permitted for CORS and WebSocket | [] |
-
-When both lists are empty, all x-bf-eh-* headers pass through. Specifying an allowlist enables strict whitelist mode - only listed headers are forwarded.
-
-```yaml theme={null}
-bifrost:
-  client:
-    headerFilterConfig:
-      allowlist:
-        - "x-bf-eh-anthropic-version"
-        - "x-bf-eh-openai-beta"
-      denylist: []
-    requiredHeaders:
-      - "x-request-id"
 ```

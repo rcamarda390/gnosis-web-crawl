@@ -1,12 +1,12 @@
 ---
-title: "Overview: Creating Profiles (cont. 2)"
+title: "Overview: Creating Profiles (cont. 3)"
 category: enterprise
 audience: agent
 tags: ["bifrost"]
 source_url: https://docs.getbifrost.ai/enterprise/guardrails.md
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
-task: "Use Overview: Creating Profiles (cont. 2)."
+last_reviewed: 2026-12-14
+verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+task: "Use Overview: Creating Profiles (cont. 3)."
 relates_to:
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails.md
   - by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-10.md
@@ -15,9 +15,9 @@ relates_to:
 
 # Overview
 
-> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-11-25 · Last reviewed: 2026-11-25 · Task: Use Overview: Creating Profiles (cont. 2).
+> Source: https://docs.getbifrost.ai/enterprise/guardrails.md · Verified against: docs.getbifrost.ai snapshot 2026-12-14 · Last reviewed: 2026-12-14 · Task: Use Overview: Creating Profiles (cont. 3).
 
-## Creating Profiles (cont. 2)
+## Creating Profiles (cont. 3)
 
 > [tab] config.json
 >
@@ -78,7 +78,7 @@ relates_to:
 >           "provider_name": "model-armor",
 >           "policy_name": "Google Model Armor Production",
 
-## Creating Profiles (cont. 3)
+## Creating Profiles (cont. 4)
 
 >           "enabled": true,
 >           "timeout": 30,
@@ -138,7 +138,7 @@ relates_to:
 >               }
 >             ],
 
-## Creating Profiles (cont. 4)
+## Creating Profiles (cont. 5)
 
 >             "capture": "none"
 >           }
