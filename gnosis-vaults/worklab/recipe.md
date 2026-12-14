@@ -22,3 +22,6 @@ Purpose: work tools, carried to the offline worklab servers. Strict allowlist: a
 - docker-cli
 - terraform-cli
 - kubectl
+- codeburn
+- codeburn-repo
+- codeburn-site
