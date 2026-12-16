@@ -46,6 +46,50 @@ MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp ingest /docs --embed
 
 Delta zip (build-vault only=...): unzip into an empty staging folder and over the vault folder, then ingest only the staging folder (homelab: docker cp it to /tmp/vault-delta in the container). Paths match the full vault, so keys match and later full ingests skip them by hash. Never --prune or --wipe a delta root: it holds only the delta.
 
+Worklab delta (zip on the Windows bastion, which reaches the worklab host; log in as adm_racamarda, sudo for file copies and docker; vault folder /usr/local/hrsc/gnosis-mcp/docs, mounted as /docs in the gnosis-mcp container). Replace <V> and <worklab-host>.
+
+Bastion (PowerShell): hash, then copy to the worklab host
+
+```powershell
+$zip = "$HOME\Downloads\gnosis-vault-worklab-<V>-delta.zip"
+Get-FileHash $zip -Algorithm SHA256
+scp $zip adm_racamarda@<worklab-host>:/tmp/
+```
+
+Worklab host (bash): unzip into an empty staging folder (no unzip: python3 -m zipfile -e <zip> /tmp/vault-delta), check it is .md only, copy over the vault folder
+
+```bash
+rm -rf /tmp/vault-delta && mkdir -p /tmp/vault-delta && cd /tmp/vault-delta && unzip -q /tmp/gnosis-vault-worklab-<V>-delta.zip
+```
+
+```bash
+find /tmp/vault-delta -type f | wc -l; find /tmp/vault-delta -type f ! -name '*.md' | head; ls /tmp/vault-delta/by-subject
+```
+
+```bash
+sudo cp -r /tmp/vault-delta/. /usr/local/hrsc/gnosis-mcp/docs/
+```
+
+Ingest only the delta, then clean up
+
+```bash
+sudo docker exec gnosis-mcp rm -rf /tmp/vault-delta && sudo docker cp /tmp/vault-delta gnosis-mcp:/tmp/vault-delta
+```
+
+```bash
+sudo docker exec gnosis-mcp gnosis-mcp diff /tmp/vault-delta
+```
+
+```bash
+sudo docker exec gnosis-mcp gnosis-mcp ingest /tmp/vault-delta --embed
+```
+
+```bash
+sudo docker exec gnosis-mcp rm -rf /tmp/vault-delta; rm -rf /tmp/vault-delta /tmp/gnosis-vault-worklab-<V>-delta.zip
+```
+
+The delta's root index.md is the full-vault index (every recipe subject), so copying it over the vault folder is correct. File count = build report delta count; get_graph_stats total_docs rises by about that. diff on the delta root may list the other documents as absent: expected, only --prune would act on it. --embed needs the embedding model offline on worklab; without it, drop --embed (keyword search only).
+
 --prune (drops DB documents whose file is not under /docs) and --wipe (empties the whole DB) only with the user's explicit OK. After ingest, get_graph_stats total_docs should match the build report's ingested count, give or take one. Back up hand-written files in C:/projects/vault (for example by-subject/homelab/) before emptying it: they are not in the library.
 
 ## Sources (20 entries)
