@@ -4,40 +4,36 @@ category: features
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost features page."
 relates_to:
 ---
 
 # bifrost / features index
 
-- [BigQuery: Configuration (cont. 1)](by-subject/bifrost/features/bifrost-features-observability-bigquery-2.md)
-- [BigQuery: Table Schema](by-subject/bifrost/features/bifrost-features-observability-bigquery-3.md)
-- [BigQuery: Table Schema (cont. 2)](by-subject/bifrost/features/bifrost-features-observability-bigquery-4.md)
-- [BigQuery: Table Schema (cont. 4)](by-subject/bifrost/features/bifrost-features-observability-bigquery-5.md)
-- [BigQuery: Example Queries](by-subject/bifrost/features/bifrost-features-observability-bigquery-6.md)
-- [BigQuery: Plugin Span Filtering (cont. 1)](by-subject/bifrost/features/bifrost-features-observability-bigquery-7.md)
-- [BigQuery: Next Steps](by-subject/bifrost/features/bifrost-features-observability-bigquery-8.md)
-- [BigQuery](by-subject/bifrost/features/bifrost-features-observability-bigquery.md)
-- [Datadog: Controlling Exported Content](by-subject/bifrost/features/bifrost-features-observability-datadog-10.md)
-- [Datadog: Plugin Span Filtering (cont. 1)](by-subject/bifrost/features/bifrost-features-observability-datadog-11.md)
-- [Datadog: Agent Gateway](by-subject/bifrost/features/bifrost-features-observability-datadog-12.md)
-- [Datadog: Required Fields](by-subject/bifrost/features/bifrost-features-observability-datadog-2.md)
-- [Datadog: Environment Variable Substitution](by-subject/bifrost/features/bifrost-features-observability-datadog-3.md)
-- [Datadog: Setup (cont. 1)](by-subject/bifrost/features/bifrost-features-observability-datadog-4.md)
-- [Datadog: Grouping APM Traces by Session](by-subject/bifrost/features/bifrost-features-observability-datadog-5.md)
-- [Datadog: Datadog-Side Conversion](by-subject/bifrost/features/bifrost-features-observability-datadog-6.md)
-- [Datadog: Prompt Tracking](by-subject/bifrost/features/bifrost-features-observability-datadog-7.md)
-- [Datadog: Metrics Reference](by-subject/bifrost/features/bifrost-features-observability-datadog-8.md)
-- [Datadog: Migrating from bifrost.cost.usd](by-subject/bifrost/features/bifrost-features-observability-datadog-9.md)
-- [Datadog](by-subject/bifrost/features/bifrost-features-observability-datadog.md)
-- [Built-in Observability: Retry & Key Selection <sup>v1.5.0-prerelease4+</sup> (cont. 1)](by-subject/bifrost/features/bifrost-features-observability-default-2.md)
-- [Built-in Observability: Cancelled & Timed-Out Streams](by-subject/bifrost/features/bifrost-features-observability-default-3.md)
-- [Built-in Observability: Configuration](by-subject/bifrost/features/bifrost-features-observability-default-4.md)
-- [Built-in Observability: Web UI](by-subject/bifrost/features/bifrost-features-observability-default-5.md)
-- [Built-in Observability: WebSocket](by-subject/bifrost/features/bifrost-features-observability-default-6.md)
-- [Built-in Observability: How It Works](by-subject/bifrost/features/bifrost-features-observability-default-7.md)
-- [Built-in Observability: When to Use](by-subject/bifrost/features/bifrost-features-observability-default-8.md)
-- [Built-in Observability](by-subject/bifrost/features/bifrost-features-observability-default.md)
+- [Agent access: Allow any virtual key (cont. 1)](by-subject/bifrost/features/bifrost-features-agent-gateway-access-control-2.md)
+- [Agent access: Enterprise projects](by-subject/bifrost/features/bifrost-features-agent-gateway-access-control-3.md)
+- [Agent access: Diagnose an access failure](by-subject/bifrost/features/bifrost-features-agent-gateway-access-control-4.md)
+- [Agent access](by-subject/bifrost/features/bifrost-features-agent-gateway-access-control.md)
+- [Authentication: Additional agent endpoints](by-subject/bifrost/features/bifrost-features-agent-gateway-authentication-2.md)
+- [Authentication: Additional agent endpoints (cont. 2)](by-subject/bifrost/features/bifrost-features-agent-gateway-authentication-3.md)
+- [Authentication: Forward the caller's Bifrost authentication](by-subject/bifrost/features/bifrost-features-agent-gateway-authentication-4.md)
+- [Authentication: TLS and certificates](by-subject/bifrost/features/bifrost-features-agent-gateway-authentication-5.md)
+- [Authentication: When authentication fails](by-subject/bifrost/features/bifrost-features-agent-gateway-authentication-6.md)
+- [Authentication](by-subject/bifrost/features/bifrost-features-agent-gateway-authentication.md)
+- [Gateway settings and transports: Push callback routing](by-subject/bifrost/features/bifrost-features-agent-gateway-configuration-2.md)
+- [Gateway settings and transports: Permit private agent destinations (cont. 1)](by-subject/bifrost/features/bifrost-features-agent-gateway-configuration-3.md)
+- [Gateway settings and transports: Enable gRPC (cont. 1)](by-subject/bifrost/features/bifrost-features-agent-gateway-configuration-4.md)
+- [Gateway settings and transports](by-subject/bifrost/features/bifrost-features-agent-gateway-configuration.md)
+- [Export agent telemetry: Connect model and tool activity](by-subject/bifrost/features/bifrost-features-agent-gateway-connectors-2.md)
+- [Export agent telemetry](by-subject/bifrost/features/bifrost-features-agent-gateway-connectors.md)
+- [Connect model and tool calls: Verify the connection](by-subject/bifrost/features/bifrost-features-agent-gateway-integrating-your-agent-2.md)
+- [Connect model and tool calls](by-subject/bifrost/features/bifrost-features-agent-gateway-integrating-your-agent.md)
+- [Messages, tasks, and events: Choose how to receive updates](by-subject/bifrost/features/bifrost-features-agent-gateway-messages-and-tasks-2.md)
+- [Messages, tasks, and events: Read artifacts](by-subject/bifrost/features/bifrost-features-agent-gateway-messages-and-tasks-3.md)
+- [Messages, tasks, and events](by-subject/bifrost/features/bifrost-features-agent-gateway-messages-and-tasks.md)
+- [Read Agent Logs: Open an operation](by-subject/bifrost/features/bifrost-features-agent-gateway-observability-2.md)
+- [Read Agent Logs: Follow model and tool failures](by-subject/bifrost/features/bifrost-features-agent-gateway-observability-3.md)
+- [Read Agent Logs: Export to observability connectors (cont. 1)](by-subject/bifrost/features/bifrost-features-agent-gateway-observability-4.md)
 - [bifrost / features index part 2](by-subject/bifrost/features/index-2.md)

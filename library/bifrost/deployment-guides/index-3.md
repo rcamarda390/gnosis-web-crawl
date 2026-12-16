@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost deployment-guides page."
 relates_to:
 ---
@@ -18,7 +18,7 @@ relates_to:
 - [Schema Reference: mcp (cont. 1)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference-10.md)
 - [Schema Reference: mcp (cont. 3)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference-11.md)
 - [Schema Reference: mcp (cont. 5)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference-12.md)
-- [Schema Reference: websocket](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference-13.md)
+- [Schema Reference: mcp.virtual_mcps (cont. 1)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference-13.md)
 - [Schema Reference: server (cont. 2)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference-14.md)
 - [Schema Reference: Top-Level Keys (cont. 1)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference-2.md)
 - [Schema Reference: source_of_truth](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-schema-reference-3.md)

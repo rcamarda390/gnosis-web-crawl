@@ -1,0 +1,70 @@
+---
+title: "OpenAI Integration: GET /openai/v1/containers/{container_id}/files"
+category: general
+audience: agent
+tags: ["bifrost-api"]
+source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#openai-integration
+last_reviewed: 2026-12-16
+verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
+task: "Use OpenAI Integration: GET /openai/v1/containers/{container_id}/files."
+relates_to:
+  - by-subject/bifrost-api/general/bifrost-api-openai-integration.md
+  - by-subject/bifrost-api/general/bifrost-api-openai-integration-60.md
+  - by-subject/bifrost-api/general/bifrost-api-openai-integration-62.md
+---
+
+# OpenAI Integration
+
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#openai-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use OpenAI Integration: GET /openai/v1/containers/{container_id}/files.
+
+## GET /openai/v1/containers/{container_id}/files
+
+List files in container (OpenAI format)
+
+Lists all files in a container.
+
+Note: This endpoint also works without the /v1 prefix (e.g., /openai/containers/{container_id}/files).
+
+Operation ID: openaiListContainerFiles. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+## GET /openai/v1/containers/{container_id}/files: parameters
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| container_id | path | yes | string | Container ID |
+| provider | query | no | string | Provider for the container (defaults to openai) |
+| limit | query | no | integer | Maximum files to return |
+| after | query | no | string | Cursor for pagination |
+| order | query | no | string | Sort order One of: asc, desc |
+
+## GET /openai/v1/containers/{container_id}/files: responses
+
+Response 200: Successful response
+
+Content type: application/json. Schema: object
+Response containing a list of files in a container
+
+## GET /openai/v1/containers/{container_id}/files: responses (cont. 1)
+
+- object: string. The object type (always "list")
+- data: array of object. List of file objects
+  - id: string. The unique identifier for the file
+  - object: string. The object type (always "container.file")
+  - container_id: string. The ID of the container this file belongs to
+  - path: string. The path of the file within the container
+  - bytes: integer (int64). The size of the file in bytes
+  - created_at: integer (int64). Unix timestamp of when the file was created
+  - source: string. The source of the file (e.g., "user_upload", "copied")
+- first_id: string. ID of the first file in the list
+- last_id: string. ID of the last file in the list
+- has_more: boolean. Whether there are more files to fetch
+- extra_fields: BifrostResponseExtraFields. Additional fields included in responses
+  - request_type: string. Type of request that was made
+  - pricing_request_type: string. Request type used for pricing, when it differs from request_type
+  - routing_info: RoutingInfo. Which provider, model and key handled the attempt that produced this response or error, and what the caller asked for. Also sent as x-bifrost-routing-info-* response headers.
+    - provider: ModelProvider. AI model provider identifier. One of: anthropic, azure, bedrock, bedrock_mantle, sagemaker, cerebras, cohere, deepseek, gemini, groq, mistral, ollama, opencode-go, opencode-zen, openai, parasail, perplexity, sgl, vertex, openrouter, elevenlabs, huggingface, nebius, xai, replicate, vllm, runway, runware, fireworks, sarvam, wafer, databricks, cloudflare, typesafe, minimax, byteplus, machgen, baseten, kimchi, soniox
+    - model: string. Model sent to that provider
+    - key: string. Name of the stored key used, never its ID or secret
+    - resolved_key_alias: ResolvedKeyAlias. Set only when the requested model matched a model alias on the key
+      - model_id: string, required. Model ID sent to the provider
+      - model_name: string. Canonical model name, used for pricing and logs

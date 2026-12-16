@@ -4,8 +4,8 @@ category: mcp
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-12-14
-verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost mcp page."
 relates_to:
 ---
@@ -22,6 +22,16 @@ relates_to:
 - [Tool Filtering: Configuration](by-subject/bifrost/mcp/bifrost-mcp-filtering-3.md)
 - [Tool Filtering: Advanced: Context-Based Filtering](by-subject/bifrost/mcp/bifrost-mcp-filtering-4.md)
 - [Tool Filtering](by-subject/bifrost/mcp/bifrost-mcp-filtering.md)
+- [Overview: Public URL configuration when behind a proxy](by-subject/bifrost/mcp/bifrost-mcp-gateway-10.md)
+- [Overview: Troubleshooting](by-subject/bifrost/mcp/bifrost-mcp-gateway-11.md)
+- [Overview: How MCP Works in Bifrost](by-subject/bifrost/mcp/bifrost-mcp-gateway-2.md)
+- [Overview: Server Instructions](by-subject/bifrost/mcp/bifrost-mcp-gateway-3.md)
+- [Overview: POST /mcp (JSON-RPC)](by-subject/bifrost/mcp/bifrost-mcp-gateway-4.md)
+- [Overview: Per-Virtual Key Tool Access](by-subject/bifrost/mcp/bifrost-mcp-gateway-5.md)
+- [Overview: Health Monitoring](by-subject/bifrost/mcp/bifrost-mcp-gateway-6.md)
+- [Overview: Reconnection behavior](by-subject/bifrost/mcp/bifrost-mcp-gateway-7.md)
+- [Overview: Dynamic Tool Discovery](by-subject/bifrost/mcp/bifrost-mcp-gateway-8.md)
+- [Overview: Per-User Auth on the Gateway](by-subject/bifrost/mcp/bifrost-mcp-gateway-9.md)
 - [Gateway Authentication: How the OAuth Connect Flow Works](by-subject/bifrost/mcp/bifrost-mcp-gateway-auth-2.md)
 - [Gateway Authentication: Identity Modes at Consent](by-subject/bifrost/mcp/bifrost-mcp-gateway-auth-3.md)
 - [Gateway Authentication: Configuration (cont. 1)](by-subject/bifrost/mcp/bifrost-mcp-gateway-auth-4.md)
@@ -31,14 +41,5 @@ relates_to:
 - [Gateway Authentication: Browser app refused with 403 on /mcp](by-subject/bifrost/mcp/bifrost-mcp-gateway-auth-8.md)
 - [Gateway Authentication: Browser can't open the sign-in page](by-subject/bifrost/mcp/bifrost-mcp-gateway-auth-9.md)
 - [Gateway Authentication](by-subject/bifrost/mcp/bifrost-mcp-gateway-auth.md)
-- [Multi Round-Trip Requests: Requirements](by-subject/bifrost/mcp/bifrost-mcp-multi-round-trip-requests-2.md)
-- [Multi Round-Trip Requests: Troubleshooting](by-subject/bifrost/mcp/bifrost-mcp-multi-round-trip-requests-3.md)
-- [Multi Round-Trip Requests](by-subject/bifrost/mcp/bifrost-mcp-multi-round-trip-requests.md)
-- [OpenAPI Servers: Base URL](by-subject/bifrost/mcp/bifrost-mcp-openapi-servers-2.md)
-- [OpenAPI Servers: Configuration](by-subject/bifrost/mcp/bifrost-mcp-openapi-servers-3.md)
-- [OpenAPI Servers: Configuration (cont. 2)](by-subject/bifrost/mcp/bifrost-mcp-openapi-servers-4.md)
-- [OpenAPI Servers: Limitations](by-subject/bifrost/mcp/bifrost-mcp-openapi-servers-5.md)
-- [OpenAPI Servers](by-subject/bifrost/mcp/bifrost-mcp-openapi-servers.md)
-- [Overview: Public URL configuration when behind a proxy](by-subject/bifrost/mcp/bifrost-mcp-overview-10.md)
-- [Overview: Troubleshooting](by-subject/bifrost/mcp/bifrost-mcp-overview-11.md)
+- [Overview](by-subject/bifrost/mcp/bifrost-mcp-gateway.md)
 - [bifrost / mcp index part 5](by-subject/bifrost/mcp/index-5.md)

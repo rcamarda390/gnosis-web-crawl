@@ -4,14 +4,32 @@ category: providers
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-12-14
-verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost providers page."
 relates_to:
 ---
 
 # bifrost / providers index (part 6)
 
+- [Azure: 1. Default Credential (System Identity)](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure-2.md)
+- [Azure: 2. Azure Entra ID (Service Principal)](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure-3.md)
+- [Azure: 2. Azure Entra ID (Service Principal) (cont. 3)](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure-4.md)
+- [Azure: 3. Direct Authentication (API Key) (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure-5.md)
+- [Azure: Authentication Configuration](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure-6.md)
+- [Azure: OpenAI Models](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure-7.md)
+- [Azure: Request Parameters](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure-8.md)
+- [Azure: Create batch](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure-9.md)
+- [Azure Model Router: Adding Azure Foundry as a custom provider (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure-model-router-2.md)
+- [Azure Model Router](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure-model-router.md)
+- [Azure](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure.md)
+- [Baseten: Dedicated deployments](by-subject/bifrost/providers/bifrost-providers-supported-providers-baseten-2.md)
+- [Baseten: Reasoning](by-subject/bifrost/providers/bifrost-providers-supported-providers-baseten-3.md)
+- [Baseten: 5. Image Generation](by-subject/bifrost/providers/bifrost-providers-supported-providers-baseten-4.md)
+- [Baseten: 6. Decisions (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-baseten-5.md)
+- [Baseten](by-subject/bifrost/providers/bifrost-providers-supported-providers-baseten.md)
+- [AWS Bedrock: Image Block Example (image_url)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-10.md)
+- [AWS Bedrock: Unsupported Block Notes](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-11.md)
 - [AWS Bedrock: Structured Output (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-12.md)
 - [AWS Bedrock: Request Parameters](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-13.md)
 - [AWS Bedrock: Request Conversion](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-14.md)
@@ -19,21 +37,4 @@ relates_to:
 - [AWS Bedrock: Stability AI models](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-16.md)
 - [AWS Bedrock: Type values for explicit task selection](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-17.md)
 - [AWS Bedrock: 7. Image Variation (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-18.md)
-- [AWS Bedrock: 11. Realtime (Nova Sonic)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-19.md)
-- [AWS Bedrock: 1. Explicit Credentials (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-2.md)
-- [AWS Bedrock: Authentication Methods](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-20.md)
-- [AWS Bedrock: The ARN must not include the resource ID](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-21.md)
-- [AWS Bedrock: Example: application inference profile alongside a cross-region profile (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-22.md)
-- [AWS Bedrock: Caveats](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-23.md)
-- [AWS Bedrock: 2. Inherited AWS Credentials / IAM Role](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-3.md)
-- [AWS Bedrock: 2. Inherited AWS Credentials / IAM Role (cont. 2)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-4.md)
-- [AWS Bedrock: 3. API Key (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-5.md)
-- [AWS Bedrock: Private and Custom Endpoints (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-6.md)
-- [AWS Bedrock: Extra Parameters](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-7.md)
-- [AWS Bedrock: Selective Guardrail Evaluation (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-8.md)
-- [AWS Bedrock: Reasoning / Thinking](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-9.md)
-- [AWS Bedrock Mantle: 2. SigV4 — Inherited AWS Credentials / IAM Role](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-mantle-2.md)
-- [AWS Bedrock Mantle](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-mantle.md)
-- [AWS Bedrock](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock.md)
-- [BytePlus: Setup and configuration](by-subject/bifrost/providers/bifrost-providers-supported-providers-byteplus-2.md)
 - [bifrost / providers index part 7](by-subject/bifrost/providers/index-7.md)

@@ -1,0 +1,12 @@
+{
+ "name": "bifrost-changelogs",
+ "type": "llms",
+ "source_url": "https://docs.getbifrost.ai/_llms/changelogs.txt",
+ "source_version": "docs.getbifrost.ai changelogs snapshot 2026-12-16",
+ "capture": "crawled",
+ "snapshot_date": null,
+ "last_checked": "2026-12-16",
+ "last_changed": "2026-12-16",
+ "pages": 21,
+ "files": 189
+}

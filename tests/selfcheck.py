@@ -265,4 +265,37 @@ FAIL.discard("/hub.md")
 SITE["/hub.md"] = "# Hub\n\nHub body long enough, leaf link gone.\n"
 rep = sync.sync(False, "crawl")["crawl"]
 assert rep["removed"] == ["leaf"] and not rep["errors"], rep
+# 18. openapi: one page per tag (+ "other" for untagged, + overview), $ref resolved, a cycle stops, 2-tag operation on
+#     both pages, error bodies name their schema and are expanded once on the overview, output is deterministic
+spec = {"openapi": "3.1.0", "info": {"title": "T API", "version": "9.9", "description": "## Intro\nhi"},
+        "tags": [{"name": "Zeta Ops", "description": "z ops"}, {"name": "Alpha"}],
+        "components": {"schemas": {
+            "Node": {"type": "object", "required": ["id"], "properties": {
+                "id": {"type": "string", "description": "node id"}, "kind": {"enum": ["a", "b"]},
+                "child": {"$ref": "#/components/schemas/Node"}}},
+            "Err": {"type": "object", "properties": {"msg": {"type": "string"}}}}},
+        "paths": {"/n/{id}": {"parameters": [{"name": "id", "in": "path", "required": True, "schema": {"type": "string"}}],
+                              "get": {"tags": ["Alpha"], "summary": "get node", "responses": {
+                                  "200": {"description": "ok", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Node"}}}},
+                                  "404": {"description": "gone", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Err"}}}},
+                                  "500": {"description": "boom", "content": {"application/json": {"schema": {
+                                      "type": "object", "properties": {"failure_reason": {"type": "string"}}}}}}}},
+                              "post": {"tags": ["Alpha", "Zeta Ops"], "requestBody": {"content": {"application/json": {
+                                  "schema": {"$ref": "#/components/schemas/Node"}, "example": {"id": "x"}}}}, "responses": {}}},
+                  "/u": {"delete": {"responses": {"204": {"description": "done"}}}}}}
+saved = sync.get
+sync.get = lambda u: json.dumps(spec)
+meta, pages, errs = sync.fetch_openapi({"spec": "https://x.dev/o.json", "version_label": "t"}, {})
+sync.get = saved
+assert sorted(pages) == ["alpha", "other", "overview", "zeta-ops"] and errs == [] and meta["version"].startswith("t 9.9 "), (sorted(pages), meta)
+a = pages["alpha"][1]
+assert a.count("\n# ") == 0 and a.startswith("# Alpha\n") and "\n## GET /n/{id}\n" in a and "\n## POST /n/{id}\n" in a, a
+assert "\n## POST /n/{id}\n" in pages["zeta-ops"][1] and "z ops" in pages["zeta-ops"][1] and "\n## DELETE /u\n" in pages["other"][1]
+assert "| id | path | yes | string |" in a and "- id: string, required. node id" in a and "- kind: string. One of: a, b" in a, a
+assert "(recursive: Node)" in a and "Response 404: gone. Schema: Err" in a and "- msg" not in a, a
+assert "Response 500: boom\n" in a and "- failure_reason: string" in a, a  # inline error schema rendered in place
+assert '```json\n{\n  "id": "x"\n}\n```' in a, a
+o = pages["overview"][1]
+assert o.startswith("# T API overview") and "\nIntro\nhi" in o and "### Err" in o and "- msg: string" in o, o
+assert sync.OpenAPI(spec).pages() == sync.OpenAPI(json.loads(json.dumps(spec))).pages()
 print("selfcheck OK")

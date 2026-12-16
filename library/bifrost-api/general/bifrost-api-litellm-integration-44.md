@@ -1,0 +1,59 @@
+---
+title: "LiteLLM Integration: POST /litellm/v1/responses/input_tokens: request body (cont. 3)"
+category: general
+audience: agent
+tags: ["bifrost-api"]
+source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#litellm-integration
+last_reviewed: 2026-12-16
+verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
+task: "Use LiteLLM Integration: POST /litellm/v1/responses/input_tokens: request body (cont. 3)."
+relates_to:
+  - by-subject/bifrost-api/general/bifrost-api-litellm-integration.md
+  - by-subject/bifrost-api/general/bifrost-api-litellm-integration-43.md
+  - by-subject/bifrost-api/general/bifrost-api-litellm-integration-45.md
+---
+
+# LiteLLM Integration
+
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#litellm-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LiteLLM Integration: POST /litellm/v1/responses/input_tokens: request body (cont. 3).
+
+## POST /litellm/v1/responses/input_tokens: request body (cont. 3)
+
+  - size: string
+  - format: object
+- top_p: number
+- truncation: string. One of: auto, disabled
+- user: string
+- fallbacks: array of string
+
+## POST /litellm/v1/responses/input_tokens: responses
+
+Response 200: Successful response
+
+Content type: application/json. Schema: CountTokensResponse
+
+## POST /litellm/v1/responses/input_tokens: responses (cont. 1)
+
+- object: string
+- model: string
+- input_tokens: integer
+- input_tokens_details: object
+  - text_tokens: integer
+  - audio_tokens: integer
+  - image_tokens: integer
+  - cached_read_tokens: integer. Tokens served from the prompt cache (cache hit), billed at the reduced cache-read rate. Already included in the parent input_tokens total.
+  - cached_write_tokens: integer. Tokens written to the prompt cache on this request, billed at the cache-creation rate. Already included in the parent input_tokens total. Populated for providers that separately report cache write tokens (Anthropic, Bedrock).
+- tokens: array of integer
+- token_strings: array of string
+- output_tokens: integer
+- total_tokens: integer
+- extra_fields: BifrostResponseExtraFields. Additional fields included in responses
+  - request_type: string. Type of request that was made
+  - pricing_request_type: string. Request type used for pricing, when it differs from request_type
+  - routing_info: RoutingInfo. Which provider, model and key handled the attempt that produced this response or error, and what the caller asked for. Also sent as x-bifrost-routing-info-* response headers.
+    - provider: ModelProvider. AI model provider identifier. One of: anthropic, azure, bedrock, bedrock_mantle, sagemaker, cerebras, cohere, deepseek, gemini, groq, mistral, ollama, opencode-go, opencode-zen, openai, parasail, perplexity, sgl, vertex, openrouter, elevenlabs, huggingface, nebius, xai, replicate, vllm, runway, runware, fireworks, sarvam, wafer, databricks, cloudflare, typesafe, minimax, byteplus, machgen, baseten, kimchi, soniox
+    - model: string. Model sent to that provider
+    - key: string. Name of the stored key used, never its ID or secret
+    - resolved_key_alias: ResolvedKeyAlias. Set only when the requested model matched a model alias on the key
+      - model_id: string, required. Model ID sent to the provider
+      - model_name: string. Canonical model name, used for pricing and logs

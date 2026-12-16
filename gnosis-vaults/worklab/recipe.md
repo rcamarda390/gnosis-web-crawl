@@ -26,3 +26,5 @@ Purpose: work tools, carried to the offline worklab servers. Strict allowlist: a
 - codeburn-repo
 - codeburn-site
 - agentmemory-site
+- bifrost-changelogs
+- bifrost-api

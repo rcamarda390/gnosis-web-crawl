@@ -4,8 +4,8 @@ category: relays
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-12-14
-verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost relays page."
 relates_to:
 ---

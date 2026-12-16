@@ -4,14 +4,16 @@ category: cli-agents
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost cli-agents page."
 relates_to:
 ---
 
 # bifrost / cli-agents index (part 2)
 
+- [Codex CLI: Non-OpenAI models](by-subject/bifrost/cli-agents/bifrost-cli-agents-codex-cli-6.md)
+- [Codex CLI](by-subject/bifrost/cli-agents/bifrost-cli-agents-codex-cli.md)
 - [Cursor](by-subject/bifrost/cli-agents/bifrost-cli-agents-cursor.md)
 - [Gemini CLI](by-subject/bifrost/cli-agents/bifrost-cli-agents-gemini-cli.md)
 - [GitHub Copilot: GitHub Copilot CLI](by-subject/bifrost/cli-agents/bifrost-cli-agents-github-copilot-2.md)

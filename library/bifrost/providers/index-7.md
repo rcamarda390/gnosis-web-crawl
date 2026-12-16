@@ -4,14 +4,31 @@ category: providers
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-12-14
-verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost providers page."
 relates_to:
 ---
 
 # bifrost / providers index (part 7)
 
+- [AWS Bedrock: 11. Realtime (Nova Sonic)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-19.md)
+- [AWS Bedrock: 1. Explicit Credentials (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-2.md)
+- [AWS Bedrock: Authentication Methods](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-20.md)
+- [AWS Bedrock: The ARN must not include the resource ID](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-21.md)
+- [AWS Bedrock: Example: application inference profile alongside a cross-region profile (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-22.md)
+- [AWS Bedrock: Caveats](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-23.md)
+- [AWS Bedrock: 2. Inherited AWS Credentials / IAM Role](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-3.md)
+- [AWS Bedrock: 2. Inherited AWS Credentials / IAM Role (cont. 2)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-4.md)
+- [AWS Bedrock: 3. API Key (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-5.md)
+- [AWS Bedrock: Private and Custom Endpoints (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-6.md)
+- [AWS Bedrock: Extra Parameters](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-7.md)
+- [AWS Bedrock: Selective Guardrail Evaluation (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-8.md)
+- [AWS Bedrock: Reasoning / Thinking](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-9.md)
+- [AWS Bedrock Mantle: 2. SigV4 — Inherited AWS Credentials / IAM Role](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-mantle-2.md)
+- [AWS Bedrock Mantle](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-mantle.md)
+- [AWS Bedrock](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock.md)
+- [BytePlus: Setup and configuration](by-subject/bifrost/providers/bifrost-providers-supported-providers-byteplus-2.md)
 - [BytePlus: 2. Responses API](by-subject/bifrost/providers/bifrost-providers-supported-providers-byteplus-3.md)
 - [BytePlus: 6. Video Generation](by-subject/bifrost/providers/bifrost-providers-supported-providers-byteplus-4.md)
 - [BytePlus](by-subject/bifrost/providers/bifrost-providers-supported-providers-byteplus.md)
@@ -20,23 +37,4 @@ relates_to:
 - [Cloudflare: Migrating a custom cloudflare provider](by-subject/bifrost/providers/bifrost-providers-supported-providers-cloudflare-2.md)
 - [Cloudflare: Caveats](by-subject/bifrost/providers/bifrost-providers-supported-providers-cloudflare-3.md)
 - [Cloudflare](by-subject/bifrost/providers/bifrost-providers-supported-providers-cloudflare.md)
-- [Cohere: Request Parameters](by-subject/bifrost/providers/bifrost-providers-supported-providers-cohere-2.md)
-- [Cohere: Streaming](by-subject/bifrost/providers/bifrost-providers-supported-providers-cohere-3.md)
-- [Cohere: Request Parameters](by-subject/bifrost/providers/bifrost-providers-supported-providers-cohere-4.md)
-- [Cohere](by-subject/bifrost/providers/bifrost-providers-supported-providers-cohere.md)
-- [Databricks: Setup & Configuration](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks-2.md)
-- [Databricks: OAuth scopes](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks-3.md)
-- [Databricks: Short names on the Unity AI Gateway](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks-4.md)
-- [Databricks: Image inputs](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks-5.md)
-- [Databricks: ai\_decide](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks-6.md)
-- [Databricks: System One models (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks-7.md)
-- [Databricks: Legacy AI Gateway endpoints](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks-8.md)
-- [Databricks](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks.md)
-- [DeepSeek: Anthropic-Compatible Endpoints (optional)](by-subject/bifrost/providers/bifrost-providers-supported-providers-deepseek-2.md)
-- [DeepSeek: Forced Tool Choice](by-subject/bifrost/providers/bifrost-providers-supported-providers-deepseek-3.md)
-- [DeepSeek: Caveats](by-subject/bifrost/providers/bifrost-providers-supported-providers-deepseek-4.md)
-- [DeepSeek: Caveats (cont. 2)](by-subject/bifrost/providers/bifrost-providers-supported-providers-deepseek-5.md)
-- [DeepSeek](by-subject/bifrost/providers/bifrost-providers-supported-providers-deepseek.md)
-- [ElevenLabs: Core Parameters](by-subject/bifrost/providers/bifrost-providers-supported-providers-elevenlabs-2.md)
-- [ElevenLabs: Timestamps Support](by-subject/bifrost/providers/bifrost-providers-supported-providers-elevenlabs-3.md)
 - [bifrost / providers index part 8](by-subject/bifrost/providers/index-8.md)

@@ -4,14 +4,27 @@ category: features
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-12-14
-verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost features page."
 relates_to:
 ---
 
 # bifrost / features index (part 10)
 
+- [Routers: Configuration (cont. 6)](by-subject/bifrost/features/bifrost-features-routers-5.md)
+- [Routers: Configuration (cont. 8)](by-subject/bifrost/features/bifrost-features-routers-6.md)
+- [Routers: Routing](by-subject/bifrost/features/bifrost-features-routers-7.md)
+- [Routers: Classifier settings reference (cont. 2)](by-subject/bifrost/features/bifrost-features-routers-8.md)
+- [Routers: Choosing a classifier](by-subject/bifrost/features/bifrost-features-routers-9.md)
+- [Routers](by-subject/bifrost/features/bifrost-features-routers.md)
+- [Semantic Caching: Lifecycle & Cleanup](by-subject/bifrost/features/bifrost-features-semantic-caching-10.md)
+- [Semantic Caching: Troubleshooting (cont. 1)](by-subject/bifrost/features/bifrost-features-semantic-caching-11.md)
+- [Semantic Caching: How it works (cont. 1)](by-subject/bifrost/features/bifrost-features-semantic-caching-2.md)
+- [Semantic Caching: Configuration](by-subject/bifrost/features/bifrost-features-semantic-caching-3.md)
+- [Semantic Caching: Configuration (cont. 2)](by-subject/bifrost/features/bifrost-features-semantic-caching-4.md)
+- [Semantic Caching: Field reference](by-subject/bifrost/features/bifrost-features-semantic-caching-5.md)
+- [Semantic Caching: Direct-only setup](by-subject/bifrost/features/bifrost-features-semantic-caching-6.md)
 - [Semantic Caching: Triggering the cache (cont. 1)](by-subject/bifrost/features/bifrost-features-semantic-caching-7.md)
 - [Semantic Caching: Per-request overrides](by-subject/bifrost/features/bifrost-features-semantic-caching-8.md)
 - [Semantic Caching: Response headers](by-subject/bifrost/features/bifrost-features-semantic-caching-9.md)
@@ -29,13 +42,4 @@ relates_to:
 - [Telemetry](by-subject/bifrost/features/bifrost-features-telemetry.md)
 - [Warp: Configure Warp](by-subject/bifrost/features/bifrost-features-warp-2.md)
 - [Warp: Configure Warp (cont. 2)](by-subject/bifrost/features/bifrost-features-warp-3.md)
-- [Warp: Settings reference (cont. 1)](by-subject/bifrost/features/bifrost-features-warp-4.md)
-- [Warp: Backfill](by-subject/bifrost/features/bifrost-features-warp-5.md)
-- [Warp: What Warp can look up](by-subject/bifrost/features/bifrost-features-warp-6.md)
-- [Warp: Warp's virtual key](by-subject/bifrost/features/bifrost-features-warp-7.md)
-- [Warp: Every /api/warp route returns 404](by-subject/bifrost/features/bifrost-features-warp-8.md)
-- [Warp](by-subject/bifrost/features/bifrost-features-warp.md)
-- [Webhooks: The Delivery Payload](by-subject/bifrost/features/bifrost-features-webhooks-2.md)
-- [Webhooks: Managing Endpoints](by-subject/bifrost/features/bifrost-features-webhooks-3.md)
-- [Webhooks: Managing Endpoints (cont. 2)](by-subject/bifrost/features/bifrost-features-webhooks-4.md)
-- [Webhooks](by-subject/bifrost/features/bifrost-features-webhooks.md)
+- [bifrost / features index part 11](by-subject/bifrost/features/index-11.md)

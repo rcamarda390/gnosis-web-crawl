@@ -2,11 +2,11 @@
  "name": "bifrost",
  "type": "llms",
  "source_url": "https://docs.getbifrost.ai/llms.txt",
- "source_version": "docs.getbifrost.ai snapshot 2026-12-14",
+ "source_version": "docs.getbifrost.ai snapshot 2026-12-16",
  "capture": "crawled",
  "snapshot_date": null,
- "last_checked": "2026-12-14",
- "last_changed": "2026-12-14",
- "pages": 365,
- "files": 1819
+ "last_checked": "2026-12-16",
+ "last_changed": "2026-12-16",
+ "pages": 381,
+ "files": 1936
 }

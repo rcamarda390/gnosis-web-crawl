@@ -29,6 +29,24 @@
         "^/changelogs?/",
         "^/openapi/"
       ],
+      "extra_pages": [
+        "https://docs.getbifrost.ai/api/procuring-api-keys.md",
+        "https://docs.getbifrost.ai/architecture",
+        "https://docs.getbifrost.ai/architecture/transports/in-memory-store",
+        "https://docs.getbifrost.ai/enterprise/advanced-governance.md",
+        "https://docs.getbifrost.ai/enterprise/setting-up-entra.md",
+        "https://docs.getbifrost.ai/enterprise/setting-up-google-workspace.md",
+        "https://docs.getbifrost.ai/enterprise/setting-up-keycloak.md",
+        "https://docs.getbifrost.ai/enterprise/setting-up-okta.md",
+        "https://docs.getbifrost.ai/enterprise/setting-up-zitadel.md",
+        "https://docs.getbifrost.ai/features/fallbacks.md",
+        "https://docs.getbifrost.ai/features/plugins",
+        "https://docs.getbifrost.ai",
+        "https://docs.getbifrost.ai/mcp/gateway.md",
+        "https://docs.getbifrost.ai/plugins/writing-plugin.md",
+        "https://docs.getbifrost.ai/providers",
+        "https://docs.getbifrost.ai/providers/supported-headers.md"
+      ],
       "version_label": "docs.getbifrost.ai snapshot"
     },
     {
@@ -377,6 +395,21 @@
         "https://www.agent-memory.dev/contact"
       ],
       "version_label": "www.agent-memory.dev/docs snapshot"
+    },
+    {
+      "name": "bifrost-changelogs",
+      "type": "llms",
+      "index": "https://docs.getbifrost.ai/_llms/changelogs.txt",
+      "include": [
+        "^/changelogs/v2\\.[0-9]+\\.[0-9]+(\\.md)?$"
+      ],
+      "version_label": "docs.getbifrost.ai changelogs snapshot"
+    },
+    {
+      "name": "bifrost-api",
+      "type": "openapi",
+      "spec": "https://docs.getbifrost.ai/openapi/openapi-oss.json",
+      "version_label": "bifrost openapi-oss"
     }
   ]
 }

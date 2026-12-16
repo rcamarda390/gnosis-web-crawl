@@ -4,18 +4,19 @@ category: cli-agents
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost cli-agents page."
 relates_to:
 ---
 
 # bifrost / cli-agents index
 
-- [Claude Code: Auto mode classifier compatibility](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-10.md)
-- [Claude Code: Adding Bifrost as an MCP server](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-11.md)
-- [Claude Code: FAQs](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-12.md)
-- [Claude Code: FAQs (cont. 2)](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-13.md)
+- [Claude Code: Names and descriptions in the /model picker](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-10.md)
+- [Claude Code: Auto mode classifier compatibility (cont. 1)](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-11.md)
+- [Claude Code: Using Bifrost as an MCP Gateway](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-12.md)
+- [Claude Code: FAQs](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-13.md)
+- [Claude Code: FAQs (cont. 2)](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-14.md)
 - [Claude Code: Select a Bifrost project](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-2.md)
 - [Claude Code: How Claude Code uses the helper](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-3.md)
 - [Claude Code: Use your own credential script](by-subject/bifrost/cli-agents/bifrost-cli-agents-claude-code-4.md)
@@ -37,6 +38,4 @@ relates_to:
 - [Codex CLI: Sign in with your identity provider (Enterprise)](by-subject/bifrost/cli-agents/bifrost-cli-agents-codex-cli-3.md)
 - [Codex CLI: Sign in with your identity provider (Enterprise) (cont. 2)](by-subject/bifrost/cli-agents/bifrost-cli-agents-codex-cli-4.md)
 - [Codex CLI: Sign in with your identity provider (Enterprise) (cont. 4)](by-subject/bifrost/cli-agents/bifrost-cli-agents-codex-cli-5.md)
-- [Codex CLI: Non-OpenAI models](by-subject/bifrost/cli-agents/bifrost-cli-agents-codex-cli-6.md)
-- [Codex CLI](by-subject/bifrost/cli-agents/bifrost-cli-agents-codex-cli.md)
 - [bifrost / cli-agents index part 2](by-subject/bifrost/cli-agents/index-2.md)

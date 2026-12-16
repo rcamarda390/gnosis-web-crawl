@@ -4,8 +4,8 @@ category: integrations
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost integrations page."
 relates_to:
 ---
@@ -26,15 +26,15 @@ relates_to:
 - [Files and Batch API: OpenAI via GenAI SDK Workflow](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-files-and-batch-7.md)
 - [Files and Batch API: Provider-Specific Notes](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-files-and-batch-8.md)
 - [Files and Batch API](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-files-and-batch.md)
+- [Interactions API: Which provider runs the request (cont. 1)](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-interactions-2.md)
+- [Interactions API: From the Responses API](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-interactions-3.md)
+- [Interactions API: Tool search](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-interactions-4.md)
+- [Interactions API: Tool search (cont. 2)](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-interactions-5.md)
+- [Interactions API: Billing](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-interactions-6.md)
+- [Interactions API](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-interactions.md)
 - [Overview: Provider/Model Usage Examples (cont. 1)](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-overview-2.md)
 - [Overview](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-overview.md)
 - [A10 Guardrails: Configure Bifrost](by-subject/bifrost/integrations/bifrost-integrations-guardrails-a10-2.md)
 - [A10 Guardrails: Supported Content and Limitations](by-subject/bifrost/integrations/bifrost-integrations-guardrails-a10-3.md)
 - [A10 Guardrails](by-subject/bifrost/integrations/bifrost-integrations-guardrails-a10.md)
-- [AWS Bedrock Guardrails: Supported AWS Regions](by-subject/bifrost/integrations/bifrost-integrations-guardrails-aws-bedrock-2.md)
-- [AWS Bedrock Guardrails](by-subject/bifrost/integrations/bifrost-integrations-guardrails-aws-bedrock.md)
-- [Azure Content Safety](by-subject/bifrost/integrations/bifrost-integrations-guardrails-azure-content-safety.md)
-- [Azure AI Language PII: Configuration](by-subject/bifrost/integrations/bifrost-integrations-guardrails-azure-language-pii-2.md)
-- [Azure AI Language PII](by-subject/bifrost/integrations/bifrost-integrations-guardrails-azure-language-pii.md)
-- [Check Point's AI Agent Security: Configuration Fields](by-subject/bifrost/integrations/bifrost-integrations-guardrails-checkpoint-2.md)
 - [bifrost / integrations index part 3](by-subject/bifrost/integrations/index-3.md)
