@@ -15,7 +15,7 @@ relates_to:
 
 > Source: https://github.com/rohitg00/agentmemory/blob/v0.9.36/docs/benchmarks/README.md · Verified against: agentmemory@d82d75d (2026-12-13) · Last reviewed: 2026-12-14 · Task: Use AgentMemory benchmarks.
 
-Pick the question you need to answer. [Compare retrieval methods](https://www.agent-memory.dev/benchmarks) within AgentMemory, [compare local tools](https://www.agent-memory.dev/vs) on the same questions, or run the checks below from a checkout.
+Pick the question you need to answer. [Compare retrieval methods](by-subject/agentmemory-site/general/agentmemory-site-benchmarks.md) within AgentMemory, [compare local tools](by-subject/agentmemory-site/general/agentmemory-site-vs.md) on the same questions, or run the checks below from a checkout.
 
 ## Run without model keys
 

@@ -31,7 +31,7 @@ For example:
 
 ### Option 2: Use Routing Rules
 
-If you prefer to keep the default model names in Claude for Office and control routing server-side, create a [routing rule](https://docs.getbifrost.ai/providers/routing-rules.md) in Bifrost. This lets you route requests to any provider - with fallbacks - without changing anything in the add-in.
+If you prefer to keep the default model names in Claude for Office and control routing server-side, create a [routing rule](by-subject/bifrost/providers/bifrost-providers-routing-rules.md) in Bifrost. This lets you route requests to any provider - with fallbacks - without changing anything in the add-in.
 
 For example, you can create a rule that matches requests from Claude for Office (based on the origin header) and routes them to Azure with a Vertex AI fallback:
 
@@ -41,7 +41,7 @@ This approach is ideal for organization-wide deployments where you want centrali
 
 ## Using Virtual Keys
 
-Bifrost [Virtual Keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md) can be used as the API key in Claude for Office. This lets you:
+Bifrost [Virtual Keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) can be used as the API key in Claude for Office. This lets you:
 
 * Enforce per-user or per-team budgets and rate limits
 * Control which models and providers each user can access
@@ -56,6 +56,6 @@ All Claude for Office requests through Bifrost are logged. Monitor them at http:
 
 ## Next Steps
 
-* [Provider Configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md) - Configure AI providers in Bifrost
-* [Virtual Keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md) - Set up usage limits and access control
+* [Provider Configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md) - Configure AI providers in Bifrost
+* [Virtual Keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) - Set up usage limits and access control
 * [Built-in Observability](by-subject/bifrost/features/bifrost-features-observability-default.md) - Monitor all AI traffic

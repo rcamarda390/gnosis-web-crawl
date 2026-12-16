@@ -30,7 +30,7 @@ Now that you have Bifrost running, explore these focused guides:
 
 * [Core Features](https://docs.getbifrost.ai/features/) - Caching, observability, and governance
 * [Integrations](https://docs.getbifrost.ai/integrations/) - Drop-in replacements for existing SDKs
-* [Architecture](https://docs.getbifrost.ai/architecture/) - How Bifrost works internally
+* [Architecture](by-subject/bifrost/general/bifrost-architecture.md) - How Bifrost works internally
 * [Deployment](https://docs.getbifrost.ai/deployment-guides) - Production setup and scaling
 
 Happy coding with Bifrost! 🚀

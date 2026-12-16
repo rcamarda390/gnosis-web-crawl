@@ -30,7 +30,7 @@ Edge sign-in uses the same OIDC login as the Bifrost dashboard. It is unavailabl
 
 1. Go to Governance → User Provisioning.
 2. Select your provider and follow its setup guide for the issuer, OAuth client, redirect URI, and role or group claims:
-   [Okta](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-okta-oidc.md), [Microsoft Entra ID](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-entra-oidc.md), [Keycloak](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-keycloak-oidc.md), [Zitadel](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-zitadel-oidc.md), [Google Workspace](https://docs.getbifrost.ai/enterprise/setting-up-google-workspace.md), [Auth0](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-auth0-oidc.md), or [generic OIDC](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-generic-oidc-oidc.md).
+   [Okta](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-okta-oidc.md), [Microsoft Entra ID](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-entra-oidc.md), [Keycloak](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-keycloak-oidc.md), [Zitadel](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-zitadel-oidc.md), [Google Workspace](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-google-workspace.md), [Auth0](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-auth0-oidc.md), or [generic OIDC](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-generic-oidc-oidc.md).
 3. Enable the provider and confirm that a test user can sign in to the Bifrost dashboard with SSO.
 
 See [User Provisioning](by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md) for the complete configuration reference.

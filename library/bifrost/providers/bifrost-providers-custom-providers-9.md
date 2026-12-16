@@ -74,6 +74,6 @@ Learn more about provider configuration:
 
 ## Next Steps
 
-* [Fallbacks](https://docs.getbifrost.ai/features/fallbacks.md) - Automatic failover between providers
+* [Fallbacks](by-subject/bifrost/features/bifrost-features-fallbacks.md) - Automatic failover between providers
 * [Load Balancing](by-subject/bifrost/features/bifrost-features-keys-management.md) - Intelligent API key management with weighted load balancing
 * [Governance](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) - Advanced access control and monitoring

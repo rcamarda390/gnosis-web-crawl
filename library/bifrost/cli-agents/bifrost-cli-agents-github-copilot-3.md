@@ -116,16 +116,16 @@ OAuth (oauth or both mode) - leave the headers section empty:
 
 ## Tool Access Control
 
-Control which tools each Copilot surface can see using [Virtual Keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md):
+Control which tools each Copilot surface can see using [Virtual Keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md):
 
 * Create a separate virtual key per surface (or per user/team)
 * Configure which MCP servers and tools that key can access in the Bifrost dashboard
 * Bifrost enforces these permissions automatically on every /mcp request
 
-For complete setup instructions and tool filtering options, see [MCP Gateway](https://docs.getbifrost.ai/mcp/overview.md#bifrost-as-an-mcp-gateway).
+For complete setup instructions and tool filtering options, see [MCP Gateway](by-subject/bifrost/mcp/bifrost-mcp-overview.md).
 
 ## Next Steps
 
-* [Provider Configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md) - Configure AI providers in Bifrost
-* [Virtual Keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md) - Set up usage limits and access control
-* [MCP Gateway](https://docs.getbifrost.ai/mcp/overview.md#bifrost-as-an-mcp-gateway) - Full MCP server setup and tool filtering
+* [Provider Configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md) - Configure AI providers in Bifrost
+* [Virtual Keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) - Set up usage limits and access control
+* [MCP Gateway](by-subject/bifrost/mcp/bifrost-mcp-overview.md) - Full MCP server setup and tool filtering

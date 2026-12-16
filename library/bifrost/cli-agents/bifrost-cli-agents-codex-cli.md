@@ -25,7 +25,7 @@ OpenAI-compatible Responses API.
 >
 > Codex CLI sends a session-id header on every request, so a session sticks to
 > the provider and key that served it and keeps hitting the same prompt cache,
-> with nothing to configure. See [Session Affinity](https://docs.getbifrost.ai/providers/session-affinity.md).
+> with nothing to configure. See [Session Affinity](by-subject/bifrost/providers/bifrost-providers-session-affinity.md).
 
 ## Install Codex CLI
 
@@ -89,7 +89,7 @@ This writes the current context's Bifrost virtual key as experimental_bearer_tok
 on the bifrost provider in $CODEX_HOME/config.toml (default
 ~/.codex/config.toml). It preserves your OpenAI/ChatGPT login in auth.json.
 A virtual key is required; Enterprise SSO tokens are not persisted. See
-[Persistent coding-agent configuration](https://docs.getbifrost.ai/quickstart/cli/coding-agents.md#persist-configuration-for-direct-use).
+[Persistent coding-agent configuration](by-subject/bifrost/quickstart/bifrost-quickstart-cli-coding-agents.md).
 
 ## Configure Codex manually with a virtual key
 

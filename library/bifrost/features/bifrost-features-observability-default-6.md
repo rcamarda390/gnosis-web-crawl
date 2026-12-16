@@ -40,7 +40,7 @@ Long operations run in the background so you can keep using the page. Find them 
 | Indexing logs for Warp | A Warp log index backfill |
 | Computing Warp topics | Seed topics in Warp settings, once per embedding model |
 | Discovering new Warp topics | Warp itself, hourly, once the new topic threshold of indexed requests match no existing topic (100 by default) |
-| Virtual key expiry cleanup | The daily cleanup of [expired virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md#key-expiry) |
+| Virtual key expiry cleanup | The daily cleanup of [expired virtual keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) |
 
 Each job shows its status and, if it reports progress, a progress bar. Totals are approximate, so a finished job's count can be slightly off. To stop a running job, click Cancel on its row, then Stop job. A cancelled job does not resume. Dismiss a finished job from its row, or click Clear finished in the panel header to remove them all. On the Notifications tab, that spot holds Mark all read.
 
@@ -80,7 +80,7 @@ The logging plugin is automatically enabled in Gateway mode with SQLite storage 
 > * Best for: High-volume production deployments
 > * Performance: Excellent concurrent writes and complex queries
 > * Features: Advanced indexing, partitioning, replication
-> * Requirement: PostgreSQL database must be UTF8 encoded (see [PostgreSQL UTF8 Requirement](https://docs.getbifrost.ai/quickstart/gateway/setting-up.md#postgresql-utf8-requirement))
+> * Requirement: PostgreSQL database must be UTF8 encoded (see [PostgreSQL UTF8 Requirement](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up.md))
 >
 > ```json theme={null}
 > {

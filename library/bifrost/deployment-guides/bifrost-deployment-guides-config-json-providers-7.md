@@ -78,7 +78,7 @@ relates_to:
 >
 > > [tab] AWS Workload Identity (EKS)
 > >
-> > When Bifrost runs on AWS, aws_workload_identity federates the workload's IAM role (EKS IRSA / Pod Identity, ECS task role, EC2 instance profile) into a GCP token through a Workload Identity Pool AWS provider. No service account key and no AWS access key are stored. See [AWS Workload Identity Federation](https://docs.getbifrost.ai/providers/supported-providers/vertex.md#aws-workload-identity-federation) for the GCP and AWS setup.
+> > When Bifrost runs on AWS, aws_workload_identity federates the workload's IAM role (EKS IRSA / Pod Identity, ECS task role, EC2 instance profile) into a GCP token through a Workload Identity Pool AWS provider. No service account key and no AWS access key are stored. See [AWS Workload Identity Federation](by-subject/bifrost/providers/bifrost-providers-supported-providers-vertex.md) for the GCP and AWS setup.
 > >
 > > ```json theme={null}
 > > {

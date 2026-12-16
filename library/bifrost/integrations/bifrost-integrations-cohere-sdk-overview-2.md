@@ -57,7 +57,7 @@ relates_to:
 
 ## Chat
 
-/cohere/v2/chat accepts the full Cohere v2 chat body: messages, tools, response_format, thinking, max_tokens, temperature, p, k, stop_sequences and the rest. Bifrost maps these onto each provider's own parameters. See the [Cohere provider page](https://docs.getbifrost.ai/providers/supported-providers/cohere.md#request-parameters) for the exact parameter mapping.
+/cohere/v2/chat accepts the full Cohere v2 chat body: messages, tools, response_format, thinking, max_tokens, temperature, p, k, stop_sequences and the rest. Bifrost maps these onto each provider's own parameters. See the [Cohere provider page](by-subject/bifrost/providers/bifrost-providers-supported-providers-cohere.md) for the exact parameter mapping.
 
 ## Streaming
 
@@ -124,4 +124,4 @@ relates_to:
 > x-bf-send-back-raw-response: true
 > ```
 >
-> For a provider/model that routes elsewhere, the stream is always emitted in Bifrost's chunk format. Use non-streaming calls for cross-provider chat through this route, or use the [OpenAI SDK integration](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-overview.md) for cross-provider streaming. See [Request Options](https://docs.getbifrost.ai/providers/request-options.md) for the full list of x-bf-* headers.
+> For a provider/model that routes elsewhere, the stream is always emitted in Bifrost's chunk format. Use non-streaming calls for cross-provider chat through this route, or use the [OpenAI SDK integration](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-overview.md) for cross-provider streaming. See [Request Options](by-subject/bifrost/providers/bifrost-providers-request-options.md) for the full list of x-bf-* headers.

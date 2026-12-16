@@ -89,8 +89,8 @@ Bifrost protects access to the following resources:
 | MCPGateway | MCP Gateway configurations |
 | VirtualMCPs | Virtual MCP management (authorizes both /api/mcp/virtual-mcps and the deprecated /api/mcp/tool-groups) |
 | MCPLogs | MCP tool execution logs |
-| Relays | [Relay](https://docs.getbifrost.ai/relays/overview.md) configuration: endpoints, routes and pricing |
-| RelayLogs | [Relay Logs](https://docs.getbifrost.ai/relays/overview.md#see-every-call): View reads relay calls, Delete removes them. Scoped by data access control independently of Logs |
+| Relays | [Relay](by-subject/bifrost/relays/bifrost-relays-overview.md) configuration: endpoints, routes and pricing |
+| RelayLogs | [Relay Logs](by-subject/bifrost/relays/bifrost-relays-overview.md): View reads relay calls, Delete removes them. Scoped by data access control independently of Logs |
 | Routers | Routers: their classifiers, the model each tier gets, and the requests they take. View reads them; Create adds a router, resets one, retries its warmup, and classifies statements (a call to the router's model); Update edits a router and adds phrases; Delete removes one. Separate from Governance, which keeps the Complexity Router, and from RoutingRules |
 | AdaptiveRouter | Adaptive routing: View reads the dashboard, incidents and settings; Update changes the settings and releases [held keys](by-subject/bifrost/enterprise/bifrost-enterprise-adaptive-routing-how-it-works.md) |
 | Warp | Warp configuration and log index backfills. View reads the configuration; Update saves it, including which models Warp offers, and runs backfills |

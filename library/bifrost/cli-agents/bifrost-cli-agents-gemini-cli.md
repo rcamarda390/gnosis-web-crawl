@@ -133,6 +133,6 @@ verify GOOGLE_GEMINI_BASE_URL ends in /genai.
 
 ## Next steps
 
-* [Bifrost CLI](https://docs.getbifrost.ai/quickstart/cli/getting-started.md)
-* [Virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md)
-* [Provider configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md)
+* [Bifrost CLI](by-subject/bifrost/quickstart/bifrost-quickstart-cli-getting-started.md)
+* [Virtual keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md)
+* [Provider configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md)

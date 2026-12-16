@@ -90,7 +90,7 @@ qwen
 
 ## Virtual Keys
 
-When Bifrost has [virtual key authentication](https://docs.getbifrost.ai/features/governance/virtual-keys.md) enabled, set OPENAI_API_KEY to your virtual key. This lets you enforce usage limits, budgets, and access control per user or environment.
+When Bifrost has [virtual key authentication](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) enabled, set OPENAI_API_KEY to your virtual key. This lets you enforce usage limits, budgets, and access control per user or environment.
 
 For team deployments, create a separate virtual key for each team - each key can have its own rate limits, budgets, and provider access rules configured in the Bifrost dashboard.
 

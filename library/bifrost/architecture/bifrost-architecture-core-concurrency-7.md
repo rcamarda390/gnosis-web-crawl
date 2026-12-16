@@ -39,11 +39,11 @@ Deadlock Detection and Recovery:
 
 ## Usage Documentation
 
-* [Provider Configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md) - Configure concurrency settings per provider
+* [Provider Configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md) - Configure concurrency settings per provider
 * [Performance Analysis](by-subject/bifrost/benchmarking/bifrost-benchmarking-getting-started.md) - Memory pool configuration and optimization
-* [Performance Monitoring](https://docs.getbifrost.ai/features/telemetry.md) - Monitor concurrency metrics and health
-* [Go SDK Usage](https://docs.getbifrost.ai/quickstart/go-sdk/setting-up.md) - Use Bifrost concurrency in Go applications
-* [Gateway Setup](https://docs.getbifrost.ai/quickstart/gateway/setting-up.md) - Deploy Bifrost with optimal concurrency settings
+* [Performance Monitoring](by-subject/bifrost/features/bifrost-features-telemetry.md) - Monitor concurrency metrics and health
+* [Go SDK Usage](by-subject/bifrost/quickstart/bifrost-quickstart-go-sdk-setting-up.md) - Use Bifrost concurrency in Go applications
+* [Gateway Setup](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up.md) - Deploy Bifrost with optimal concurrency settings
 
 🎯 Next Step: Understand how plugins integrate with the concurrency model in [Plugin System](by-subject/bifrost/architecture/bifrost-architecture-core-plugins.md).
 

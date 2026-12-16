@@ -27,6 +27,6 @@ relates_to:
 
 ## Next Steps
 
-* Configure [Bifrost settings](https://docs.getbifrost.ai/quickstart/gateway/setting-up.md) for your use case
+* Configure [Bifrost settings](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up.md) for your use case
 * Set up [observability](by-subject/bifrost/features/bifrost-features-observability-default.md) for monitoring
 * Enable [clustering](by-subject/bifrost/enterprise/bifrost-enterprise-clustering.md) for high availability

@@ -82,4 +82,4 @@ func HTTPTransportStreamChunkHook(ctx *schemas.BifrostContext, req *schemas.HTTP
 
 * Discord Community: [Join our Discord](https://discord.gg/exN5KAydbU)
 * GitHub Issues: [Report bugs or request features](https://github.com/maximhq/bifrost/issues)
-* Writing Plugins Guide: [Full plugin documentation](https://docs.getbifrost.ai/plugins/writing-plugin.md)
+* Writing Plugins Guide: [Full plugin documentation](by-subject/bifrost/plugins/bifrost-plugins-writing-plugin.md)

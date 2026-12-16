@@ -111,6 +111,13 @@ rep, _ = cycle()
 assert rep["removed"] == ["y"] and not rep["changed"], rep
 assert f"[see y]({base}/y.md)" in vault_files()["library/fake/general/fake-x.md"], vault_files()["library/fake/general/fake-x.md"]
 assert "dead" not in json.load(open(f"{tmp}/state/manifest.json")), "dead-link map consumed by build"
+# 5a0. the page comes back: the UNCHANGED page's absolute link points at the vault path again
+SITE["/y.md"] = "# Y\n\nY is back as the target page and has enough body text to keep.\n"
+rep, _ = cycle()
+assert rep["added"] == ["y"] and not rep["changed"], rep
+assert "[see y](by-subject/fake/general/fake-y.md)" in vault_files()["library/fake/general/fake-x.md"], vault_files()["library/fake/general/fake-x.md"]
+del SITE["/y.md"]
+cycle()
 validate()
 del SITE["/x.md"]
 cycle()

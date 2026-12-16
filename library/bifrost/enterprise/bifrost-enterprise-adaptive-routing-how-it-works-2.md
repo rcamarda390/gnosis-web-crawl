@@ -51,7 +51,7 @@ A key that has never been sent a request keeps the provider out of Failed, becau
 | The caller cancelling the request | No |
 | A key the caller sent in the request (x-bf-direct-key) | No. Adaptive routing only measures keys it can pick. |
 
-Failures are classified as described in [Retries and Fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks.md#how-failures-are-classified). A key that was tried and rotated away from within the same request counts as a failure of that key.
+Failures are classified as described in [Retries and Fallbacks](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks.md). A key that was tried and rotated away from within the same request counts as a failure of that key.
 
 ## Requests that name a provider
 

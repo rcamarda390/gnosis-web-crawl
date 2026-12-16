@@ -60,7 +60,7 @@ Leave value empty and set oauth_key_config to have Bifrost request the access to
 
 ## OAuth-minted keys (oauth_key_config) (cont. 1)
 
-The full field reference with the JWT bearer example is in [Custom Providers → Authentication](https://docs.getbifrost.ai/providers/custom-providers.md#authentication-oauth-minted-keys).
+The full field reference with the JWT bearer example is in [Custom Providers → Authentication](by-subject/bifrost/providers/bifrost-providers-custom-providers.md).
 
 Per-provider network_config options (applies to all standard providers):
 
@@ -83,4 +83,4 @@ Concurrency and buffering per provider:
 | concurrency_and_buffer_size.concurrency | integer | Max concurrent requests to this provider |
 | concurrency_and_buffer_size.buffer_size | integer | Request queue depth |
 
-Prompt-cache breakpoint injection per provider (see [Auto Prompt Caching](https://docs.getbifrost.ai/features/prompt-caching.md)):
+Prompt-cache breakpoint injection per provider (see [Auto Prompt Caching](by-subject/bifrost/features/bifrost-features-prompt-caching.md)):

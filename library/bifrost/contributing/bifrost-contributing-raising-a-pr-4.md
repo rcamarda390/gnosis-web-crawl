@@ -78,6 +78,6 @@ Affected packages:
 ## Need Help?
 
 * 📚 See [Code Conventions](by-subject/bifrost/contributing/bifrost-contributing-code-conventions.md) for style guidelines
-* 🏗️ Check [Architecture Docs](https://docs.getbifrost.ai/architecture) to understand the codebase structure
+* 🏗️ Check [Architecture Docs](by-subject/bifrost/general/bifrost-architecture.md) to understand the codebase structure
 * 💬 Ask in [Discord](https://discord.gg/exN5KAydbU) if unsure about the process
 * ❓ Refer to the Changelog Review Checklist above before submitting

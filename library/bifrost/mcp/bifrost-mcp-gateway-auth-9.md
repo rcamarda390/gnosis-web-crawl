@@ -30,7 +30,7 @@ Fix: Set oauth2_server_config.issuer_url to Bifrost's stable public URL in the s
 
 ## Next Steps
 
-* [Bifrost as an MCP Gateway](https://docs.getbifrost.ai/mcp/gateway.md) — Expose aggregated tools to external MCP clients.
+* [Bifrost as an MCP Gateway](by-subject/bifrost/mcp/bifrost-mcp-gateway.md) — Expose aggregated tools to external MCP clients.
 * [MCP Sessions](by-subject/bifrost/mcp/bifrost-mcp-sessions.md) — Inspect and manage per-user credentials for upstream servers.
 * [Virtual Keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) — Govern budgets, rate limits, and tool scope for the identities behind grants.
 

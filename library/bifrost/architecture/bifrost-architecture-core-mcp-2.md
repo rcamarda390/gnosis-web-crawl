@@ -46,7 +46,7 @@ SSE Connections (Streaming Tools):
 * Security: Similar to HTTP with streaming capabilities
 * Benefits: Real-time updates, persistent connections, event-driven
 
-> MCP Configuration: [MCP Setup Guide →](https://docs.getbifrost.ai/mcp/overview.md)
+> MCP Configuration: [MCP Setup Guide →](by-subject/bifrost/mcp/bifrost-mcp-overview.md)
 
 ## Dynamic Tool Discovery Process
 

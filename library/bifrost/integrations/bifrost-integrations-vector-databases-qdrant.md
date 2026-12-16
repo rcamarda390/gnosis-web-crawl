@@ -108,4 +108,4 @@ Sign up at [cloud.qdrant.io](https://cloud.qdrant.io)
 >
 > Qdrant requires all IDs to be valid UUIDs. Use uuid.New().String() to generate IDs.
 
-For the VectorStore interface API and usage examples, see [Vector Store Architecture](by-subject/bifrost/architecture/bifrost-architecture-framework-vector-store.md). For semantic caching setup, see [Semantic Caching](https://docs.getbifrost.ai/features/semantic-caching.md).
+For the VectorStore interface API and usage examples, see [Vector Store Architecture](by-subject/bifrost/architecture/bifrost-architecture-framework-vector-store.md). For semantic caching setup, see [Semantic Caching](by-subject/bifrost/features/bifrost-features-semantic-caching.md).

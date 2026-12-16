@@ -24,7 +24,7 @@ By default, inference endpoints (/v1/chat/completions, /v1/embeddings, /v1/image
 >
 > This is a separate control from dashboard authentication. Locking the dashboard with a password or SSO does not, by itself, protect inference. That covers every inference route: /v1/*, the provider SDK integration routes (/openai/*, /anthropic/*, /genai/*, /bedrock/*, and others), realtime, and the MCP server. These routes are public by default because your own clients call them, and this toggle enforces auth on them instead of session auth. Check both.
 
-Turn on the Enable Auth on Inference toggle on the Security Settings page (labeled Enforce Virtual Keys on Inference in OSS). This requires every inference call to present a valid credential, such as a [Virtual Key](https://docs.getbifrost.ai/features/governance/virtual-keys.md), API key, or user token, which Bifrost resolves to scoped upstream provider keys. Your raw provider keys never leave the gateway.
+Turn on the Enable Auth on Inference toggle on the Security Settings page (labeled Enforce Virtual Keys on Inference in OSS). This requires every inference call to present a valid credential, such as a [Virtual Key](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md), API key, or user token, which Bifrost resolves to scoped upstream provider keys. Your raw provider keys never leave the gateway.
 
 ```json theme={null}
 {
@@ -46,6 +46,6 @@ Turn on the Enable Auth on Inference toggle on the Security Settings page (label
 >
 > Existing deployments keep their setting: there is no upgrade migration. Later API saves and file reloads that omit the field preserve the stored choice, including when config.json is the source of truth. The onboarding checklist includes Enforce auth on inference, but skipping, snoozing, or dismissing onboarding does not secure inference. Operators must enable enforcement to close anonymous access. GET /api/session/is-auth-enabled reports the stored setting as inference_auth_enforced, and Security Settings shows a warning when the dashboard is locked but inference auth is off.
 >
-> If your callers don't already present an accepted inference credential, inference calls start returning 401 virtual_key_required as soon as this is on. Provision one before or right after you lock the dashboard so existing integrations don't break. A [virtual key](https://docs.getbifrost.ai/features/governance/virtual-keys.md) works everywhere. Enterprise deployments can also use an API key or user token. The dashboard password does not count as an inference credential.
+> If your callers don't already present an accepted inference credential, inference calls start returning 401 virtual_key_required as soon as this is on. Provision one before or right after you lock the dashboard so existing integrations don't break. A [virtual key](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) works everywhere. Enterprise deployments can also use an API key or user token. The dashboard password does not count as an inference credential.
 
-Once enforced, pair it with [budgets and rate limits](https://docs.getbifrost.ai/features/governance/budget-and-limits.md) per virtual key so a runaway client can't burn through your provider spend even with valid credentials.
+Once enforced, pair it with [budgets and rate limits](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits.md) per virtual key so a runaway client can't burn through your provider spend even with valid credentials.

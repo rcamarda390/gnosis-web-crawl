@@ -54,7 +54,7 @@ index=your_event_index agent_name=*
   BY operation
 ```
 
-See [Agent Gateway observability](https://docs.getbifrost.ai/features/agent-gateway/observability.md#export-to-observability-connectors) for operation coverage and correlation.
+See [Agent Gateway observability](by-subject/bifrost/features/bifrost-features-agent-gateway-observability.md) for operation coverage and correlation.
 
 ## Troubleshooting
 
@@ -77,4 +77,4 @@ See [Agent Gateway observability](https://docs.getbifrost.ai/features/agent-gate
 
 * [Kafka connector](by-subject/bifrost/features/bifrost-features-observability-kafka.md): stream raw JSON traces to a Kafka topic
 * [OTel connector](by-subject/bifrost/features/bifrost-features-observability-otel.md): OpenTelemetry export, including to Splunk Observability Cloud via an OTLP collector
-* [Content logging](https://docs.getbifrost.ai/features/observability/content-logging.md): how content export is controlled across connectors
+* [Content logging](by-subject/bifrost/features/bifrost-features-observability-content-logging.md): how content export is controlled across connectors

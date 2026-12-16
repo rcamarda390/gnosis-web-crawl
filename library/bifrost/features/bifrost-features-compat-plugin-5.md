@@ -96,6 +96,6 @@ Consider Alternatives When:
 
 ## Related Features
 
-* [Fallbacks](https://docs.getbifrost.ai/features/fallbacks.md) - Automatic provider failover
+* [Fallbacks](by-subject/bifrost/features/bifrost-features-fallbacks.md) - Automatic provider failover
 * [Drop-in Replacement](by-subject/bifrost/features/bifrost-features-drop-in-replacement.md) - Use existing SDKs with Bifrost
 * [LiteLLM Integration](by-subject/bifrost/integrations/bifrost-integrations-litellm-sdk.md) - Using LiteLLM SDK with Bifrost

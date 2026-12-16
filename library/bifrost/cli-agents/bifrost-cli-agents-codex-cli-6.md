@@ -91,6 +91,6 @@ and Refresh Token grants.
 
 ## Next steps
 
-* [Bifrost CLI](https://docs.getbifrost.ai/quickstart/cli/getting-started.md)
-* [Provider configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md)
-* [Virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md)
+* [Bifrost CLI](by-subject/bifrost/quickstart/bifrost-quickstart-cli-getting-started.md)
+* [Provider configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md)
+* [Virtual keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md)

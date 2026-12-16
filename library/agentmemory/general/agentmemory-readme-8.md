@@ -41,7 +41,7 @@ Choose by workload and deployment. Other products also offer local deployment or
 | [Cognee](https://github.com/topoteretes/cognee) | Turning documents, code and conversations into searchable knowledge |
 | [claude-mem](https://github.com/thedotmack/claude-mem) | Capturing and summarizing coding sessions across supported agents |
 
-[Compare measured evidence coverage](https://www.agent-memory.dev/vs) on the same questions, then check the [test setup and limitations](by-subject/agentmemory/docs/agentmemory-docs-benchmarks-readme.md). The [comparison guide](https://github.com/rohitg00/agentmemory/blob/v0.9.36/benchmark/COMPARISON.md) separates retrieval measurements from deployment and integration choices.
+[Compare measured evidence coverage](by-subject/agentmemory-site/general/agentmemory-site-vs.md) on the same questions, then check the [test setup and limitations](by-subject/agentmemory/docs/agentmemory-docs-benchmarks-readme.md). The [comparison guide](https://github.com/rohitg00/agentmemory/blob/v0.9.36/benchmark/COMPARISON.md) separates retrieval measurements from deployment and integration choices.
 
 <h2 id="quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-quickstart.svg"><img src="assets/tags/section-quickstart.svg" alt="Quick Start" height="32" /></picture></h2>
 

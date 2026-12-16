@@ -70,7 +70,7 @@ Pick your IdP to follow a step-by-step setup guide. All providers share the same
 >
 > Cloud or self-hosted Zitadel with project-scoped role claims and service-account-based provisioning.
 
-> [card] [Google Workspace](https://docs.getbifrost.ai/enterprise/setting-up-google-workspace.md)
+> [card] [Google Workspace](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-google-workspace.md)
 >
 > Google Workspace domains with OAuth login plus optional Directory API sync via a service account.
 

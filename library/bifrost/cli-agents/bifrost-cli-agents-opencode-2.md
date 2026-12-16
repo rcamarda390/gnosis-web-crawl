@@ -46,6 +46,6 @@ or bifrost logs list to inspect it.
 
 ## Next steps
 
-* [Bifrost CLI](https://docs.getbifrost.ai/quickstart/cli/getting-started.md)
-* [Virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md)
+* [Bifrost CLI](by-subject/bifrost/quickstart/bifrost-quickstart-cli-getting-started.md)
+* [Virtual keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md)
 * [Built-in observability](by-subject/bifrost/features/bifrost-features-observability-default.md)

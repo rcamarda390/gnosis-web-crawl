@@ -125,4 +125,4 @@ input_type, embedding_types, truncate and output_dimension are forwarded. When e
 > });
 > ```
 
-Images must be inline data URIs; Cohere does not fetch remote URLs. Which modalities a non-Cohere model accepts through this route follows the model, not the SDK: see the [multimodal embeddings support matrix](https://docs.getbifrost.ai/providers/supported-providers/overview.md#multimodal-embeddings).
+Images must be inline data URIs; Cohere does not fetch remote URLs. Which modalities a non-Cohere model accepts through this route follows the model, not the SDK: see the [multimodal embeddings support matrix](by-subject/bifrost/providers/bifrost-providers-supported-providers-overview.md).

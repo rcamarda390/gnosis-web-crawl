@@ -41,7 +41,7 @@ Config file locations:
 
 > [!NOTE]
 >
-> MCP servers in claude_desktop_config.json are for the Chat tab only. For MCP in the Code tab, configure servers in ~/.claude.json or your project's .mcp.json file. See [MCP Gateway](https://docs.getbifrost.ai/mcp/overview.md#bifrost-as-an-mcp-gateway) for full setup details.
+> MCP servers in claude_desktop_config.json are for the Chat tab only. For MCP in the Code tab, configure servers in ~/.claude.json or your project's .mcp.json file. See [MCP Gateway](by-subject/bifrost/mcp/bifrost-mcp-overview.md) for full setup details.
 
 ## Behind a VPN or Private Network (MCPB)
 

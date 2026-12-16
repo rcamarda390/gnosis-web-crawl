@@ -100,7 +100,7 @@ In the service settings, set the start command to:
 /bin/sh -c 'printf "%s" "$BIFROST_CONFIG_B64" | base64 -d > /app/data/config.json && exec /app/docker-entrypoint.sh'
 ```
 
-Set the health-check path to /health and deploy one replica. The configuration requires authentication on inference routes. If external access is needed, generate a public domain, use the configured setup token to [create the first admin account](https://docs.getbifrost.ai/quickstart/gateway/setting-up-auth.md), and [create a virtual key](https://docs.getbifrost.ai/features/governance/virtual-keys.md) before sending inference traffic or sharing the hostname with clients.
+Set the health-check path to /health and deploy one replica. The configuration requires authentication on inference routes. If external access is needed, generate a public domain, use the configured setup token to [create the first admin account](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up-auth.md), and [create a virtual key](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) before sending inference traffic or sharing the hostname with clients.
 
 ## Step 4: Verify
 

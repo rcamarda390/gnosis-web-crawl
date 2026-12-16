@@ -106,4 +106,4 @@ Common debugging steps:
 
 * Discord Community: [Join our Discord](https://discord.gg/exN5KAydbU)
 * GitHub Issues: [Report bugs or request features](https://github.com/maximhq/bifrost/issues)
-* Documentation: [Browse all docs](https://docs.getbifrost.ai/)
+* Documentation: [Browse all docs](by-subject/bifrost/general/bifrost-index.md)

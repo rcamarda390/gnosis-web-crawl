@@ -25,7 +25,7 @@ relates_to:
 
 User access to the Enterprise dashboard and admin APIs is gated by OAuth / OIDC login and directory sync from your identity provider. Manual user creation and ad-hoc invites are not the supported path once your IdP is wired up.
 
-* Wire up your IdP via one of the SSO setup guides: [Okta](https://docs.getbifrost.ai/enterprise/setting-up-okta.md), [Entra](https://docs.getbifrost.ai/enterprise/setting-up-entra.md), [Keycloak](https://docs.getbifrost.ai/enterprise/setting-up-keycloak.md), [Zitadel](https://docs.getbifrost.ai/enterprise/setting-up-zitadel.md), or [Google Workspace](https://docs.getbifrost.ai/enterprise/setting-up-google-workspace.md).
+* Wire up your IdP via one of the SSO setup guides: [Okta](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-okta.md), [Entra](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-entra.md), [Keycloak](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-keycloak.md), [Zitadel](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-zitadel.md), or [Google Workspace](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-google-workspace.md).
 * Enable [User Provisioning (OIDC)](by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md) so active sessions are checked every 15 minutes and imported users, roles, teams, and business units are reconciled from your IdP every 24 hours.
 * Group claims in the IdP token drive team attachment. As of Enterprise v1.4.0, Bifrost no longer enriches groups via directory API calls (see the [v1.4.0 migration notes](by-subject/bifrost/enterprise/bifrost-enterprise-migration-guides-v1-4-0.md)).
 
@@ -33,7 +33,7 @@ The result: every operator who can change configuration is a known, traceable id
 
 ## 2. Virtual key authentication is enforced on every inference call
 
-There is no anonymous path to a model in Enterprise. Every /v1/chat/completions, /v1/embeddings, /v1/images/generations, and similar call must present a [Virtual Key](https://docs.getbifrost.ai/features/governance/virtual-keys.md), which Bifrost resolves to one or more upstream provider keys with explicit provider, model, and budget scopes.
+There is no anonymous path to a model in Enterprise. Every /v1/chat/completions, /v1/embeddings, /v1/images/generations, and similar call must present a [Virtual Key](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md), which Bifrost resolves to one or more upstream provider keys with explicit provider, model, and budget scopes.
 
 Enforce this with client.enforce_auth_on_inference:
 

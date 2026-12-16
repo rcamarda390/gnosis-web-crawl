@@ -58,7 +58,7 @@ Formula: initial_pool_size = 1.5 × total expected RPS across all providers
 
 > [!TIP]
 >
-> See the [Performance Tuning](https://docs.getbifrost.ai/providers/performance.md) guide for detailed sizing recommendations.
+> See the [Performance Tuning](by-subject/bifrost/providers/bifrost-providers-performance.md) guide for detailed sizing recommendations.
 
 ## Tuning Checklist
 
@@ -114,6 +114,6 @@ Watch memory usage, GC pause times, and request latencies. Adjust settings based
 
 ## Related Documentation
 
-* [Performance Tuning](https://docs.getbifrost.ai/providers/performance.md) - Bifrost-specific performance configuration
+* [Performance Tuning](by-subject/bifrost/providers/bifrost-providers-performance.md) - Bifrost-specific performance configuration
 * [Helm Deployment](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm.md) - Kubernetes deployment with Helm
 * [Multi-Node Setup](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-how-to-multinode.md) - Scaling across multiple instances

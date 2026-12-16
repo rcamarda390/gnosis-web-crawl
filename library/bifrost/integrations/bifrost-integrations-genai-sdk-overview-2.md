@@ -121,5 +121,5 @@ The Google GenAI integration supports all features that are available in both th
 ## Next Steps
 
 * [OpenAI SDK](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-overview.md) - GPT integration patterns
-* [Configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md) - Bifrost setup and configuration
+* [Configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md) - Bifrost setup and configuration
 * [Core Features](https://docs.getbifrost.ai/features/) - Advanced Bifrost capabilities

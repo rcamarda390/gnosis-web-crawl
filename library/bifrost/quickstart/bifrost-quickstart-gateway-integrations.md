@@ -84,5 +84,5 @@ Now that you understand integrations, explore these related topics:
 ### Advanced Topics
 
 * [Core Features](https://docs.getbifrost.ai/features/) - Governance, caching, and observability
-* [Architecture](https://docs.getbifrost.ai/architecture/) - How Bifrost works internally
+* [Architecture](by-subject/bifrost/general/bifrost-architecture.md) - How Bifrost works internally
 * [Deployment](https://docs.getbifrost.ai/deployment-guides) - Production setup and scaling

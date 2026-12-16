@@ -30,7 +30,7 @@ relates_to:
 | rate_limit_id | No | Attach a rate limit |
 | calendar_aligned | No | Snap budget resets to day/week/month/year boundaries |
 | allow_all_providers | No | Default false. When true, the key can use every provider, including ones added later. Listed provider_configs retain their per-provider model/key/budget/rate-limit rules. Providers without an entry get all models, all keys, and no per-provider limits |
-| disable_content_logging | No | Tri-state. Omit to inherit client.disable_content_logging. true keeps this key's request and response content out of the log store (unless an allowed x-bf-disable-content-logging: false header re-enables it for one request) and out of observability connector export. false stores content for this key even when the client setting is true. A project the request is scoped to can override it. See [Content Logging](https://docs.getbifrost.ai/features/observability/content-logging.md) |
+| disable_content_logging | No | Tri-state. Omit to inherit client.disable_content_logging. true keeps this key's request and response content out of the log store (unless an allowed x-bf-disable-content-logging: false header re-enables it for one request) and out of observability connector export. false stores content for this key even when the client setting is true. A project the request is scoped to can override it. See [Content Logging](by-subject/bifrost/features/bifrost-features-observability-content-logging.md) |
 | provider_configs | No | Allowed provider/model/key combinations (empty = deny all, unless allow_all_providers is true) |
 
 ## Provider Config Fields
@@ -68,7 +68,7 @@ Budgets cap cumulative spend (in USD) for an owning governance entity over a rol
 | id | Yes | Unique budget ID |
 | max_limit | Yes | Maximum spend in USD |
 | reset_duration | Yes | Window length: "30s", "5m", "1h", "1d", "1w", "1M", "1Q", "1Y" |
-| reset_config | No | Quarterly windows only. { "quarter_start_month": 4 } sets the first month of Q1. Values are integers from 1 through 12; omit the field for January. See [Quarterly budgets](https://docs.getbifrost.ai/features/governance/budget-and-limits.md#quarterly-budgets-and-fiscal-quarters) |
+| reset_config | No | Quarterly windows only. { "quarter_start_month": 4 } sets the first month of Q1. Values are integers from 1 through 12; omit the field for January. See [Quarterly budgets](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits.md) |
 | team_id | No | Attach to a team. Set this on the budget; teams do not have budget_id |
 | virtual_key_id | No | Attach to a virtual key |
 | provider_config_id | No | Attach to a provider config ID |

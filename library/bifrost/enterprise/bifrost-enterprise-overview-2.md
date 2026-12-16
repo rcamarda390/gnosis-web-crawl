@@ -90,7 +90,7 @@ Once policy and access are wired up, move from a single-node install to a cluste
 
 For workflows the built-in features don't cover, write a custom plugin.
 
-> [card] [Writing Go Plugins](https://docs.getbifrost.ai/plugins/writing-go-plugin.md)
+> [card] [Writing Go Plugins](by-subject/bifrost/plugins/bifrost-plugins-writing-go-plugin.md)
 >
 > Build native plugins for organization-specific workflows and business logic.
 

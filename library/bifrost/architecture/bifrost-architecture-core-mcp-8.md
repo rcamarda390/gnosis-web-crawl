@@ -130,4 +130,4 @@ Hybrid Approach:
 * Failover: Use local fallbacks when remote services are unavailable
 * Optimization: Route tool calls to most appropriate execution environment
 
-> 📖 MCP Development: [Tool Development Guide →](https://docs.getbifrost.ai/mcp/overview.md)
+> 📖 MCP Development: [Tool Development Guide →](by-subject/bifrost/mcp/bifrost-mcp-overview.md)

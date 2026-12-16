@@ -64,7 +64,7 @@ Advanced capabilities for teams running production AI systems at scale. Enterpri
 >
 > High-availability with automatic service discovery, gossip-based sync, and zero-downtime deployments.
 
-> [card] [Identity Providers (Okta, Entra)](https://docs.getbifrost.ai/enterprise/advanced-governance.md)
+> [card] [Identity Providers (Okta, Entra)](by-subject/bifrost/enterprise/bifrost-enterprise-advanced-governance.md)
 >
 > OpenID Connect integration, user-level governance, team sync, and compliance frameworks.
 

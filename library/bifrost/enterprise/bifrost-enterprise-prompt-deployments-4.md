@@ -78,7 +78,7 @@ Fix: enable the governance plugin and configure budgets or rate limits for the p
 
 ## Next steps
 
-* [Prompt Repository](https://docs.getbifrost.ai/features/prompt-repository/playground.md) - author prompts, commit versions, and find a prompt's ID.
-* [Prompts plugin](https://docs.getbifrost.ai/features/prompt-repository/prompts-plugin.md) - how committed versions are injected into requests, and the header contract.
-* [Routing rules](https://docs.getbifrost.ai/features/governance/routing.md) - the same CEL builder applied to provider and model selection.
+* [Prompt Repository](by-subject/bifrost/features/bifrost-features-prompt-repository-playground.md) - author prompts, commit versions, and find a prompt's ID.
+* [Prompts plugin](by-subject/bifrost/features/bifrost-features-prompt-repository-prompts-plugin.md) - how committed versions are injected into requests, and the header contract.
+* [Routing rules](by-subject/bifrost/features/bifrost-features-governance-routing.md) - the same CEL builder applied to provider and model selection.
 * [RBAC](by-subject/bifrost/enterprise/bifrost-enterprise-rbac.md) - grant or restrict deployment management per role.

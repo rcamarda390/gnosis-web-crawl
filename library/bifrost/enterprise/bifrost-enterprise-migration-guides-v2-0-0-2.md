@@ -34,7 +34,7 @@ The practical implication: under SCIM, protection for the custom-plugin-path end
 
 ## Plugin Transport Hooks: New Pre-Auth Phase
 
-OSS v2.0.0 adds HTTPTransportPreAuthHook, which runs before the transport authenticates a request, and moves HTTPTransportPreHook to run after authentication (see [Breaking Change 4](https://docs.getbifrost.ai/migration-guides/v2.0.0.md#breaking-change-4-httptransportprehook-now-runs-after-authentication)). On Enterprise the ordering half of that change is not new — HTTPTransportPreHook has run after the SCIM and API-key middlewares since the release that introduced the desktop agent. What is new is a phase that runs *before* them.
+OSS v2.0.0 adds HTTPTransportPreAuthHook, which runs before the transport authenticates a request, and moves HTTPTransportPreHook to run after authentication (see [Breaking Change 4](by-subject/bifrost/migration-guides/bifrost-migration-guides-v2-0-0.md)). On Enterprise the ordering half of that change is not new — HTTPTransportPreHook has run after the SCIM and API-key middlewares since the release that introduced the desktop agent. What is new is a phase that runs *before* them.
 
 Who is affected: any custom plugin that supplies a credential — deriving a virtual key from an upstream identity header, rewriting an Authorization header — from HTTPTransportPreHook.
 

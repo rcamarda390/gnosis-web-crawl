@@ -33,7 +33,7 @@ There are two ways headers get captured into log metadata:
 
 Both methods can be used together - configured headers and x-bf-lh-* headers are merged into the same metadata map.
 
-Requests made with a virtual key that has [metadata](https://docs.getbifrost.ai/features/governance/virtual-keys.md#metadata-per-key) also get the key's metadata in the same map. The key's values are applied last, so on a key collision they override header values.
+Requests made with a virtual key that has [metadata](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) also get the key's metadata in the same map. The key's values are applied last, so on a key collision they override header values.
 
 ## Configuring Logging Headers
 
@@ -119,7 +119,7 @@ Log Entry with Metadata
 
 ## Combining with Required Headers
 
-[Required headers](https://docs.getbifrost.ai/features/governance/required-headers.md) and logging headers serve different purposes and can be used together:
+[Required headers](by-subject/bifrost/features/bifrost-features-governance-required-headers.md) and logging headers serve different purposes and can be used together:
 
 | Feature | Purpose | Effect on Request |
 | - | - | - |

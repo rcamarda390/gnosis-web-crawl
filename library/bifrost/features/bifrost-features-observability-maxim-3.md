@@ -21,5 +21,5 @@ relates_to:
 Now that you have observability set up with the Maxim plugin, explore these related topics:
 
 * [Tracing](by-subject/bifrost/features/bifrost-features-observability-default.md) - Deep-dive into request/response logging and correlation
-* [Telemetry](https://docs.getbifrost.ai/features/telemetry.md) - Prometheus metrics, dashboards, and alerting
-* [Governance](https://docs.getbifrost.ai/features/governance/virtual-keys.md) - Virtual keys, per-team controls, and usage limits
+* [Telemetry](by-subject/bifrost/features/bifrost-features-telemetry.md) - Prometheus metrics, dashboards, and alerting
+* [Governance](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) - Virtual keys, per-team controls, and usage limits

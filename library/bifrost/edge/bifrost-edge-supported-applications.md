@@ -53,54 +53,54 @@ Request support for an application
 
 ## Providers
 
-Edge governs traffic to every provider Bifrost supports, so requests from any tool pointed at them stay under your policies. See the full capability matrix in [Supported providers](https://docs.getbifrost.ai/providers/supported-providers/overview.md).
+Edge governs traffic to every provider Bifrost supports, so requests from any tool pointed at them stay under your policies. See the full capability matrix in [Supported providers](by-subject/bifrost/providers/bifrost-providers-supported-providers-overview.md).
 
-> [card] [OpenAI](https://docs.getbifrost.ai/providers/supported-providers/openai.md)
+> [card] [OpenAI](by-subject/bifrost/providers/bifrost-providers-supported-providers-openai.md)
 
-> [card] [Anthropic](https://docs.getbifrost.ai/providers/supported-providers/anthropic.md)
+> [card] [Anthropic](by-subject/bifrost/providers/bifrost-providers-supported-providers-anthropic.md)
 
-> [card] [Azure OpenAI](https://docs.getbifrost.ai/providers/supported-providers/azure.md)
+> [card] [Azure OpenAI](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure.md)
 
-> [card] [AWS Bedrock](https://docs.getbifrost.ai/providers/supported-providers/bedrock.md)
+> [card] [AWS Bedrock](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock.md)
 
-> [card] [Google Gemini](https://docs.getbifrost.ai/providers/supported-providers/gemini.md)
+> [card] [Google Gemini](by-subject/bifrost/providers/bifrost-providers-supported-providers-gemini.md)
 
-> [card] [Vertex AI](https://docs.getbifrost.ai/providers/supported-providers/vertex.md)
+> [card] [Vertex AI](by-subject/bifrost/providers/bifrost-providers-supported-providers-vertex.md)
 
-> [card] [Cerebras](https://docs.getbifrost.ai/providers/supported-providers/cerebras.md)
+> [card] [Cerebras](by-subject/bifrost/providers/bifrost-providers-supported-providers-cerebras.md)
 
-> [card] [Cohere](https://docs.getbifrost.ai/providers/supported-providers/cohere.md)
+> [card] [Cohere](by-subject/bifrost/providers/bifrost-providers-supported-providers-cohere.md)
 
-> [card] [Databricks](https://docs.getbifrost.ai/providers/supported-providers/databricks.md)
+> [card] [Databricks](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks.md)
 
-> [card] [ElevenLabs](https://docs.getbifrost.ai/providers/supported-providers/elevenlabs.md)
+> [card] [ElevenLabs](by-subject/bifrost/providers/bifrost-providers-supported-providers-elevenlabs.md)
 
-> [card] [Fireworks](https://docs.getbifrost.ai/providers/supported-providers/fireworks.md)
+> [card] [Fireworks](by-subject/bifrost/providers/bifrost-providers-supported-providers-fireworks.md)
 
-> [card] [Groq](https://docs.getbifrost.ai/providers/supported-providers/groq.md)
+> [card] [Groq](by-subject/bifrost/providers/bifrost-providers-supported-providers-groq.md)
 
-> [card] [Hugging Face](https://docs.getbifrost.ai/providers/supported-providers/huggingface.md)
+> [card] [Hugging Face](by-subject/bifrost/providers/bifrost-providers-supported-providers-huggingface.md)
 
-> [card] [Mistral](https://docs.getbifrost.ai/providers/supported-providers/mistral.md)
+> [card] [Mistral](by-subject/bifrost/providers/bifrost-providers-supported-providers-mistral.md)
 
-> [card] [Nebius](https://docs.getbifrost.ai/providers/supported-providers/nebius.md)
+> [card] [Nebius](by-subject/bifrost/providers/bifrost-providers-supported-providers-nebius.md)
 
-> [card] [Ollama](https://docs.getbifrost.ai/providers/supported-providers/ollama.md)
+> [card] [Ollama](by-subject/bifrost/providers/bifrost-providers-supported-providers-ollama.md)
 
-> [card] [OpenRouter](https://docs.getbifrost.ai/providers/supported-providers/openrouter.md)
+> [card] [OpenRouter](by-subject/bifrost/providers/bifrost-providers-supported-providers-openrouter.md)
 
-> [card] [Parasail](https://docs.getbifrost.ai/providers/supported-providers/parasail.md)
+> [card] [Parasail](by-subject/bifrost/providers/bifrost-providers-supported-providers-parasail.md)
 
-> [card] [Perplexity](https://docs.getbifrost.ai/providers/supported-providers/perplexity.md)
+> [card] [Perplexity](by-subject/bifrost/providers/bifrost-providers-supported-providers-perplexity.md)
 
 ## Providers (cont. 1)
 
-> [card] [Replicate](https://docs.getbifrost.ai/providers/supported-providers/replicate.md)
+> [card] [Replicate](by-subject/bifrost/providers/bifrost-providers-supported-providers-replicate.md)
 
-> [card] [Runway](https://docs.getbifrost.ai/providers/supported-providers/runway.md)
+> [card] [Runway](by-subject/bifrost/providers/bifrost-providers-supported-providers-runway.md)
 
-> [card] [SGLang](https://docs.getbifrost.ai/providers/supported-providers/sgl.md)
+> [card] [SGLang](by-subject/bifrost/providers/bifrost-providers-supported-providers-sgl.md)
 
-> [card] [vLLM](https://docs.getbifrost.ai/providers/supported-providers/vllm.md)
+> [card] [vLLM](by-subject/bifrost/providers/bifrost-providers-supported-providers-vllm.md)
 
-> [card] [xAI](https://docs.getbifrost.ai/providers/supported-providers/xai.md)
+> [card] [xAI](by-subject/bifrost/providers/bifrost-providers-supported-providers-xai.md)

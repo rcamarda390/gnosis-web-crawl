@@ -21,4 +21,4 @@ relates_to:
 * [OpenTelemetry (OTel)](by-subject/bifrost/features/bifrost-features-observability-otel.md) — Stream traces to any OTLP-compatible backend.
 * [Datadog](by-subject/bifrost/features/bifrost-features-observability-datadog.md) — Native Datadog APM and LLM Observability integration.
 * [Built-in Observability](by-subject/bifrost/features/bifrost-features-observability-default.md) — Local logging for development and simple deployments.
-* [Telemetry](https://docs.getbifrost.ai/features/telemetry.md) — Prometheus metrics and dashboards.
+* [Telemetry](by-subject/bifrost/features/bifrost-features-telemetry.md) — Prometheus metrics and dashboards.

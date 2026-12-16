@@ -38,7 +38,7 @@ relates_to:
 
 ## Matching rules
 
-Matching rules are [CEL](https://github.com/google/cel-spec) expressions, the same language used by [routing rules](https://docs.getbifrost.ai/features/governance/routing.md). An expression must evaluate to a boolean. These variables are available:
+Matching rules are [CEL](https://github.com/google/cel-spec) expressions, the same language used by [routing rules](by-subject/bifrost/features/bifrost-features-governance-routing.md). An expression must evaluate to a boolean. These variables are available:
 
 | Variable | Type | Description |
 | - | - | - |
@@ -73,7 +73,7 @@ provider == "anthropic" && budget_used >= 90.0
 
 > [!WARNING]
 >
-> tokens_used, request, and budget_used are 0.0 unless the [governance](https://docs.getbifrost.ai/features/governance/budget-and-limits.md) plugin is active to supply live usage. Without it, a rule like budget_used >= 90.0 never matches.
+> tokens_used, request, and budget_used are 0.0 unless the [governance](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits.md) plugin is active to supply live usage. Without it, a rule like budget_used >= 90.0 never matches.
 
 ## Traffic distribution
 

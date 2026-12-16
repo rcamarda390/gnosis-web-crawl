@@ -46,7 +46,7 @@ Runtime Phase:
 * Recovery: Automatic error recovery and degraded mode handling
 * Metrics: Real-time performance and health metrics collection
 
-> Plugin Lifecycle: [Plugin Management →](https://docs.getbifrost.ai/plugins/getting-started.md)
+> Plugin Lifecycle: [Plugin Management →](by-subject/bifrost/plugins/bifrost-plugins-getting-started.md)
 
 ## Request Processing Flow
 

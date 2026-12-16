@@ -37,7 +37,7 @@ relates_to:
 >
 > > [!NOTE]
 > >
-> > If you use PostgreSQL for Bifrost storage, ensure the database is UTF8 encoded. See [PostgreSQL UTF8 Requirement](https://docs.getbifrost.ai/quickstart/gateway/setting-up.md#postgresql-utf8-requirement).
+> > If you use PostgreSQL for Bifrost storage, ensure the database is UTF8 encoded. See [PostgreSQL UTF8 Requirement](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up.md).
 >
 > ## Step 1 - Add the Helm Repository
 >

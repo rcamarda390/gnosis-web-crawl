@@ -108,7 +108,7 @@ relates_to:
 >
 > > [!NOTE]
 > >
-> > aliases values can also be objects, not just plain strings. The object form lets you tag each alias with a canonical model_name (improves pricing/log attribution when the wire ID is opaque), a model_family for routing, and per-alias provider overrides like api_version or endpoint. See [Aliasing Models](https://docs.getbifrost.ai/providers/aliasing-models.md) for the full schema.
+> > aliases values can also be objects, not just plain strings. The object form lets you tag each alias with a canonical model_name (improves pricing/log attribution when the wire ID is opaque), a model_family for routing, and per-alias provider overrides like api_version or endpoint. See [Aliasing Models](by-subject/bifrost/providers/bifrost-providers-aliasing-models.md) for the full schema.
 >
 > Multi-region failover (two keys, different regions):
 >

@@ -83,7 +83,7 @@ Security Benefits:
 * Audit Trail - Track which tools are used by which requests
 * Risk Mitigation - Prevent access to dangerous operations
 
-> 📖 Tool Filtering: [MCP Tool Control →](https://docs.getbifrost.ai/mcp/filtering.md)
+> 📖 Tool Filtering: [MCP Tool Control →](by-subject/bifrost/mcp/bifrost-mcp-filtering.md)
 
 ## Async Tool Execution Architecture
 

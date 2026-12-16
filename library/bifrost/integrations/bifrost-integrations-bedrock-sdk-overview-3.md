@@ -19,6 +19,6 @@ relates_to:
 ## Next Steps
 
 * [Files and Batch API](by-subject/bifrost/integrations/bifrost-integrations-bedrock-sdk-files-and-batch.md) - S3-based file operations and batch processing
-* [What is an integration?](https://docs.getbifrost.ai/integrations/what-is-an-integration.md) - Core integration concepts
-* [Configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md) - Bedrock provider setup and API key management
+* [What is an integration?](by-subject/bifrost/integrations/bifrost-integrations-what-is-an-integration.md) - Core integration concepts
+* [Configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md) - Bedrock provider setup and API key management
 * [Core Features](https://docs.getbifrost.ai/features/) - Governance, semantic caching, and more

@@ -61,4 +61,4 @@ Open Diagnostics from the Edge tray first. It reports the current service, accou
 
 > [accordion] A Bifrost MCP tool says your Bifrost sign-in has expired
 >
-> Some MCP servers on the gateway act as you by exchanging your Bifrost sign-in ([Token Exchange](https://docs.getbifrost.ai/mcp/auth/token-exchange.md)). The Edge session keeps working without it, but those tools need a Bifrost sign-in in your browser that can still be refreshed. Open the Bifrost URL in the message, sign in, then retry the request.
+> Some MCP servers on the gateway act as you by exchanging your Bifrost sign-in ([Token Exchange](by-subject/bifrost/mcp/bifrost-mcp-auth-token-exchange.md)). The Edge session keeps working without it, but those tools need a Bifrost sign-in in your browser that can still be refreshed. Open the Bifrost URL in the message, sign in, then retry the request.

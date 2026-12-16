@@ -57,7 +57,7 @@ Map each Bifrost deployment name to its Bedrock model ID. Add only the models th
 >
 > Deployment mappings do not automatically expand a restricted provider key's model allowlist. If models is not *, include every deployment name in models exactly as it appears in deployments.
 
-See [AWS Bedrock](https://docs.getbifrost.ai/providers/supported-providers/bedrock.md) for provider behavior.
+See [AWS Bedrock](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock.md) for provider behavior.
 
 ## 2. Configure the virtual key
 

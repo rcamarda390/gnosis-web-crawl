@@ -58,7 +58,7 @@ As you build out your Dags, they are likely to get very complex, so Airflow prov
 
 ## Control Flow (cont. 1)
 
-There are also features for letting you easily pre-configure access to a central resource, like a datastore, in the form of [Connections & Hooks](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/connections.html), and for limiting concurrency, via [Pools](https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/pools.html).
+There are also features for letting you easily pre-configure access to a central resource, like a datastore, in the form of [Connections & Hooks](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-authoring-and-scheduling-connections.md), and for limiting concurrency, via [Pools](https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/pools.html).
 
 ## User interface
 

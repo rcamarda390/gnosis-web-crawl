@@ -42,7 +42,7 @@ relates_to:
 > >
 > > > [!WARNING]
 > > >
-> > > DefaultAzureCredential tries environment variables before Workload Identity. If the pod has AZURE_CLIENT_SECRET set together with AZURE_CLIENT_ID and AZURE_TENANT_ID (which the webhook injects), Bifrost authenticates with that client secret instead of the federated token, and Key Vault access fails. Give env vars used for other purposes, such as an [Azure provider](https://docs.getbifrost.ai/providers/supported-providers/azure.md) key, a different name.
+> > > DefaultAzureCredential tries environment variables before Workload Identity. If the pod has AZURE_CLIENT_SECRET set together with AZURE_CLIENT_ID and AZURE_TENANT_ID (which the webhook injects), Bifrost authenticates with that client secret instead of the federated token, and Key Vault access fails. Give env vars used for other purposes, such as an [Azure provider](by-subject/bifrost/providers/bifrost-providers-supported-providers-azure.md) key, a different name.
 >
 > > [tab] Service principal
 > >

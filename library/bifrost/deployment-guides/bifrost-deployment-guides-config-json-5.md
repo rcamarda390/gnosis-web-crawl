@@ -60,8 +60,8 @@ relates_to:
 
 ## Next Steps
 
-1. Configure [provider keys](https://docs.getbifrost.ai/providers/supported-providers/overview.md)
-2. Enable [plugins](https://docs.getbifrost.ai/plugins/getting-started.md)
+1. Configure [provider keys](by-subject/bifrost/providers/bifrost-providers-supported-providers-overview.md)
+2. Enable [plugins](by-subject/bifrost/plugins/bifrost-plugins-getting-started.md)
 3. Set up [observability](by-subject/bifrost/features/bifrost-features-observability-default.md)
-4. Configure [governance](https://docs.getbifrost.ai/features/governance/virtual-keys.md)
+4. Configure [governance](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md)
 5. Deploy [multiple nodes](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-how-to-multinode.md) with a shared config.json

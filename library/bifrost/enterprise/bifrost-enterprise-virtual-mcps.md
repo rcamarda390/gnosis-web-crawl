@@ -22,7 +22,7 @@ Virtual MCPs are curated, addressable bundles of MCP tools served at /mcp/<slug>
 
 > [!NOTE]
 >
-> Read [Virtual MCPs](https://docs.getbifrost.ai/mcp/virtual-mcps.md) first for the core concepts, the create flow, the API, and how vMCPs are consumed through the MCP and LLM gateways. This page covers only what enterprise adds on top.
+> Read [Virtual MCPs](by-subject/bifrost/mcp/bifrost-mcp-virtual-mcps.md) first for the core concepts, the create flow, the API, and how vMCPs are consumed through the MCP and LLM gateways. This page covers only what enterprise adds on top.
 
 Virtual MCPs were previously called MCP Tool Groups. The name changed; existing config keys and physical tables are preserved for backward compatibility.
 
@@ -63,7 +63,7 @@ The replicated entity type is virtual_mcp (the legacy mcp_tool_group type is sti
 
 ## Next steps
 
-* [Virtual MCPs](https://docs.getbifrost.ai/mcp/virtual-mcps.md) - Core concepts, create flow, API, and gateway consumption.
+* [Virtual MCPs](by-subject/bifrost/mcp/bifrost-mcp-virtual-mcps.md) - Core concepts, create flow, API, and gateway consumption.
 * [Access Profiles](by-subject/bifrost/enterprise/bifrost-enterprise-access-profiles.md) - Grant vMCPs to roles by reference.
 * [Data Access Control](by-subject/bifrost/enterprise/bifrost-enterprise-data-access-control.md) - Scope which vMCPs each operator can see.
 * [Clustering](by-subject/bifrost/enterprise/bifrost-enterprise-clustering.md) - How vMCP state replicates across nodes.

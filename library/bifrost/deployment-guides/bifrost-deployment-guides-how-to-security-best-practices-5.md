@@ -20,8 +20,8 @@ relates_to:
 
 * [Nginx reverse proxy](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-how-to-nginx-reverse-proxy.md)
 * [Enterprise security hardening](by-subject/bifrost/enterprise/bifrost-enterprise-moving-from-oss-security-hardening.md)
-* [Virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md)
-* [Budgets and limits](https://docs.getbifrost.ai/features/governance/budget-and-limits.md)
+* [Virtual keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md)
+* [Budgets and limits](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits.md)
 * [Security at Bifrost](by-subject/bifrost/general/bifrost-security.md): how Bifrost itself is built and scanned
 
 ## Provider endpoint URLs

@@ -63,6 +63,6 @@ Image generation and chat in Open WebUI powered by Bifrost
 
 ## Virtual Keys
 
-When Bifrost has [virtual key authentication](https://docs.getbifrost.ai/features/governance/virtual-keys.md) enabled, set API Key in the connection to your virtual key. This lets you enforce usage limits, budgets, and access control per user or team.
+When Bifrost has [virtual key authentication](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) enabled, set API Key in the connection to your virtual key. This lets you enforce usage limits, budgets, and access control per user or team.
 
 For team deployments, create separate Open WebUI connections (or use different API keys per connection) - each virtual key can have its own rate limits, budgets, and provider access rules configured in the Bifrost dashboard.
