@@ -46,15 +46,7 @@ MSYS_NO_PATHCONV=1 docker exec gnosis-mcp gnosis-mcp ingest /docs --embed
 
 Delta zip (build-vault only=...): unzip into an empty staging folder and over the vault folder, then ingest only the staging folder (homelab: docker cp it to /tmp/vault-delta in the container). Paths match the full vault, so keys match and later full ingests skip them by hash. Never --prune or --wipe a delta root: it holds only the delta.
 
-Worklab delta (zip on the Windows bastion, which reaches the worklab host; log in as adm_racamarda, sudo for file copies and docker; vault folder /usr/local/hrsc/gnosis-mcp/docs, mounted as /docs in the gnosis-mcp container). Replace <V> and <worklab-host>.
-
-Bastion (PowerShell): hash, then copy to the worklab host
-
-```powershell
-$zip = "$HOME\Downloads\gnosis-vault-worklab-<V>-delta.zip"
-Get-FileHash $zip -Algorithm SHA256
-scp $zip adm_racamarda@<worklab-host>:/tmp/
-```
+Worklab delta (log in to the worklab host as adm-racamarda, sudo for file copies and docker; vault folder /usr/local/hrsc/gnosis-mcp/docs, mounted as /docs in the gnosis-mcp container). Put the zip in /tmp/ on the worklab host. Replace <V>.
 
 Worklab host (bash): unzip into an empty staging folder (no unzip: python3 -m zipfile -e <zip> /tmp/vault-delta), check it is .md only, copy over the vault folder
 
@@ -85,10 +77,10 @@ sudo docker exec gnosis-mcp gnosis-mcp ingest /tmp/vault-delta --embed
 ```
 
 ```bash
-sudo docker exec -u root gnosis-mcp rm -rf /tmp/vault-delta; rm -rf /tmp/vault-delta /tmp/gnosis-vault-worklab-<V>-delta.zip
+cd ~; sudo docker exec -u root gnosis-mcp rm -rf /tmp/vault-delta; sudo rm -rf /tmp/vault-delta /tmp/gnosis-vault-worklab-<V>-delta.zip
 ```
 
-docker cp leaves root-owned files and docker exec runs as the container's non-root user, so the container rm needs -u root. The delta's root index.md is the full-vault index (every recipe subject), so copying it over the vault folder is correct. File count = build report delta count; get_graph_stats total_docs rises by about that. diff on the delta root may list the other documents as absent: expected, only --prune would act on it. --embed needs the embedding model offline on worklab; without it, drop --embed (keyword search only).
+docker cp leaves root-owned files and docker exec runs as the container's non-root user, so the container rm needs -u root. The zip in /tmp may belong to the account that copied it (racamarda), and /tmp only lets the owner delete, so the host rm needs sudo. The delta's root index.md is the full-vault index (every recipe subject), so copying it over the vault folder is correct. File count = build report delta count; get_graph_stats total_docs rises by about that. diff on the delta root may list the other documents as absent: expected, only --prune would act on it. --embed needs the embedding model offline on worklab; without it, drop --embed (keyword search only).
 
 --prune (drops DB documents whose file is not under /docs) and --wipe (empties the whole DB) only with the user's explicit OK. After ingest, get_graph_stats total_docs should match the build report's ingested count, give or take one. Back up hand-written files in C:/projects/vault (for example by-subject/homelab/) before emptying it: they are not in the library.
 
