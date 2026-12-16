@@ -73,7 +73,7 @@ sudo cp -r /tmp/vault-delta/. /usr/local/hrsc/gnosis-mcp/docs/
 Ingest only the delta, then clean up
 
 ```bash
-sudo docker exec gnosis-mcp rm -rf /tmp/vault-delta && sudo docker cp /tmp/vault-delta gnosis-mcp:/tmp/vault-delta
+sudo docker exec -u root gnosis-mcp rm -rf /tmp/vault-delta && sudo docker cp /tmp/vault-delta gnosis-mcp:/tmp/vault-delta
 ```
 
 ```bash
@@ -85,10 +85,10 @@ sudo docker exec gnosis-mcp gnosis-mcp ingest /tmp/vault-delta --embed
 ```
 
 ```bash
-sudo docker exec gnosis-mcp rm -rf /tmp/vault-delta; rm -rf /tmp/vault-delta /tmp/gnosis-vault-worklab-<V>-delta.zip
+sudo docker exec -u root gnosis-mcp rm -rf /tmp/vault-delta; rm -rf /tmp/vault-delta /tmp/gnosis-vault-worklab-<V>-delta.zip
 ```
 
-The delta's root index.md is the full-vault index (every recipe subject), so copying it over the vault folder is correct. File count = build report delta count; get_graph_stats total_docs rises by about that. diff on the delta root may list the other documents as absent: expected, only --prune would act on it. --embed needs the embedding model offline on worklab; without it, drop --embed (keyword search only).
+docker cp leaves root-owned files and docker exec runs as the container's non-root user, so the container rm needs -u root. The delta's root index.md is the full-vault index (every recipe subject), so copying it over the vault folder is correct. File count = build report delta count; get_graph_stats total_docs rises by about that. diff on the delta root may list the other documents as absent: expected, only --prune would act on it. --embed needs the embedding model offline on worklab; without it, drop --embed (keyword search only).
 
 --prune (drops DB documents whose file is not under /docs) and --wipe (empties the whole DB) only with the user's explicit OK. After ingest, get_graph_stats total_docs should match the build report's ingested count, give or take one. Back up hand-written files in C:/projects/vault (for example by-subject/homelab/) before emptying it: they are not in the library.
 
