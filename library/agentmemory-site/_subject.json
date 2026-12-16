@@ -1,0 +1,12 @@
+{
+ "name": "agentmemory-site",
+ "type": "llms",
+ "source_url": "https://www.agent-memory.dev/docs/llms.txt",
+ "source_version": "www.agent-memory.dev/docs snapshot 2026-12-16",
+ "capture": "crawled",
+ "snapshot_date": null,
+ "last_checked": "2026-12-16",
+ "last_changed": "2026-12-16",
+ "pages": 80,
+ "files": 185
+}

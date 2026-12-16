@@ -359,6 +359,15 @@
       "base_url": "https://v1-35.docs.kubernetes.io/docs/reference/kubectl/generated",
       "version_label": "kubectl v1.35 command reference snapshot",
       "snapshot_date": "2026-12-10"
+    },
+    {
+      "name": "agentmemory-site",
+      "type": "llms",
+      "index": "https://www.agent-memory.dev/docs/llms.txt",
+      "exclude": [
+        "\\.txt$"
+      ],
+      "version_label": "www.agent-memory.dev/docs snapshot"
     }
   ]
 }

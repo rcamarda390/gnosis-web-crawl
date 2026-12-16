@@ -59,6 +59,7 @@ atlassian-mcp   llms         mcp-atlassian.soomiles.com/llms.txt
 gitlab          llms         docs.gitlab.com latest: /user, /ci, /releases/19
 airflow         sphinx_html  stable index.html, best-practices.html
 agentmemory     github_docs  rohitg00/agentmemory  README.md, docs/
+agentmemory-site llms        www.agent-memory.dev/docs/llms.txt: the docs site (quickstart, integrations, guides, recipes, API reference, CLI, MCP tools, changelog). Different pages from the repo's docs/
 claude-code-hooks llms       code.claude.com/docs/llms.txt: hooks.md, hooks-guide.md only
 cline           llms         docs.cline.bot/llms.txt: Configurations pages (tools, rules, skills, plugins, MCP, hooks, scheduling, connectors, clineignore) plus /sdk/plugins
 aws-cli         llms         docs.aws.amazon.com/cli/latest/userguide/llms.txt (.md endpoints), full.md and document-history.md excluded

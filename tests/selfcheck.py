@@ -214,6 +214,7 @@ assert [i for _, i, _ in sync.fenced(["````", "```", "x", "```", "````", "y"])] 
 lm = {sync.norm("https://x.dev/guide/a"): "by-subject/s/g/s-guide-a.md"}
 t = sync.rewrite_links("[a](a.md#h) [b](../nope.md) [c](#top) [m](mailto:z@x.dev)\n```\n[a](a.md)\n```", "https://x.dev/guide/index", lm)
 assert t == "[a](by-subject/s/g/s-guide-a.md) [b](https://x.dev/nope.md) c [m](mailto:z@x.dev)\n```\n[a](a.md)\n```", t
+assert sync.norm("https://www.x.dev/guide/a.md") == sync.norm("https://x.dev/guide/a")
 # 13. strip_boilerplate: toc, footer, rules, shortcodes, JSX wrappers go; callout text, labels, tab titles stay; fences untouched
 t = sync.strip_boilerplate("# T\n\n## Table of contents\n\n- [A](#a)\n- [B](#b)\n- [C](#c)\n\n***\n\n{{< history >}}\n\n- Introduced in 17.0.\n\n{{< /history >}}\n"
                            "<Note>\n  Be careful.\n</Note>\n\n<Tabs>\n  <Tab title=\"Web UI\">\n    Click save.\n  </Tab>\n</Tabs>\n"

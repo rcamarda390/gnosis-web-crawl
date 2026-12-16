@@ -1,0 +1,49 @@
+---
+title: "agentmemory changelog and release notes: Bug fixes"
+category: docs
+audience: agent
+tags: ["agentmemory-site"]
+source_url: https://www.agent-memory.dev/docs/changelog/overview.md
+last_reviewed: 2026-12-16
+verified_against: "www.agent-memory.dev/docs snapshot 2026-12-16"
+task: "Use agentmemory changelog and release notes: Bug fixes."
+relates_to:
+  - by-subject/agentmemory-site/docs/agentmemory-site-docs-changelog-overview.md
+  - by-subject/agentmemory-site/docs/agentmemory-site-docs-changelog-overview-4.md
+  - by-subject/agentmemory-site/docs/agentmemory-site-docs-changelog-overview-6.md
+---
+
+# agentmemory changelog and release notes
+
+> Source: https://www.agent-memory.dev/docs/changelog/overview.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use agentmemory changelog and release notes: Bug fixes.
+
+## Bug fixes
+
+\* Superseded and wiped memories leave the search index, and flow-compressed and auto-paged memories are searchable.
+\* Compression no longer fails for good when the model leaves a raw & or < in its answer, as in 2>&1 or Vec.
+\* Scheduled reflection stops starting LLM calls when the next one would not fit its budget, and skips groups of memories that have not changed since the last run.
+\* Delete, evict, auto-forget, and retention paths hold the same lock as saves, so two writers no longer lose each other's changes.
+\* The offline hook spool keeps files it could not read. A 404 from the server during a restart no longer deletes the observation; it is retried.
+\* Replayed OpenCode capture events are stored once.
+\* A client that closes the stdio MCP server no longer writes an entry to mcp-crash.log.
+\* memory\_save accepts concepts and files as arrays and forwards ttlDays and sourceObservationIds.
+\* Consolidation reinforces a fact that the model only reworded, instead of storing a copy.
+\* Function health follows the last 10 calls, so a fixed provider clears the warning.
+\* agentmemory connect works on native Windows. connect and status say when an agent is connected with MCP only and captures nothing on its own.
+\* pi recall injects the narrative of each result, and saved memories come before raw observations. See [pi](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-pi.md).
+\* Tool observations keep the subagent id and type that Claude Code hooks send.
+\*\*November 9, 2026\*\*
+Large stores keep working past 64 MiB, search returns every matching saved memory, and hook context reaches the model again.
+
+## Upgrade notes
+
+\* \*\*New engine pin.\*\* agentmemory pins iii 0.25.1. The first start after the upgrade installs it. See [Upgrade](by-subject/agentmemory-site/docs/agentmemory-site-docs-upgrade.md).
+\* \*\*Large lists page.\*\* GET /agentmemory/memories and GET /agentmemory/relations without limit return 413 with a paging hint when the full list is too large. Use ?limit=N and nextCursor.
+\* \*\*Docker needs the provider name.\*\* The Compose files now forward AGENTMEMORY\_LLM\_PROVIDER. A provider key alone does not turn on LLM features. See [Docker](by-subject/agentmemory-site/docs/agentmemory-site-docs-recipes-docker.md).
+
+## New features
+
+\* \*\*Stores above 64 MiB keep working.\*\* Large reads page through the store instead of loading it in one piece.
+\* \*\*Session date filters.\*\* GET /agentmemory/sessions filters by startedAfter, startedBefore, endedAfter, and endedBefore.
+\* \*\*AGENTMEMORY\_SUMMARY\_TIMEOUT\_MS\*\* sets the summary budget for large sessions on slow or local models.
+\* \*\*Orphaned facets.\*\* memory\_diagnose and memory\_heal find and remove facets whose target was deleted.

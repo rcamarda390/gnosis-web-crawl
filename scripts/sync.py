@@ -719,8 +719,8 @@ LINK = re.compile(r"(?<!!)\[([^\]\n]*)\]\(([^)\s]+)\)")
 
 
 def norm(url):
-    u = urllib.parse.urlparse(url)
-    return u.netloc.lower() + re.sub(r"(/_?index)?(\.mdx?|\.html)?/?$", "", u.path)
+    u = urllib.parse.urlparse(url)  # www.x.dev and x.dev are one site (agent-memory.dev pages link without www)
+    return u.netloc.lower().removeprefix("www.") + re.sub(r"(/_?index)?(\.mdx?|\.html)?/?$", "", u.path)
 
 
 def link_map(st):
