@@ -1,12 +1,12 @@
 ---
-title: "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 6)"
+title: "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 4)"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 6)."
+task: "Use LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 4)."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration.md
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration-11.md
@@ -15,82 +15,75 @@ relates_to:
 
 # LangChain Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 6).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 4).
 
-## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 6)
+## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 4)
 
-    - authConfig: object
-      - authType: string. One of: AUTH_TYPE_UNSPECIFIED, NO_AUTH, API_KEY_AUTH, HTTP_BASIC_AUTH, GOOGLE_SERVICE_ACCOUNT_AUTH, OAUTH, OIDC_AUTH
-      - apiKeyConfig: object
-      - googleServiceAccountConfig: object
-      - httpBasicAuthConfig: object
-      - oauthConfig: object
-      - oidcConfig: object
-  - urlContext: object. Tool to support URL context retrieval
-  - computerUse: object
-    - environment: string. The environment being operated. One of: ENVIRONMENT_UNSPECIFIED, ENVIRONMENT_BROWSER
-- toolConfig: object
-  - functionCallingConfig: object
-    - mode: string. Function calling mode. One of: MODE_UNSPECIFIED, AUTO, ANY, NONE, VALIDATED
-    - allowedFunctionNames: array of string. Function names to call when mode is ANY
-  - retrievalConfig: object
-    - latLng: object
-      - latitude: number. Latitude in degrees [-90.0, +90.0]
-      - longitude: number. Longitude in degrees [-180.0, +180.0]
-    - languageCode: string
-- cachedContent: string. Cached content resource name
-- labels: object, map of string to string. Labels for the request
-- requests: array of GeminiEmbeddingRequest. Batch embedding requests
-  - model: string
-  - content: GeminiContent
-    - (fields of GeminiContent listed above)
-  - taskType: string
-  - title: string
-  - outputDimensionality: integer
-- fallbacks: array of string
+    - thinkingBudget: integer. Thinking budget in tokens
+    - thinkingLevel: string. Thinking level preset. One of: THINKING_LEVEL_UNSPECIFIED, LOW, HIGH
+  - frequencyPenalty: number. Frequency penalty for token generation
+  - presencePenalty: number. Presence penalty for token generation
+  - seed: integer. Seed for deterministic generation
+  - logprobs: integer. Number of log probabilities to return
+  - responseLogprobs: boolean. If true, export logprobs results in response
+  - audioTimestamp: boolean. If enabled, audio timestamp will be included in request
+  - mediaResolution: string. Media resolution specification
+  - routingConfig: object
+    - autoMode: object
+      - modelRoutingPreference: string. Model routing preference
+    - manualMode: object
+      - modelName: string. Model name to use
+  - modelSelectionConfig: object
+    - featureSelectionPreference: string. Options for feature selection preference
+  - enableAffectiveDialog: boolean. If enabled, model will detect emotions and adapt responses
+- safetySettings: array of object
+  - category: string. Harm category
+  - threshold: string. The harm block threshold
+  - method: string. Determines if harm block uses probability or probability and severity scores
+- tools: array of object
+  - functionDeclarations: array of object
+    - name: string. Function name. Must start with letter/underscore, a-z, A-Z, 0-9, underscores, dots, dashes. Max 64 chars
+    - description: string. Description and purpose of the function
+    - parameters: GeminiSchema. Schema object for defining input/output data types (OpenAPI 3.0 subset)
+      - (fields of GeminiSchema listed above)
+    - parametersJsonSchema: object. Alternative to parameters using JSON Schema format
+    - response: GeminiSchema. Schema object for defining input/output data types (OpenAPI 3.0 subset)
+      - (fields of GeminiSchema listed above)
+    - responseJsonSchema: object. Alternative to response using JSON Schema format
 
-## POST /langchain/genai/v1beta/models/{model}:generateContent: responses
+## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 5)
 
-Response 200: Successful response
-
-Content type: application/json. Schema: GeminiGenerationResponse
-
-## POST /langchain/genai/v1beta/models/{model}:generateContent: responses (cont. 1)
-
-- candidates: array of object
-  - content: GeminiContent
-    - (fields of GeminiContent listed above)
-  - finishReason: string. One of: FINISH_REASON_UNSPECIFIED, STOP, MAX_TOKENS, SAFETY, RECITATION, LANGUAGE, OTHER, BLOCKLIST, PROHIBITED_CONTENT, SPII, MALFORMED_FUNCTION_CALL, IMAGE_SAFETY, UNEXPECTED_TOOL_CALL
-  - finishMessage: string. Human-readable finish message
-  - tokenCount: integer. Number of tokens for this candidate
-  - safetyRatings: array of object
-    - category: string. Harm category
-    - probability: string. Harm probability level
-    - probabilityScore: number. Harm probability score
-    - severity: string. Harm severity level
-    - severityScore: number. Harm severity score
-    - blocked: boolean. Whether content was filtered
-    - overwrittenThreshold: string. Overwritten threshold for safety category (for Gemini 2.0 image output with minors detected)
-  - citationMetadata: object. Source attribution of the generated content
-  - index: integer. Index of the candidate
-  - groundingMetadata: object. Metadata specifying sources used to ground generated content
-  - urlContextMetadata: object
-    - urlMetadata: array of object
-      - retrievedUrl: string
-      - urlRetrievalStatus: string
-  - avgLogprobs: number. Average log probability score of the candidate
-  - logprobsResult: object
-    - chosenCandidates: array of object
-      - token: string. The candidate's token string value
-      - tokenId: integer. The candidate's token ID value
-      - logProbability: number. The candidate's log probability
-    - topCandidates: array of object
-      - candidates: array of object
-- promptFeedback: object
-  - blockReason: string
-  - blockReasonMessage: string. Human-readable block reason message
-  - safetyRatings: array of object
-    - category: string. Harm category
-    - probability: string. Harm probability level
-    - probabilityScore: number. Harm probability score
-    - severity: string. Harm severity level
+    - behavior: string. Function behavior mode. BLOCKING waits for response, NON_BLOCKING continues conversation. One of: UNSPECIFIED, BLOCKING, NON_BLOCKING
+  - googleSearch: object
+    - timeRangeFilter: object
+      - startTime: string (date-time)
+      - endTime: string (date-time)
+    - excludeDomains: array of string. List of domains to exclude from search results (max 2000)
+  - googleSearchRetrieval: object
+    - dynamicRetrievalConfig: object
+      - mode: string. The mode of the predictor for dynamic retrieval
+      - dynamicThreshold: number. Threshold for dynamic retrieval
+  - retrieval: object
+    - disableAttribution: boolean. Deprecated. This option is no longer supported. Deprecated
+    - externalApi: object
+      - endpoint: string. The endpoint of the external API
+      - apiSpec: string. One of: API_SPEC_UNSPECIFIED, SIMPLE_SEARCH, ELASTIC_SEARCH
+      - authConfig: object
+      - elasticSearchParams: object
+    - vertexAiSearch: object
+      - datastore: string. Fully-qualified Vertex AI Search data store resource ID
+      - engine: string. Fully-qualified Vertex AI Search engine resource ID
+      - filter: string. Filter strings to be passed to the search API
+      - maxResults: integer. Number of search results to return (max 10, default 10)
+      - dataStoreSpecs: array of object
+    - vertexRagStore: object
+      - ragCorpora: array of string. Deprecated. Use ragResources instead. Deprecated
+      - ragResources: array of object
+      - ragRetrievalConfig: object
+      - similarityTopK: integer. Number of top k results to return from selected corpora
+      - storeContext: boolean. For Gemini Multimodal Live API - memorize interactions
+      - vectorDistanceThreshold: number. Only return results with vector distance smaller than threshold
+  - codeExecution: object. Enables code execution by the model
+  - enterpriseWebSearch: object
+    - excludeDomains: array of string. List of domains to exclude (max 2000)
+  - googleMaps: object

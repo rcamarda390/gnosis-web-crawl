@@ -1,12 +1,12 @@
 ---
-title: "PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse-stream: request body (cont. 1)"
+title: "PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse-stream: parameters"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#pydanticai-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse-stream: request body (cont. 1)."
+task: "Use PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse-stream: parameters."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-pydanticai-integration.md
   - by-subject/bifrost-api/general/bifrost-api-pydanticai-integration-3.md
@@ -15,7 +15,19 @@ relates_to:
 
 # PydanticAI Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#pydanticai-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse-stream: request body (cont. 1).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#pydanticai-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse-stream: parameters.
+
+## POST /pydanticai/bedrock/model/{modelId}/converse-stream: parameters
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| modelId | path | yes | string | Model ID |
+
+## POST /pydanticai/bedrock/model/{modelId}/converse-stream: request body
+
+Required: yes.
+
+Content type: application/json. Schema: BedrockConverseRequest
 
 ## POST /pydanticai/bedrock/model/{modelId}/converse-stream: request body (cont. 1)
 

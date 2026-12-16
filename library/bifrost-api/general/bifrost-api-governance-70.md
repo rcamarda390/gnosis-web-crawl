@@ -55,7 +55,14 @@ relates_to:
 
 Response 400: Invalid request (empty or missing IDs). Schema: BifrostError
 
-Response 500: All requested rotations failed; per-ID reasons are reported in errors. Schema: object
+Response 500: All requested rotations failed; per-ID reasons are reported in errors
+
+Content type: application/json. Schema: object
+
+- message: string, required
+- virtual_keys: array of VirtualKey, required. Always empty when every rotation failed
+  - (fields of VirtualKey listed above)
+- errors: object, map of string to string, required. Map of virtual key ID to failure reason
 
 ## GET /api/governance/virtual-keys/{vk_id}
 

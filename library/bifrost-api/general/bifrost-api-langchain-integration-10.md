@@ -1,12 +1,12 @@
 ---
-title: "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 2)"
+title: "LangChain Integration: GET /langchain/genai/v1beta/models"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 2)."
+task: "Use LangChain Integration: GET /langchain/genai/v1beta/models."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration.md
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration-9.md
@@ -15,67 +15,95 @@ relates_to:
 
 # LangChain Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 2).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: GET /langchain/genai/v1beta/models.
 
-## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 2)
+## GET /langchain/genai/v1beta/models
 
-      - code: string. The code to be executed
-    - codeExecutionResult: object
-      - outcome: string. Outcome of the code execution. One of: OUTCOME_UNSPECIFIED, OUTCOME_OK, OUTCOME_FAILED, OUTCOME_DEADLINE_EXCEEDED
-      - output: string. Contains stdout when successful, stderr or other description otherwise
-    - videoMetadata: object
-      - fps: number. Frame rate of the video. Range is (0.0, 24.0]
-      - startOffset: string. Start offset of the video
-      - endOffset: string. End offset of the video
-    - mediaResolution: object. Per-part media resolution, overriding generationConfig.mediaResolution for this part alone. Supported on Gemini 3 and later; MEDIA_RESOLUTION_ULTRA_HIGH is image-only.
-      - level: string. The tokenization quality used for the given media. One of: MEDIA_RESOLUTION_UNSPECIFIED, MEDIA_RESOLUTION_LOW, MEDIA_RESOLUTION_MEDIUM, MEDIA_RESOLUTION_HIGH, MEDIA_RESOLUTION_ULTRA_HIGH
-      - numTokens: integer (int32). Required sequence length for media tokenization (Gemini API only)
-- systemInstruction: GeminiContent. System instruction for the model
-  - (fields of GeminiContent listed above)
-- generationConfig: object
-  - temperature: number. Controls the randomness of predictions
-  - topP: number. Nucleus sampling parameter
-  - topK: integer. Top-k sampling parameter
-  - candidateCount: integer. Number of candidates to generate. Defaults to 1
-  - maxOutputTokens: integer. Maximum number of output tokens to generate per message
-  - stopSequences: array of string. Stop sequences
-  - responseMimeType: string. Output response mimetype (text/plain, application/json)
-  - responseSchema: GeminiSchema. Schema object for defining input/output data types (OpenAPI 3.0 subset)
-    - type: string. The type of the data. One of: TYPE_UNSPECIFIED, STRING, NUMBER, INTEGER, BOOLEAN, ARRAY, OBJECT, NULL
-    - format: string. Format of the data (e.g., float, double, int32, int64, email, byte)
-    - title: string. The title of the Schema
+List models (LangChain - Gemini format)
 
-## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 3)
+Lists available models in Google Gemini API format via LangChain.
 
-    - description: string. The description of the data
-    - nullable: boolean. Indicates if the value may be null
-    - enum: array of string. Possible values for primitive types with enum format
-    - properties: object, map of string to GeminiSchema. Properties of Type.OBJECT
-      - (recursive: GeminiSchema)
-    - required: array of string. Required properties of Type.OBJECT
-    - items: GeminiSchema. Schema object for defining input/output data types (OpenAPI 3.0 subset)
-      - (recursive: GeminiSchema)
-    - minItems: integer. Minimum number of elements for Type.ARRAY
-    - maxItems: integer. Maximum number of elements for Type.ARRAY
-    - minLength: integer. Minimum length of Type.STRING
-    - maxLength: integer. Maximum length of Type.STRING
-    - minimum: number. Minimum value of Type.INTEGER and Type.NUMBER
-    - maximum: number. Maximum value of Type.INTEGER and Type.NUMBER
-    - pattern: string. Pattern to restrict a string to a regular expression
-    - default: any. Default value of the data
-    - example: any. Example of the object (only populated when object is root)
-    - anyOf: array of GeminiSchema. Value should be validated against any of the subschemas
-      - (recursive: GeminiSchema)
-    - propertyOrdering: array of string. Order of the properties (not standard OpenAPI)
-    - minProperties: integer. Minimum number of properties for Type.OBJECT
-    - maxProperties: integer. Maximum number of properties for Type.OBJECT
-  - responseJsonSchema: object. Alternative to responseSchema using JSON Schema format
-  - responseModalities: array of string. The modalities of the response
-  - speechConfig: object
-    - voiceConfig: object
-      - prebuiltVoiceConfig: object
-    - multiSpeakerVoiceConfig: object
-      - speakerVoiceConfigs: array of object
-    - languageCode: string. Language code (ISO 639) for speech synthesis. Only available for Live API
-  - thinkingConfig: object
-    - includeThoughts: boolean. Whether to include thoughts in the response
+Operation ID: langchainGeminiListModels. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+### GET /langchain/genai/v1beta/models: parameters
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| pageSize | query | no | integer | Maximum number of models to return |
+| pageToken | query | no | string | Page token for pagination |
+
+### GET /langchain/genai/v1beta/models: responses
+
+Response 200: Successful response
+
+Content type: application/json. Schema: GeminiListModelsResponse
+
+- models: array of object
+  - name: string. Model resource name (e.g., models/gemini-pro)
+  - baseModelId: string
+  - version: string
+  - displayName: string
+  - description: string
+  - inputTokenLimit: integer
+  - outputTokenLimit: integer
+  - supportedGenerationMethods: array of string
+  - thinking: boolean. Whether the model supports thinking mode
+  - temperature: number. Default temperature for the model
+  - maxTemperature: number. Maximum allowed temperature for the model
+  - topP: number. Default nucleus-sampling value
+  - topK: integer. Default top-k sampling value
+- nextPageToken: string
+
+Response 400: Bad request. Schema: GeminiError
+
+Response 500: Internal server error. Schema: GeminiError
+
+## POST /langchain/genai/v1beta/models/{model}:generateContent
+
+Generate content (LangChain - Gemini format)
+
+Generates content using Google Gemini-compatible format via LangChain.
+
+Operation ID: langchainGeminiGenerateContent. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+## POST /langchain/genai/v1beta/models/{model}:generateContent: parameters
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| model | path | yes | string | Model name with action |
+
+## POST /langchain/genai/v1beta/models/{model}:generateContent: request body
+
+Required: yes.
+
+Content type: application/json. Schema: GeminiGenerationRequest
+
+## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 1)
+
+- model: string. Model field for explicit model specification
+- contents: array of GeminiContent. Content for the model to process
+  - role: string. The producer of the content. Must be either 'user' or 'model'. One of: user, model
+  - parts: array of GeminiPart. List of parts that constitute a single message
+    - text: string. Text part (can be code)
+    - thought: boolean. Indicates if the part is thought from the model
+    - thoughtSignature: string (byte). Opaque signature for thought that can be reused in subsequent requests
+    - inlineData: object
+      - mimeType: string. The IANA standard MIME type of the source data
+      - data: string (byte). Base64-encoded raw bytes
+      - displayName: string. Display name of the blob (not currently used in GenerateContent calls)
+    - fileData: object
+      - mimeType: string. The IANA standard MIME type of the source data
+      - fileUri: string. URI of the file
+      - displayName: string. Display name of the file data
+    - functionCall: object
+      - id: string. Unique ID of the function call. If populated, client should return response with matching id
+      - name: string. The name of the function to call. Matches FunctionDeclaration.name
+      - args: object. Function parameters and values in JSON object format
+    - functionResponse: object
+      - id: string. ID of the function call this response is for. Matches FunctionCall.id
+      - name: string. The name of the function. Matches FunctionDeclaration.name and FunctionCall.name
+      - response: object. Function response in JSON object format. Use "output" key for output and "error" key for error details
+      - willContinue: boolean. Signals that function call continues (NON_BLOCKING only). If false, future responses will not be considered
+      - scheduling: string. How the response should be scheduled (NON_BLOCKING only). Defaults to WHEN_IDLE
+    - executableCode: object
+      - language: string. Programming language of the code

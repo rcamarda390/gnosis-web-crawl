@@ -1,12 +1,12 @@
 ---
-title: "LangChain Integration: POST /langchain/v1/embeddings: request body"
+title: "LangChain Integration: POST /langchain/v1/completions: responses (cont. 6)"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LangChain Integration: POST /langchain/v1/embeddings: request body."
+task: "Use LangChain Integration: POST /langchain/v1/completions: responses (cont. 6)."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration.md
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration-31.md
@@ -15,46 +15,105 @@ relates_to:
 
 # LangChain Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/v1/embeddings: request body.
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/v1/completions: responses (cont. 6).
 
-## POST /langchain/v1/embeddings: request body
+## POST /langchain/v1/completions: responses (cont. 6)
 
-Required: yes.
+      - guardrail_provider: string
+      - action: string
+      - reason: string
+      - judge_provider: string
+      - judge_model: string
+      - judge_request_type: string
+      - prompt_tokens: integer
+      - prompt_tokens_details: object
+      - completion_tokens: integer
+      - completion_tokens_details: object
+      - total_tokens: integer
+    - detections: array of BifrostGuardrailDetection. Guardrail matches. Enforced rules record detect-only matches; output-monitor rules record every match they see, with the action enforcement would have taken.
+      - phase: string. Phase the match was found in (input, output, or mcp-<source>)
+      - rule_id: integer
+      - rule_name: string
+      - guardrail_name: string. Guardrail profile that matched
+      - guardrail_provider: string. Guardrail provider type of the profile (for example regex or bedrock)
+      - reason: string
+      - assessments: array of string. Sanitized policy categories; never the matched text
+      - action: string. What the guardrail did, or would have done when the rule only monitors. One of: detect, block, redact, transform
+      - enforced: boolean. False when an output-monitor rule recorded the match without acting on it
+  - parse_errors: array of object. Errors hit while parsing JSONL batch results
+    - code: string
+    - message: string
+    - param: string
+    - line: integer
+  - converted_request_type: string
+  - dropped_compat_plugin_params: array of string. Parameters the compat plugin dropped because the model does not support them
+  - dropped_unsupported_tools: array of string. Tool types removed because the target model does not support them
+  - provider_response_headers: object, map of string to string. The provider's HTTP response headers, without transport-level headers
+  - passthrough_path: string. Provider path of a passthrough request
+Content type: text/event-stream. Schema: object
+Streaming text completion response
 
-Content type: application/json. Schema: OpenAIEmbeddingRequest
+## POST /langchain/v1/completions: responses (cont. 7)
 
-- model: string, required. Model identifier
-- input: one of: string, array of string, required. Input text to embed
-- encoding_format: string. One of: float, base64
-- dimensions: integer. Number of dimensions for the embedding
-- user: string
-- fallbacks: array of string
-
-## POST /langchain/v1/embeddings: responses
-
-Response 200: Successful response
-
-Content type: application/json. Schema: EmbeddingResponse
-
-## POST /langchain/v1/embeddings: responses (cont. 1)
-
-- data: array of object
-  - index: integer. Index of the input this vector belongs to
-  - object: string
-  - modality: string. Set only when the provider returns one vector per modality for a single input (Vertex multimodalembedding@001). Absent when a single unified vector is returned.. One of: text, image, video, audio
-  - video_segment: object. Time range this video embedding covers. Present only when modality is video.
-    - start_offset_sec: integer
-    - end_offset_sec: integer
-  - encoding_format: string. Set when the provider returns several representations of the same input (Cohere embedding_types), since int8/binary and uint8/ubinary are otherwise indistinguishable once decoded.. One of: float, int8, uint8, binary, ubinary, base64
-  - embedding: one of: string, array of number, array of array of number, array of integer
+- id: string
+- choices: array of object
+  - index: integer
+  - finish_reason: string
+  - log_probs: object
+    - content: array of object
+      - bytes: array of integer
+      - logprob: number
+      - token: string
+      - top_logprobs: array of object
+    - refusal: array of object
+      - bytes: array of integer
+      - logprob: number
+      - token: string
+    - text_offset: array of integer
+    - token_logprobs: array of number
+    - tokens: array of string
+    - top_logprobs: array of object, map of string to number
+  - text: string. For text completions
+  - message: ChatMessage. For non-streaming chat completions
+    - (fields of ChatMessage listed above)
+  - delta: object. For streaming chat completions
+    - role: string
+    - content: string
+    - refusal: string
+    - audio: object
+      - id: string
+      - data: string
+      - expires_at: integer
+      - transcript: string
+    - reasoning: string
+    - reasoning_details: array of object
+      - id: string
+      - index: integer
+      - type: string. One of: reasoning.summary, reasoning.encrypted, reasoning.text
+      - summary: string
+      - text: string
+      - signature: string
+      - data: string
+    - tool_calls: array of object
+      - index: integer
+      - type: string
+      - id: string
+      - function: object, required
 - model: string
 - object: string
 - usage: BifrostLLMUsage. Token usage information
-  - prompt_tokens: integer. Total input tokens including any prompt-cache tokens (read + write). Subtract prompt_tokens_details.cached_read_tokens and prompt_tokens_details.cached_write_tokens to get the non-cached portion.
-  - prompt_tokens_details: ChatPromptTokensDetails
-    - text_tokens: integer
-    - audio_tokens: integer
-    - image_tokens: integer
-    - cached_read_tokens: integer. Tokens served from the prompt cache (cache hit). These tokens are already included in prompt_tokens and are billed at the reduced cache-read rate. Populated for all providers that support prompt caching (Anthropic, Bedrock, OpenAI, Gemini, xAI, etc.).
-    - cached_write_tokens: integer. Tokens written to the prompt cache on this request (cache creation / write). These tokens are already included in prompt_tokens and are billed at the cache-creation rate. Populated for providers that separately report cache write tokens (Anthropic, Bedrock).
-  - completion_tokens: integer. Number of output/completion tokens generated.
+  - (fields of BifrostLLMUsage listed above)
+- extra_fields: BifrostResponseExtraFields. Additional fields included in responses
+  - (fields of BifrostResponseExtraFields listed above)
+
+Response 400: Bad request. Schema: BifrostError
+
+Response 500: Internal server error. Schema: BifrostError
+
+## POST /langchain/v1/embeddings
+
+Create embeddings (LangChain - OpenAI format)
+
+Creates embeddings using OpenAI-compatible format via LangChain.
+
+Operation ID: langchainOpenAIEmbeddings. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.

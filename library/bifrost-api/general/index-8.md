@@ -13,9 +13,9 @@ relates_to:
 # bifrost-api / general index (part 8)
 
 - [Batch](by-subject/bifrost-api/general/bifrost-api-batch.md)
-- [Bedrock Integration: POST /bedrock/model-invocation-job](by-subject/bifrost-api/general/bifrost-api-bedrock-integration-2.md)
-- [Bedrock Integration: POST /bedrock/model-invocation-job/{job_arn}/stop](by-subject/bifrost-api/general/bifrost-api-bedrock-integration-3.md)
-- [Bedrock Integration: POST /bedrock/model/{modelId}/converse: request body (cont. 1)](by-subject/bifrost-api/general/bifrost-api-bedrock-integration-4.md)
+- [Bedrock Integration: HEAD /bedrock/files/{bucket}/{key}](by-subject/bifrost-api/general/bifrost-api-bedrock-integration-2.md)
+- [Bedrock Integration: GET /bedrock/model-invocation-job/{job_arn}](by-subject/bifrost-api/general/bifrost-api-bedrock-integration-3.md)
+- [Bedrock Integration: POST /bedrock/model/{modelId}/converse: parameters](by-subject/bifrost-api/general/bifrost-api-bedrock-integration-4.md)
 - [Bedrock Integration: POST /bedrock/model/{modelId}/converse-stream: request body (cont. 1)](by-subject/bifrost-api/general/bifrost-api-bedrock-integration-5.md)
 - [Bedrock Integration: POST /bedrock/model/{modelId}/count-tokens](by-subject/bifrost-api/general/bifrost-api-bedrock-integration-6.md)
 - [Bedrock Integration: POST /bedrock/model/{modelId}/invoke-with-response-stream](by-subject/bifrost-api/general/bifrost-api-bedrock-integration-7.md)

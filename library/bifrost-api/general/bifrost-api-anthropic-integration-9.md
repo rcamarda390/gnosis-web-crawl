@@ -1,108 +1,103 @@
 ---
-title: "Anthropic Integration: POST /anthropic/v1/messages/{path}: responses"
+title: "Anthropic Integration: POST /anthropic/v1/messages/count_tokens: responses"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use Anthropic Integration: POST /anthropic/v1/messages/{path}: responses."
+task: "Use Anthropic Integration: POST /anthropic/v1/messages/count_tokens: responses."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-anthropic-integration.md
   - by-subject/bifrost-api/general/bifrost-api-anthropic-integration-8.md
+  - by-subject/bifrost-api/general/bifrost-api-anthropic-integration-10.md
 ---
 
 # Anthropic Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Anthropic Integration: POST /anthropic/v1/messages/{path}: responses.
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Anthropic Integration: POST /anthropic/v1/messages/count_tokens: responses.
 
-## POST /anthropic/v1/messages/{path}: responses
+## POST /anthropic/v1/messages/count_tokens: responses
 
 Response 200: Successful response
 
-Content type: application/json. Schema: AnthropicMessageResponse
+Content type: application/json. Schema: object
 
-- id: string
-- type: string. Default: "message"
-- role: string. Default: "assistant"
-- content: array of AnthropicContentBlock
-  - (fields of AnthropicContentBlock listed above)
-- model: string
-- stop_reason: string. One of: end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal, model_context_window_exceeded, None
-- stop_sequence: string, nullable
-- usage: object
-  - input_tokens: integer
-  - output_tokens: integer
-  - cache_creation_input_tokens: integer
-  - cache_read_input_tokens: integer
-  - cache_creation: object
-    - ephemeral_5m_input_tokens: integer
-    - ephemeral_1h_input_tokens: integer
-Content type: text/event-stream. Schema: object
+- input_tokens: integer. Number of input tokens
 
-- id: string
-- type: string. One of: message_start, content_block_start, content_block_delta, content_block_stop, message_delta, message_stop, ping, error
-- message: AnthropicMessageResponse
-  - (fields of AnthropicMessageResponse listed above)
-- index: integer
-- content_block: AnthropicContentBlock
-  - (fields of AnthropicContentBlock listed above)
-- delta: object
-  - type: string. One of: text_delta, input_json_delta, thinking_delta, signature_delta
-  - text: string
-  - partial_json: string
-  - thinking: string
-  - signature: string
-  - stop_reason: string
-  - stop_sequence: string
-- usage: object
-  - input_tokens: integer
-  - output_tokens: integer
-  - cache_creation_input_tokens: integer
-  - cache_read_input_tokens: integer
-  - cache_creation: object
-    - ephemeral_5m_input_tokens: integer
-    - ephemeral_1h_input_tokens: integer
+Response 400: Bad request
+
+Content type: application/json. Schema: object
+
+- type: string. Default: "error"
 - error: object
-  - type: string
-  - message: string
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
 
-Response 400: Bad request. Schema: object
+Response 500: Internal server error
 
-Response 500: Internal server error. Schema: object
+Content type: application/json. Schema: object
 
-## GET /anthropic/v1/models
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
 
-List models (Anthropic format)
+## POST /anthropic/v1/messages/{path}
 
-Lists available models in Anthropic format.
+Create message (Anthropic format) - wildcard
 
-Operation ID: anthropicListModels. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+Handles extended messages API paths.
 
-### GET /anthropic/v1/models: parameters
+Operation ID: anthropicCreateMessageWildcard. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+## POST /anthropic/v1/messages/{path}: parameters
 
 | Name | In | Required | Type | Description |
 |---|---|---|---|---|
-| limit | query | no | integer | Maximum number of models to return |
-| before_id | query | no | string | Return models before this ID |
-| after_id | query | no | string | Return models after this ID |
+| path | path | yes | string | Extended path |
 
-### GET /anthropic/v1/models: responses
+## POST /anthropic/v1/messages/{path}: request body
 
-Response 200: Successful response
+Required: yes.
 
-Content type: application/json. Schema: AnthropicListModelsResponse
+Content type: application/json. Schema: AnthropicMessageRequest
 
-- data: array of object
-  - id: string. Model identifier
-  - type: string. Default: "model"
-  - display_name: string. Human-readable name. A catalog display_name attribute wins over the provider name.
-  - description: string. Short description from the catalog description attribute or the provider. Omitted when empty.
-  - created_at: string (date-time)
-- has_more: boolean
-- first_id: string
-- last_id: string
+## POST /anthropic/v1/messages/{path}: request body (cont. 1)
 
-Response 400: Bad request. Schema: object
-
-Response 500: Internal server error. Schema: object
+- model: string, required. Model identifier (e.g., claude-3-opus-20240229)
+- max_tokens: integer, required. Maximum tokens to generate
+- messages: array of AnthropicMessage, required. List of messages in the conversation
+  - role: string, required. One of: user, assistant
+  - content: one of: string, array of AnthropicContentBlock, required. Content - can be a string or array of content blocks
+    - variant 2: array of AnthropicContentBlock
+      - type: string, required. One of: text, image, document, tool_use, server_tool_use, tool_result, web_search_result, mcp_tool_use, mcp_tool_result, thinking, redacted_thinking
+      - text: string. For text content
+      - thinking: string. For thinking content
+      - signature: string. For signature content
+      - data: string. For data content (encrypted data for redacted thinking)
+      - tool_use_id: string. For tool_result content
+      - id: string. For tool_use content
+      - name: string. For tool_use content
+      - input: object. For tool_use content
+      - server_name: string. For mcp_tool_use content
+      - content: one of: string, array of AnthropicContentBlock. For tool_result content
+      - source: object. For image/document content
+      - cache_control: CacheControl. Cache control settings for content blocks
+      - citations: object. For document content
+      - context: string. For document content
+      - title: string. For document content
+- system: one of: string, array of AnthropicContentBlock. System prompt
+  - variant 2: array of AnthropicContentBlock
+    - (fields of AnthropicContentBlock listed above)
+- cache_control: CacheControl. Cache control settings for content blocks
+  - type: string. One of: ephemeral
+  - ttl: string. Time to live (e.g., "1m", "1h")
+- metadata: object
+  - user_id: string
+- stream: boolean. Whether to stream the response
+- temperature: number
+- top_p: number
+- top_k: integer
+- stop_sequences: array of string
+- tools: array of object

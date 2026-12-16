@@ -1,12 +1,12 @@
 ---
-title: "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 4)"
+title: "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 2)"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 4)."
+task: "Use LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 2)."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration.md
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration-10.md
@@ -15,75 +15,67 @@ relates_to:
 
 # LangChain Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 4).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 2).
 
-## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 4)
+## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 2)
 
-    - thinkingBudget: integer. Thinking budget in tokens
-    - thinkingLevel: string. Thinking level preset. One of: THINKING_LEVEL_UNSPECIFIED, LOW, HIGH
-  - frequencyPenalty: number. Frequency penalty for token generation
-  - presencePenalty: number. Presence penalty for token generation
-  - seed: integer. Seed for deterministic generation
-  - logprobs: integer. Number of log probabilities to return
-  - responseLogprobs: boolean. If true, export logprobs results in response
-  - audioTimestamp: boolean. If enabled, audio timestamp will be included in request
-  - mediaResolution: string. Media resolution specification
-  - routingConfig: object
-    - autoMode: object
-      - modelRoutingPreference: string. Model routing preference
-    - manualMode: object
-      - modelName: string. Model name to use
-  - modelSelectionConfig: object
-    - featureSelectionPreference: string. Options for feature selection preference
-  - enableAffectiveDialog: boolean. If enabled, model will detect emotions and adapt responses
-- safetySettings: array of object
-  - category: string. Harm category
-  - threshold: string. The harm block threshold
-  - method: string. Determines if harm block uses probability or probability and severity scores
-- tools: array of object
-  - functionDeclarations: array of object
-    - name: string. Function name. Must start with letter/underscore, a-z, A-Z, 0-9, underscores, dots, dashes. Max 64 chars
-    - description: string. Description and purpose of the function
-    - parameters: GeminiSchema. Schema object for defining input/output data types (OpenAPI 3.0 subset)
-      - (fields of GeminiSchema listed above)
-    - parametersJsonSchema: object. Alternative to parameters using JSON Schema format
-    - response: GeminiSchema. Schema object for defining input/output data types (OpenAPI 3.0 subset)
-      - (fields of GeminiSchema listed above)
-    - responseJsonSchema: object. Alternative to response using JSON Schema format
+      - code: string. The code to be executed
+    - codeExecutionResult: object
+      - outcome: string. Outcome of the code execution. One of: OUTCOME_UNSPECIFIED, OUTCOME_OK, OUTCOME_FAILED, OUTCOME_DEADLINE_EXCEEDED
+      - output: string. Contains stdout when successful, stderr or other description otherwise
+    - videoMetadata: object
+      - fps: number. Frame rate of the video. Range is (0.0, 24.0]
+      - startOffset: string. Start offset of the video
+      - endOffset: string. End offset of the video
+    - mediaResolution: object. Per-part media resolution, overriding generationConfig.mediaResolution for this part alone. Supported on Gemini 3 and later; MEDIA_RESOLUTION_ULTRA_HIGH is image-only.
+      - level: string. The tokenization quality used for the given media. One of: MEDIA_RESOLUTION_UNSPECIFIED, MEDIA_RESOLUTION_LOW, MEDIA_RESOLUTION_MEDIUM, MEDIA_RESOLUTION_HIGH, MEDIA_RESOLUTION_ULTRA_HIGH
+      - numTokens: integer (int32). Required sequence length for media tokenization (Gemini API only)
+- systemInstruction: GeminiContent. System instruction for the model
+  - (fields of GeminiContent listed above)
+- generationConfig: object
+  - temperature: number. Controls the randomness of predictions
+  - topP: number. Nucleus sampling parameter
+  - topK: integer. Top-k sampling parameter
+  - candidateCount: integer. Number of candidates to generate. Defaults to 1
+  - maxOutputTokens: integer. Maximum number of output tokens to generate per message
+  - stopSequences: array of string. Stop sequences
+  - responseMimeType: string. Output response mimetype (text/plain, application/json)
+  - responseSchema: GeminiSchema. Schema object for defining input/output data types (OpenAPI 3.0 subset)
+    - type: string. The type of the data. One of: TYPE_UNSPECIFIED, STRING, NUMBER, INTEGER, BOOLEAN, ARRAY, OBJECT, NULL
+    - format: string. Format of the data (e.g., float, double, int32, int64, email, byte)
+    - title: string. The title of the Schema
 
-## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 5)
+## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 3)
 
-    - behavior: string. Function behavior mode. BLOCKING waits for response, NON_BLOCKING continues conversation. One of: UNSPECIFIED, BLOCKING, NON_BLOCKING
-  - googleSearch: object
-    - timeRangeFilter: object
-      - startTime: string (date-time)
-      - endTime: string (date-time)
-    - excludeDomains: array of string. List of domains to exclude from search results (max 2000)
-  - googleSearchRetrieval: object
-    - dynamicRetrievalConfig: object
-      - mode: string. The mode of the predictor for dynamic retrieval
-      - dynamicThreshold: number. Threshold for dynamic retrieval
-  - retrieval: object
-    - disableAttribution: boolean. Deprecated. This option is no longer supported. Deprecated
-    - externalApi: object
-      - endpoint: string. The endpoint of the external API
-      - apiSpec: string. One of: API_SPEC_UNSPECIFIED, SIMPLE_SEARCH, ELASTIC_SEARCH
-      - authConfig: object
-      - elasticSearchParams: object
-    - vertexAiSearch: object
-      - datastore: string. Fully-qualified Vertex AI Search data store resource ID
-      - engine: string. Fully-qualified Vertex AI Search engine resource ID
-      - filter: string. Filter strings to be passed to the search API
-      - maxResults: integer. Number of search results to return (max 10, default 10)
-      - dataStoreSpecs: array of object
-    - vertexRagStore: object
-      - ragCorpora: array of string. Deprecated. Use ragResources instead. Deprecated
-      - ragResources: array of object
-      - ragRetrievalConfig: object
-      - similarityTopK: integer. Number of top k results to return from selected corpora
-      - storeContext: boolean. For Gemini Multimodal Live API - memorize interactions
-      - vectorDistanceThreshold: number. Only return results with vector distance smaller than threshold
-  - codeExecution: object. Enables code execution by the model
-  - enterpriseWebSearch: object
-    - excludeDomains: array of string. List of domains to exclude (max 2000)
-  - googleMaps: object
+    - description: string. The description of the data
+    - nullable: boolean. Indicates if the value may be null
+    - enum: array of string. Possible values for primitive types with enum format
+    - properties: object, map of string to GeminiSchema. Properties of Type.OBJECT
+      - (recursive: GeminiSchema)
+    - required: array of string. Required properties of Type.OBJECT
+    - items: GeminiSchema. Schema object for defining input/output data types (OpenAPI 3.0 subset)
+      - (recursive: GeminiSchema)
+    - minItems: integer. Minimum number of elements for Type.ARRAY
+    - maxItems: integer. Maximum number of elements for Type.ARRAY
+    - minLength: integer. Minimum length of Type.STRING
+    - maxLength: integer. Maximum length of Type.STRING
+    - minimum: number. Minimum value of Type.INTEGER and Type.NUMBER
+    - maximum: number. Maximum value of Type.INTEGER and Type.NUMBER
+    - pattern: string. Pattern to restrict a string to a regular expression
+    - default: any. Default value of the data
+    - example: any. Example of the object (only populated when object is root)
+    - anyOf: array of GeminiSchema. Value should be validated against any of the subschemas
+      - (recursive: GeminiSchema)
+    - propertyOrdering: array of string. Order of the properties (not standard OpenAPI)
+    - minProperties: integer. Minimum number of properties for Type.OBJECT
+    - maxProperties: integer. Maximum number of properties for Type.OBJECT
+  - responseJsonSchema: object. Alternative to responseSchema using JSON Schema format
+  - responseModalities: array of string. The modalities of the response
+  - speechConfig: object
+    - voiceConfig: object
+      - prebuiltVoiceConfig: object
+    - multiSpeakerVoiceConfig: object
+      - speakerVoiceConfigs: array of object
+    - languageCode: string. Language code (ISO 639) for speech synthesis. Only available for Live API
+  - thinkingConfig: object
+    - includeThoughts: boolean. Whether to include thoughts in the response

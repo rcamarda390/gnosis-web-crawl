@@ -1,12 +1,12 @@
 ---
-title: "Anthropic Integration: POST /anthropic/v1/messages/{path}: request body (cont. 1)"
+title: "Anthropic Integration: POST /anthropic/v1/messages/count_tokens: request body (cont. 1)"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use Anthropic Integration: POST /anthropic/v1/messages/{path}: request body (cont. 1)."
+task: "Use Anthropic Integration: POST /anthropic/v1/messages/count_tokens: request body (cont. 1)."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-anthropic-integration.md
   - by-subject/bifrost-api/general/bifrost-api-anthropic-integration-7.md
@@ -15,9 +15,9 @@ relates_to:
 
 # Anthropic Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Anthropic Integration: POST /anthropic/v1/messages/{path}: request body (cont. 1).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Anthropic Integration: POST /anthropic/v1/messages/count_tokens: request body (cont. 1).
 
-## POST /anthropic/v1/messages/{path}: request body (cont. 1)
+## POST /anthropic/v1/messages/count_tokens: request body (cont. 1)
 
 - model: string, required. Model identifier (e.g., claude-3-opus-20240229)
 - max_tokens: integer, required. Maximum tokens to generate
@@ -56,7 +56,7 @@ relates_to:
 - stop_sequences: array of string
 - tools: array of object
 
-## POST /anthropic/v1/messages/{path}: request body (cont. 2)
+## POST /anthropic/v1/messages/count_tokens: request body (cont. 2)
 
   - type: string. One of: custom, bash_20250124, computer_20250124, computer_20251124, code_execution_20250522, code_execution_20250825, code_execution_20260120, text_editor_20250124, text_editor_20250429, text_editor_20250728, web_search_20250305, web_search_20260209, web_fetch_20250910, web_fetch_20260209, web_fetch_20260309, memory_20250818, tool_search_tool_bm25, tool_search_tool_bm25_20251119, tool_search_tool_regex, tool_search_tool_regex_20251119
   - name: string. Tool name (for custom tools)

@@ -106,20 +106,22 @@ Content type: text/event-stream. Schema: object
   - type: string
   - message: string
 
-Response 400: Bad request. Schema: object
+Response 400: Bad request
 
-Response 500: Internal server error. Schema: object
+Content type: application/json. Schema: object
 
-## POST /langchain/anthropic/v1/messages/count_tokens
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
 
-Count tokens (LangChain - Anthropic format)
+Response 500: Internal server error
 
-Counts tokens using Anthropic-compatible format via LangChain.
+Content type: application/json. Schema: object
 
-Operation ID: langchainAnthropicCountTokens. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+## POST /langchain/anthropic/v1/messages: responses (cont. 1)
 
-## POST /langchain/anthropic/v1/messages/count_tokens: request body
-
-Required: yes.
-
-Content type: application/json. Schema: AnthropicMessageRequest
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message

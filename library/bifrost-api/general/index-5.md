@@ -12,6 +12,7 @@ relates_to:
 
 # bifrost-api / general index (part 5)
 
+- [Async Jobs: POST /v1/async/ocr: responses (cont. 5)](by-subject/bifrost-api/general/bifrost-api-async-jobs-52.md)
 - [Async Jobs: GET /v1/async/ocr/{job_id}: responses (cont. 2)](by-subject/bifrost-api/general/bifrost-api-async-jobs-53.md)
 - [Async Jobs: GET /v1/async/ocr/{job_id}: responses (cont. 4)](by-subject/bifrost-api/general/bifrost-api-async-jobs-54.md)
 - [Async Jobs: POST /v1/async/rerank: request body](by-subject/bifrost-api/general/bifrost-api-async-jobs-55.md)
@@ -36,5 +37,4 @@ relates_to:
 - [Audio: POST /v1/audio/speech: responses (cont. 4)](by-subject/bifrost-api/general/bifrost-api-audio-3.md)
 - [Audio: POST /v1/audio/transcriptions: responses (cont. 1)](by-subject/bifrost-api/general/bifrost-api-audio-4.md)
 - [Audio: POST /v1/audio/transcriptions: responses (cont. 3)](by-subject/bifrost-api/general/bifrost-api-audio-5.md)
-- [Audio: POST /v1/audio/transcriptions: responses (cont. 5)](by-subject/bifrost-api/general/bifrost-api-audio-6.md)
 - [bifrost-api / general index part 6](by-subject/bifrost-api/general/index-6.md)

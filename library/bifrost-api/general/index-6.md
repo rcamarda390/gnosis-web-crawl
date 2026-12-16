@@ -12,6 +12,7 @@ relates_to:
 
 # bifrost-api / general index (part 6)
 
+- [Audio: POST /v1/audio/transcriptions: responses (cont. 5)](by-subject/bifrost-api/general/bifrost-api-audio-6.md)
 - [Audio](by-subject/bifrost-api/general/bifrost-api-audio.md)
 - [Azure Integration: POST /openai/openai/deployments/{deployment-id}/chat/completions: responses (cont. 6)](by-subject/bifrost-api/general/bifrost-api-azure-integration-10.md)
 - [Azure Integration: POST /openai/openai/deployments/{deployment-id}/chat/completions: responses (cont. 8)](by-subject/bifrost-api/general/bifrost-api-azure-integration-11.md)

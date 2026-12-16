@@ -60,27 +60,6 @@ Response 400: The request body is malformed JSON, start_time or end_time is miss
 
 Response 403: Caller is not the local admin (OSS) and lacks Warp Update (enterprise)
 
-Response 409: A topic clustering run, or a discovery of new topics, is already active, and the body is that job, so a client can show its progress instead of reporting a bare conflict. Or the configured embedding model already has topics, which keep themselves up to date, and the body is an error saying so.. Schema: one of: WarpTopicsStatus, BifrostError
+Response 409: A topic clustering run, or a discovery of new topics, is already active, and the body is that job, so a client can show its progress instead of reporting a bare conflict. Or the configured embedding model already has topics, which keep themselves up to date, and the body is an error saying so.
 
-Response 500: Internal server error. Schema: BifrostError
-
-Response 503: The background job runner or the job store is unavailable, or Warp itself cannot prepare the job - no usable configuration (including no embedding provider or model; topics are computed in the embedding space the logs were indexed with, so a run cannot start without one), or no vector store to read from.
-
-## POST /api/warp/log-index/topics/cancel
-
-Cancel Warp topic clustering
-
-Stops the job named by id, else the one in flight. A cancelled run
-leaves the previous topics in place.
-
-Administrators only: the local admin in OSS, Warp Update in enterprise.
-
-Operation ID: cancelWarpTopicClustering. Auth: ManagementBearerAuth.
-
-## POST /api/warp/log-index/topics/cancel: request body
-
-Required: no.
-
-Content type: application/json. Schema: object
-
-- id: string
+Content type: application/json. Schema: one of: WarpTopicsStatus, BifrostError

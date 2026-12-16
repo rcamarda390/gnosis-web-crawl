@@ -35789,7 +35789,7 @@
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
     "anthropic-integration": {
-     "built": "fcba3cc148d07b13ac7f7655d723e05e9ab32f9bc5672945050072a7f34d642a",
+     "built": "6e6b9719f6589aca705bb439865d30b11263d46e866436c7469cf6f7bd68193c",
      "outputs": [
       {
        "path": "bifrost-api/general/bifrost-api-anthropic-integration.md",
@@ -35797,38 +35797,46 @@
       },
       {
        "path": "bifrost-api/general/bifrost-api-anthropic-integration-2.md",
-       "title": "Anthropic Integration: GET /anthropic/v1/files/{file_id}/content"
+       "title": "Anthropic Integration: POST /anthropic/v1/files"
       },
       {
        "path": "bifrost-api/general/bifrost-api-anthropic-integration-3.md",
-       "title": "Anthropic Integration: POST /anthropic/v1/messages: request body (cont. 1)"
+       "title": "Anthropic Integration: GET /anthropic/v1/files/{file_id}/content"
       },
       {
        "path": "bifrost-api/general/bifrost-api-anthropic-integration-4.md",
-       "title": "Anthropic Integration: POST /anthropic/v1/messages: responses"
+       "title": "Anthropic Integration: POST /anthropic/v1/messages: request body (cont. 1)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-anthropic-integration-5.md",
-       "title": "Anthropic Integration: POST /anthropic/v1/messages/batches"
+       "title": "Anthropic Integration: POST /anthropic/v1/messages: responses"
       },
       {
        "path": "bifrost-api/general/bifrost-api-anthropic-integration-6.md",
-       "title": "Anthropic Integration: GET /anthropic/v1/messages/batches/{batch_id}/results"
+       "title": "Anthropic Integration: POST /anthropic/v1/messages/batches"
       },
       {
        "path": "bifrost-api/general/bifrost-api-anthropic-integration-7.md",
-       "title": "Anthropic Integration: POST /anthropic/v1/messages/count_tokens: request body (cont. 2)"
+       "title": "Anthropic Integration: POST /anthropic/v1/messages/batches/{batch_id}/cancel"
       },
       {
        "path": "bifrost-api/general/bifrost-api-anthropic-integration-8.md",
-       "title": "Anthropic Integration: POST /anthropic/v1/messages/{path}: request body (cont. 1)"
+       "title": "Anthropic Integration: POST /anthropic/v1/messages/count_tokens: request body (cont. 1)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-anthropic-integration-9.md",
-       "title": "Anthropic Integration: POST /anthropic/v1/messages/{path}: responses"
+       "title": "Anthropic Integration: POST /anthropic/v1/messages/count_tokens: responses"
+      },
+      {
+       "path": "bifrost-api/general/bifrost-api-anthropic-integration-10.md",
+       "title": "Anthropic Integration: POST /anthropic/v1/messages/{path}: request body (cont. 2)"
+      },
+      {
+       "path": "bifrost-api/general/bifrost-api-anthropic-integration-11.md",
+       "title": "Anthropic Integration: GET /anthropic/v1/models"
       }
      ],
-     "sha256": "fcba3cc148d07b13ac7f7655d723e05e9ab32f9bc5672945050072a7f34d642a",
+     "sha256": "6e6b9719f6589aca705bb439865d30b11263d46e866436c7469cf6f7bd68193c",
      "url": "https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration",
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
@@ -36329,7 +36337,7 @@
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
     "bedrock-integration": {
-     "built": "64d39a4aa52b3098cf621a1567908a1f1bf8699fd4656160ea886909ea6e363b",
+     "built": "8709111a42e1c7aa5acf0a7da77287905176a189e6546359f92b8594ff37f94f",
      "outputs": [
       {
        "path": "bifrost-api/general/bifrost-api-bedrock-integration.md",
@@ -36337,15 +36345,15 @@
       },
       {
        "path": "bifrost-api/general/bifrost-api-bedrock-integration-2.md",
-       "title": "Bedrock Integration: POST /bedrock/model-invocation-job"
+       "title": "Bedrock Integration: HEAD /bedrock/files/{bucket}/{key}"
       },
       {
        "path": "bifrost-api/general/bifrost-api-bedrock-integration-3.md",
-       "title": "Bedrock Integration: POST /bedrock/model-invocation-job/{job_arn}/stop"
+       "title": "Bedrock Integration: GET /bedrock/model-invocation-job/{job_arn}"
       },
       {
        "path": "bifrost-api/general/bifrost-api-bedrock-integration-4.md",
-       "title": "Bedrock Integration: POST /bedrock/model/{modelId}/converse: request body (cont. 1)"
+       "title": "Bedrock Integration: POST /bedrock/model/{modelId}/converse: parameters"
       },
       {
        "path": "bifrost-api/general/bifrost-api-bedrock-integration-5.md",
@@ -36360,7 +36368,7 @@
        "title": "Bedrock Integration: POST /bedrock/model/{modelId}/invoke-with-response-stream"
       }
      ],
-     "sha256": "64d39a4aa52b3098cf621a1567908a1f1bf8699fd4656160ea886909ea6e363b",
+     "sha256": "8709111a42e1c7aa5acf0a7da77287905176a189e6546359f92b8594ff37f94f",
      "url": "https://docs.getbifrost.ai/openapi/openapi-oss.json#bedrock-integration",
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
@@ -36653,7 +36661,7 @@
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
     "cursor-integration": {
-     "built": "7e262e110e5d62ed637d29376df69311646881b40ea9716fdae9b95080c4c1bc",
+     "built": "342ff81311454c6e25bfa05e1b5dff894a63273f20c6048134733940eec2992a",
      "outputs": [
       {
        "path": "bifrost-api/general/bifrost-api-cursor-integration.md",
@@ -36697,11 +36705,11 @@
       },
       {
        "path": "bifrost-api/general/bifrost-api-cursor-integration-11.md",
-       "title": "Cursor Integration: POST /cursor/v1/messages/count_tokens: request body (cont. 1)"
+       "title": "Cursor Integration: POST /cursor/v1/messages/count_tokens"
       },
       {
        "path": "bifrost-api/general/bifrost-api-cursor-integration-12.md",
-       "title": "Cursor Integration: POST /cursor/v1/messages/{path}"
+       "title": "Cursor Integration: POST /cursor/v1/messages/count_tokens: responses"
       },
       {
        "path": "bifrost-api/general/bifrost-api-cursor-integration-13.md",
@@ -36709,7 +36717,7 @@
       },
       {
        "path": "bifrost-api/general/bifrost-api-cursor-integration-14.md",
-       "title": "Cursor Integration: POST /cursor/v1beta/models/{model}"
+       "title": "Cursor Integration: GET /cursor/v1beta/models"
       },
       {
        "path": "bifrost-api/general/bifrost-api-cursor-integration-15.md",
@@ -36728,7 +36736,7 @@
        "title": "Cursor Integration: POST /cursor/v1beta/models/{model}: responses (cont. 2)"
       }
      ],
-     "sha256": "7e262e110e5d62ed637d29376df69311646881b40ea9716fdae9b95080c4c1bc",
+     "sha256": "342ff81311454c6e25bfa05e1b5dff894a63273f20c6048134733940eec2992a",
      "url": "https://docs.getbifrost.ai/openapi/openapi-oss.json#cursor-integration",
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
@@ -36837,7 +36845,7 @@
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
     "genai-integration": {
-     "built": "0efa135d25da443bb73bb7ca71d0f1f51fbfef66d2b0920c730e67fd8b17f590",
+     "built": "9ae07481c199e506c14bd8bf1b1b471f4b42b0497bf76d1c13423bc3c72b475a",
      "outputs": [
       {
        "path": "bifrost-api/general/bifrost-api-genai-integration.md",
@@ -36928,12 +36936,12 @@
        "title": "GenAI Integration: POST /genai/v1beta/models/{model}:streamGenerateContent: responses (cont. 1)"
       }
      ],
-     "sha256": "0efa135d25da443bb73bb7ca71d0f1f51fbfef66d2b0920c730e67fd8b17f590",
+     "sha256": "9ae07481c199e506c14bd8bf1b1b471f4b42b0497bf76d1c13423bc3c72b475a",
      "url": "https://docs.getbifrost.ai/openapi/openapi-oss.json#genai-integration",
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
     "governance": {
-     "built": "853f316ea87aa43d77454bde3f348ddb1e7793142a540b4d524efc3c67b6af85",
+     "built": "8f7cc4416da10ab73a0de6f18ca274aea3c062b0a9a4ca4c844e2c7a80d4d829",
      "outputs": [
       {
        "path": "bifrost-api/general/bifrost-api-governance.md",
@@ -37332,7 +37340,7 @@
        "title": "Governance: PUT /api/teams/{team_id}: responses (cont. 4)"
       }
      ],
-     "sha256": "853f316ea87aa43d77454bde3f348ddb1e7793142a540b4d524efc3c67b6af85",
+     "sha256": "8f7cc4416da10ab73a0de6f18ca274aea3c062b0a9a4ca4c844e2c7a80d4d829",
      "url": "https://docs.getbifrost.ai/openapi/openapi-oss.json#governance",
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
@@ -37437,7 +37445,7 @@
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
     "langchain-integration": {
-     "built": "f34df0360ea8dab9562d0a74da157260803c7aec3412647ff02bc3e46957d053",
+     "built": "edcdeae33867a51e5595ae91e14e40db4b5f3e8908861d83727cc2cabca2109b",
      "outputs": [
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration.md",
@@ -37449,191 +37457,195 @@
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-3.md",
-       "title": "LangChain Integration: POST /langchain/anthropic/v1/messages/count_tokens: request body (cont. 1)"
+       "title": "LangChain Integration: POST /langchain/anthropic/v1/messages/count_tokens"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-4.md",
-       "title": "LangChain Integration: POST /langchain/bedrock/model/{modelId}/converse"
+       "title": "LangChain Integration: POST /langchain/anthropic/v1/messages/count_tokens: request body (cont. 2)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-5.md",
-       "title": "LangChain Integration: POST /langchain/bedrock/model/{modelId}/converse-stream: parameters"
+       "title": "LangChain Integration: POST /langchain/bedrock/model/{modelId}/converse: request body (cont. 1)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-6.md",
-       "title": "LangChain Integration: POST /langchain/cohere/v1/tokenize"
+       "title": "LangChain Integration: POST /langchain/bedrock/model/{modelId}/converse-stream: request body (cont. 1)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-7.md",
-       "title": "LangChain Integration: POST /langchain/cohere/v2/chat: responses"
+       "title": "LangChain Integration: POST /langchain/cohere/v1/tokenize"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-8.md",
-       "title": "LangChain Integration: POST /langchain/cohere/v2/embed: request body"
+       "title": "LangChain Integration: POST /langchain/cohere/v2/chat: responses"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-9.md",
-       "title": "LangChain Integration: GET /langchain/genai/v1beta/models"
+       "title": "LangChain Integration: POST /langchain/cohere/v2/embed: request body"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-10.md",
-       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 2)"
+       "title": "LangChain Integration: GET /langchain/genai/v1beta/models"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-11.md",
-       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 4)"
+       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 2)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-12.md",
-       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 6)"
+       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 4)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-13.md",
-       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: responses (cont. 2)"
+       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 6)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-14.md",
-       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:streamGenerateContent: request body (cont. 1)"
+       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:generateContent: responses (cont. 2)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-15.md",
-       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:streamGenerateContent: request body (cont. 3)"
+       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:streamGenerateContent: request body (cont. 1)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-16.md",
-       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:streamGenerateContent: request body (cont. 5)"
+       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:streamGenerateContent: request body (cont. 3)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-17.md",
-       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:streamGenerateContent: responses (cont. 1)"
+       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:streamGenerateContent: request body (cont. 5)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-18.md",
-       "title": "LangChain Integration: POST /langchain/v1/audio/speech"
+       "title": "LangChain Integration: POST /langchain/genai/v1beta/models/{model}:streamGenerateContent: responses (cont. 1)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-19.md",
-       "title": "LangChain Integration: POST /langchain/v1/audio/speech: responses (cont. 1)"
+       "title": "LangChain Integration: POST /langchain/v1/audio/speech"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-20.md",
-       "title": "LangChain Integration: POST /langchain/v1/audio/speech: responses (cont. 3)"
+       "title": "LangChain Integration: POST /langchain/v1/audio/speech: responses (cont. 1)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-21.md",
-       "title": "LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 1)"
+       "title": "LangChain Integration: POST /langchain/v1/audio/speech: responses (cont. 3)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-22.md",
-       "title": "LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 3)"
+       "title": "LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 1)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-23.md",
-       "title": "LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 5)"
+       "title": "LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 3)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-24.md",
-       "title": "LangChain Integration: POST /langchain/v1/chat/completions: responses"
+       "title": "LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 5)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-25.md",
-       "title": "LangChain Integration: POST /langchain/v1/chat/completions: responses (cont. 2)"
+       "title": "LangChain Integration: POST /langchain/v1/chat/completions: responses"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-26.md",
-       "title": "LangChain Integration: POST /langchain/v1/chat/completions: responses (cont. 4)"
+       "title": "LangChain Integration: POST /langchain/v1/chat/completions: responses (cont. 2)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-27.md",
-       "title": "LangChain Integration: POST /langchain/v1/chat/completions: responses (cont. 6)"
+       "title": "LangChain Integration: POST /langchain/v1/chat/completions: responses (cont. 4)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-28.md",
-       "title": "LangChain Integration: POST /langchain/v1/chat/completions: responses (cont. 8)"
+       "title": "LangChain Integration: POST /langchain/v1/chat/completions: responses (cont. 6)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-29.md",
-       "title": "LangChain Integration: POST /langchain/v1/completions: responses (cont. 2)"
+       "title": "LangChain Integration: POST /langchain/v1/chat/completions: responses (cont. 8)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-30.md",
-       "title": "LangChain Integration: POST /langchain/v1/completions: responses (cont. 4)"
+       "title": "LangChain Integration: POST /langchain/v1/completions: responses (cont. 2)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-31.md",
-       "title": "LangChain Integration: POST /langchain/v1/completions: responses (cont. 6)"
+       "title": "LangChain Integration: POST /langchain/v1/completions: responses (cont. 4)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-32.md",
-       "title": "LangChain Integration: POST /langchain/v1/embeddings: request body"
+       "title": "LangChain Integration: POST /langchain/v1/completions: responses (cont. 6)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-33.md",
-       "title": "LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 2)"
+       "title": "LangChain Integration: POST /langchain/v1/embeddings: request body"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-34.md",
-       "title": "LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 4)"
+       "title": "LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 2)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-35.md",
-       "title": "LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 6)"
+       "title": "LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 4)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-36.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses: request body (cont. 1)"
+       "title": "LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 6)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-37.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses: request body (cont. 3)"
+       "title": "LangChain Integration: POST /langchain/v1/responses: request body (cont. 1)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-38.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 2)"
+       "title": "LangChain Integration: POST /langchain/v1/responses: request body (cont. 3)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-39.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 4)"
+       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 2)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-40.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 6)"
+       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 4)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-41.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 8)"
+       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 6)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-42.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 10)"
+       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 8)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-43.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 12)"
+       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 10)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-44.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses/input_tokens: request body (cont. 1)"
+       "title": "LangChain Integration: POST /langchain/v1/responses: responses (cont. 12)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-45.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses/input_tokens: request body (cont. 3)"
+       "title": "LangChain Integration: POST /langchain/v1/responses/input_tokens: request body (cont. 1)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-46.md",
-       "title": "LangChain Integration: POST /langchain/v1/responses/input_tokens: responses (cont. 2)"
+       "title": "LangChain Integration: POST /langchain/v1/responses/input_tokens: request body (cont. 3)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-langchain-integration-47.md",
+       "title": "LangChain Integration: POST /langchain/v1/responses/input_tokens: responses (cont. 2)"
+      },
+      {
+       "path": "bifrost-api/general/bifrost-api-langchain-integration-48.md",
        "title": "LangChain Integration: POST /langchain/v1/responses/input_tokens: responses (cont. 4)"
       }
      ],
-     "sha256": "f34df0360ea8dab9562d0a74da157260803c7aec3412647ff02bc3e46957d053",
+     "sha256": "edcdeae33867a51e5595ae91e14e40db4b5f3e8908861d83727cc2cabca2109b",
      "url": "https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration",
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
     "litellm-integration": {
-     "built": "d46ffb92dd0cc9a84dc87e378525763376fb5cbad73acd073f398a09fa6b851d",
+     "built": "22ccd0526e0977035280a2747d1e1d61ac73e998a2d483178d05ee721136b92e",
      "outputs": [
       {
        "path": "bifrost-api/general/bifrost-api-litellm-integration.md",
@@ -37645,11 +37657,11 @@
       },
       {
        "path": "bifrost-api/general/bifrost-api-litellm-integration-3.md",
-       "title": "LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse: request body (cont. 1)"
+       "title": "LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse"
       },
       {
        "path": "bifrost-api/general/bifrost-api-litellm-integration-4.md",
-       "title": "LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse-stream: request body (cont. 1)"
+       "title": "LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse-stream: parameters"
       },
       {
        "path": "bifrost-api/general/bifrost-api-litellm-integration-5.md",
@@ -37820,7 +37832,7 @@
        "title": "LiteLLM Integration: POST /litellm/v1/responses/input_tokens: responses (cont. 4)"
       }
      ],
-     "sha256": "d46ffb92dd0cc9a84dc87e378525763376fb5cbad73acd073f398a09fa6b851d",
+     "sha256": "22ccd0526e0977035280a2747d1e1d61ac73e998a2d483178d05ee721136b92e",
      "url": "https://docs.getbifrost.ai/openapi/openapi-oss.json#litellm-integration",
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
@@ -38505,7 +38517,7 @@
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
     "oauth": {
-     "built": "dd374e2f603ccbb4ed77e7c23f213795bf94bd535ee64c68f8426974871c15d7",
+     "built": "a0e63be1f394ac5c55b008def5dd145081c2b57aacfb31af93be0004c2df95fa",
      "outputs": [
       {
        "path": "bifrost-api/general/bifrost-api-oauth.md",
@@ -38548,7 +38560,7 @@
        "title": "OAuth: DELETE /api/oauth2/sessions/{id}"
       }
      ],
-     "sha256": "dd374e2f603ccbb4ed77e7c23f213795bf94bd535ee64c68f8426974871c15d7",
+     "sha256": "a0e63be1f394ac5c55b008def5dd145081c2b57aacfb31af93be0004c2df95fa",
      "url": "https://docs.getbifrost.ai/openapi/openapi-oss.json#oauth",
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
@@ -39609,7 +39621,7 @@
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
     "pydanticai-integration": {
-     "built": "48fd873f5f5f2778a93cf11012d92f35a9fac5d531df35da3612b053a99af2af",
+     "built": "c43c0ed61dfd093a8d74ad483fae901159a78cffa8437f9d585ebbc7c1e8cecc",
      "outputs": [
       {
        "path": "bifrost-api/general/bifrost-api-pydanticai-integration.md",
@@ -39621,11 +39633,11 @@
       },
       {
        "path": "bifrost-api/general/bifrost-api-pydanticai-integration-3.md",
-       "title": "PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse: request body"
+       "title": "PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse"
       },
       {
        "path": "bifrost-api/general/bifrost-api-pydanticai-integration-4.md",
-       "title": "PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse-stream: request body (cont. 1)"
+       "title": "PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse-stream: parameters"
       },
       {
        "path": "bifrost-api/general/bifrost-api-pydanticai-integration-5.md",
@@ -39796,7 +39808,7 @@
        "title": "PydanticAI Integration: POST /pydanticai/v1/responses/input_tokens: responses (cont. 4)"
       }
      ],
-     "sha256": "48fd873f5f5f2778a93cf11012d92f35a9fac5d531df35da3612b053a99af2af",
+     "sha256": "c43c0ed61dfd093a8d74ad483fae901159a78cffa8437f9d585ebbc7c1e8cecc",
      "url": "https://docs.getbifrost.ai/openapi/openapi-oss.json#pydanticai-integration",
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
@@ -40701,7 +40713,7 @@
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },
     "warp": {
-     "built": "62fce88b2e2cabfab9e48630b05ae7dc6934180e93fee8e7196f0e6688ce23bd",
+     "built": "a89d85187af6d056e52f84445e9bcc9d3be58bdf86eea6e2141941a29ec20306",
      "outputs": [
       {
        "path": "bifrost-api/general/bifrost-api-warp.md",
@@ -40753,14 +40765,22 @@
       },
       {
        "path": "bifrost-api/general/bifrost-api-warp-13.md",
-       "title": "Warp: POST /api/warp/log-index/topics/cancel: responses"
+       "title": "Warp: POST /api/warp/log-index/topics: responses (cont. 3)"
       },
       {
        "path": "bifrost-api/general/bifrost-api-warp-14.md",
-       "title": "Warp: GET /api/warp/log-index/topics/status: responses (cont. 1)"
+       "title": "Warp: POST /api/warp/log-index/topics: responses (cont. 5)"
+      },
+      {
+       "path": "bifrost-api/general/bifrost-api-warp-15.md",
+       "title": "Warp: POST /api/warp/log-index/topics: responses (cont. 7)"
+      },
+      {
+       "path": "bifrost-api/general/bifrost-api-warp-16.md",
+       "title": "Warp: GET /api/warp/log-index/topics/status"
       }
      ],
-     "sha256": "62fce88b2e2cabfab9e48630b05ae7dc6934180e93fee8e7196f0e6688ce23bd",
+     "sha256": "a89d85187af6d056e52f84445e9bcc9d3be58bdf86eea6e2141941a29ec20306",
      "url": "https://docs.getbifrost.ai/openapi/openapi-oss.json#warp",
      "version": "bifrost openapi-oss 1.0.0 2026-12-16"
     },

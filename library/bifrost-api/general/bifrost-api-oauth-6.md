@@ -42,7 +42,9 @@ Response 200: OAuth authorization successful. Returns HTML page that closes the 
 
 Content type: text/html. Schema: string
 
-Response 400: OAuth authorization failed or missing required parameters. Schema: string
+Response 400: OAuth authorization failed or missing required parameters
+
+Content type: text/html. Schema: string
 
 ## DELETE /api/oauth/config/{id}
 

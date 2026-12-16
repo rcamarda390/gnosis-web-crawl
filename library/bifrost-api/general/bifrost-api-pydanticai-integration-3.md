@@ -1,12 +1,12 @@
 ---
-title: "PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse: request body"
+title: "PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#pydanticai-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse: request body."
+task: "Use PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-pydanticai-integration.md
   - by-subject/bifrost-api/general/bifrost-api-pydanticai-integration-2.md
@@ -15,7 +15,21 @@ relates_to:
 
 # PydanticAI Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#pydanticai-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse: request body.
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#pydanticai-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use PydanticAI Integration: POST /pydanticai/bedrock/model/{modelId}/converse.
+
+## POST /pydanticai/bedrock/model/{modelId}/converse
+
+Converse with model (PydanticAI - Bedrock format)
+
+Sends messages using AWS Bedrock Converse-compatible format via PydanticAI.
+
+Operation ID: pydanticaiBedrockConverse. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+## POST /pydanticai/bedrock/model/{modelId}/converse: parameters
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| modelId | path | yes | string | Model ID |
 
 ## POST /pydanticai/bedrock/model/{modelId}/converse: request body
 
@@ -131,15 +145,3 @@ Stream converse with model (PydanticAI - Bedrock format)
 Streams messages using AWS Bedrock Converse-compatible format via PydanticAI.
 
 Operation ID: pydanticaiBedrockConverseStream. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-## POST /pydanticai/bedrock/model/{modelId}/converse-stream: parameters
-
-| Name | In | Required | Type | Description |
-|---|---|---|---|---|
-| modelId | path | yes | string | Model ID |
-
-## POST /pydanticai/bedrock/model/{modelId}/converse-stream: request body
-
-Required: yes.
-
-Content type: application/json. Schema: BedrockConverseRequest

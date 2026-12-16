@@ -1,82 +1,16 @@
 # docs sync 2026-12-16
 
-## bifrost
-- added: 16
-  - api/procuring-api-keys
-  - architecture
-  - architecture/transports/in-memory-store
-  - enterprise/advanced-governance
-  - enterprise/setting-up-entra
-  - enterprise/setting-up-google-workspace
-  - enterprise/setting-up-keycloak
-  - enterprise/setting-up-okta
-  - enterprise/setting-up-zitadel
-  - features/fallbacks
-  - features/plugins
-  - index
-  - mcp/gateway
-  - plugins/writing-plugin
-  - providers
-  - providers/supported-headers
-- pages rebuilt: 16
-
-## bifrost-changelogs
-- added: 21
-  - changelogs/v2.0.0
-  - changelogs/v2.1.0
-  - changelogs/v2.1.1
-  - changelogs/v2.2.0
-  - changelogs/v2.2.1
-  - changelogs/v2.2.2
-  - changelogs/v2.2.3
-  - changelogs/v2.2.4
-  - changelogs/v2.2.5
-  - changelogs/v2.2.6
-  - changelogs/v2.3.0
-  - changelogs/v2.3.1
-  - changelogs/v2.3.2
-  - changelogs/v2.4.0
-  - changelogs/v2.5.0
-  - changelogs/v2.5.1
-  - changelogs/v2.6.0
-  - changelogs/v2.7.0
-  - changelogs/v2.8.0
-  - changelogs/v2.9.0
-  - changelogs/v2.9.1
-- pages rebuilt: 21
-
 ## bifrost-api
-- added: 51
-  - agent-gateway
+- changed: 10
   - anthropic-integration
-  - async-jobs
-  - audio
-  - azure-integration
-  - background-jobs
-  - batch
   - bedrock-integration
-  - cache
-  - chat-completions
-  - cohere-integration
-  - compaction
-  - configuration
-  - containers
-  - count-tokens
   - cursor-integration
-  - decisions
-  - embeddings
-  - files
   - genai-integration
   - governance
-  - health
-  - images
-  - infrastructure
   - langchain-integration
   - litellm-integration
-  - logging
-  - mcp
-  - models
-  - news-feeds
-  - ... +21 more
-- pages rebuilt: 51
+  - oauth
+  - pydanticai-integration
+  - warp
+- pages rebuilt: 10
 

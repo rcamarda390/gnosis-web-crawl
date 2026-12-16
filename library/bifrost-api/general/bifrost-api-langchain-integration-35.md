@@ -1,12 +1,12 @@
 ---
-title: "LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 6)"
+title: "LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 4)"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 6)."
+task: "Use LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 4)."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration.md
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration-34.md
@@ -15,81 +15,72 @@ relates_to:
 
 # LangChain Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 6).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/v1/embeddings: responses (cont. 4).
 
-## POST /langchain/v1/embeddings: responses (cont. 6)
+## POST /langchain/v1/embeddings: responses (cont. 4)
 
-  - dropped_compat_plugin_params: array of string. Parameters the compat plugin dropped because the model does not support them
-  - dropped_unsupported_tools: array of string. Tool types removed because the target model does not support them
-  - provider_response_headers: object, map of string to string. The provider's HTTP response headers, without transport-level headers
-  - passthrough_path: string. Provider path of a passthrough request
+  - provider: ModelProvider. AI model provider identifier. One of: anthropic, azure, bedrock, bedrock_mantle, sagemaker, cerebras, cohere, deepseek, gemini, groq, mistral, ollama, opencode-go, opencode-zen, openai, parasail, perplexity, sgl, vertex, openrouter, elevenlabs, huggingface, nebius, xai, replicate, vllm, runway, runware, fireworks, sarvam, wafer, databricks, cloudflare, typesafe, minimax, byteplus, machgen, baseten, kimchi, soniox
+    - (fields of ModelProvider listed above)
+  - original_model_requested: string. Deprecated: use routing_info.primary_model when routing_info.is_fallback is true, otherwise routing_info.model. For the model the caller asked for, read routing_info.requested_model.. Deprecated
+  - resolved_model_used: string. Deprecated: use routing_info.resolved_key_alias.model_id when an alias matched, otherwise routing_info.model.. Deprecated
+  - latency: integer (int64). Request latency in milliseconds. On a stream each chunk carries its own latency and the last chunk the total.
+  - upstream_latency: integer (int64). Milliseconds spent waiting on the provider, summed over every attempt, retry and fallback. Absent when unknown.
+  - chunk_index: integer. Index of the chunk for streaming responses, 0 otherwise
+  - raw_request: any. Raw provider request, when raw request capture is enabled
+  - raw_response: any. Raw provider response, when raw response capture is enabled
+  - cache_debug: BifrostCacheDebug
+    - cache_hit: boolean
+    - cache_id: string
+    - hit_type: string
+    - requested_provider: string
+    - requested_model: string
+    - provider_used: string
+    - model_used: string
+    - input_tokens: integer
+    - threshold: number
+    - similarity: number
+    - cache_hit_latency: integer (int64). Milliseconds spent serving a cache hit. Set only on a hit.
+  - routing_metadata: object. Billable internal calls the routing plugin made while classifying the request's complexity
+    - calls: array of object
+      - request_type: string
 
-Response 400: Bad request. Schema: BifrostError
+## POST /langchain/v1/embeddings: responses (cont. 5)
 
-Response 500: Internal server error. Schema: BifrostError
-
-## GET /langchain/v1/models
-
-List models (LangChain - OpenAI format)
-
-Lists available models using OpenAI-compatible format via LangChain.
-
-Operation ID: langchainOpenAIListModels. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-### GET /langchain/v1/models: responses
-
-Response 200: Successful response
-
-Content type: application/json. Schema: OpenAIListModelsResponse
-
-- object: string. Default: "list"
-- data: array of object
-  - id: string. Model identifier
-  - object: string. Default: "model"
-  - owned_by: string
-  - created: integer (int64)
-  - active: boolean. GROQ-specific field
-  - context_window: integer. GROQ-specific field
-
-Response 400: Bad request. Schema: BifrostError
-
-Response 500: Internal server error. Schema: BifrostError
-
-## POST /langchain/v1/responses
-
-Create response (LangChain - OpenAI Responses API)
-
-Creates a response using OpenAI Responses API format via LangChain.
-Supports streaming via SSE.
-
-Operation ID: langchainOpenAIResponses. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-## POST /langchain/v1/responses: request body
-
-Required: yes.
-
-Content type: application/json. Schema: OpenAIResponsesRequest
-
-- model: string, required. Model identifier
-- input: one of: string, array of object, required. Input - can be a string or array of messages
-  - variant 2: array of object
-    - id: string
-    - type: string. One of: message, file_search_call, computer_call, computer_call_output, web_search_call, web_fetch_call, function_call, function_call_output, code_interpreter_call, local_shell_call, local_shell_call_output, mcp_call, custom_tool_call, custom_tool_call_output, image_generation_call, mcp_list_tools, mcp_approval_request, mcp_approval_responses, reasoning, item_reference, refusal
-    - status: string. One of: in_progress, completed, incomplete, interpreting, failed
-    - role: string. One of: assistant, user, system, developer
-    - content: one of: string, array of object
-    - call_id: string
-    - name: string
-    - arguments: string
-    - output: one of: string, array of object, object. Tool call output. A plain string for function/custom/local-shell tool outputs, an array of content blocks for structured function tool outputs, or a computer-tool screenshot object for computer_call_output.
-      - variant 3: object. Computer tool call output (computer_screenshot).
-    - async: boolean
-    - action: object
-    - error: one of: string, object
-    - queries: array of string
-    - results: array of object
-    - summary: array of object
-      - type: string, required. One of: summary_text
-      - text: string, required
-    - encrypted_content: string
-- stream: boolean
+      - provider_used: string
+      - model_used: string
+      - input_tokens: integer
+      - output_tokens: integer
+      - count_toward_budgets: boolean
+  - guardrail_debug: BifrostGuardrailMetadata. Guardrail judge calls and matches recorded for a request.
+    - judge_calls: array of BifrostGuardrailJudgeCall. Billable guardrail judge invocations (LLM-backed guardrail providers)
+      - phase: string
+      - rule_id: integer
+      - rule_name: string
+      - guardrail_name: string
+      - guardrail_provider: string
+      - action: string
+      - reason: string
+      - judge_provider: string
+      - judge_model: string
+      - judge_request_type: string
+      - prompt_tokens: integer
+      - prompt_tokens_details: object
+      - completion_tokens: integer
+      - completion_tokens_details: object
+      - total_tokens: integer
+    - detections: array of BifrostGuardrailDetection. Guardrail matches. Enforced rules record detect-only matches; output-monitor rules record every match they see, with the action enforcement would have taken.
+      - phase: string. Phase the match was found in (input, output, or mcp-<source>)
+      - rule_id: integer
+      - rule_name: string
+      - guardrail_name: string. Guardrail profile that matched
+      - guardrail_provider: string. Guardrail provider type of the profile (for example regex or bedrock)
+      - reason: string
+      - assessments: array of string. Sanitized policy categories; never the matched text
+      - action: string. What the guardrail did, or would have done when the rule only monitors. One of: detect, block, redact, transform
+      - enforced: boolean. False when an output-monitor rule recorded the match without acting on it
+  - parse_errors: array of object. Errors hit while parsing JSONL batch results
+    - code: string
+    - message: string
+    - param: string
+    - line: integer
+  - converted_request_type: string

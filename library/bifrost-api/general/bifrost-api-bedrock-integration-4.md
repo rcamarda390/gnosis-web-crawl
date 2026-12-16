@@ -1,12 +1,12 @@
 ---
-title: "Bedrock Integration: POST /bedrock/model/{modelId}/converse: request body (cont. 1)"
+title: "Bedrock Integration: POST /bedrock/model/{modelId}/converse: parameters"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#bedrock-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use Bedrock Integration: POST /bedrock/model/{modelId}/converse: request body (cont. 1)."
+task: "Use Bedrock Integration: POST /bedrock/model/{modelId}/converse: parameters."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-bedrock-integration.md
   - by-subject/bifrost-api/general/bifrost-api-bedrock-integration-3.md
@@ -15,7 +15,19 @@ relates_to:
 
 # Bedrock Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#bedrock-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Bedrock Integration: POST /bedrock/model/{modelId}/converse: request body (cont. 1).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#bedrock-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Bedrock Integration: POST /bedrock/model/{modelId}/converse: parameters.
+
+## POST /bedrock/model/{modelId}/converse: parameters
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| modelId | path | yes | string | Model ID (e.g., anthropic.claude-3-sonnet-20240229-v1:0) |
+
+## POST /bedrock/model/{modelId}/converse: request body
+
+Required: yes.
+
+Content type: application/json. Schema: BedrockConverseRequest
 
 ## POST /bedrock/model/{modelId}/converse: request body (cont. 1)
 

@@ -1,12 +1,12 @@
 ---
-title: "Anthropic Integration: GET /anthropic/v1/files/{file_id}/content"
+title: "Anthropic Integration: POST /anthropic/v1/files"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use Anthropic Integration: GET /anthropic/v1/files/{file_id}/content."
+task: "Use Anthropic Integration: POST /anthropic/v1/files."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-anthropic-integration.md
   - by-subject/bifrost-api/general/bifrost-api-anthropic-integration-3.md
@@ -14,28 +14,35 @@ relates_to:
 
 # Anthropic Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Anthropic Integration: GET /anthropic/v1/files/{file_id}/content.
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Anthropic Integration: POST /anthropic/v1/files.
 
-## GET /anthropic/v1/files/{file_id}/content
+## POST /anthropic/v1/files
 
-Get file content (Anthropic format)
+Upload file (Anthropic format)
 
-Retrieves file content. Returns raw binary file data when Accept header is set to application/octet-stream,
-or file metadata as JSON when Accept header is set to application/json.
+Uploads a file. Use x-model-provider header to specify the provider.
 
-Operation ID: anthropicGetFileContent. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+Operation ID: anthropicUploadFile. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
 
-### GET /anthropic/v1/files/{file_id}/content: parameters
+### POST /anthropic/v1/files: parameters
 
 | Name | In | Required | Type | Description |
 |---|---|---|---|---|
-| file_id | path | yes | string | File ID |
-| x-model-provider | header | no | string | Provider for the file |
-| Accept | header | no | string | Response content type - use application/octet-stream for binary download One of: application/json, application/octet-stream Default: "application/json" |
+| x-model-provider | header | no | string | Provider to use (defaults to anthropic) |
 
-### GET /anthropic/v1/files/{file_id}/content: responses
+### POST /anthropic/v1/files: request body
 
-Response 200: Successful response. Returns file metadata as JSON or raw binary file content. When returning binary content, the Content-Type header indicates the file's MIME type and Content-Disposition header may include the filename.. Headers: Content-Disposition, Content-Type
+Required: yes.
+
+Content type: multipart/form-data. Schema: object
+
+- file: string (binary), required. File to upload (raw file content)
+- filename: string. Original filename
+- purpose: string. Purpose of the file (e.g., "batch")
+
+### POST /anthropic/v1/files: responses
+
+Response 200: Successful response
 
 Content type: application/json. Schema: object
 
@@ -46,34 +53,63 @@ Content type: application/json. Schema: object
 - size_bytes: integer. Size of the file in bytes
 - created_at: string (date-time)
 - downloadable: boolean
-Content type: application/octet-stream. Schema: string (binary)
-Raw binary file content
 
-Response 400: Bad request. Schema: object
+Response 400: Bad request
 
-Response 500: Internal server error. Schema: object
+Content type: application/json. Schema: object
 
-## POST /anthropic/v1/messages
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
 
-Create message (Anthropic format)
+Response 500: Internal server error
 
-Creates a message using Anthropic Messages API format.
-Supports streaming via SSE.
+Content type: application/json. Schema: object
 
-Async inference: Send x-bf-async: true to submit the request as a background job and receive a job ID immediately. Poll with x-bf-async-id: <job-id> to retrieve the result. When the job is still processing, the response will have an empty content array. When completed, content will contain the full result. See [Async Inference](by-subject/bifrost/features/bifrost-features-async-inference.md) for details.
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
 
-Operation ID: anthropicCreateMessage. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+## DELETE /anthropic/v1/files/{file_id}
 
-## POST /anthropic/v1/messages: parameters
+Delete file (Anthropic format)
+
+Deletes an uploaded file.
+
+Operation ID: anthropicDeleteFile. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+### DELETE /anthropic/v1/files/{file_id}: parameters
 
 | Name | In | Required | Type | Description |
 |---|---|---|---|---|
-| x-bf-async | header | no | string | Set to true to submit this request as an async job. Returns immediately with a job ID. Not compatible with streaming. One of: true |
-| x-bf-async-id | header | no | string | Poll for results of a previously submitted async job by providing the job ID returned from the initial async request. |
-| x-bf-async-job-result-ttl | header | no | integer | Override the default result TTL in seconds. Results expire after this duration from completion time. Default: 3600 |
+| file_id | path | yes | string | File ID to delete |
+| x-model-provider | header | no | string | Provider for the file |
 
-## POST /anthropic/v1/messages: request body
+### DELETE /anthropic/v1/files/{file_id}: responses
 
-Required: yes.
+Response 200: Successful response
 
-Content type: application/json. Schema: AnthropicMessageRequest
+Content type: application/json. Schema: object
+
+- id: string
+- type: string. Default: "file_deleted"
+
+Response 400: Bad request
+
+Content type: application/json. Schema: object
+
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
+
+Response 500: Internal server error
+
+Content type: application/json. Schema: object
+
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message

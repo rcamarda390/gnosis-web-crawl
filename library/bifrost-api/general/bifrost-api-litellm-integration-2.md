@@ -106,26 +106,22 @@ Content type: text/event-stream. Schema: object
   - type: string
   - message: string
 
-Response 400: Bad request. Schema: object
+Response 400: Bad request
 
-Response 500: Internal server error. Schema: object
+Content type: application/json. Schema: object
 
-## POST /litellm/bedrock/model/{modelId}/converse
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
 
-Converse with model (LiteLLM - Bedrock format)
+Response 500: Internal server error
 
-Sends messages using AWS Bedrock Converse-compatible format via LiteLLM.
+Content type: application/json. Schema: object
 
-Operation ID: litellmBedrockConverse. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+## POST /litellm/anthropic/v1/messages: responses (cont. 1)
 
-## POST /litellm/bedrock/model/{modelId}/converse: parameters
-
-| Name | In | Required | Type | Description |
-|---|---|---|---|---|
-| modelId | path | yes | string | Model ID |
-
-## POST /litellm/bedrock/model/{modelId}/converse: request body
-
-Required: yes.
-
-Content type: application/json. Schema: BedrockConverseRequest
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message

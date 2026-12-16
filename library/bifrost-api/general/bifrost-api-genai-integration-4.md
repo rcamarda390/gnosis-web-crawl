@@ -87,7 +87,9 @@ Response 200: The Interaction, or an SSE stream of Interactions events when stre
 Content type: application/json. Schema: object
 Content type: text/event-stream. Schema: string
 
-Response 400: Bad request. Schema: object
+Response 400: Bad request
+
+Content type: application/json. Schema: object
 
 ## GET /genai/v1beta/interactions/{interaction_id}
 

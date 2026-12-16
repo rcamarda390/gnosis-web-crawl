@@ -79,9 +79,23 @@ Content type: application/json. Schema: AnthropicMessageResponse
     - ephemeral_5m_input_tokens: integer
     - ephemeral_1h_input_tokens: integer
 
-Response 400: Bad request. Schema: object
+Response 400: Bad request
 
-Response 500: Internal server error. Schema: object
+Content type: application/json. Schema: object
+
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
+
+Response 500: Internal server error
+
+Content type: application/json. Schema: object
+
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
 
 ## GET /cursor/v1/models
 
@@ -132,20 +146,6 @@ Required: yes.
 Content type: application/json. Schema: object
 
 ### POST /cursor/v1/tokenize: responses
-
-Response 200: Successful response
-
-Content type: application/json. Schema: object
-
-## GET /cursor/v1beta/models
-
-Gemini list models (Cursor mount)
-
-Cursor mount of GET /genai/v1beta/models.
-
-Operation ID: cursorGeminiListModels. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-### GET /cursor/v1beta/models: responses
 
 Response 200: Successful response
 

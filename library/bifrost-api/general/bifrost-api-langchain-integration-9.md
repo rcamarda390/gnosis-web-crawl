@@ -1,12 +1,12 @@
 ---
-title: "LangChain Integration: GET /langchain/genai/v1beta/models"
+title: "LangChain Integration: POST /langchain/cohere/v2/embed: request body"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LangChain Integration: GET /langchain/genai/v1beta/models."
+task: "Use LangChain Integration: POST /langchain/cohere/v2/embed: request body."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration.md
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration-8.md
@@ -15,95 +15,69 @@ relates_to:
 
 # LangChain Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: GET /langchain/genai/v1beta/models.
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/cohere/v2/embed: request body.
 
-## GET /langchain/genai/v1beta/models
-
-List models (LangChain - Gemini format)
-
-Lists available models in Google Gemini API format via LangChain.
-
-Operation ID: langchainGeminiListModels. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-### GET /langchain/genai/v1beta/models: parameters
-
-| Name | In | Required | Type | Description |
-|---|---|---|---|---|
-| pageSize | query | no | integer | Maximum number of models to return |
-| pageToken | query | no | string | Page token for pagination |
-
-### GET /langchain/genai/v1beta/models: responses
-
-Response 200: Successful response
-
-Content type: application/json. Schema: GeminiListModelsResponse
-
-- models: array of object
-  - name: string. Model resource name (e.g., models/gemini-pro)
-  - baseModelId: string
-  - version: string
-  - displayName: string
-  - description: string
-  - inputTokenLimit: integer
-  - outputTokenLimit: integer
-  - supportedGenerationMethods: array of string
-  - thinking: boolean. Whether the model supports thinking mode
-  - temperature: number. Default temperature for the model
-  - maxTemperature: number. Maximum allowed temperature for the model
-  - topP: number. Default nucleus-sampling value
-  - topK: integer. Default top-k sampling value
-- nextPageToken: string
-
-Response 400: Bad request. Schema: GeminiError
-
-Response 500: Internal server error. Schema: GeminiError
-
-## POST /langchain/genai/v1beta/models/{model}:generateContent
-
-Generate content (LangChain - Gemini format)
-
-Generates content using Google Gemini-compatible format via LangChain.
-
-Operation ID: langchainGeminiGenerateContent. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-## POST /langchain/genai/v1beta/models/{model}:generateContent: parameters
-
-| Name | In | Required | Type | Description |
-|---|---|---|---|---|
-| model | path | yes | string | Model name with action |
-
-## POST /langchain/genai/v1beta/models/{model}:generateContent: request body
+## POST /langchain/cohere/v2/embed: request body
 
 Required: yes.
 
-Content type: application/json. Schema: GeminiGenerationRequest
+Content type: application/json. Schema: CohereEmbeddingRequest
 
-## POST /langchain/genai/v1beta/models/{model}:generateContent: request body (cont. 1)
+- model: string, required. ID of an available embedding model
+- input_type: string, required. Specifies the type of input passed to the model. Required for embedding models v3 and higher.
+- texts: array of string. Array of strings to embed. Maximum 96 texts per call. At least one of texts, images, or inputs is required.
+- images: array of string. Array of image data URIs for multimodal embedding. Maximum 1 image per call. Supports JPEG, PNG, WebP, GIF up to 5MB.
+- inputs: array of object. Array of mixed text/image components for embedding. Maximum 96 per call.
+  - content: array of object. Array of content blocks (reuses chat content blocks)
+    - type: string, required. One of: text, image_url, thinking, document
+    - text: string
+    - image_url: object
+      - url: string
+    - thinking: string
+    - document: object
+      - data: object
+      - id: string
+- embedding_types: array of string. Specifies the return format types (float, int8, uint8, binary, ubinary, base64). Defaults to float if unspecified.
+- output_dimension: integer. Number of dimensions for output embeddings (256, 512, 1024, 1536). Available only for embed-v4 and newer models.
+- max_tokens: integer. Maximum tokens to embed per input before truncation.
+- truncate: string. Handling for inputs exceeding token limits. Defaults to END.
 
-- model: string. Model field for explicit model specification
-- contents: array of GeminiContent. Content for the model to process
-  - role: string. The producer of the content. Must be either 'user' or 'model'. One of: user, model
-  - parts: array of GeminiPart. List of parts that constitute a single message
-    - text: string. Text part (can be code)
-    - thought: boolean. Indicates if the part is thought from the model
-    - thoughtSignature: string (byte). Opaque signature for thought that can be reused in subsequent requests
-    - inlineData: object
-      - mimeType: string. The IANA standard MIME type of the source data
-      - data: string (byte). Base64-encoded raw bytes
-      - displayName: string. Display name of the blob (not currently used in GenerateContent calls)
-    - fileData: object
-      - mimeType: string. The IANA standard MIME type of the source data
-      - fileUri: string. URI of the file
-      - displayName: string. Display name of the file data
-    - functionCall: object
-      - id: string. Unique ID of the function call. If populated, client should return response with matching id
-      - name: string. The name of the function to call. Matches FunctionDeclaration.name
-      - args: object. Function parameters and values in JSON object format
-    - functionResponse: object
-      - id: string. ID of the function call this response is for. Matches FunctionCall.id
-      - name: string. The name of the function. Matches FunctionDeclaration.name and FunctionCall.name
-      - response: object. Function response in JSON object format. Use "output" key for output and "error" key for error details
-      - willContinue: boolean. Signals that function call continues (NON_BLOCKING only). If false, future responses will not be considered
-      - scheduling: string. How the response should be scheduled (NON_BLOCKING only). Defaults to WHEN_IDLE
-    - executableCode: object
-      - language: string. Programming language of the code
+## POST /langchain/cohere/v2/embed: responses
+
+Response 200: Successful response
+
+Content type: application/json. Schema: CohereEmbeddingResponse
+
+- id: string. Response ID
+- embeddings: object. Embedding data object with different types
+  - float: array of array of number. Float embeddings
+  - int8: array of array of integer. Int8 embeddings
+  - uint8: array of array of integer. Uint8 embeddings
+  - binary: array of array of integer. Binary embeddings
+  - ubinary: array of array of integer. Unsigned binary embeddings
+  - base64: array of string. Base64-encoded embeddings
+- response_type: string. Response type (embeddings_floats, embeddings_by_type)
+- texts: array of string. Original text entries
+- images: array of object. Original image entries
+  - width: integer. Width in pixels
+  - height: integer. Height in pixels
+  - format: string. Image format
+  - bit_depth: integer. Bit depth
+- meta: object. Metadata in embedding response
+  - api_version: object. API version information
+    - version: string. API version
+    - is_deprecated: boolean. Deprecation status
+    - is_experimental: boolean. Experimental status
+  - billed_units: object
+    - input_tokens: integer. Number of billed input tokens
+    - output_tokens: integer. Number of billed output tokens
+    - search_units: integer. Number of billed search units
+    - classifications: integer. Number of billed classification units
+  - tokens: object
+    - input_tokens: integer. Number of input tokens used
+    - output_tokens: integer. Number of output tokens produced
+  - warnings: array of string. Any warnings
+
+Response 400: Bad request. Schema: CohereError
+
+Response 500: Internal server error. Schema: CohereError

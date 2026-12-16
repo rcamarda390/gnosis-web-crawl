@@ -668,11 +668,13 @@ class OpenAPI:
                 line = f"Response {code}: {self.one_line(r.get('description')) or 'no description'}"
                 if r.get("headers"):
                     line += ". Headers: " + ", ".join(sorted(r["headers"]))
-                if str(code)[0] in "45":  # error bodies: schema name only, fields once on the overview page
-                    names = sorted({self.tname(m.get("schema", {})) for m in (r.get("content") or {}).values()})
-                    for m in (r.get("content") or {}).values():
-                        self.errors.add((m.get("schema") or {}).get("$ref"))
-                    line += f". Schema: {', '.join(names)}" if names else ""
+                content = r.get("content") or {}
+                # error bodies whose schema is a plain $ref: name only, fields once on the overview page.
+                # Inline and oneOf/anyOf error schemas cannot be expanded there, so they render below like any body.
+                if str(code)[0] in "45" and content and all("$ref" in (m.get("schema") or {}) for m in content.values()):
+                    names = sorted({self.tname(m["schema"]) for m in content.values()})
+                    self.errors |= {m["schema"]["$ref"] for m in content.values()}
+                    line += f". Schema: {', '.join(names)}"
                     out += [line, ""]
                     continue
                 out += [line, ""]

@@ -1,12 +1,12 @@
 ---
-title: "LangChain Integration: POST /langchain/v1/responses: responses (cont. 4)"
+title: "LangChain Integration: POST /langchain/v1/responses: responses (cont. 2)"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LangChain Integration: POST /langchain/v1/responses: responses (cont. 4)."
+task: "Use LangChain Integration: POST /langchain/v1/responses: responses (cont. 2)."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration.md
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration-38.md
@@ -15,65 +15,117 @@ relates_to:
 
 # LangChain Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/v1/responses: responses (cont. 4).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/v1/responses: responses (cont. 2).
 
-## POST /langchain/v1/responses: responses (cont. 4)
+## POST /langchain/v1/responses: responses (cont. 2)
 
-  - background: string
-  - input_fidelity: string
-  - input_image_mask: object
-  - moderation: string
-  - output_compression: integer
-  - output_format: string
-  - partial_images: integer
-  - quality: string
-  - size: string
+      - annotations: array of object
+      - logprobs: array of object
+      - refusal: string
+      - cache_control: CacheControl. Cache control settings for content blocks
+  - call_id: string
+  - name: string
+  - arguments: string
+  - output: one of: string, array of object, object. Tool call output. A plain string for function/custom/local-shell tool outputs, an array of content blocks for structured function tool outputs, or a computer-tool screenshot object for computer_call_output.
+    - variant 2: array of object
+      - type: string, required. One of: input_text, input_image, input_file, input_audio, output_text, refusal, reasoning_text
+      - file_id: string
+      - text: string
+      - signature: string
+      - image_url: string
+      - detail: string
+      - file_data: string
+      - file_url: string
+      - filename: string
+      - file_type: string
+      - input_audio: object
+      - annotations: array of object
+      - logprobs: array of object
+      - refusal: string
+      - cache_control: CacheControl. Cache control settings for content blocks
+    - variant 3: object. Computer tool call output (computer_screenshot).
+      - type: string. One of: computer_screenshot
+      - file_id: string
+      - image_url: string
+  - async: boolean
+  - action: object
+  - error: one of: string, object
+  - queries: array of string
+  - results: array of object
+  - summary: array of object
+    - type: string, required. One of: summary_text
+    - text: string, required
+  - encrypted_content: string
+- parallel_tool_calls: boolean
+- previous_response_id: string
+- prompt: object
+- prompt_cache_key: string
+- reasoning: object
+  - effort: string. One of: none, minimal, low, medium, high, xhigh
+  - generate_summary: string. Deprecated
+  - summary: string. One of: auto, concise, detailed
+  - max_tokens: integer
+- safety_identifier: string
+- service_tier: string
+- status: string. One of: completed, failed, in_progress, canceled, queued, incomplete
+- stop_reason: string
+
+## POST /langchain/v1/responses: responses (cont. 3)
+
+- store: boolean
+- temperature: number
+- text: object
   - format: object
-- truncation: string
-- usage: object
-  - input_tokens: integer
-  - input_tokens_details: object
-    - text_tokens: integer
-    - audio_tokens: integer
-    - image_tokens: integer
-    - cached_read_tokens: integer. Tokens served from the prompt cache (cache hit), billed at the reduced cache-read rate. Already included in the parent input_tokens total.
-    - cached_write_tokens: integer. Tokens written to the prompt cache on this request, billed at the cache-creation rate. Already included in the parent input_tokens total. Populated for providers that separately report cache write tokens (Anthropic, Bedrock).
-  - output_tokens: integer
-  - output_tokens_details: object
-    - text_tokens: integer
-    - accepted_prediction_tokens: integer
-    - audio_tokens: integer
-    - reasoning_tokens: integer
-    - rejected_prediction_tokens: integer
-    - citation_tokens: integer
-    - num_search_queries: integer. Deprecated, use tool_usage.web_search.num_requests. Will be removed in 3.0.0.. Deprecated
-  - total_tokens: integer
-  - cost: BifrostCost. Cost breakdown for the request
-    - input_tokens_cost: number
-    - output_tokens_cost: number
-    - reasoning_tokens_cost: number. Cost for reasoning/thinking tokens (reasoning models)
-    - citation_tokens_cost: number. Cost for citation tokens
-    - search_queries_cost: number. Cost for web search queries
-    - request_cost: number
-    - total_cost: number
-- tool_usage: object. Server-side tool call counts.
-  - web_search: object
-    - num_requests: integer. Number of billable web search calls.
-- extra_fields: BifrostResponseExtraFields. Additional fields included in responses
-  - request_type: string. Type of request that was made
-
-## POST /langchain/v1/responses: responses (cont. 5)
-
-  - pricing_request_type: string. Request type used for pricing, when it differs from request_type
-  - routing_info: RoutingInfo. Which provider, model and key handled the attempt that produced this response or error, and what the caller asked for. Also sent as x-bifrost-routing-info-* response headers.
-    - provider: ModelProvider. AI model provider identifier. One of: anthropic, azure, bedrock, bedrock_mantle, sagemaker, cerebras, cohere, deepseek, gemini, groq, mistral, ollama, opencode-go, opencode-zen, openai, parasail, perplexity, sgl, vertex, openrouter, elevenlabs, huggingface, nebius, xai, replicate, vllm, runway, runware, fireworks, sarvam, wafer, databricks, cloudflare, typesafe, minimax, byteplus, machgen, baseten, kimchi, soniox
-    - model: string. Model sent to that provider
-    - key: string. Name of the stored key used, never its ID or secret
-    - resolved_key_alias: ResolvedKeyAlias. Set only when the requested model matched a model alias on the key
-      - model_id: string, required. Model ID sent to the provider
-      - model_name: string. Canonical model name, used for pricing and logs
-      - model_family: string. Resolved model family
-    - is_fallback: boolean. True when a fallback served the request or returned the error. Omitted when false.
-    - primary_provider: ModelProvider. AI model provider identifier. One of: anthropic, azure, bedrock, bedrock_mantle, sagemaker, cerebras, cohere, deepseek, gemini, groq, mistral, ollama, opencode-go, opencode-zen, openai, parasail, perplexity, sgl, vertex, openrouter, elevenlabs, huggingface, nebius, xai, replicate, vllm, runway, runware, fireworks, sarvam, wafer, databricks, cloudflare, typesafe, minimax, byteplus, machgen, baseten, kimchi, soniox
-      - (fields of ModelProvider listed above)
-    - primary_model: string. The primary attempt's model. Set only when a fallback ran.
+    - type: string, required. One of: text, json_schema, json_object
+    - name: string
+    - schema: object
+    - strict: boolean
+  - verbosity: string. One of: low, medium, high
+- top_logprobs: integer
+- top_p: number
+- tool_choice: one of: string, object
+  - variant 2: object
+    - type: string, required. One of: none, auto, any, required, function, allowed_tools, file_search, web_search_preview, computer_use_preview, code_interpreter, image_generation, mcp, custom
+    - mode: string
+    - name: string
+    - server_label: string
+    - tools: array of object
+      - type: string, required. One of: function, mcp, image_generation
+      - name: string
+      - server_label: string
+- tools: array of object
+  - type: string, required. One of: function, file_search, computer_use_preview, web_search, web_fetch, mcp, code_interpreter, image_generation, local_shell, custom, web_search_preview, memory, tool_search
+  - name: string
+  - description: string
+  - async: boolean
+  - cache_control: CacheControl. Cache control settings for content blocks
+    - (fields of CacheControl listed above)
+  - parameters: object
+    - type: string
+    - description: string
+    - required: array of string
+    - properties: object
+    - enum: array of string
+    - additionalProperties: boolean
+  - strict: boolean
+  - output_schema: object
+  - vector_store_ids: array of string
+  - filters: object
+  - max_num_results: integer
+  - ranking_options: object
+  - display_height: integer
+  - display_width: integer
+  - environment: string
+  - enable_zoom: boolean
+  - search_context_size: string
+  - user_location: object
+  - server_label: string
+  - server_url: string
+  - tunnel_id: string
+  - allowed_tools: one of: array of string, object
+  - authorization: string
+  - connector_id: string
+  - headers: object, map of string to string
+  - require_approval: object
+  - server_description: string
+  - container: object

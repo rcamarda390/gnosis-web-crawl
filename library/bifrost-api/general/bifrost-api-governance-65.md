@@ -40,9 +40,17 @@ relates_to:
     - variant 1: RateLimit. Rate limit configuration
       - (fields of RateLimit listed above)
 
-Response 401: Missing or invalid virtual key. Schema: object
+Response 401: Missing or invalid virtual key
 
-Response 403: Virtual key has expired. Schema: object
+Content type: application/json. Schema: object
+
+- error: string
+
+Response 403: Virtual key has expired
+
+Content type: application/json. Schema: object
+
+- error: string
 
 Response 500: Internal server error. Schema: BifrostError
 

@@ -12,4 +12,4 @@ relates_to:
 
 # bifrost-api index
 
-- [general](by-subject/bifrost-api/general/index.md): 1188 files
+- [general](by-subject/bifrost-api/general/index.md): 1193 files

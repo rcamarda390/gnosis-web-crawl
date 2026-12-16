@@ -1,12 +1,12 @@
 ---
-title: "LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 5)"
+title: "LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 3)"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 5)."
+task: "Use LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 3)."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration.md
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration-22.md
@@ -15,131 +15,75 @@ relates_to:
 
 # LangChain Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 5).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/v1/audio/transcriptions: responses (cont. 3).
 
-## POST /langchain/v1/audio/transcriptions: responses (cont. 5)
+## POST /langchain/v1/audio/transcriptions: responses (cont. 3)
 
-- type: string. One of: transcript.text.delta, transcript.text.done
-- delta: string
-- logprobs: array of object
-  - token: string
-  - logprob: number
-  - bytes: array of integer
-- text: string
-- usage: object
-  - type: string. One of: tokens, duration
-  - input_tokens: integer
-  - input_token_details: object
-    - text_tokens: integer
-    - audio_tokens: integer
-  - output_tokens: integer
-  - total_tokens: integer
-  - seconds: integer
-- extra_fields: BifrostResponseExtraFields. Additional fields included in responses
-  - (fields of BifrostResponseExtraFields listed above)
+  - original_model_requested: string. Deprecated: use routing_info.primary_model when routing_info.is_fallback is true, otherwise routing_info.model. For the model the caller asked for, read routing_info.requested_model.. Deprecated
+  - resolved_model_used: string. Deprecated: use routing_info.resolved_key_alias.model_id when an alias matched, otherwise routing_info.model.. Deprecated
+  - latency: integer (int64). Request latency in milliseconds. On a stream each chunk carries its own latency and the last chunk the total.
+  - upstream_latency: integer (int64). Milliseconds spent waiting on the provider, summed over every attempt, retry and fallback. Absent when unknown.
+  - chunk_index: integer. Index of the chunk for streaming responses, 0 otherwise
+  - raw_request: any. Raw provider request, when raw request capture is enabled
+  - raw_response: any. Raw provider response, when raw response capture is enabled
+  - cache_debug: BifrostCacheDebug
+    - cache_hit: boolean
+    - cache_id: string
+    - hit_type: string
+    - requested_provider: string
+    - requested_model: string
+    - provider_used: string
+    - model_used: string
+    - input_tokens: integer
+    - threshold: number
+    - similarity: number
+    - cache_hit_latency: integer (int64). Milliseconds spent serving a cache hit. Set only on a hit.
+  - routing_metadata: object. Billable internal calls the routing plugin made while classifying the request's complexity
+    - calls: array of object
+      - request_type: string
+      - provider_used: string
+      - model_used: string
+      - input_tokens: integer
+      - output_tokens: integer
+      - count_toward_budgets: boolean
+  - guardrail_debug: BifrostGuardrailMetadata. Guardrail judge calls and matches recorded for a request.
+    - judge_calls: array of BifrostGuardrailJudgeCall. Billable guardrail judge invocations (LLM-backed guardrail providers)
+      - phase: string
+      - rule_id: integer
+      - rule_name: string
+      - guardrail_name: string
 
-Response 400: Bad request. Schema: BifrostError
+## POST /langchain/v1/audio/transcriptions: responses (cont. 4)
 
-Response 500: Internal server error. Schema: BifrostError
-
-## POST /langchain/v1/chat/completions
-
-Chat completions (LangChain - OpenAI format)
-
-Creates a chat completion using OpenAI-compatible format via LangChain.
-
-Operation ID: langchainOpenAIChatCompletions. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-## POST /langchain/v1/chat/completions: request body
-
-Required: yes.
-
-Content type: application/json. Schema: OpenAIChatRequest
-
-## POST /langchain/v1/chat/completions: request body (cont. 1)
-
-- model: string, required. Model identifier (e.g., gpt-4, gpt-3.5-turbo)
-- messages: array of OpenAIMessage, required. List of messages in the conversation
-  - role: string, required. One of: system, user, assistant, tool, developer
-  - name: string
-  - content: one of: string, array of object. Message content - can be a string or array of content blocks
-    - variant 2: array of object
-      - type: string, required. One of: text, image_url, input_audio, file, refusal
-      - text: string
-      - refusal: string
-      - image_url: object
-      - input_audio: object
-      - file: object
-      - cache_control: CacheControl. Cache control settings for content blocks
-  - tool_call_id: string. For tool messages
-  - refusal: string
-  - reasoning: string
-  - annotations: array of object
-    - type: string
-    - url_citation: object
-      - start_index: integer
-      - end_index: integer
-      - title: string
-      - url: string
-      - sources: object
-      - type: string
-  - tool_calls: array of object
-    - index: integer
-    - type: string
-    - id: string
-    - function: object, required
-      - name: string
-      - arguments: string
-- stream: boolean. Whether to stream the response
-- max_tokens: integer. Maximum tokens to generate (legacy, use max_completion_tokens)
-- max_completion_tokens: integer. Maximum tokens to generate
-- temperature: number
-- top_p: number
-- frequency_penalty: number
-- presence_penalty: number
-- logit_bias: object, map of string to number
-- logprobs: boolean
-- top_logprobs: integer
-- n: integer
-- stop: one of: string, array of string
-- seed: integer
-- user: string
-- tools: array of object
-  - type: string, required. One of: function, custom
-  - function: object
-    - name: string, required
-    - description: string
-    - parameters: object
-      - type: string
-      - description: string
-      - required: array of string
-      - properties: object
-      - enum: array of string
-      - additionalProperties: boolean
-    - strict: boolean
-
-## POST /langchain/v1/chat/completions: request body (cont. 2)
-
-  - custom: object
-    - format: object
-      - type: string, required
-      - grammar: object
-  - cache_control: CacheControl. Cache control settings for content blocks
-    - type: string. One of: ephemeral
-    - ttl: string. Time to live (e.g., "1m", "1h")
-- tool_choice: one of: string, object
-  - variant 2: object
-    - type: string, required. One of: none, any, required, function, allowed_tools, custom
-    - function: object
-      - name: string, required
-    - allowed_tools: object
-      - mode: string. One of: auto, required
-      - tools: array of object
-- parallel_tool_calls: boolean
-- response_format: object. Format for the response
-- reasoning_effort: string. OpenAI reasoning effort level. One of: none, minimal, low, medium, high, xhigh
-- service_tier: string
-- stream_options: object
-  - include_obfuscation: boolean
-  - include_usage: boolean
-- fallbacks: array of string. Fallback models
+      - guardrail_provider: string
+      - action: string
+      - reason: string
+      - judge_provider: string
+      - judge_model: string
+      - judge_request_type: string
+      - prompt_tokens: integer
+      - prompt_tokens_details: object
+      - completion_tokens: integer
+      - completion_tokens_details: object
+      - total_tokens: integer
+    - detections: array of BifrostGuardrailDetection. Guardrail matches. Enforced rules record detect-only matches; output-monitor rules record every match they see, with the action enforcement would have taken.
+      - phase: string. Phase the match was found in (input, output, or mcp-<source>)
+      - rule_id: integer
+      - rule_name: string
+      - guardrail_name: string. Guardrail profile that matched
+      - guardrail_provider: string. Guardrail provider type of the profile (for example regex or bedrock)
+      - reason: string
+      - assessments: array of string. Sanitized policy categories; never the matched text
+      - action: string. What the guardrail did, or would have done when the rule only monitors. One of: detect, block, redact, transform
+      - enforced: boolean. False when an output-monitor rule recorded the match without acting on it
+  - parse_errors: array of object. Errors hit while parsing JSONL batch results
+    - code: string
+    - message: string
+    - param: string
+    - line: integer
+  - converted_request_type: string
+  - dropped_compat_plugin_params: array of string. Parameters the compat plugin dropped because the model does not support them
+  - dropped_unsupported_tools: array of string. Tool types removed because the target model does not support them
+  - provider_response_headers: object, map of string to string. The provider's HTTP response headers, without transport-level headers
+  - passthrough_path: string. Provider path of a passthrough request
+Content type: text/event-stream. Schema: object

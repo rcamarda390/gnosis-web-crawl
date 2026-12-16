@@ -1,12 +1,12 @@
 ---
-title: "Cursor Integration: POST /cursor/v1beta/models/{model}"
+title: "Cursor Integration: GET /cursor/v1beta/models"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#cursor-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use Cursor Integration: POST /cursor/v1beta/models/{model}."
+task: "Use Cursor Integration: GET /cursor/v1beta/models."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-cursor-integration.md
   - by-subject/bifrost-api/general/bifrost-api-cursor-integration-13.md
@@ -15,7 +15,21 @@ relates_to:
 
 # Cursor Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#cursor-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Cursor Integration: POST /cursor/v1beta/models/{model}.
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#cursor-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Cursor Integration: GET /cursor/v1beta/models.
+
+## GET /cursor/v1beta/models
+
+Gemini list models (Cursor mount)
+
+Cursor mount of GET /genai/v1beta/models.
+
+Operation ID: cursorGeminiListModels. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+### GET /cursor/v1beta/models: responses
+
+Response 200: Successful response
+
+Content type: application/json. Schema: object
 
 ## POST /cursor/v1beta/models/{model}
 

@@ -1,12 +1,12 @@
 ---
-title: "Cursor Integration: POST /cursor/v1/messages/{path}"
+title: "Cursor Integration: POST /cursor/v1/messages/count_tokens: responses"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#cursor-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use Cursor Integration: POST /cursor/v1/messages/{path}."
+task: "Use Cursor Integration: POST /cursor/v1/messages/count_tokens: responses."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-cursor-integration.md
   - by-subject/bifrost-api/general/bifrost-api-cursor-integration-11.md
@@ -15,7 +15,13 @@ relates_to:
 
 # Cursor Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#cursor-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Cursor Integration: POST /cursor/v1/messages/{path}.
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#cursor-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Cursor Integration: POST /cursor/v1/messages/count_tokens: responses.
+
+## POST /cursor/v1/messages/count_tokens: responses
+
+Response 200: Successful response
+
+Content type: application/json. Schema: object
 
 ## POST /cursor/v1/messages/{path}
 

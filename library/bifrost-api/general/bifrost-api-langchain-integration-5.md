@@ -1,12 +1,12 @@
 ---
-title: "LangChain Integration: POST /langchain/bedrock/model/{modelId}/converse-stream: parameters"
+title: "LangChain Integration: POST /langchain/bedrock/model/{modelId}/converse: request body (cont. 1)"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LangChain Integration: POST /langchain/bedrock/model/{modelId}/converse-stream: parameters."
+task: "Use LangChain Integration: POST /langchain/bedrock/model/{modelId}/converse: request body (cont. 1)."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration.md
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration-4.md
@@ -15,21 +15,9 @@ relates_to:
 
 # LangChain Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/bedrock/model/{modelId}/converse-stream: parameters.
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/bedrock/model/{modelId}/converse: request body (cont. 1).
 
-## POST /langchain/bedrock/model/{modelId}/converse-stream: parameters
-
-| Name | In | Required | Type | Description |
-|---|---|---|---|---|
-| modelId | path | yes | string | Model ID |
-
-## POST /langchain/bedrock/model/{modelId}/converse-stream: request body
-
-Required: yes.
-
-Content type: application/json. Schema: BedrockConverseRequest
-
-## POST /langchain/bedrock/model/{modelId}/converse-stream: request body (cont. 1)
+## POST /langchain/bedrock/model/{modelId}/converse: request body (cont. 1)
 
 - messages: array of BedrockMessage. Array of messages for the conversation
   - role: string, required. One of: user, assistant
@@ -94,34 +82,23 @@ Content type: application/json. Schema: BedrockConverseRequest
 - promptVariables: object, map of string to object
   - text: string
 
-## POST /langchain/bedrock/model/{modelId}/converse-stream: request body (cont. 2)
+## POST /langchain/bedrock/model/{modelId}/converse: request body (cont. 2)
 
 - requestMetadata: object, map of string to string
 - serviceTier: object
   - type: string. One of: reserved, priority, default, flex
 - fallbacks: array of string
 
-## POST /langchain/bedrock/model/{modelId}/converse-stream: responses
+## POST /langchain/bedrock/model/{modelId}/converse: responses
 
-Response 200: Successful streaming response
+Response 200: Successful response
 
-Content type: application/x-amz-eventstream. Schema: object
-Flat structure for streaming events matching actual Bedrock API response
+Content type: application/json. Schema: BedrockConverseResponse
 
-- role: string. For messageStart events
-- contentBlockIndex: integer. For content block events
-- delta: object
-  - text: string
-  - reasoningContent: object
-    - text: string
-    - signature: string
-  - toolUse: object
-    - input: string
-- stopReason: string. For messageStop events
-- start: object
-  - toolUse: object
-    - toolUseId: string
-    - name: string
+- output: object
+  - message: BedrockMessage
+    - (fields of BedrockMessage listed above)
+- stopReason: string. One of: end_turn, tool_use, max_tokens, stop_sequence, guardrail_intervened, content_filtered
 - usage: object
   - inputTokens: integer
   - outputTokens: integer
@@ -130,10 +107,33 @@ Flat structure for streaming events matching actual Bedrock API response
   - cacheWriteInputTokens: integer
 - metrics: object
   - latencyMs: integer
-- trace: object
 - additionalModelResponseFields: object
-- invokeModelRawChunk: string (byte). Raw bytes for legacy invoke stream
+- trace: object
+- performanceConfig: object
+  - latency: string. One of: standard, optimized
+- serviceTier: object
+  - type: string. One of: reserved, priority, default, flex
 
 Response 400: Bad request. Schema: BedrockError
 
 Response 500: Internal server error. Schema: BedrockError
+
+## POST /langchain/bedrock/model/{modelId}/converse-stream
+
+Stream converse with model (LangChain - Bedrock format)
+
+Streams messages using AWS Bedrock Converse-compatible format via LangChain.
+
+Operation ID: langchainBedrockConverseStream. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+## POST /langchain/bedrock/model/{modelId}/converse-stream: parameters
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| modelId | path | yes | string | Model ID |
+
+## POST /langchain/bedrock/model/{modelId}/converse-stream: request body
+
+Required: yes.
+
+Content type: application/json. Schema: BedrockConverseRequest

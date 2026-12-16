@@ -19,7 +19,7 @@ relates_to:
 - [LiteLLM Integration: POST /litellm/v1/responses: responses (cont. 2)](by-subject/bifrost-api/general/bifrost-api-litellm-integration-37.md)
 - [LiteLLM Integration: POST /litellm/v1/responses: responses (cont. 4)](by-subject/bifrost-api/general/bifrost-api-litellm-integration-38.md)
 - [LiteLLM Integration: POST /litellm/v1/responses: responses (cont. 6)](by-subject/bifrost-api/general/bifrost-api-litellm-integration-39.md)
-- [LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse-stream: request body (cont. 1)](by-subject/bifrost-api/general/bifrost-api-litellm-integration-4.md)
+- [LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse-stream: parameters](by-subject/bifrost-api/general/bifrost-api-litellm-integration-4.md)
 - [LiteLLM Integration: POST /litellm/v1/responses: responses (cont. 8)](by-subject/bifrost-api/general/bifrost-api-litellm-integration-40.md)
 - [LiteLLM Integration: POST /litellm/v1/responses: responses (cont. 10)](by-subject/bifrost-api/general/bifrost-api-litellm-integration-41.md)
 - [LiteLLM Integration: POST /litellm/v1/responses: responses (cont. 12)](by-subject/bifrost-api/general/bifrost-api-litellm-integration-42.md)

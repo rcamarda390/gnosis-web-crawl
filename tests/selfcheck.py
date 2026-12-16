@@ -277,7 +277,9 @@ spec = {"openapi": "3.1.0", "info": {"title": "T API", "version": "9.9", "descri
         "paths": {"/n/{id}": {"parameters": [{"name": "id", "in": "path", "required": True, "schema": {"type": "string"}}],
                               "get": {"tags": ["Alpha"], "summary": "get node", "responses": {
                                   "200": {"description": "ok", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Node"}}}},
-                                  "404": {"description": "gone", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Err"}}}}}},
+                                  "404": {"description": "gone", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Err"}}}},
+                                  "500": {"description": "boom", "content": {"application/json": {"schema": {
+                                      "type": "object", "properties": {"failure_reason": {"type": "string"}}}}}}}},
                               "post": {"tags": ["Alpha", "Zeta Ops"], "requestBody": {"content": {"application/json": {
                                   "schema": {"$ref": "#/components/schemas/Node"}, "example": {"id": "x"}}}}, "responses": {}}},
                   "/u": {"delete": {"responses": {"204": {"description": "done"}}}}}}
@@ -291,6 +293,7 @@ assert a.count("\n# ") == 0 and a.startswith("# Alpha\n") and "\n## GET /n/{id}\
 assert "\n## POST /n/{id}\n" in pages["zeta-ops"][1] and "z ops" in pages["zeta-ops"][1] and "\n## DELETE /u\n" in pages["other"][1]
 assert "| id | path | yes | string |" in a and "- id: string, required. node id" in a and "- kind: string. One of: a, b" in a, a
 assert "(recursive: Node)" in a and "Response 404: gone. Schema: Err" in a and "- msg" not in a, a
+assert "Response 500: boom\n" in a and "- failure_reason: string" in a, a  # inline error schema rendered in place
 assert '```json\n{\n  "id": "x"\n}\n```' in a, a
 o = pages["overview"][1]
 assert o.startswith("# T API overview") and "\nIntro\nhi" in o and "### Err" in o and "- msg: string" in o, o

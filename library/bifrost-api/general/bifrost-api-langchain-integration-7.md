@@ -1,12 +1,12 @@
 ---
-title: "LangChain Integration: POST /langchain/cohere/v2/chat: responses"
+title: "LangChain Integration: POST /langchain/cohere/v1/tokenize"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LangChain Integration: POST /langchain/cohere/v2/chat: responses."
+task: "Use LangChain Integration: POST /langchain/cohere/v1/tokenize."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration.md
   - by-subject/bifrost-api/general/bifrost-api-langchain-integration-6.md
@@ -15,82 +15,94 @@ relates_to:
 
 # LangChain Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/cohere/v2/chat: responses.
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#langchain-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LangChain Integration: POST /langchain/cohere/v1/tokenize.
 
-## POST /langchain/cohere/v2/chat: responses
+## POST /langchain/cohere/v1/tokenize
+
+Tokenize text (LangChain - Cohere format)
+
+Tokenizes text using Cohere-compatible format via LangChain.
+
+Operation ID: langchainCohereTokenize. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+### POST /langchain/cohere/v1/tokenize: request body
+
+Required: yes.
+
+Content type: application/json. Schema: CohereCountTokensRequest
+
+- model: string, required. Model whose tokenizer should be used
+- text: string, required. Text to tokenize (1-65536 characters)
+
+### POST /langchain/cohere/v1/tokenize: responses
 
 Response 200: Successful response
 
-Content type: application/json. Schema: CohereChatResponse
+Content type: application/json. Schema: CohereCountTokensResponse
 
-- id: string
-- finish_reason: string. One of: COMPLETE, STOP_SEQUENCE, MAX_TOKENS, TOOL_CALL, ERROR, TIMEOUT
-- message: object
-  - role: string
-  - content: array of object
-    - type: string, required. One of: text, image_url, thinking, document
-    - text: string
-    - image_url: object
-      - url: string
-    - thinking: string
-    - document: object
-      - data: object
-      - id: string
+- tokens: array of integer. Token IDs
+- token_strings: array of string. Token strings
+- meta: object. Metadata returned by the tokenize endpoint
+  - api_version: object. API version metadata
+    - version: string. API version
+
+Response 400: Bad request. Schema: CohereError
+
+Response 500: Internal server error. Schema: CohereError
+
+## POST /langchain/cohere/v2/chat
+
+Chat with model (LangChain - Cohere format)
+
+Sends a chat request using Cohere-compatible format via LangChain.
+
+Operation ID: langchainCohereChat. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+## POST /langchain/cohere/v2/chat: request body
+
+Required: yes.
+
+Content type: application/json. Schema: CohereChatRequest
+
+- model: string, required. Model to use for chat completion
+- messages: array of CohereMessage, required. Array of message objects
+  - role: string, required. One of: system, user, assistant, tool
+  - content: one of: string, array of object. Message content - can be a string or array of content blocks
+    - variant 2: array of object
+      - type: string, required. One of: text, image_url, thinking, document
+      - text: string
+      - image_url: object
+      - thinking: string
+      - document: object
   - tool_calls: array of object
     - id: string
     - type: string. One of: function
     - function: object
       - name: string
       - arguments: string
-  - tool_plan: string
-- usage: object
-  - billed_units: object
-    - input_tokens: integer. Number of billed input tokens
-    - output_tokens: integer. Number of billed output tokens
-    - search_units: integer. Number of billed search units
-    - classifications: integer. Number of billed classification units
-  - tokens: object
-    - input_tokens: integer. Number of input tokens used
-    - output_tokens: integer. Number of output tokens produced
-  - cached_tokens: integer. Cached tokens
-- logprobs: array of object. Log probabilities (if requested)
-  - token_ids: array of integer. Token IDs of each token in text chunk
-  - text: string. Text chunk for log probabilities
-  - logprobs: array of number. Log probability of each token
-Content type: text/event-stream. Schema: object
-
-## POST /langchain/cohere/v2/chat: responses (cont. 1)
-
-- type: string. Type of streaming event. One of: message-start, content-start, content-delta, content-end, tool-plan-delta, tool-call-start, tool-call-delta, tool-call-end, citation-start, citation-end, message-end, debug
-- id: string. Event ID (for message-start)
-- index: integer. Index for indexed events
-- delta: object
-  - message: object
-    - role: string. Message role (for message-start)
-    - content: one of: object, array of object. Content for content events
-    - tool_plan: string. Tool plan content (for tool-plan-delta)
-    - tool_calls: one of: object, array of object. Tool calls (for tool-call events)
-    - citations: one of: object, array of object. Citations (for citation events)
-  - finish_reason: string. One of: COMPLETE, STOP_SEQUENCE, MAX_TOKENS, TOOL_CALL, ERROR, TIMEOUT
-  - usage: object
-    - billed_units: object
-      - input_tokens: integer. Number of billed input tokens
-      - output_tokens: integer. Number of billed output tokens
-      - search_units: integer. Number of billed search units
-      - classifications: integer. Number of billed classification units
-    - tokens: object
-      - input_tokens: integer. Number of input tokens used
-      - output_tokens: integer. Number of output tokens produced
-    - cached_tokens: integer. Cached tokens
-
-Response 400: Bad request. Schema: CohereError
-
-Response 500: Internal server error. Schema: CohereError
-
-## POST /langchain/cohere/v2/embed
-
-Create embeddings (LangChain - Cohere format)
-
-Creates embeddings using Cohere-compatible format via LangChain.
-
-Operation ID: langchainCohereEmbed. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+  - tool_call_id: string
+  - tool_plan: string. Chain-of-thought style reflection (assistant only)
+- tools: array of object
+  - type: string. One of: function
+  - function: object
+    - name: string
+    - description: string
+    - parameters: object
+- tool_choice: string. Tool choice mode - AUTO lets the model decide, NONE disables tools, REQUIRED forces tool use. One of: AUTO, NONE, REQUIRED
+- temperature: number
+- p: number. Top-p sampling
+- k: integer. Top-k sampling
+- max_tokens: integer
+- stop_sequences: array of string
+- frequency_penalty: number
+- presence_penalty: number
+- stream: boolean
+- safety_mode: string. One of: CONTEXTUAL, STRICT, NONE
+- log_probs: boolean
+- strict_tool_choice: boolean
+- thinking: object
+  - type: string. One of: enabled, disabled
+  - token_budget: integer
+- response_format: object
+  - type: string. Response format type. One of: text, json_object
+  - schema: object. JSON schema for structured output (used with json_object type)

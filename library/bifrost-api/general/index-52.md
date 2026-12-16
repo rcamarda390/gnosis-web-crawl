@@ -12,6 +12,8 @@ relates_to:
 
 # bifrost-api / general index (part 52)
 
+- [Warp: POST /api/warp/chat: responses (cont. 1)](by-subject/bifrost-api/general/bifrost-api-warp-2.md)
+- [Warp: GET /api/warp/config](by-subject/bifrost-api/general/bifrost-api-warp-3.md)
 - [Warp: GET /api/warp/config: responses (cont. 2)](by-subject/bifrost-api/general/bifrost-api-warp-4.md)
 - [Warp: PUT /api/warp/config: request body (cont. 1)](by-subject/bifrost-api/general/bifrost-api-warp-5.md)
 - [Warp: PUT /api/warp/config: responses](by-subject/bifrost-api/general/bifrost-api-warp-6.md)

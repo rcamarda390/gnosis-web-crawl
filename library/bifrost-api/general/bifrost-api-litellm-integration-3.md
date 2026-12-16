@@ -1,12 +1,12 @@
 ---
-title: "LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse: request body (cont. 1)"
+title: "LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#litellm-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse: request body (cont. 1)."
+task: "Use LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-litellm-integration.md
   - by-subject/bifrost-api/general/bifrost-api-litellm-integration-2.md
@@ -15,7 +15,27 @@ relates_to:
 
 # LiteLLM Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#litellm-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse: request body (cont. 1).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#litellm-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use LiteLLM Integration: POST /litellm/bedrock/model/{modelId}/converse.
+
+## POST /litellm/bedrock/model/{modelId}/converse
+
+Converse with model (LiteLLM - Bedrock format)
+
+Sends messages using AWS Bedrock Converse-compatible format via LiteLLM.
+
+Operation ID: litellmBedrockConverse. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+## POST /litellm/bedrock/model/{modelId}/converse: parameters
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| modelId | path | yes | string | Model ID |
+
+## POST /litellm/bedrock/model/{modelId}/converse: request body
+
+Required: yes.
+
+Content type: application/json. Schema: BedrockConverseRequest
 
 ## POST /litellm/bedrock/model/{modelId}/converse: request body (cont. 1)
 
@@ -125,15 +145,3 @@ Stream converse with model (LiteLLM - Bedrock format)
 Streams messages using AWS Bedrock Converse-compatible format via LiteLLM.
 
 Operation ID: litellmBedrockConverseStream. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-## POST /litellm/bedrock/model/{modelId}/converse-stream: parameters
-
-| Name | In | Required | Type | Description |
-|---|---|---|---|---|
-| modelId | path | yes | string | Model ID |
-
-## POST /litellm/bedrock/model/{modelId}/converse-stream: request body
-
-Required: yes.
-
-Content type: application/json. Schema: BedrockConverseRequest

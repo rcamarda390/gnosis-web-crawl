@@ -59,9 +59,23 @@ Content type: application/json, text/event-stream. Schema: object
   - input_tokens: integer. Number of input tokens used
   - output_tokens: integer. Number of output tokens generated
 
-Response 400: Bad request. Schema: object
+Response 400: Bad request
 
-Response 500: Internal server error. Schema: object
+Content type: application/json. Schema: object
+
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
+
+Response 500: Internal server error
+
+Content type: application/json. Schema: object
+
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
 
 ## GET /anthropic/v1/files
 
@@ -97,76 +111,20 @@ Content type: application/json. Schema: object
 - first_id: string
 - last_id: string
 
-Response 400: Bad request. Schema: object
-
-Response 500: Internal server error. Schema: object
-
-## POST /anthropic/v1/files
-
-Upload file (Anthropic format)
-
-Uploads a file. Use x-model-provider header to specify the provider.
-
-Operation ID: anthropicUploadFile. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-### POST /anthropic/v1/files: parameters
-
-| Name | In | Required | Type | Description |
-|---|---|---|---|---|
-| x-model-provider | header | no | string | Provider to use (defaults to anthropic) |
-
-### POST /anthropic/v1/files: request body
-
-Required: yes.
-
-Content type: multipart/form-data. Schema: object
-
-- file: string (binary), required. File to upload (raw file content)
-- filename: string. Original filename
-- purpose: string. Purpose of the file (e.g., "batch")
-
-### POST /anthropic/v1/files: responses
-
-Response 200: Successful response
+Response 400: Bad request
 
 Content type: application/json. Schema: object
 
-- id: string
-- type: string. Default: "file"
-- filename: string
-- mime_type: string. MIME type of the file
-- size_bytes: integer. Size of the file in bytes
-- created_at: string (date-time)
-- downloadable: boolean
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
 
-Response 400: Bad request. Schema: object
-
-Response 500: Internal server error. Schema: object
-
-## DELETE /anthropic/v1/files/{file_id}
-
-Delete file (Anthropic format)
-
-Deletes an uploaded file.
-
-Operation ID: anthropicDeleteFile. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-### DELETE /anthropic/v1/files/{file_id}: parameters
-
-| Name | In | Required | Type | Description |
-|---|---|---|---|---|
-| file_id | path | yes | string | File ID to delete |
-| x-model-provider | header | no | string | Provider for the file |
-
-### DELETE /anthropic/v1/files/{file_id}: responses
-
-Response 200: Successful response
+Response 500: Internal server error
 
 Content type: application/json. Schema: object
 
-- id: string
-- type: string. Default: "file_deleted"
-
-Response 400: Bad request. Schema: object
-
-Response 500: Internal server error. Schema: object
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message

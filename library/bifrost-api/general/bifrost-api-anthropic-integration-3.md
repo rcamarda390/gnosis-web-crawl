@@ -1,12 +1,12 @@
 ---
-title: "Anthropic Integration: POST /anthropic/v1/messages: request body (cont. 1)"
+title: "Anthropic Integration: GET /anthropic/v1/files/{file_id}/content"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use Anthropic Integration: POST /anthropic/v1/messages: request body (cont. 1)."
+task: "Use Anthropic Integration: GET /anthropic/v1/files/{file_id}/content."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-anthropic-integration.md
   - by-subject/bifrost-api/general/bifrost-api-anthropic-integration-2.md
@@ -15,82 +15,80 @@ relates_to:
 
 # Anthropic Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Anthropic Integration: POST /anthropic/v1/messages: request body (cont. 1).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#anthropic-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Anthropic Integration: GET /anthropic/v1/files/{file_id}/content.
 
-## POST /anthropic/v1/messages: request body (cont. 1)
+## GET /anthropic/v1/files/{file_id}/content
 
-- model: string, required. Model identifier (e.g., claude-3-opus-20240229)
-- max_tokens: integer, required. Maximum tokens to generate
-- messages: array of AnthropicMessage, required. List of messages in the conversation
-  - role: string, required. One of: user, assistant
-  - content: one of: string, array of AnthropicContentBlock, required. Content - can be a string or array of content blocks
-    - variant 2: array of AnthropicContentBlock
-      - type: string, required. One of: text, image, document, tool_use, server_tool_use, tool_result, web_search_result, mcp_tool_use, mcp_tool_result, thinking, redacted_thinking
-      - text: string. For text content
-      - thinking: string. For thinking content
-      - signature: string. For signature content
-      - data: string. For data content (encrypted data for redacted thinking)
-      - tool_use_id: string. For tool_result content
-      - id: string. For tool_use content
-      - name: string. For tool_use content
-      - input: object. For tool_use content
-      - server_name: string. For mcp_tool_use content
-      - content: one of: string, array of AnthropicContentBlock. For tool_result content
-      - source: object. For image/document content
-      - cache_control: CacheControl. Cache control settings for content blocks
-      - citations: object. For document content
-      - context: string. For document content
-      - title: string. For document content
-- system: one of: string, array of AnthropicContentBlock. System prompt
-  - variant 2: array of AnthropicContentBlock
-    - (fields of AnthropicContentBlock listed above)
-- cache_control: CacheControl. Cache control settings for content blocks
-  - type: string. One of: ephemeral
-  - ttl: string. Time to live (e.g., "1m", "1h")
-- metadata: object
-  - user_id: string
-- stream: boolean. Whether to stream the response
-- temperature: number
-- top_p: number
-- top_k: integer
-- stop_sequences: array of string
-- tools: array of object
+Get file content (Anthropic format)
 
-## POST /anthropic/v1/messages: request body (cont. 2)
+Retrieves file content. Returns raw binary file data when Accept header is set to application/octet-stream,
+or file metadata as JSON when Accept header is set to application/json.
 
-  - type: string. One of: custom, bash_20250124, computer_20250124, computer_20251124, code_execution_20250522, code_execution_20250825, code_execution_20260120, text_editor_20250124, text_editor_20250429, text_editor_20250728, web_search_20250305, web_search_20260209, web_fetch_20250910, web_fetch_20260209, web_fetch_20260309, memory_20250818, tool_search_tool_bm25, tool_search_tool_bm25_20251119, tool_search_tool_regex, tool_search_tool_regex_20251119
-  - name: string. Tool name (for custom tools)
-  - description: string
-  - input_schema: object. JSON Schema for tool input
-  - cache_control: CacheControl. Cache control settings for content blocks
-    - (fields of CacheControl listed above)
-  - display_width_px: integer
-  - display_height_px: integer
-  - display_number: integer
-  - enable_zoom: boolean
-  - max_uses: integer
-  - allowed_domains: array of string
-  - blocked_domains: array of string
-  - user_location: object
-    - type: string. One of: approximate
-    - city: string
-    - country: string
-    - timezone: string
-- tool_choice: one of: object
-  - variant 1: object
-    - type: string. One of: auto, any, tool, none
-    - name: string. Required when type is 'tool'
-    - disable_parallel_tool_use: boolean
-- mcp_servers: array of object. MCP servers configuration (requires beta header)
-  - type: string
-  - name: string
-  - url: string
-  - authorization_token: string. Authorization token for the MCP server
-  - tool_configuration: object
-    - enabled: boolean
-    - allowed_tools: array of string
-- thinking: object
-  - type: string. One of: enabled, disabled
-  - budget_tokens: integer
-- output_format: object. Structured output format (requires beta header)
-- fallbacks: array of string
+Operation ID: anthropicGetFileContent. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+### GET /anthropic/v1/files/{file_id}/content: parameters
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| file_id | path | yes | string | File ID |
+| x-model-provider | header | no | string | Provider for the file |
+| Accept | header | no | string | Response content type - use application/octet-stream for binary download One of: application/json, application/octet-stream Default: "application/json" |
+
+### GET /anthropic/v1/files/{file_id}/content: responses
+
+Response 200: Successful response. Returns file metadata as JSON or raw binary file content. When returning binary content, the Content-Type header indicates the file's MIME type and Content-Disposition header may include the filename.. Headers: Content-Disposition, Content-Type
+
+Content type: application/json. Schema: object
+
+- id: string
+- type: string. Default: "file"
+- filename: string
+- mime_type: string. MIME type of the file
+- size_bytes: integer. Size of the file in bytes
+- created_at: string (date-time)
+- downloadable: boolean
+Content type: application/octet-stream. Schema: string (binary)
+Raw binary file content
+
+Response 400: Bad request
+
+Content type: application/json. Schema: object
+
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
+
+Response 500: Internal server error
+
+Content type: application/json. Schema: object
+
+- type: string. Default: "error"
+- error: object
+  - type: string. Error type (e.g., invalid_request_error, api_error)
+  - message: string. Error message
+
+## POST /anthropic/v1/messages
+
+Create message (Anthropic format)
+
+Creates a message using Anthropic Messages API format.
+Supports streaming via SSE.
+
+Async inference: Send x-bf-async: true to submit the request as a background job and receive a job ID immediately. Poll with x-bf-async-id: <job-id> to retrieve the result. When the job is still processing, the response will have an empty content array. When completed, content will contain the full result. See [Async Inference](by-subject/bifrost/features/bifrost-features-async-inference.md) for details.
+
+Operation ID: anthropicCreateMessage. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+## POST /anthropic/v1/messages: parameters
+
+| Name | In | Required | Type | Description |
+|---|---|---|---|---|
+| x-bf-async | header | no | string | Set to true to submit this request as an async job. Returns immediately with a job ID. Not compatible with streaming. One of: true |
+| x-bf-async-id | header | no | string | Poll for results of a previously submitted async job by providing the job ID returned from the initial async request. |
+| x-bf-async-job-result-ttl | header | no | integer | Override the default result TTL in seconds. Results expire after this duration from completion time. Default: 3600 |
+
+## POST /anthropic/v1/messages: request body
+
+Required: yes.
+
+Content type: application/json. Schema: AnthropicMessageRequest

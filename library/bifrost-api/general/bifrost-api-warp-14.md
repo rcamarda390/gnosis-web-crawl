@@ -1,57 +1,62 @@
 ---
-title: "Warp: GET /api/warp/log-index/topics/status: responses (cont. 1)"
+title: "Warp: POST /api/warp/log-index/topics: responses (cont. 5)"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#warp
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use Warp: GET /api/warp/log-index/topics/status: responses (cont. 1)."
+task: "Use Warp: POST /api/warp/log-index/topics: responses (cont. 5)."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-warp.md
   - by-subject/bifrost-api/general/bifrost-api-warp-13.md
+  - by-subject/bifrost-api/general/bifrost-api-warp-15.md
 ---
 
 # Warp
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#warp · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Warp: GET /api/warp/log-index/topics/status: responses (cont. 1).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#warp · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Warp: POST /api/warp/log-index/topics: responses (cont. 5).
 
-## GET /api/warp/log-index/topics/status: responses (cont. 1)
+## POST /api/warp/log-index/topics: responses (cont. 5)
 
-- id: string
-- status: string, required. One of: idle, pending, running, cancelling, completed, failed, cancelled
-- start_time: string (date-time)
-- end_time: string (date-time)
-- total: integer (int64), required. Requests read from the window so far. Equal to scanned.
-- scanned: integer (int64), required. Requests read from the window. Every model call is one request.
-- indexed: integer (int64), required. Topics written.
-- skipped: integer (int64), required. Requests that were indexed but are no longer in the log store, so they were clustered but could not be filed under a topic.
-- failed: integer (int64), required. Topics whose name fell back to their most common words because the model could not be reached.
-- clustered: integer (int64). Requests that were clustered.
-- assigned: integer (int64). Requests given to the nearest topic after clustering stopped. Omitted when a run clustered everything it read.
-- unassigned: integer (int64). Requests that ended in no topic.
-- capped: boolean. Set when a run stopped at a read limit before the end of the window. Runs read the whole window, so this is not set.
-- merged: integer (int64). Clusters folded into another for being near-duplicates.
-- merged_by_name: integer (int64). Clusters joined after naming because they were given the same name.
-- themes: integer (int64). How many themes the active topics were grouped into once the run had written its topics. Omitted when there were too few topics to group, or the grouping could not run (see last_error).
-- merge_threshold: number (double). The similarity at or above which two clusters were merged, derived from the run's own clusters. Omitted when the run had nothing to derive one from.
-- topics: array of WarpTopicSummary. The topics the run wrote, in the order they were written.
-  - label: string, required. The topic's name.
-  - size: integer (int64), required. Requests in the topic.
+    - error_type: string. Normalized, low-cardinality classification of why the request failed, declared by whichever component refused it. Prefixed by fault domain (caller_, policy_, provider_, bifrost_). Absent on failures that were not classified at source.
+    - retry_after_ms: integer (int64). The provider's hint for how long to wait before retrying, in milliseconds, read from its retry-after-ms or Retry-After header or its google.rpc.RetryInfo error detail, and clamped to between 1000 and 300000. Absent when the provider gave no explicit hint.
+    - raw_request: any. Raw provider request, when raw request capture is enabled
+    - raw_response: any. Raw provider response, when raw response capture is enabled
+    - converted_request_type: string
+    - dropped_compat_plugin_params: array of string
+    - latency: integer (int64). Latency in milliseconds
+    - key_statuses: array of object. Per-key results, for requests that ran on every key such as listing models
+      - key_id: string
+      - status: string. One of: success, list_models_failed
+      - provider: ModelProvider. AI model provider identifier. One of: anthropic, azure, bedrock, bedrock_mantle, sagemaker, cerebras, cohere, deepseek, gemini, groq, mistral, ollama, opencode-go, opencode-zen, openai, parasail, perplexity, sgl, vertex, openrouter, elevenlabs, huggingface, nebius, xai, replicate, vllm, runway, runware, fireworks, sarvam, wafer, databricks, cloudflare, typesafe, minimax, byteplus, machgen, baseten, kimchi, soniox
+      - error: BifrostError. Error response from Bifrost
+    - fallback_attempts: array of object. Set when the primary and every fallback failed and the primary's error was returned: what became of each fallback, in chain order. A fallback refused before reaching its provider (for example by a virtual key that does not allow it) is only visible here.
 
-## GET /api/warp/log-index/topics/status: responses (cont. 2)
+## POST /api/warp/log-index/topics: responses (cont. 6)
 
-  - cohesion: number (double), required. How alike the topic's requests are, from 0 to 1: their average similarity to the topic's centre.
-- last_error: string
-- message: string
-- created_at: string (date-time)
-- started_at: string (date-time)
-- completed_at: string (date-time)
-
-Response 403: Caller is not the local admin (OSS) and lacks Warp Update (enterprise)
-
-Response 404: Resource not found. Schema: BifrostError
+      - provider: ModelProvider. AI model provider identifier. One of: anthropic, azure, bedrock, bedrock_mantle, sagemaker, cerebras, cohere, deepseek, gemini, groq, mistral, ollama, opencode-go, opencode-zen, openai, parasail, perplexity, sgl, vertex, openrouter, elevenlabs, huggingface, nebius, xai, replicate, vllm, runway, runware, fireworks, sarvam, wafer, databricks, cloudflare, typesafe, minimax, byteplus, machgen, baseten, kimchi, soniox
+      - model: string
+      - status_code: integer
+      - type: string
+      - message: string
+      - skipped: boolean. The fallback was never attempted (no provider config, or the request type has no fallback support)
+    - mcp_auth_required: object. Set when a per-user MCP tool needs the caller to complete an inline auth flow
+      - kind: string
+      - mcp_client_id: string
+      - mcp_client_name: string
+      - message: string
+      - authorize_url: string
+      - session_id: string
+      - subject_token_missing: boolean. token_exchange only. True when there was nothing to exchange, including when the caller's Bifrost sign-in has expired; message says which
+      - exchange_error: string. token_exchange only. The identity provider's error code and description when it refused the exchange
+    - billed_usage: BifrostLLMUsage. Token usage information
+      - prompt_tokens: integer. Total input tokens including any prompt-cache tokens (read + write). Subtract prompt_tokens_details.cached_read_tokens and prompt_tokens_details.cached_write_tokens to get the non-cached portion.
+      - prompt_tokens_details: ChatPromptTokensDetails
+      - completion_tokens: integer. Number of output/completion tokens generated.
+      - completion_tokens_details: ChatCompletionTokensDetails
+      - total_tokens: integer
+      - tool_usage: object. Counts of provider-hosted (server-side) tool calls billed per call.
+      - cost: BifrostCost. Cost breakdown for the request
 
 Response 500: Internal server error. Schema: BifrostError
-
-Response 503: The job store is unavailable. This route does not need the job runner: it only reads job state.

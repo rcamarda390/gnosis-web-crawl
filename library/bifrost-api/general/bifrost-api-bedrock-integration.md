@@ -44,7 +44,9 @@ Response 200: ListObjectsV2 result (S3 XML or JSON, depending on provider).
 Content type: application/xml. Schema: string
 Content type: application/json. Schema: object
 
-Response 500: Internal error returned as S3 XML.. Schema: string
+Response 500: Internal error returned as S3 XML.
+
+Content type: application/xml. Schema: string
 
 ## GET /bedrock/files/{bucket}/{key}
 
@@ -68,7 +70,9 @@ Response 200: Raw object content.
 
 Content type: application/octet-stream. Schema: string (binary)
 
-Response 404: Object not found (S3 XML error).. Schema: string
+Response 404: Object not found (S3 XML error).
+
+Content type: application/xml. Schema: string
 
 ## PUT /bedrock/files/{bucket}/{key}
 
@@ -98,7 +102,9 @@ Raw object bytes.
 
 Response 200: Object stored. Empty body with ETag response header.
 
-Response 500: Internal error returned as S3 XML.. Schema: string
+Response 500: Internal error returned as S3 XML.
+
+Content type: application/xml. Schema: string
 
 ## DELETE /bedrock/files/{bucket}/{key}
 
@@ -120,26 +126,6 @@ Operation ID: bedrockS3DeleteObject. Auth: BearerAuth or VirtualKeyAuth or ApiKe
 
 Response 200: Object deleted. Empty body.
 
-Response 500: Internal error returned as S3 XML.. Schema: string
+Response 500: Internal error returned as S3 XML.
 
-## HEAD /bedrock/files/{bucket}/{key}
-
-S3-compatible HeadObject
-
-Returns S3 metadata headers (ETag, Content-Length, etc.) without a body.
-
-Operation ID: bedrockS3HeadObject. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
-
-### HEAD /bedrock/files/{bucket}/{key}: parameters
-
-| Name | In | Required | Type | Description |
-|---|---|---|---|---|
-| bucket | path | yes | string | Bucket name. |
-| key | path | yes | string | Object key ({key:*} wildcard). |
-| x-model-provider | header | no | string | Optional provider override; defaults to bedrock. |
-
-### HEAD /bedrock/files/{bucket}/{key}: responses
-
-Response 200: Empty body with object metadata headers.
-
-Response 404: Object not found (empty body).
+Content type: application/xml. Schema: string

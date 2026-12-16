@@ -1,12 +1,12 @@
 ---
-title: "Cursor Integration: POST /cursor/v1/messages/count_tokens: request body (cont. 1)"
+title: "Cursor Integration: POST /cursor/v1/messages/count_tokens"
 category: general
 audience: agent
 tags: ["bifrost-api"]
 source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#cursor-integration
 last_reviewed: 2026-12-16
 verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
-task: "Use Cursor Integration: POST /cursor/v1/messages/count_tokens: request body (cont. 1)."
+task: "Use Cursor Integration: POST /cursor/v1/messages/count_tokens."
 relates_to:
   - by-subject/bifrost-api/general/bifrost-api-cursor-integration.md
   - by-subject/bifrost-api/general/bifrost-api-cursor-integration-10.md
@@ -15,7 +15,21 @@ relates_to:
 
 # Cursor Integration
 
-> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#cursor-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Cursor Integration: POST /cursor/v1/messages/count_tokens: request body (cont. 1).
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#cursor-integration · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Cursor Integration: POST /cursor/v1/messages/count_tokens.
+
+## POST /cursor/v1/messages/count_tokens
+
+Anthropic count tokens (Cursor mount)
+
+Cursor mount of POST /anthropic/v1/messages/count_tokens.
+
+Operation ID: cursorAnthropicCountTokens. Auth: BearerAuth or VirtualKeyAuth or ApiKeyAuth.
+
+## POST /cursor/v1/messages/count_tokens: request body
+
+Required: yes.
+
+Content type: application/json. Schema: AnthropicMessageRequest
 
 ## POST /cursor/v1/messages/count_tokens: request body (cont. 1)
 
@@ -94,9 +108,3 @@ relates_to:
   - budget_tokens: integer
 - output_format: object. Structured output format (requires beta header)
 - fallbacks: array of string
-
-## POST /cursor/v1/messages/count_tokens: responses
-
-Response 200: Successful response
-
-Content type: application/json. Schema: object

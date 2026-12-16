@@ -12,6 +12,7 @@ relates_to:
 
 # bifrost-api / general index (part 3)
 
+- [Async Jobs: GET /v1/async/audio/transcriptions/{job_id}: responses (cont. 1)](by-subject/bifrost-api/general/bifrost-api-async-jobs-10.md)
 - [Async Jobs: GET /v1/async/audio/transcriptions/{job_id}: responses (cont. 3)](by-subject/bifrost-api/general/bifrost-api-async-jobs-11.md)
 - [Async Jobs: GET /v1/async/audio/transcriptions/{job_id}: responses (cont. 5)](by-subject/bifrost-api/general/bifrost-api-async-jobs-12.md)
 - [Async Jobs: POST /v1/async/chat/completions: request body (cont. 2)](by-subject/bifrost-api/general/bifrost-api-async-jobs-13.md)
@@ -34,5 +35,4 @@ relates_to:
 - [Async Jobs: GET /v1/async/embeddings/{job_id}: responses (cont. 3)](by-subject/bifrost-api/general/bifrost-api-async-jobs-29.md)
 - [Async Jobs: POST /v1/async/audio/speech: responses (cont. 3)](by-subject/bifrost-api/general/bifrost-api-async-jobs-3.md)
 - [Async Jobs: GET /v1/async/embeddings/{job_id}: responses (cont. 5)](by-subject/bifrost-api/general/bifrost-api-async-jobs-30.md)
-- [Async Jobs: POST /v1/async/images/edits: request body (cont. 1)](by-subject/bifrost-api/general/bifrost-api-async-jobs-31.md)
 - [bifrost-api / general index part 4](by-subject/bifrost-api/general/index-4.md)
