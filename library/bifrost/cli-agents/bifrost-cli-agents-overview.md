@@ -25,7 +25,7 @@ Configuration below and the guide for your tool).
 
 > [!TIP]
 >
-> Use [Bifrost CLI](https://docs.getbifrost.ai/quickstart/cli/getting-started.md) to configure gateway contexts,
+> Use [Bifrost CLI](by-subject/bifrost/quickstart/bifrost-quickstart-cli-getting-started.md) to configure gateway contexts,
 > sign in, discover permitted models, and launch Claude Code, Codex CLI, Gemini
 > CLI, or OpenCode without editing each harness's configuration manually.
 

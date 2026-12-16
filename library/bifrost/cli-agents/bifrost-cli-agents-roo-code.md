@@ -56,7 +56,7 @@ Roo Code model verification
 
 ## Virtual Keys
 
-When Bifrost has [virtual key authentication](https://docs.getbifrost.ai/features/governance/virtual-keys.md) enabled, set API Key in your Roo Code profile to your virtual key. This lets you enforce usage limits, budgets, and access control per user or team.
+When Bifrost has [virtual key authentication](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) enabled, set API Key in your Roo Code profile to your virtual key. This lets you enforce usage limits, budgets, and access control per user or team.
 
 For team deployments, create a separate configuration profile for each team - each can use a different virtual key with its own rate limits, budgets, and provider access rules configured in the Bifrost dashboard.
 

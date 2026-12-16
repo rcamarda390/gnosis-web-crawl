@@ -19,7 +19,7 @@ relates_to:
 
 ## Overview
 
-When Bifrost acts as an [MCP Gateway](https://docs.getbifrost.ai/mcp/gateway.md), external MCP clients connect to its /mcp endpoint. This page covers how those inbound clients authenticate to Bifrost.
+When Bifrost acts as an [MCP Gateway](by-subject/bifrost/mcp/bifrost-mcp-gateway.md), external MCP clients connect to its /mcp endpoint. This page covers how those inbound clients authenticate to Bifrost.
 
 There are two ways a client can present itself:
 

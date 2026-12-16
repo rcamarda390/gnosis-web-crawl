@@ -23,7 +23,7 @@ relates_to:
 >
 > ### AWS Bedrock Mantle
 >
-> Bedrock Mantle requires bedrock_mantle_key_config with a required region (no default). It authenticates with AWS SigV4 or an optional Bearer API key. See the [Bedrock Mantle provider page](https://docs.getbifrost.ai/providers/supported-providers/bedrock-mantle.md) for model-ID details.
+> Bedrock Mantle requires bedrock_mantle_key_config with a required region (no default). It authenticates with AWS SigV4 or an optional Bearer API key. See the [Bedrock Mantle provider page](by-subject/bifrost/providers/bifrost-providers-supported-providers-bedrock-mantle.md) for model-ID details.
 >
 > > [tab] Static Credentials
 > >

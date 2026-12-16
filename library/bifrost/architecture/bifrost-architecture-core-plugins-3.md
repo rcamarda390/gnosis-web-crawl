@@ -110,7 +110,7 @@ Streaming Execution Characteristics:
    * Non-blocking operations for logging and metrics
    * Efficient memory management for stream processing
 
-> Streaming Details: [Streaming Guide →](https://docs.getbifrost.ai/quickstart/gateway/streaming.md)
+> Streaming Details: [Streaming Guide →](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-streaming.md)
 
 Short-Circuit Rules:
 

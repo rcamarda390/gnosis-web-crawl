@@ -63,7 +63,7 @@ Adding a custom model in Cursor
 
 ## Using Virtual Keys
 
-Bifrost [Virtual Keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md) can be used as the OpenAI API Key in Cursor. Virtual keys let you enforce budgets, rate limits, and provider access controls for each user or team.
+Bifrost [Virtual Keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) can be used as the OpenAI API Key in Cursor. Virtual keys let you enforce budgets, rate limits, and provider access controls for each user or team.
 
 ## Model Selection
 

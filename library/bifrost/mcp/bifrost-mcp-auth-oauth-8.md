@@ -28,7 +28,7 @@ Background refresh only runs while the MCP client is enabled. Disabling a client
 
 Transient refresh failures (network blips, provider hiccups) keep retrying silently. Only a permanent rejection (the provider refuses the refresh token outright) flips the token to needs_reauth.
 
-A successful background refresh doesn't just update the stored token: for shared clients it immediately recycles the live connection so it starts using the fresh credential. The recycle is [make-before-break](https://docs.getbifrost.ai/mcp/gateway.md#reconnection-behavior) for HTTP and SSE clients, so the connection keeps serving tool calls throughout, and token expiry normally passes with zero failed calls. In a multi-node deployment, only the node that performed the refresh recycles its own connection; the other nodes' connections heal on their next auth failure via the retry described in [Auth failure recovery](by-subject/bifrost/mcp/bifrost-mcp-tool-execution.md).
+A successful background refresh doesn't just update the stored token: for shared clients it immediately recycles the live connection so it starts using the fresh credential. The recycle is [make-before-break](by-subject/bifrost/mcp/bifrost-mcp-gateway.md) for HTTP and SSE clients, so the connection keeps serving tool calls throughout, and token expiry normally passes with zero failed calls. In a multi-node deployment, only the node that performed the refresh recycles its own connection; the other nodes' connections heal on their next auth failure via the retry described in [Auth failure recovery](by-subject/bifrost/mcp/bifrost-mcp-tool-execution.md).
 
 ## Automatic refresh (cont. 1)
 

@@ -71,7 +71,7 @@ Bifrost exposes internal services to plugins as methods on the request context, 
 
 Because these handles live on the request context rather than in plugin constructors, they reach plugins compiled as standalone .so binaries with no Bifrost framework dependency. Every accessor is inert - returning a zero value rather than panicking - when the backing service is not configured, which keeps a plugin portable between the HTTP gateway and Go SDK embeddings.
 
-> 📖 Integration Examples: [Plugin Development Guide →](https://docs.getbifrost.ai/plugins/writing-go-plugin.md)
+> 📖 Integration Examples: [Plugin Development Guide →](by-subject/bifrost/plugins/bifrost-plugins-writing-go-plugin.md)
 
 ## Related Architecture Documentation
 

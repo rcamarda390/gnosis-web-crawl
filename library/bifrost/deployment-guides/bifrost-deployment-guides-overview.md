@@ -35,6 +35,6 @@ Start with [Bifrost Deployment Requirements](by-subject/bifrost/deployment-guide
 | Railway | [Railway](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-platforms-railway.md) | Run one service with a volume or PostgreSQL |
 | Fly.io | [Fly.io](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-fly.md) | Run one Machine with a Fly Volume or PostgreSQL |
 | Terraform | [Terraform module](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-k8s.md) | Create a supported cloud or Kubernetes deployment from code |
-| Docker or a VM | [Docker setup](https://docs.getbifrost.ai/quickstart/gateway/setting-up.md#docker) | Run the image directly with a mounted data directory |
+| Docker or a VM | [Docker setup](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up.md) | Run the image directly with a mounted data directory |
 
 The Kubernetes guides begin with an existing cluster. If you need to create a cluster, each page links to the cloud provider's setup documentation before continuing with the Bifrost installation.

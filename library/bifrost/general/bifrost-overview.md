@@ -37,7 +37,7 @@ Bifrost architecture diagram
 >
 > Replace existing AI SDK connections by changing just the base URL. Keep your code, gain fallbacks and governance.
 
-> [card] [Automatic Fallbacks](https://docs.getbifrost.ai/features/fallbacks.md)
+> [card] [Automatic Fallbacks](by-subject/bifrost/features/bifrost-features-fallbacks.md)
 >
 > Seamless failover between providers and models. When your primary provider fails, Bifrost switches to backups automatically.
 

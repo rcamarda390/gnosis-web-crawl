@@ -25,7 +25,7 @@ Enterprise v2.0.0 is built on the OSS v2.0.0 base and inherits its breaking chan
 
 ## Inherited OSS v2.0.0 Breaking Changes
 
-Enterprise v2.0.0 ships on the OSS v2.0.0 base, so all six OSS breaking changes apply. See the [OSS v2.0.0 Migration Guide](https://docs.getbifrost.ai/migration-guides/v2.0.0.md) for full before/after examples and the migration checklist.
+Enterprise v2.0.0 ships on the OSS v2.0.0 base, so all six OSS breaking changes apply. See the [OSS v2.0.0 Migration Guide](by-subject/bifrost/migration-guides/bifrost-migration-guides-v2-0-0.md) for full before/after examples and the migration checklist.
 
 ## Inherited OSS v2.0.0 Breaking Changes (cont. 1)
 

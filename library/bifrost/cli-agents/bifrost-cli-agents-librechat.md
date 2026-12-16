@@ -84,7 +84,7 @@ Start LibreChat. Bifrost will appear as a provider with all configured models av
 
 ## Virtual Keys
 
-When Bifrost has [virtual key authentication](https://docs.getbifrost.ai/features/governance/virtual-keys.md) enabled, set apiKey to your virtual key:
+When Bifrost has [virtual key authentication](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) enabled, set apiKey to your virtual key:
 
 ```yaml theme={null}
 apiKey: "<YOUR-BIFROST-VIRTUAL-KEY>"

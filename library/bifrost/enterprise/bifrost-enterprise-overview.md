@@ -17,7 +17,7 @@ relates_to:
 
 > Production-grade AI gateway for organizations running mission-critical AI workloads. Built on top of open-source Bifrost with high-availability clustering, fine-grained governance, audit-grade compliance, and managed deployment options.
 
-Bifrost Enterprise builds on the open-source [Bifrost AI Gateway](https://docs.getbifrost.ai/overview.md) with the reliability, security, and governance capabilities required to run AI in production at organizational scale. Every OSS feature ships in Enterprise - plus high-availability clustering, predictive load balancing, identity federation, role-based access control, audit-grade compliance logging, and private-network deployment options.
+Bifrost Enterprise builds on the open-source [Bifrost AI Gateway](by-subject/bifrost/general/bifrost-overview.md) with the reliability, security, and governance capabilities required to run AI in production at organizational scale. Every OSS feature ships in Enterprise - plus high-availability clustering, predictive load balancing, identity federation, role-based access control, audit-grade compliance logging, and private-network deployment options.
 
 Bifrost Enterprise architecture
 
@@ -31,7 +31,7 @@ Bifrost Enterprise architecture
 
 ## Built on open source
 
-Bifrost Enterprise is a strict superset of the [open-source gateway](https://docs.getbifrost.ai/overview.md). Every provider, integration, plugin, and SDK supported in OSS works identically in Enterprise - no migration, no re-integration, same config.json schema. Enterprise adds the capabilities organizations need at scale.
+Bifrost Enterprise is a strict superset of the [open-source gateway](by-subject/bifrost/general/bifrost-overview.md). Every provider, integration, plugin, and SDK supported in OSS works identically in Enterprise - no migration, no re-integration, same config.json schema. Enterprise adds the capabilities organizations need at scale.
 
 ## 1. Observe & audit
 
@@ -59,23 +59,23 @@ Federate user identity through your existing IdP so accounts, groups, and lifecy
 
 ### Connect your identity provider
 
-> [card] [Okta](https://docs.getbifrost.ai/enterprise/setting-up-okta.md)
+> [card] [Okta](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-okta.md)
 >
 > OIDC login with Okta plus 24-hour background user sync.
 
-> [card] [Microsoft Entra](https://docs.getbifrost.ai/enterprise/setting-up-entra.md)
+> [card] [Microsoft Entra](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-entra.md)
 >
 > Azure AD / Entra ID with GCC High and DoD cloud support.
 
-> [card] [Keycloak](https://docs.getbifrost.ai/enterprise/setting-up-keycloak.md)
+> [card] [Keycloak](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-keycloak.md)
 >
 > Self-hosted identity with OIDC login and Admin REST API backed sync.
 
-> [card] [Zitadel](https://docs.getbifrost.ai/enterprise/setting-up-zitadel.md)
+> [card] [Zitadel](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-zitadel.md)
 >
 > Cloud-native identity with first-class user grants and project mapping.
 
-> [card] [Google Workspace](https://docs.getbifrost.ai/enterprise/setting-up-google-workspace.md)
+> [card] [Google Workspace](by-subject/bifrost/enterprise/bifrost-enterprise-setting-up-google-workspace.md)
 >
 > Workspace directory federation with Application Default Credentials inheritance.
 

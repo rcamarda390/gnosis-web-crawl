@@ -76,7 +76,7 @@ relates_to:
 > }
 > ```
 
-See the [Reranking guide](https://docs.getbifrost.ai/quickstart/gateway/reranking.md) for the provider-neutral /v1/rerank endpoint and the models that support it.
+See the [Reranking guide](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-reranking.md) for the provider-neutral /v1/rerank endpoint and the models that support it.
 
 ## Tokenize
 

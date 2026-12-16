@@ -84,7 +84,7 @@ bifrost:
 
 > [!WARNING]
 >
-> Deprecated. complexityAnalyzerConfig and the complexity_tier routing-rule variable will be replaced by Routers in Bifrost v3.0.0. Existing values keep working until then, and v3.0.0 will migrate them to routers. We recommend declaring Model Routers for both existing and new setups; they take the same settings. See [Moving from the Complexity Router](https://docs.getbifrost.ai/features/routers.md#moving-from-the-complexity-router).
+> Deprecated. complexityAnalyzerConfig and the complexity_tier routing-rule variable will be replaced by Routers in Bifrost v3.0.0. Existing values keep working until then, and v3.0.0 will migrate them to routers. We recommend declaring Model Routers for both existing and new setups; they take the same settings. See [Moving from the Complexity Router](by-subject/bifrost/features/bifrost-features-routers.md).
 
 If you use complexity_tier in routing rules, choose a decision model or Semantic as the primary classifier in Helm. The chart renders this block to governance.complexity_analyzer_config in config.json. The decision model is Typesafe Jev by default, or any decision model reachable through /v1/decisions (for example gpt-6-luna on openai, Clef on cloudflare, or Laya or Nimble served by a custom provider with base_provider_type: typesafe); it uses that provider's enabled key. Semantic needs an embedding provider and reference phrases.
 

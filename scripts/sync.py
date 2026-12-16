@@ -2,11 +2,12 @@
 """doc-vault-sync: fetch -> hash -> split -> library/<subject>/ (committed). stdlib only.
 Vaults are assembled from the library by scripts/build_vault.py.
 
-usage: sync.py {plan|sync|build|all} [--source NAME[,NAME...]] [--full]
+usage: sync.py {plan|sync|build|all|relink} [--source NAME[,NAME...]] [--full]
   plan   fetch + diff, write nothing
   sync   fetch + diff, write raw/ and state/manifest.json, delete removed pages
   build  split changed raw pages into library/ files, regenerate subject indexes and _subject.json
   all    sync then build
+  relink point absolute links at pages now in the library to their vault-root paths (build does this when pages are added)
   --full refetch and rebuild every page, not only changed ones (raw/ is gitignored)
 """
 import datetime, hashlib, html.parser, json, os, re, shutil, subprocess, sys, tempfile, time
@@ -1105,7 +1106,7 @@ def rewrite_links(text, base, lm):
 
 
 def build(only=None):
-    st, built, todo = load_state(), {}, []
+    st, built, todo, added = load_state(), {}, [], False
     for src in sources(only):
         name = src["name"]
         so = st["sources"].get(name, {"pages": {}})
@@ -1119,6 +1120,7 @@ def build(only=None):
                 if o["path"] not in keep:
                     rm(f"{LIB}/{o['path']}")
                     st.setdefault("dead", {})[f"by-subject/{o['path']}"] = p["url"]
+            added = added or not p["outputs"]  # a page with no files before: links to it from unchanged pages are absolute
             p["outputs"], p["built"] = outs, p["sha256"]
             built[name] = built.get(name, 0) + 1
             todo.append(p)
@@ -1130,6 +1132,8 @@ def build(only=None):
                 t = fh.read()
             head, sep, body = t.partition("\n---\n\n")
             write(f, head + sep + rewrite_links(body, p["url"], lm))
+    if added:
+        fix_new_links(lm)
     if st.get("dead"):
         fix_dead_links(st.pop("dead"))
     save_state(st)
@@ -1147,6 +1151,25 @@ def fix_dead_links(dead):
         label, href = m.groups()
         url = dead.get(href.split("#")[0])
         return f"[{label}]({url})" if url else m.group(0)
+    for d, _, fs in os.walk(LIB):
+        for fn in fs:
+            if not fn.endswith(".md"):
+                continue
+            f = os.path.join(d, fn)
+            with open(f, encoding="utf-8") as fh:
+                t = fh.read()
+            new = "\n".join(l if inside else LINK.sub(one, l) for l, inside, _ in fenced(t.split("\n")))
+            if new != t:
+                write(f, new)
+
+
+def fix_new_links(lm):
+    """Unchanged pages keep absolute URLs to pages that were not in the library when they were built.
+    Point every absolute link whose page is now in the library at its vault-root path (any subject)."""
+    def one(m):
+        label, href = m.groups()
+        hit = href.lower().startswith(("http://", "https://")) and lm.get(norm(href))
+        return f"[{label}]({hit})" if hit else m.group(0)
     for d, _, fs in os.walk(LIB):
         for fn in fs:
             if not fn.endswith(".md"):
@@ -1249,6 +1272,8 @@ if __name__ == "__main__":
         rep = sync(cmd == "plan", only, "--full" in args)
     if cmd in ("build", "all"):
         built = build(only)
+    if cmd == "relink":
+        fix_new_links(link_map(load_state()))
     text, changed = report(rep, built)
     print(text)
     if changed and cmd in ("sync", "all"):

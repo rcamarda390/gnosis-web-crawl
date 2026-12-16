@@ -24,7 +24,7 @@ Spans carry the operation name, agent, status, timing, and available task, conve
 
 bifrost.a2a.client.operation.duration records operation duration in seconds. Its dimensions are operation, the available method and upstream_transport, governance attribution, and error_type on failures. Failed and rejected tasks retain their error classification; push callback failures and retries are recorded as separate delivery attempts. Task and session IDs remain span attributes rather than metric tags.
 
-See [Agent Gateway observability](https://docs.getbifrost.ai/features/agent-gateway/observability.md#export-to-observability-connectors) for operation coverage and correlation.
+See [Agent Gateway observability](by-subject/bifrost/features/bifrost-features-agent-gateway-observability.md) for operation coverage and correlation.
 
 ## Troubleshooting
 
@@ -107,4 +107,4 @@ datadog-agent status | grep DogStatsD
 
 * [OTel Plugin](by-subject/bifrost/features/bifrost-features-observability-otel.md) - OpenTelemetry integration for multi-vendor observability
 * [Built-in Observability](by-subject/bifrost/features/bifrost-features-observability-default.md) - Local logging for development
-* [Telemetry](https://docs.getbifrost.ai/features/telemetry.md) - Prometheus metrics and dashboards
+* [Telemetry](by-subject/bifrost/features/bifrost-features-telemetry.md) - Prometheus metrics and dashboards

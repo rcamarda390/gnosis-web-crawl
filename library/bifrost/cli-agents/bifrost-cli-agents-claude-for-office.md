@@ -47,7 +47,7 @@ http://localhost:8080/anthropic
 
 ### 4. Set Your API Key
 
-Enter your Bifrost [virtual key](https://docs.getbifrost.ai/features/governance/virtual-keys.md) or Anthropic API key in the API Key field.
+Enter your Bifrost [virtual key](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) or Anthropic API key in the API Key field.
 
 ### 5. Whitelist Required Headers
 

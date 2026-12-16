@@ -77,7 +77,7 @@ In benchmarks, the logging plugin adds \< 0.1ms overhead to request processing t
 
 ## Next Steps
 
-* [Gateway Setup](https://docs.getbifrost.ai/quickstart/gateway/setting-up.md) - Get Bifrost running with tracing enabled
-* [Provider Configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md) - Configure multiple providers for better insights
-* [Telemetry](https://docs.getbifrost.ai/features/telemetry.md) - Prometheus metrics and dashboards
+* [Gateway Setup](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up.md) - Get Bifrost running with tracing enabled
+* [Provider Configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md) - Configure multiple providers for better insights
+* [Telemetry](by-subject/bifrost/features/bifrost-features-telemetry.md) - Prometheus metrics and dashboards
 * [Governance](https://docs.getbifrost.ai/features/governance) - Virtual keys and usage limits

@@ -28,7 +28,7 @@ The v1.4.0 OIDC change removed platform-wide group enrichment. Verify the SSO to
 
 All requests returning 403/blocked after upgrade
 
-This is the OSS v1.5.0 deny-by-default behavior. A provider key has models: [], a Virtual Key has no provider_configs, or a provider config has allowed_models: []. See the [OSS troubleshooting section](https://docs.getbifrost.ai/migration-guides/v1.5.0.md#troubleshooting) for full guidance.
+This is the OSS v1.5.0 deny-by-default behavior. A provider key has models: [], a Virtual Key has no provider_configs, or a provider config has allowed_models: []. See the [OSS troubleshooting section](by-subject/bifrost/migration-guides/bifrost-migration-guides-v1-5-0.md) for full guidance.
 
 Helm install fails on allowed_keys
 

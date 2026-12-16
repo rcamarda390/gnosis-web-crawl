@@ -25,7 +25,7 @@ Enterprise v1.4.0 is a major release built on top of OSS v1.5.0. It inherits eve
 
 ## Inherited OSS v1.5.0 Breaking Changes
 
-Enterprise v1.4.0 ships with the full v1.5.0 OSS base, so every breaking change from that release applies. The largest are summarized below; see the [OSS v1.5.0 Migration Guide](https://docs.getbifrost.ai/migration-guides/v1.5.0.md) for full before/after examples and per-field details.
+Enterprise v1.4.0 ships with the full v1.5.0 OSS base, so every breaking change from that release applies. The largest are summarized below; see the [OSS v1.5.0 Migration Guide](by-subject/bifrost/migration-guides/bifrost-migration-guides-v1-5-0.md) for full before/after examples and per-field details.
 
 ## Inherited OSS v1.5.0 Breaking Changes (cont. 1)
 

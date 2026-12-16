@@ -110,7 +110,7 @@ Pass custom headers required by Bifrost plugins (like governance, telemetry, etc
 
 ## Async Inference
 
-Submit inference requests asynchronously and poll for results later using the x-bf-async header. This is useful for long-running requests where you don't want to hold a connection open. See [Async Inference](https://docs.getbifrost.ai/features/async-inference.md) for full details.
+Submit inference requests asynchronously and poll for results later using the x-bf-async header. This is useful for long-running requests where you don't want to hold a connection open. See [Async Inference](by-subject/bifrost/features/bifrost-features-async-inference.md) for full details.
 
 > [!NOTE]
 >

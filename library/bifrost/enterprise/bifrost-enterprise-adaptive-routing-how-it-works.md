@@ -21,7 +21,7 @@ relates_to:
 
 Every request goes through two choices.
 
-1. Provider. For a request that does not name a provider, adaptive routing picks the healthiest provider that serves the model. The other healthy providers become its fallbacks, best first. Providers that [governance](https://docs.getbifrost.ai/features/governance/routing.md) does not allow for the request are never considered.
+1. Provider. For a request that does not name a provider, adaptive routing picks the healthiest provider that serves the model. The other healthy providers become its fallbacks, best first. Providers that [governance](by-subject/bifrost/features/bifrost-features-governance-routing.md) does not allow for the request are never considered.
 2. Key. On the provider the request goes to, adaptive routing picks the key. Healthier, faster and less loaded keys get more of the traffic, but every usable key keeps a share, so a key that has recovered is noticed.
 
 Each node keeps the health of every provider and key from the requests it sends, and recalculates it every few seconds.

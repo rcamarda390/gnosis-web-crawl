@@ -30,7 +30,7 @@ Model-catalog metadata is not required. When the catalog describes the selected 
 
 ## Decision Model Judges
 
-Set judge_type to decision to judge with a [decision model](https://docs.getbifrost.ai/quickstart/gateway/decisions.md) instead of an LLM. Decision models answer a typed question with a calibrated probability rather than generated text, so they are typically faster and cheaper per evaluation than an LLM judge, and the blocking point is a number you tune instead of a prompt you rewrite.
+Set judge_type to decision to judge with a [decision model](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-decisions.md) instead of an LLM. Decision models answer a typed question with a calibrated probability rather than generated text, so they are typically faster and cheaper per evaluation than an LLM judge, and the blocking point is a number you tune instead of a prompt you rewrite.
 
 For each evaluation, Bifrost sends one predicate question on the /v1/decisions path: its instructions ask whether the text violates the policy, and its criteria define true as a violation and false as text that is unrelated to the policy or only breaks some other policy. How clear a violation must be is left to block_threshold. The extracted text is the input. Bifrost reads the answer's probability and:
 
@@ -40,7 +40,7 @@ For each evaluation, Bifrost sends one predicate question on the /v1/decisions p
 | | LLM judge | Decision model judge |
 | - | - | - |
 | judge_type | llm (default) | decision |
-| Judge models | Chat Completions or Responses models | Native decision models only, such as typesafe/jev-latest, cloudflare/clef-flash, or a [self-hosted](https://docs.getbifrost.ai/providers/self-hosted-decision-models.md) Laya or Nimble provider |
+| Judge models | Chat Completions or Responses models | Native decision models only, such as typesafe/jev-latest, cloudflare/clef-flash, or a [self-hosted](by-subject/bifrost/providers/bifrost-providers-self-hosted-decision-models.md) Laya or Nimble provider |
 | Decision | ALLOW or BLOCK with a reason | Violation probability compared with block_threshold |
 | Block message | Guardrail intervention: <judge reason> | Guardrail intervention: content matched policy "<profile name>". |
 | Tuning | prompt_template, max_output_tokens | block_threshold |

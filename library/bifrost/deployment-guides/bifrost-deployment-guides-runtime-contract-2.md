@@ -88,6 +88,6 @@ Keep the encryption key stable across restarts, replicas, upgrades, backups, and
 
 ## Configuration and secrets (cont. 1)
 
-Configure setup_token before starting a deployment that does not have an admin account. It accepts a literal value, an env.VARIABLE_NAME reference, or a vault.path reference; BIFROST_SETUP_TOKEN is also used when setup_token is absent. The token is never persisted or logged, must be identical across replicas, and is required only when [creating the first admin account](https://docs.getbifrost.ai/quickstart/gateway/setting-up-auth.md).
+Configure setup_token before starting a deployment that does not have an admin account. It accepts a literal value, an env.VARIABLE_NAME reference, or a vault.path reference; BIFROST_SETUP_TOKEN is also used when setup_token is absent. The token is never persisted or logged, must be identical across replicas, and is required only when [creating the first admin account](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up-auth.md).
 
 Use [config.json](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json.md) for application configuration and [Helm Values](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-values.md) for Kubernetes configuration.

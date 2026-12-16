@@ -26,7 +26,7 @@ gateway model.
 > OpenCode sends x-session-affinity and x-session-id on every request, so a
 > session sticks to the provider and key that served it and keeps hitting the same
 > prompt cache, with nothing to configure. See
-> [Session Affinity](https://docs.getbifrost.ai/providers/session-affinity.md).
+> [Session Affinity](by-subject/bifrost/providers/bifrost-providers-session-affinity.md).
 
 ## Recommended: launch with Bifrost CLI
 

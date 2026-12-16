@@ -21,7 +21,7 @@ relates_to:
 
 > [!NOTE]
 >
-> With a virtual key that restricts models on the provider, file-based batches (input_file_id or input_blob) need a key that allows every model of the provider on OpenAI and Azure, and a supplied, allowed model on Gemini, Vertex, and Bedrock; a custom provider follows its base provider. See [Batches defined by an uploaded file](https://docs.getbifrost.ai/features/governance/virtual-keys.md#batches-defined-by-an-uploaded-file). Inline batches are checked per item, and a request naming a file or blob together with inline requests is refused with 400.
+> With a virtual key that restricts models on the provider, file-based batches (input_file_id or input_blob) need a key that allows every model of the provider on OpenAI and Azure, and a supplied, allowed model on Gemini, Vertex, and Bedrock; a custom provider follows its base provider. See [Batches defined by an uploaded file](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md). Inline batches are checked per item, and a request naming a file or blob together with inline requests is refused with 400.
 
 > [tab] OpenAI Provider
 >

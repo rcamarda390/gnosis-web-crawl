@@ -96,7 +96,7 @@ BIFROST_ENCRYPTION_KEY=<STABLE_ENCRYPTION_KEY>
 BIFROST_SETUP_TOKEN=<SETUP_TOKEN>
 ```
 
-Deploy one instance. Render Postgres is one option; any PostgreSQL 16 or later server reachable from the service is valid. The configuration requires authentication on inference routes. Use the setup token to [create the first admin account](https://docs.getbifrost.ai/quickstart/gateway/setting-up-auth.md), then [create a virtual key](https://docs.getbifrost.ai/features/governance/virtual-keys.md) before sending inference traffic or sharing the public service URL with clients.
+Deploy one instance. Render Postgres is one option; any PostgreSQL 16 or later server reachable from the service is valid. The configuration requires authentication on inference routes. Use the setup token to [create the first admin account](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up-auth.md), then [create a virtual key](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) before sending inference traffic or sharing the public service URL with clients.
 
 ## Step 4: Verify
 

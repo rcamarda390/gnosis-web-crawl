@@ -59,7 +59,7 @@ Latest release notes: [CHANGELOG.md](https://github.com/rohitg00/agentmemory/blo
 
 <h2 id="benchmarks"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-benchmarks.svg"><img src="assets/tags/section-benchmarks.svg" alt="Benchmarks" height="32" /></picture></h2>
 
-[Explore benchmarks](https://www.agent-memory.dev/benchmarks) or [run the suites from source](by-subject/agentmemory/docs/agentmemory-docs-benchmarks-readme.md). Compare the same dataset, retrieval budget and scoring rules. A source match measures retrieval. Answer quality requires a reader and scoring step.
+[Explore benchmarks](by-subject/agentmemory-site/general/agentmemory-site-benchmarks.md) or [run the suites from source](by-subject/agentmemory/docs/agentmemory-docs-benchmarks-readme.md). Compare the same dataset, retrieval budget and scoring rules. A source match measures retrieval. Answer quality requires a reader and scoring step.
 
 Useful recall without a model API. On LongMemEval-S, AgentMemory's keyless BM25 component found at least one relevant source for 96.2% of answerable questions and every required source for 84.7%.
 

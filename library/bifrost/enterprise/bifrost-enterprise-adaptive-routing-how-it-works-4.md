@@ -57,7 +57,7 @@ flowchart LR
 
 ## How long a key is held
 
-* When the provider says how long to wait, that wait is used, whatever the reason. It is read from the same headers and error details as [provider retry hints](https://docs.getbifrost.ai/features/retries-and-fallbacks.md#provider-retry-hints), and is never shorter than 10 seconds.
+* When the provider says how long to wait, that wait is used, whatever the reason. It is read from the same headers and error details as [provider retry hints](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks.md), and is never shorter than 10 seconds.
 * Otherwise the wait climbs a ladder. It starts at 30 seconds and doubles after each failed check, up to the cap for the reason in the table above.
 * A wait from the ladder varies by 10 percent either way, so the nodes of a cluster do not all check the same key in the same second. A wait the provider stated is used as given.
 * Refusals from requests that were already in flight when the key was held do not lengthen the wait. Only a failed check moves the key up the ladder.

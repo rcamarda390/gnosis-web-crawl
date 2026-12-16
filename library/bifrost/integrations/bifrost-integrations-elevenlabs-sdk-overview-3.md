@@ -71,6 +71,6 @@ The frames are ElevenLabs' own protocol and pass through unchanged. The gateway 
 
 ## Next Steps
 
-* [ElevenLabs provider](https://docs.getbifrost.ai/providers/supported-providers/elevenlabs.md) - Provider configuration and the unified /v1 audio endpoints
-* [Virtual Keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md) - Model allowlists, budgets and rate limits
-* [What is an integration?](https://docs.getbifrost.ai/integrations/what-is-an-integration.md) - How integrations work
+* [ElevenLabs provider](by-subject/bifrost/providers/bifrost-providers-supported-providers-elevenlabs.md) - Provider configuration and the unified /v1 audio endpoints
+* [Virtual Keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) - Model allowlists, budgets and rate limits
+* [What is an integration?](by-subject/bifrost/integrations/bifrost-integrations-what-is-an-integration.md) - How integrations work

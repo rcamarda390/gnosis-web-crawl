@@ -50,7 +50,7 @@ WHERE timestamp >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR)
 ORDER BY timestamp DESC;
 ```
 
-See [Agent Gateway observability](https://docs.getbifrost.ai/features/agent-gateway/observability.md#export-to-observability-connectors) for operation coverage and correlation.
+See [Agent Gateway observability](by-subject/bifrost/features/bifrost-features-agent-gateway-observability.md) for operation coverage and correlation.
 
 ## Troubleshooting
 

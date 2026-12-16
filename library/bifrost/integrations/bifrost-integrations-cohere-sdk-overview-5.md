@@ -83,6 +83,6 @@ Known differences from calling Cohere directly:
 * [OpenAI SDK](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-overview.md) - GPT integration patterns
 * [Anthropic SDK](by-subject/bifrost/integrations/bifrost-integrations-anthropic-sdk-overview.md) - Claude integration patterns
 * [Google GenAI SDK](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-overview.md) - Gemini integration patterns
-* [Cohere Provider](https://docs.getbifrost.ai/providers/supported-providers/cohere.md) - Parameter mapping and provider configuration
-* [Multimodal Embeddings](https://docs.getbifrost.ai/quickstart/gateway/multimodal.md#multimodal-embeddings) - Image, audio, video and PDF embeddings
+* [Cohere Provider](by-subject/bifrost/providers/bifrost-providers-supported-providers-cohere.md) - Parameter mapping and provider configuration
+* [Multimodal Embeddings](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-multimodal.md) - Image, audio, video and PDF embeddings
 * [Configuration](https://docs.getbifrost.ai/quickstart/README) - Bifrost setup and configuration

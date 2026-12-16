@@ -23,8 +23,8 @@ relates_to:
 
 Agent integrations work with your existing Bifrost configuration. Ensure you have:
 
-* Providers configured: See [Provider Configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md) for setup details
-* Optional: MCP tools: See [MCP Integration](https://docs.getbifrost.ai/mcp/overview.md) to enhance agent capabilities
+* Providers configured: See [Provider Configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md) for setup details
+* Optional: MCP tools: See [MCP Integration](by-subject/bifrost/mcp/bifrost-mcp-overview.md) to enhance agent capabilities
 
 ### Bifrost CLI authentication support
 
@@ -37,7 +37,7 @@ Agent integrations work with your existing Bifrost configuration. Ensure you hav
 
 Enterprise browser SSO is user-scoped. Administrative commands still require a
 scoped management API key. See the
-[Bifrost CLI credential guide](https://docs.getbifrost.ai/quickstart/cli/getting-started.md#credential-types).
+[Bifrost CLI credential guide](by-subject/bifrost/quickstart/bifrost-quickstart-cli-getting-started.md).
 
 ## Monitoring Agent Traffic
 
@@ -91,10 +91,10 @@ Control which tools each client can access using Virtual Keys:
 * Configure which MCP servers and tools the key can access
 * Bifrost automatically enforces these permissions
 
-For complete setup instructions and tool filtering options, see [MCP Gateway](https://docs.getbifrost.ai/mcp/overview.md#bifrost-as-an-mcp-gateway).
+For complete setup instructions and tool filtering options, see [MCP Gateway](by-subject/bifrost/mcp/bifrost-mcp-overview.md).
 
 ## Next Steps
 
-* [Provider Configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md) - Configure AI providers for your agents
-* [Governance](https://docs.getbifrost.ai/features/governance/virtual-keys.md) - Set usage limits and policies for your agents
-* [Integrations](https://docs.getbifrost.ai/integrations/what-is-an-integration.md) - Understand how Bifrost works with existing AI provider SDKs
+* [Provider Configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md) - Configure AI providers for your agents
+* [Governance](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) - Set usage limits and policies for your agents
+* [Integrations](by-subject/bifrost/integrations/bifrost-integrations-what-is-an-integration.md) - Understand how Bifrost works with existing AI provider SDKs

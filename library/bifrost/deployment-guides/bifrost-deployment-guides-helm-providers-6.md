@@ -56,7 +56,7 @@ relates_to:
 >
 > > [tab] AWS Workload Identity (EKS)
 > >
-> > When the chart runs on EKS, aws_workload_identity federates the pod's IAM role into a GCP token through a Workload Identity Pool AWS provider - no service account key, no AWS access key. The GCP pool, provider and IAM grant are described in [AWS Workload Identity Federation](https://docs.getbifrost.ai/providers/supported-providers/vertex.md#aws-workload-identity-federation).
+> > When the chart runs on EKS, aws_workload_identity federates the pod's IAM role into a GCP token through a Workload Identity Pool AWS provider - no service account key, no AWS access key. The GCP pool, provider and IAM grant are described in [AWS Workload Identity Federation](by-subject/bifrost/providers/bifrost-providers-supported-providers-vertex.md).
 > >
 > > Step 1 - Attach the IAM role to the pod (IRSA shown; EKS Pod Identity works the same way without the annotation)
 > >

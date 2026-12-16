@@ -53,4 +53,4 @@ Airflow executes tasks of a Dag on different servers in case you are using [Kube
 
 If possible, use XCom to communicate small messages between tasks and a good way of passing larger data between tasks is to use a remote storage such as S3/HDFS. For example, if we have a task that stores processed data in S3 that task can push the S3 path for the output data in Xcom, and the downstream tasks can pull the path from XCom and use it to read the data.
 
-The tasks should also not store any authentication parameters such as passwords or token inside them. Where at all possible, use [Connections](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/connections.html) to store data securely in Airflow backend and retrieve them using a unique connection id.
+The tasks should also not store any authentication parameters such as passwords or token inside them. Where at all possible, use [Connections](by-subject/airflow/apache-airflow/airflow-apache-airflow-stable-authoring-and-scheduling-connections.md) to store data securely in Airflow backend and retrieve them using a unique connection id.

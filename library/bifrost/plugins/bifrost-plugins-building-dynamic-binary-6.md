@@ -165,7 +165,7 @@ This ensures plugins and Bifrost use identical build environments.
 
 Now that you have a dynamically linked Bifrost binary:
 
-1. [Write your first plugin](https://docs.getbifrost.ai/plugins/writing-plugin.md) - Learn the plugin API and create custom functionality
+1. [Write your first plugin](by-subject/bifrost/plugins/bifrost-plugins-writing-plugin.md) - Learn the plugin API and create custom functionality
 2. [Deploy with plugins](https://docs.getbifrost.ai/deployment-guides) - Best practices for production deployments
 3. [Example plugins](https://github.com/maximhq/bifrost/tree/main/examples/plugins) - Study working examples
 

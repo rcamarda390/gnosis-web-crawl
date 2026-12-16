@@ -26,7 +26,7 @@ Bifrost has two distinct header controls and both should be locked down in produ
 
 ## CORS / WebSocket allowlist
 
-Narrow allowed_headers to the minimum your callers actually need - typically Authorization, Content-Type, a tracing header, and any Bifrost-specific headers documented in [Request Options](https://docs.getbifrost.ai/providers/request-options.md):
+Narrow allowed_headers to the minimum your callers actually need - typically Authorization, Content-Type, a tracing header, and any Bifrost-specific headers documented in [Request Options](by-subject/bifrost/providers/bifrost-providers-request-options.md):
 
 ```json theme={null}
 {
@@ -78,11 +78,11 @@ If a caller asks you to enable an additional header on either list, treat it as 
 
 Treat budgets the same way you treat rate limits and CORS: they are a control, not a nice-to-have. A misconfigured loop in a downstream agent can burn through six figures of provider spend in an afternoon. Wire budgets in before going live, not after the first incident.
 
-> [card] [Budgets & Limits (OSS)](https://docs.getbifrost.ai/features/governance/budget-and-limits.md)
+> [card] [Budgets & Limits (OSS)](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits.md)
 >
 > Per-virtual-key budgets, RPM / TPM limits, and reset windows.
 
-> [card] [Advanced Governance (Enterprise)](https://docs.getbifrost.ai/enterprise/advanced-governance.md)
+> [card] [Advanced Governance (Enterprise)](by-subject/bifrost/enterprise/bifrost-enterprise-advanced-governance.md)
 >
 > Hierarchical budgets across teams, customers, and business units, layered on top of OSS budgets.
 

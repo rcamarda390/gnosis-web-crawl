@@ -102,4 +102,4 @@ docker run -d \
 >
 > Pinecone requires all IDs to be unique strings. Namespaces are created automatically when you first upsert vectors.
 
-For the VectorStore interface API and usage examples, see [Vector Store Architecture](by-subject/bifrost/architecture/bifrost-architecture-framework-vector-store.md). For semantic caching setup, see [Semantic Caching](https://docs.getbifrost.ai/features/semantic-caching.md).
+For the VectorStore interface API and usage examples, see [Vector Store Architecture](by-subject/bifrost/architecture/bifrost-architecture-framework-vector-store.md). For semantic caching setup, see [Semantic Caching](by-subject/bifrost/features/bifrost-features-semantic-caching.md).

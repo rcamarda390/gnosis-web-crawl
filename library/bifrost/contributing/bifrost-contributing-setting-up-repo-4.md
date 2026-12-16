@@ -77,7 +77,7 @@ Once your development environment is running:
 1. Explore the UI: Visit [http://localhost:8080](http://localhost:8080) to see the web interface
 2. Make API calls: Test the API endpoints at [http://localhost:8080/v1/](http://localhost:8080/v1/)
 3. Understand the architecture: Read our [request flow documentation](by-subject/bifrost/architecture/bifrost-architecture-core-request-flow.md) to understand how Bifrost works internally
-4. Read the documentation: Check out our [complete documentation](https://docs.getbifrost.ai)
+4. Read the documentation: Check out our [complete documentation](by-subject/bifrost/general/bifrost-index.md)
 5. Review contribution guidelines: See our [code conventions](by-subject/bifrost/contributing/bifrost-contributing-code-conventions.md) and [PR guidelines](by-subject/bifrost/contributing/bifrost-contributing-raising-a-pr.md)
 
 ## Quick Reference

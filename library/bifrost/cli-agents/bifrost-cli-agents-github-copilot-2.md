@@ -109,4 +109,4 @@ Add one models entry per Bifrost model you want selectable, using the provider/m
 
 ## Using Virtual Keys
 
-Bifrost [Virtual Keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md) work as the API key in all three surfaces - the Copilot app's provider API key, Copilot CLI's COPILOT_PROVIDER_API_KEY, and the VS Code extension's Custom Endpoint API key. Virtual keys let you enforce budgets, rate limits, and provider access controls per user or team without sharing raw provider credentials.
+Bifrost [Virtual Keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) work as the API key in all three surfaces - the Copilot app's provider API key, Copilot CLI's COPILOT_PROVIDER_API_KEY, and the VS Code extension's Custom Endpoint API key. Virtual keys let you enforce budgets, rate limits, and provider access controls per user or team without sharing raw provider credentials.

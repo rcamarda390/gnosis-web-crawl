@@ -67,7 +67,7 @@ scrape_configs:
 
 #### Authenticating with an API Key <sup>Enterprise</sup>
 
-On Enterprise deployments, you can scrape /metrics with a Bifrost API key instead of the admin Basic auth credentials. Create an API key with the Metrics permission (included in all default roles) from Settings → API Keys (see [Creating API Keys](https://docs.getbifrost.ai/api/procuring-api-keys.md)), then pass it as a bearer token in your scrape config:
+On Enterprise deployments, you can scrape /metrics with a Bifrost API key instead of the admin Basic auth credentials. Create an API key with the Metrics permission (included in all default roles) from Settings → API Keys (see [Creating API Keys](by-subject/bifrost/api/bifrost-api-procuring-api-keys.md)), then pass it as a bearer token in your scrape config:
 
 ```yaml theme={null}
 scrape_configs:

@@ -95,4 +95,4 @@ When enabled, the extra parameters are merged into the JSON request body sent to
 > * This feature only works for JSON requests, not multipart/form-data requests
 > * Parameters already handled by Bifrost (like addWatermark, enhancePrompt) are not duplicated - they appear in their proper location
 > * Nested parameters (e.g., parameters.custom_field) are merged recursively with existing nested structures
-> * See [Supported Headers](https://docs.getbifrost.ai/providers/supported-headers.md) for a complete list of all Bifrost headers
+> * See [Supported Headers](by-subject/bifrost/providers/bifrost-providers-supported-headers.md) for a complete list of all Bifrost headers

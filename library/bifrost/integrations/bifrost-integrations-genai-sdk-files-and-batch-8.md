@@ -34,5 +34,5 @@ relates_to:
 ## Next Steps
 
 * [Overview](by-subject/bifrost/integrations/bifrost-integrations-genai-sdk-overview.md) - GenAI SDK integration basics
-* [Configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md) - Bifrost setup and configuration
+* [Configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md) - Bifrost setup and configuration
 * [Core Features](https://docs.getbifrost.ai/features/) - Governance, semantic caching, and more

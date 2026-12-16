@@ -34,7 +34,7 @@ This kit is not a standalone docker run image. For that, use the [self-hosting i
 
 <h2 id="works-with-every-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-agents.svg"><img src="assets/tags/section-agents.svg" alt="Works with every agent" height="32" /></picture></h2>
 
-Browse [agent and client setup guides](https://www.agent-memory.dev/agents) or use the [JSON catalog](https://www.agent-memory.dev/agents.json) to find the right command and where to run it. The [connector reference](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-agents/REFERENCE.md) lists the names accepted by agentmemory connect. Other clients can use MCP or REST directly.
+Browse [agent and client setup guides](by-subject/agentmemory-site/general/agentmemory-site-agents.md) or use the [JSON catalog](https://www.agent-memory.dev/agents.json) to find the right command and where to run it. The [connector reference](https://github.com/rohitg00/agentmemory/blob/v0.9.36/plugin/skills/agentmemory-agents/REFERENCE.md) lists the names accepted by agentmemory connect. Other clients can use MCP or REST directly.
 
 ## Docker Sandboxes (cont. 1)
 

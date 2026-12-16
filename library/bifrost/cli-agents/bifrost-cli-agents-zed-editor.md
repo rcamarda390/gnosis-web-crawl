@@ -95,7 +95,7 @@ After changing the configuration, reload the workspace so Zed recognizes and rel
 
 ## Virtual Keys
 
-When Bifrost has [virtual key authentication](https://docs.getbifrost.ai/features/governance/virtual-keys.md) enabled, add an api_key field to the Bifrost provider config (check Zed's documentation for the exact field name - it may vary by version):
+When Bifrost has [virtual key authentication](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) enabled, add an api_key field to the Bifrost provider config (check Zed's documentation for the exact field name - it may vary by version):
 
 ```json theme={null}
 "Bifrost": {

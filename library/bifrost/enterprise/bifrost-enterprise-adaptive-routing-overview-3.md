@@ -22,10 +22,10 @@ relates_to:
 Several settings only matter for requests that already name a provider when they reach adaptive routing. A request names its provider when:
 
 * the caller sends provider/model,
-* a [routing rule](https://docs.getbifrost.ai/providers/routing-rules.md) sets a provider, or
-* the [virtual key's weighted provider configs](https://docs.getbifrost.ai/features/governance/routing.md#weighted-load-balancing) pick one.
+* a [routing rule](by-subject/bifrost/providers/bifrost-providers-routing-rules.md) sets a provider, or
+* the [virtual key's weighted provider configs](by-subject/bifrost/features/bifrost-features-governance-routing.md) pick one.
 
-By default adaptive routing keeps a named request's provider and fallbacks as they are and only picks the key. Requests that name no provider get the healthiest provider with the other healthy ones as fallbacks. For the order in which every routing layer runs, see [Provider Routing](https://docs.getbifrost.ai/providers/provider-routing.md#how-governance-and-load-balancing-interact).
+By default adaptive routing keeps a named request's provider and fallbacks as they are and only picks the key. Requests that name no provider get the healthiest provider with the other healthy ones as fallbacks. For the order in which every routing layer runs, see [Provider Routing](by-subject/bifrost/providers/bifrost-providers-provider-routing.md).
 
 ## Choosing each setting
 
@@ -34,15 +34,15 @@ By default adaptive routing keeps a named request's provider and fallbacks as th
 Picks the provider for requests that name none, and is what allows the three switches for named requests to act at all.
 
 * Keep it on in almost every deployment.
-* Turn it off only to stop adaptive routing from choosing or changing providers, for example while you debug another routing layer. Requests keep the provider and fallbacks they arrive with, and a request with no provider goes to the [model catalog's default pick](https://docs.getbifrost.ai/providers/provider-routing.md#default-provider-resolution), which does not look at health. Health is still measured and refused keys are still held, so turning it back on picks up where it left off.
+* Turn it off only to stop adaptive routing from choosing or changing providers, for example while you debug another routing layer. Requests keep the provider and fallbacks they arrive with, and a request with no provider goes to the [model catalog's default pick](by-subject/bifrost/providers/bifrost-providers-provider-routing.md), which does not look at health. Health is still measured and refused keys are still held, so turning it back on picks up where it left off.
 
 #### Adaptive Key Selection
 
-Picks the key on a provider from live health, latency and load. While it is on, the [weights set on keys](https://docs.getbifrost.ai/features/keys-management.md#weighted-load-balancing) are not used; to take a key out of rotation, disable it.
+Picks the key on a provider from live health, latency and load. While it is on, the [weights set on keys](by-subject/bifrost/features/bifrost-features-keys-management.md) are not used; to take a key out of rotation, disable it.
 
 * Keep it on unless your key weights must decide the split, for example to divide traffic by contract.
 * With it off, keys are picked by their weights. Held keys are still skipped, but a key that keeps failing is no longer avoided.
-* Neither mode applies to a key the request pins, a key the caller sends, or a provider with one key. Those are used as given; see [API key selection](https://docs.getbifrost.ai/providers/request-options.md#api-key-selection).
+* Neither mode applies to a key the request pins, a key the caller sends, or a provider with one key. Those are used as given; see [API key selection](by-subject/bifrost/providers/bifrost-providers-request-options.md).
 
 #### Add Fallbacks When a Provider Is Named
 

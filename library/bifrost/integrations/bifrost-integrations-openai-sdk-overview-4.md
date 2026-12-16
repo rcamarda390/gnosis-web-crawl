@@ -18,7 +18,7 @@ relates_to:
 
 ## Decisions API
 
-OpenAI's Decisions API works through Bifrost with the same base_url, at /openai/v1/decisions (or /openai/decisions). Any decision model can answer, on any provider that serves one: OpenAI's gpt-6-luna, TypeSafe's jev models, Clef on Cloudflare, Perplexity's deciders, and the others listed under [Decisions](https://docs.getbifrost.ai/quickstart/gateway/decisions.md#providers). A chat model returns unsupported_operation unless convert_decision_to_responses is on, which emulates the answer through its Responses API ([details](https://docs.getbifrost.ai/features/compat-plugin.md#4-decision-to-responses-emulation)). Answers come back in OpenAI's response shape, with name: null for a question sent without a name, plus Bifrost's extra_fields as on the other OpenAI routes; when raw responses are enabled and OpenAI served the request, OpenAI's own response body is returned instead. The request is OpenAI's: a top-level state and a field a question, choice, or level does not define, such as TypeSafe's criteria, are rejected with a 400 rather than translated, while other top-level fields a newer SDK sends are forwarded unchanged. For TypeSafe-only features, use [/v1/decisions](https://docs.getbifrost.ai/quickstart/gateway/decisions).
+OpenAI's Decisions API works through Bifrost with the same base_url, at /openai/v1/decisions (or /openai/decisions). Any decision model can answer, on any provider that serves one: OpenAI's gpt-6-luna, TypeSafe's jev models, Clef on Cloudflare, Perplexity's deciders, and the others listed under [Decisions](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-decisions.md). A chat model returns unsupported_operation unless convert_decision_to_responses is on, which emulates the answer through its Responses API ([details](by-subject/bifrost/features/bifrost-features-compat-plugin.md)). Answers come back in OpenAI's response shape, with name: null for a question sent without a name, plus Bifrost's extra_fields as on the other OpenAI routes; when raw responses are enabled and OpenAI served the request, OpenAI's own response body is returned instead. The request is OpenAI's: a top-level state and a field a question, choice, or level does not define, such as TypeSafe's criteria, are rejected with a 400 rather than translated, while other top-level fields a newer SDK sends are forwarded unchanged. For TypeSafe-only features, use [/v1/decisions](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-decisions.md).
 
 client.decisions.create requires an SDK with the Decisions resource: openai>=3.26.0 in Python or openai>=7.30.0 in Node.
 
@@ -42,7 +42,7 @@ for answer in response.answers:
 
 ## Decisions API (cont. 1)
 
-An SDK version without the decisions resource can send the same body with its generic request method, for example client.post("/decisions", body={...}, cast_to=httpx.Response) in Python or client.post("/decisions", { body: {...} }) in Node. See [Decisions](https://docs.getbifrost.ai/quickstart/gateway/decisions.md) for the request fields.
+An SDK version without the decisions resource can send the same body with its generic request method, for example client.post("/decisions", body={...}, cast_to=httpx.Response) in Python or client.post("/decisions", { body: {...} }) in Node. See [Decisions](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-decisions.md) for the request fields.
 
 ## Supported Features
 

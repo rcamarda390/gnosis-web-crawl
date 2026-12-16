@@ -69,6 +69,6 @@ relates_to:
 >
 > Learn how to create and configure Virtual Keys
 
-> [card] [Fallbacks](https://docs.getbifrost.ai/features/fallbacks.md)
+> [card] [Fallbacks](by-subject/bifrost/features/bifrost-features-fallbacks.md)
 >
 > Understand how automatic fallbacks work across providers

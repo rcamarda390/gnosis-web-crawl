@@ -39,5 +39,5 @@ relates_to:
 ## Next steps
 
 * [Vector Store setup](by-subject/bifrost/architecture/bifrost-architecture-framework-vector-store.md) — configure Weaviate, Redis/Valkey, Qdrant, Pinecone, or pgvector.
-* [Plugins overview](https://docs.getbifrost.ai/features/plugins) — how Bifrost's plugin pipeline works.
-* [Providers](https://docs.getbifrost.ai/providers) — configure the embedding provider used for semantic mode.
+* [Plugins overview](by-subject/bifrost/features/bifrost-features-plugins.md) — how Bifrost's plugin pipeline works.
+* [Providers](by-subject/bifrost/general/bifrost-providers.md) — configure the embedding provider used for semantic mode.

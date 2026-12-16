@@ -47,7 +47,7 @@ These values are stored in the log's metadata, under keys that start with bifros
 | bifrost_alb_key_decision | How the key was decided: weighted, probe, recheck, failover, rule_pinned, caller_pinned, static, single |
 | bifrost_alb_direction_state | The provider's state: healthy, degraded, failed |
 | bifrost_alb_route_state | The key's state: healthy, degraded, recovering, failed, unknown |
-| bifrost_alb_failure_class | How the attempt failed, as [classified](https://docs.getbifrost.ai/features/retries-and-fallbacks.md#how-failures-are-classified) |
+| bifrost_alb_failure_class | How the attempt failed, as [classified](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks.md) |
 | bifrost_alb_rerouted | true when the request was moved off the provider it named |
 | bifrost_alb_reroute_target | Where a redirected request went: pool or fallbacks |
 | bifrost_alb_fallback_added | true when the attempt ran on a fallback adaptive routing added |

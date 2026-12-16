@@ -73,7 +73,7 @@ All Claude Desktop Code tab requests through Bifrost are logged. Monitor them at
 
 ## Next Steps
 
-* [Provider Configuration](https://docs.getbifrost.ai/quickstart/gateway/provider-configuration.md) - Configure AI providers in Bifrost
-* [Virtual Keys](https://docs.getbifrost.ai/features/governance/virtual-keys.md) - Set up usage limits and access control
+* [Provider Configuration](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-provider-configuration.md) - Configure AI providers in Bifrost
+* [Virtual Keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md) - Set up usage limits and access control
 * [Built-in Observability](by-subject/bifrost/features/bifrost-features-observability-default.md) - Monitor all AI traffic
-* [MCP Gateway](https://docs.getbifrost.ai/mcp/overview.md#bifrost-as-an-mcp-gateway) - Full MCP server setup and tool filtering
+* [MCP Gateway](by-subject/bifrost/mcp/bifrost-mcp-overview.md) - Full MCP server setup and tool filtering

@@ -37,4 +37,4 @@ Create a virtual key owned by the Platform team for a CI pipeline. It draws from
 * [Access Profiles](by-subject/bifrost/enterprise/bifrost-enterprise-access-profiles.md) - Policies and budgets for users and groups, and who pays when several apply.
 * [Data Access Control](by-subject/bifrost/enterprise/bifrost-enterprise-data-access-control.md) - What each operator can see in their teams, business units, and customers.
 * [How Identity Sync Works](by-subject/bifrost/enterprise/bifrost-enterprise-how-identity-sync-works.md) - Keep membership in sync with your identity provider.
-* [Budget and Limits](https://docs.getbifrost.ai/features/governance/budget-and-limits.md) - Budget and rate-limit concepts shared across Bifrost.
+* [Budget and Limits](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits.md) - Budget and rate-limit concepts shared across Bifrost.

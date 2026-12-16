@@ -86,7 +86,7 @@ flowchart LR
 
 ## How it fits with Bifrost
 
-Edge is the endpoint layer of the same platform that powers the [Bifrost gateway](https://docs.getbifrost.ai/overview.md) and [Bifrost Enterprise](by-subject/bifrost/enterprise/bifrost-enterprise-overview.md). The governance you already configure - virtual keys, budgets, rate limits, guardrails, and audit logs - is exactly what Edge enforces on each machine. There is nothing new to learn on the policy side: Edge simply extends the reach of the controls you already trust to the AI running on every desk.
+Edge is the endpoint layer of the same platform that powers the [Bifrost gateway](by-subject/bifrost/general/bifrost-overview.md) and [Bifrost Enterprise](by-subject/bifrost/enterprise/bifrost-enterprise-overview.md). The governance you already configure - virtual keys, budgets, rate limits, guardrails, and audit logs - is exactly what Edge enforces on each machine. There is nothing new to learn on the policy side: Edge simply extends the reach of the controls you already trust to the AI running on every desk.
 
 ## Next steps
 

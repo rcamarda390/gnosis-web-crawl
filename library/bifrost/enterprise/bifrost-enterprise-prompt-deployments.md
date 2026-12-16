@@ -19,7 +19,7 @@ relates_to:
 
 ## Overview
 
-A prompt deployment is a rule attached to a single prompt in the [Prompt Repository](https://docs.getbifrost.ai/features/prompt-repository/playground.md) that decides which committed version of that prompt serves a request. Each deployment pairs a matching rule (a CEL expression over request attributes) with a traffic distribution (a weighted split across version numbers).
+A prompt deployment is a rule attached to a single prompt in the [Prompt Repository](by-subject/bifrost/features/bifrost-features-prompt-repository-playground.md) that decides which committed version of that prompt serves a request. Each deployment pairs a matching rule (a CEL expression over request attributes) with a traffic distribution (a weighted split across version numbers).
 
 This lets you ship a prompt change without changing any client code: callers keep sending the same prompt ID, and the gateway picks the version.
 
@@ -31,7 +31,7 @@ What it enables:
 
 > [!NOTE]
 >
-> Prompt deployments are part of the Bifrost enterprise license. Open-source Bifrost ships the Prompt Repository and the [prompts plugin](https://docs.getbifrost.ai/features/prompt-repository/prompts-plugin.md), where the caller picks the version explicitly with the x-bf-prompt-version header. Server-side version selection is what enterprise adds.
+> Prompt deployments are part of the Bifrost enterprise license. Open-source Bifrost ships the Prompt Repository and the [prompts plugin](by-subject/bifrost/features/bifrost-features-prompt-repository-prompts-plugin.md), where the caller picks the version explicitly with the x-bf-prompt-version header. Server-side version selection is what enterprise adds.
 
 ## How it works
 

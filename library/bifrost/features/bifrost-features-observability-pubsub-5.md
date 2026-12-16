@@ -26,7 +26,7 @@ Structured request and response bodies use gen_ai.input.messages and gen_ai.outp
 
 Read the configured topic through a subscription and select traces containing a2a.operation spans. No separate A2A topic or connector is required.
 
-See [Agent Gateway observability](https://docs.getbifrost.ai/features/agent-gateway/observability.md#export-to-observability-connectors) for operation coverage and correlation.
+See [Agent Gateway observability](by-subject/bifrost/features/bifrost-features-agent-gateway-observability.md) for operation coverage and correlation.
 
 ## Troubleshooting
 

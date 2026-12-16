@@ -18,6 +18,6 @@ relates_to:
 
 ## Next steps
 
-* New to Bifrost entirely? Start with the [open-source quickstart](https://docs.getbifrost.ai/quickstart/gateway/setting-up.md) to get the gateway running locally before layering Enterprise on top.
+* New to Bifrost entirely? Start with the [open-source quickstart](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up.md) to get the gateway running locally before layering Enterprise on top.
 * Already running OSS in production? Skip to [Audit Logs](by-subject/bifrost/enterprise/bifrost-enterprise-audit-logs.md) and [User Provisioning](by-subject/bifrost/enterprise/bifrost-enterprise-user-provisioning.md) to begin the upgrade path.
 * Evaluating? Read the [Security Posture](by-subject/bifrost/general/bifrost-security.md), then [book a demo](https://www.getmaxim.ai/book-a-demo).

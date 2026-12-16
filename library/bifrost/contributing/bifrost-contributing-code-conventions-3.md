@@ -19,5 +19,5 @@ relates_to:
 ## Getting Help
 
 * See [Setting up the repository](by-subject/bifrost/contributing/bifrost-contributing-setting-up-repo.md) for development setup
-* Check [Architecture docs](https://docs.getbifrost.ai/architecture) to understand the codebase
+* Check [Architecture docs](by-subject/bifrost/general/bifrost-architecture.md) to understand the codebase
 * Ask in [Discord](https://discord.gg/exN5KAydbU) if you have questions

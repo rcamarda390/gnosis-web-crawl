@@ -50,7 +50,7 @@ relates_to:
 >
 > > [tab] OAuth M2M (Service Principal)
 > >
-> > Leave value unset. Bifrost mints and refreshes tokens from the workspace OIDC endpoint. It requests all-apis unless you set scopes, which a secret created with scopes needs. See [OAuth scopes](https://docs.getbifrost.ai/providers/supported-providers/databricks.md#oauth-scopes).
+> > Leave value unset. Bifrost mints and refreshes tokens from the workspace OIDC endpoint. It requests all-apis unless you set scopes, which a secret created with scopes needs. See [OAuth scopes](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks.md).
 > >
 > > ```json theme={null}
 > > {
@@ -75,7 +75,7 @@ relates_to:
 > > }
 > > ```
 >
-> See [Databricks](https://docs.getbifrost.ai/providers/supported-providers/databricks.md) for the full field reference.
+> See [Databricks](by-subject/bifrost/providers/bifrost-providers-supported-providers-databricks.md) for the full field reference.
 
 ## OAuth-minted keys (oauth_key_config) (cont. 13)
 

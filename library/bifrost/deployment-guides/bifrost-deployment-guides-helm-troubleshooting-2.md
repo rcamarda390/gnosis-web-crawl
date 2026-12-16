@@ -53,7 +53,7 @@ Common causes:
 * sslMode: disable when the database requires SSL - set sslMode: require
 * Password in secret doesn't match the database user
 * Network policy blocking pod → database traffic
-* Database not UTF8 encoded (see [PostgreSQL UTF8 Requirement](https://docs.getbifrost.ai/quickstart/gateway/setting-up.md#postgresql-utf8-requirement))
+* Database not UTF8 encoded (see [PostgreSQL UTF8 Requirement](by-subject/bifrost/quickstart/bifrost-quickstart-gateway-setting-up.md))
 
 ```bash theme={null}
 # Fix: update the secret and restart

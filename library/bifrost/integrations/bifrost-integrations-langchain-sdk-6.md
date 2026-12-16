@@ -80,5 +80,5 @@ The Langchain integration supports all features that are available in both the L
 ## Next Steps
 
 * [Governance Features](https://docs.getbifrost.ai/features/governance) - Virtual keys and team management
-* [Semantic Caching](https://docs.getbifrost.ai/features/semantic-caching.md) - Intelligent response caching
+* [Semantic Caching](by-subject/bifrost/features/bifrost-features-semantic-caching.md) - Intelligent response caching
 * [Configuration](https://docs.getbifrost.ai/quickstart/README) - Provider setup and API key management

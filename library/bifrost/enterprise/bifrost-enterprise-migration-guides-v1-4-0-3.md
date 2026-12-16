@@ -53,7 +53,7 @@ Snapshot your config store database (Postgres dump or SQLite file copy) before s
 
 2. Apply the OSS v1.5.0 migration steps
 
-Work through the [OSS v1.5.0 Migration Guide](https://docs.getbifrost.ai/migration-guides/v1.5.0.md) checklist: update models, allowed_models, key_ids, tools_to_execute, rename allowed_keys to key_ids, migrate budget to budgets on Virtual Keys and provider configs, ensure every VK has at least one provider config, migrate provider key management to dedicated endpoints, remove allow_direct_keys, migrate HTTP header-key callers to Bifrost-managed keys + virtual keys, migrate Go SDK BifrostContextKeyDirectKey callers to BifrostContextKeyAPIKeyID/BifrostContextKeyAPIKeyName, and update Go SDK references.
+Work through the [OSS v1.5.0 Migration Guide](by-subject/bifrost/migration-guides/bifrost-migration-guides-v1-5-0.md) checklist: update models, allowed_models, key_ids, tools_to_execute, rename allowed_keys to key_ids, migrate budget to budgets on Virtual Keys and provider configs, ensure every VK has at least one provider config, migrate provider key management to dedicated endpoints, remove allow_direct_keys, migrate HTTP header-key callers to Bifrost-managed keys + virtual keys, migrate Go SDK BifrostContextKeyDirectKey callers to BifrostContextKeyAPIKeyID/BifrostContextKeyAPIKeyName, and update Go SDK references.
 
 3. Open the gRPC cluster port (10102/TCP) on every node
 
