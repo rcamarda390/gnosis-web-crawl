@@ -214,6 +214,7 @@ assert [i for _, i, _ in sync.fenced(["````", "```", "x", "```", "````", "y"])] 
 lm = {sync.norm("https://x.dev/guide/a"): "by-subject/s/g/s-guide-a.md"}
 t = sync.rewrite_links("[a](a.md#h) [b](../nope.md) [c](#top) [m](mailto:z@x.dev)\n```\n[a](a.md)\n```", "https://x.dev/guide/index", lm)
 assert t == "[a](by-subject/s/g/s-guide-a.md) [b](https://x.dev/nope.md) c [m](mailto:z@x.dev)\n```\n[a](a.md)\n```", t
+assert sync.norm("https://www.x.dev/guide/a.md") == sync.norm("https://x.dev/guide/a")
 # 13. strip_boilerplate: toc, footer, rules, shortcodes, JSX wrappers go; callout text, labels, tab titles stay; fences untouched
 t = sync.strip_boilerplate("# T\n\n## Table of contents\n\n- [A](#a)\n- [B](#b)\n- [C](#c)\n\n***\n\n{{< history >}}\n\n- Introduced in 17.0.\n\n{{< /history >}}\n"
                            "<Note>\n  Be careful.\n</Note>\n\n<Tabs>\n  <Tab title=\"Web UI\">\n    Click save.\n  </Tab>\n</Tabs>\n"
@@ -231,4 +232,37 @@ closed = sync.close_fence("## A\n\n```bash\nx = 1\n\n## still code\n")
 assert [o for *_, o in sync.fenced(closed.split("\n"))][-1:] == [False] and closed.endswith("```\n"), closed
 assert sync.close_fence("a\n```\nb\n```\n") == "a\n```\nb\n```\n"
 assert sync.close_fence("````md\n```\nx\n") .endswith("````\n")
+# 16. llms follow_links: every level, same site only (www or not), assets and other hosts skipped,
+#     HTML-only pages converted, a discovered dead link is not an error, max_pages caps the crawl
+site = {"https://www.x.dev/llms.txt": "- [A](https://www.x.dev/docs/a.md)",
+        "https://www.x.dev/docs/a.md": "[b](https://x.dev/docs/b) [img](/logo.png) [o](https://other.dev/c) [a](#top)",
+        "https://www.x.dev/docs/b.md": "[z](/vs/z) [dead](/dead) [a again](https://www.x.dev/docs/a) [h](https://x.dev/docs/a\\#h)",
+        "https://www.x.dev/vs/z.md": "<!doctype html><html></html>"}
+html = {"https://www.x.dev/vs/z": "# Z\n[root](https://x.dev/)", "https://www.x.dev/": "# Home"}
+saved = sync.get, sync.page_markdown, sync.DELAY
+sync.get, sync.page_markdown, sync.DELAY = site.get, lambda u: (html.get(u), None), 0
+src = {"index": "https://www.x.dev/llms.txt", "follow_links": True, "html_pages": True, "version_label": "v"}
+_, pages, errs = sync.fetch_llms(src, {})
+assert sorted(pages) == ["docs/a", "docs/b", "index", "vs/z"] and errs == [], (sorted(pages), errs)
+assert pages["docs/b"][0] == "https://www.x.dev/docs/b", pages["docs/b"][0]
+_, pages, errs = sync.fetch_llms({**src, "max_pages": 2}, {})
+assert sorted(pages) == ["docs/a", "docs/b"] and len(errs) == 1 and "max_pages 2" in errs[0][1], (sorted(pages), errs)
+_, pages, errs = sync.fetch_llms({k: v for k, v in src.items() if k != "follow_links"}, {})
+assert sorted(pages) == ["docs/a"] and errs == [], (sorted(pages), errs)
+sync.get, sync.page_markdown, sync.DELAY = saved
+# 17. follow_links data safety: a failed hub page hides its links, so its unreached children are not removed;
+#     once the hub fetches again, a link the hub really dropped is removed
+SITE.update({"/crawl.txt": f"- [hub]({base}/hub.md)", "/hub.md": f"# Hub\n\nHub body long enough. [leaf]({base}/leaf.md)\n",
+             "/leaf.md": "# Leaf\n\nLeaf body text that is long enough to keep.\n"})
+json.dump({"sources": [{"name": "crawl", "type": "llms", "index": f"{base}/crawl.txt", "follow_links": True,
+                        "version_label": "crawl snapshot"}]}, open(f"{tmp}/sources.json", "w"))
+rep = sync.sync(False, "crawl")["crawl"]
+assert sorted(rep["added"]) == ["hub", "leaf"] and not rep["errors"], rep
+FAIL.add("/hub.md")
+rep = sync.sync(False, "crawl")["crawl"]
+assert rep["errors"] and rep["removed"] == [] and os.path.exists(f"{tmp}/raw/crawl/leaf.md"), rep
+FAIL.discard("/hub.md")
+SITE["/hub.md"] = "# Hub\n\nHub body long enough, leaf link gone.\n"
+rep = sync.sync(False, "crawl")["crawl"]
+assert rep["removed"] == ["leaf"] and not rep["errors"], rep
 print("selfcheck OK")

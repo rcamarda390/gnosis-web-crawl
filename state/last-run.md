@@ -1,92 +1,69 @@
-# docs sync 2026-12-14
+# docs sync 2026-12-16
 
-## agentmemory
-- added: 3
-  - docs/benchmarks/README
-  - docs/plugins/terminal
-  - docs/workspaces
-- changed: 16
-  - README
-  - docs/benchmarks/TEMPLATE
-  - docs/graph-search
-  - docs/native-integration-tests
-  - docs/plugins/antigravity
-  - docs/plugins/codex-local
-  - docs/plugins/codex-submission
-  - docs/plugins/copilot
-  - docs/recall
-  - docs/recipes/pairings
-  - docs/reliability/compression-recovery
-  - docs/reliability/graph-index-migration
-  - docs/reliability/graph-search-budget
-  - docs/reliability/source-and-vector-recovery
-  - docs/reliability/state-storage
-  - docs/upgrades/iii-0.25
-- pages rebuilt: 19
-
-
-## bifrost
-- added: 171
-  - enterprise/audit-log-connectors/overview
-  - enterprise/audit-log-connectors/security-lake
-  - enterprise/audit-log-connectors/splunk
-  - enterprise/audit-log-connectors/sumo-logic
-  - features/agent-gateway/access-control
-  - features/agent-gateway/authentication
-  - features/agent-gateway/configuration
-  - features/agent-gateway/connectors
-  - features/agent-gateway/integrating-your-agent
-  - features/agent-gateway/messages-and-tasks
-  - features/agent-gateway/observability
-  - features/agent-gateway/overview
-  - features/agent-gateway/push-notifications
-  - features/agent-gateway/registration
-  - features/agent-gateway/transports-and-recovery
-  - features/agent-gateway/troubleshooting
-  - features/async-inference
-  - features/bifrost-mcp-server
-  - features/compat-plugin
-  - features/complexity-router
-  - features/drop-in-replacement
-  - features/governance/budget-and-limits
-  - features/governance/mcp-tools
-  - features/governance/model-limits
-  - features/governance/required-headers
-  - features/governance/routing
-  - features/governance/virtual-keys
-  - features/keys-management
-  - features/news-feeds
-  - features/observability/content-logging
-  - ... +141 more
-- changed: 29
-  - architecture/framework/model-catalog
-  - architecture/framework/vector-store
-  - cli-agents/claude-code
-  - contributing/adding-a-vectorstore
-  - deployment-guides/config-json/client
-  - deployment-guides/config-json/guardrails
-  - deployment-guides/config-json/plugins
-  - deployment-guides/config-json/schema-reference
-  - deployment-guides/config-json/storage
-  - deployment-guides/helm/client
-  - deployment-guides/helm/guardrails
-  - deployment-guides/helm/storage
-  - deployment-guides/helm/values
-  - enterprise/access-profiles
-  - enterprise/audit-logs
-  - enterprise/data-access-control
-  - enterprise/guardrails
-  - enterprise/guardrails/redaction
-  - enterprise/log-exports
-  - enterprise/projects
-  - enterprise/setting-up-entra/oidc
-  - enterprise/setting-up-entra/scim
-  - enterprise/setting-up-generic-oidc/oidc
-  - enterprise/setting-up-google-workspace/oidc
-  - enterprise/setting-up-zitadel/oidc
-  - enterprise/user-provisioning
-  - features/observability/otel
-  - features/observability/prometheus
-  - integrations/passthrough
-- pages rebuilt: 200
+## agentmemory-site
+- added: 115
+  - about
+  - agents
+  - agents/aider
+  - agents/aiderdesk
+  - agents/amazon-q-developer
+  - agents/amp
+  - agents/antigravity
+  - agents/antigravity-cli
+  - agents/astrbot
+  - agents/augment-code
+  - agents/boltai
+  - agents/claude-code
+  - agents/claude-desktop
+  - agents/cline
+  - agents/code-studio
+  - agents/codearts-agent
+  - agents/codebuddy
+  - agents/codex
+  - agents/command-code
+  - agents/continue
+  - agents/copilot-cli
+  - agents/cortex-code
+  - agents/crush
+  - agents/deep-agents-code
+  - agents/devin
+  - agents/dexto
+  - agents/docker-agent
+  - agents/droid
+  - agents/dsh
+  - agents/forgecode
+  - ... +85 more
+- changed: 80
+  - docs
+  - docs/actions
+  - docs/api-reference/data/export
+  - docs/api-reference/data/forget
+  - docs/api-reference/data/import
+  - docs/api-reference/health/health
+  - docs/api-reference/health/livez
+  - docs/api-reference/lessons/save
+  - docs/api-reference/lessons/search
+  - docs/api-reference/memories/get
+  - docs/api-reference/memories/list
+  - docs/api-reference/memories/remember
+  - docs/api-reference/search/context
+  - docs/api-reference/search/search
+  - docs/api-reference/search/smart-search
+  - docs/api-reference/sessions/end
+  - docs/api-reference/sessions/list
+  - docs/api-reference/sessions/observe
+  - docs/api-reference/sessions/start
+  - docs/changelog/overview
+  - docs/cli
+  - docs/configuration
+  - docs/connectors
+  - docs/crystals-and-replay
+  - docs/deployment
+  - docs/doctor
+  - docs/durability
+  - docs/exports
+  - docs/for-agents
+  - docs/governance
+  - ... +50 more
+- pages rebuilt: 195
 

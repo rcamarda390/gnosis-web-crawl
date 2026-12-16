@@ -25,3 +25,4 @@ Purpose: work tools, carried to the offline worklab servers. Strict allowlist: a
 - codeburn
 - codeburn-repo
 - codeburn-site
+- agentmemory-site

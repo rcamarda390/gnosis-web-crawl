@@ -24,20 +24,79 @@ RETRY = float(os.environ.get("DVS_RETRY", "1"))
 
 
 # ---------- http / cleaning ----------
-def get_tinyfish(url):
+def get_tinyfish(url, fmt="html"):
     """text via TinyFish Fetch, or None on 404. The agent proxy adds the API key (network secret)."""
-    # ponytail: one URL per call, no retry. TinyFish allows 150 URLs/min per key, so DELAY must stay >= 0.4s.
-    body = json.dumps({"urls": [url], "format": "markdown"}).encode()
+    # ponytail: one URL per call. TinyFish allows 150 URLs/min per key, so DELAY must stay >= 0.4s.
+    # format "html" returns the body as served for .md/.txt/JSON; "markdown" re-renders it (escapes _, drops code
+    # indentation), so it is only used to convert HTML-only pages.
+    body = json.dumps({"urls": [url], "format": fmt}).encode()
     req = urllib.request.Request("https://api.fetch.tinyfish.ai", data=body,
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=150) as r:
-        res = json.loads(r.read())
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=150) as r:
+                res = json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            # per-minute limit: wait and retry; daily allowance used up ("free_allowance_exhausted"): fail now
+            if e.code != 429 or i == 2 or b"allowance" in e.read():
+                raise
+            time.sleep(60)
+            continue
+        # TinyFish sometimes wraps a raw .md body in <html><body>; a retry usually returns it bare
+        if not (res["results"] and fmt == "html" and url.endswith(".md") and looks_html(res["results"][0]["text"])):
+            break
+        time.sleep(RETRY * (1 + i))
     if res["results"]:
         return res["results"][0]["text"]
     err = res["errors"][0]["error"] if res["errors"] else "no result"
     if err == "page_not_found":
         return None
     raise RuntimeError(f"tinyfish {url}: {err}")
+
+
+_fc_last = [0.0]
+
+
+def get_firecrawl(url, fmt="markdown"):
+    """markdown of an HTML page via Firecrawl (fmt "rawHtml": the body as served), or None on 404.
+    Needs FIRECRAWL_API_KEY (a dummy value works where the agent proxy injects the real key).
+    Paced to FIRECRAWL_RPM requests a minute (default 10, the plan limit); a 429 waits a minute and retries."""
+    body = json.dumps({"url": url, "formats": [fmt], "onlyMainContent": True}).encode()
+    req = urllib.request.Request("https://api.firecrawl.dev/v2/scrape", data=body, headers={
+        "Content-Type": "application/json", "Authorization": f"Bearer {os.environ['FIRECRAWL_API_KEY']}"})
+    gap = 60 / float(os.environ.get("FIRECRAWL_RPM", "10"))
+    for i in range(4):
+        time.sleep(max(0, _fc_last[0] + gap - time.time()))
+        _fc_last[0] = time.time()
+        try:
+            with urllib.request.urlopen(req, timeout=150) as r:
+                res = json.loads(r.read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == 3:
+                raise
+            time.sleep(60)
+    data = res.get("data") or {}
+    if data.get("metadata", {}).get("statusCode") == 404:
+        return None
+    if not res.get("success") or not data.get(fmt):
+        raise RuntimeError(f"firecrawl {url}: {res.get('error') or 'no ' + fmt}")
+    return data[fmt]
+
+
+def page_markdown(url):
+    """HTML-only page -> (markdown, error): Firecrawl first (when FIRECRAWL_API_KEY is set), then TinyFish."""
+    err = None
+    if os.environ.get("FIRECRAWL_API_KEY"):
+        try:
+            return get_firecrawl(url), None
+        except Exception as e:
+            err = f"{url}: {e}"
+            print(f"  firecrawl failed, trying TinyFish: {err}", file=sys.stderr)
+    try:
+        return get_tinyfish(url, "markdown"), None
+    except Exception as e:
+        return None, "; ".join(x for x in (err, f"{url}: {e}") if x)
 
 
 def get(url):
@@ -164,10 +223,14 @@ def outname(name, key):
 # pages: {key: (source_url, cleaned_text)}; None = source unchanged, skip.
 # errors: [(key|None, message)]; a failed key is never treated as removed.
 def fetch_llms(src, so):
+    """follow_links: also crawl every same-site link found in fetched pages, at any depth (include/exclude still
+    apply, max_pages caps it). html_pages: a page with no .md version is converted (Firecrawl, then TinyFish)."""
     host = urllib.parse.urlparse(src["index"]).netloc
-    # relative links (headroom llms.txt uses /docs/x) resolve against the index URL
-    links = lambda t: [urllib.parse.urljoin(src["index"], u).split("#")[0]
-                       for u in re.findall(r"\]\(((?:https?://|/)[^)\s]+)\)", t)]
+    site = host.removeprefix("www.")
+    # relative links (headroom llms.txt uses /docs/x) resolve against the index URL, or the page they are on
+    # Firecrawl escapes markdown in URLs (page\#anchor): unescape before resolving
+    links = lambda t, base=src["index"]: [urllib.parse.urljoin(base, re.sub(r"\\(.)", r"\1", u)).split("#")[0].split("?")[0]
+                                          for u in re.findall(r"\]\(((?:https?://|/)[^)\s]+)\)", t)]
     idx = get(src["index"])
     if not idx:
         raise RuntimeError("index fetch failed or empty")
@@ -177,37 +240,63 @@ def fetch_llms(src, so):
             sub = get(u)
             if sub:
                 urls += links(sub)
-    keep = []
-    for u in dict.fromkeys(urls):
-        path = urllib.parse.urlparse(u).path
-        if urllib.parse.urlparse(u).netloc != host or "/_llms/" in path:
-            continue
-        if any(re.search(p, path) for p in src.get("exclude", [])):
-            continue
+
+    def wanted(u):
+        p = urllib.parse.urlparse(u)
+        if p.netloc.removeprefix("www.") != site or "/_llms/" in p.path:
+            return False
+        if src.get("follow_links") and os.path.splitext(p.path)[1] not in ("", ".md", ".mdx", ".html", ".htm"):
+            return False  # assets: .json, .txt, .png, .mp4 ...
+        if any(re.search(x, p.path) for x in src.get("exclude", [])):
+            return False
         inc = src.get("include")
-        if inc and not any(re.search(p, path) for p in inc):
-            continue
-        keep.append(u)
-    keep += [u for u in src.get("extra_pages", []) if u not in keep]
-    if not keep:
+        return not inc or any(re.search(x, p.path) for x in inc)
+
+    on_site = lambda u: urllib.parse.urlparse(u)._replace(netloc=host).geturl()  # x.dev and www.x.dev: one URL
+    listed = [on_site(u) for u in dict.fromkeys(urls) if wanted(u)]
+    listed += [u for u in src.get("extra_pages", []) if u not in listed]
+    if not listed:
         raise RuntimeError("index yielded no pages after include/exclude")
+    queue, seen = list(listed), {url_key(u) for u in listed}
+    cap = src.get("max_pages", 500)
     pages, errs = {}, []
-    for u in keep:
+    while queue:
+        u = queue.pop(0)
         key = url_key(u)
-        cands = [u] if u.endswith(".md") else [u.rstrip("/") + s for s in src.get("page_suffixes", [".md"])]
+        cands = [u] if u.endswith(".md") else [u.rstrip("/") + x for x in src.get("page_suffixes", [".md"])]
+        if urllib.parse.urlparse(u).path in ("", "/"):  # site root: x.dev.md is another host
+            cands = [u.rstrip("/") + "/index.md"]
         text, err = None, None
         for c in cands:
             try:
                 text = get(c)
             except Exception as e:
-                err = f"{c}: {e}"
+                text, err = None, f"{c}: {e}"
+            if text and c.endswith(".md") and os.environ.get("DVS_FETCHER") == "tinyfish" and os.environ.get("FIRECRAWL_API_KEY"):
+                try:  # TinyFish can HTML-escape a .md body (&gt;) or wrap it; Firecrawl rawHtml returns it as served
+                    text = get_firecrawl(c, "rawHtml") or text
+                except Exception as e:
+                    print(f"  firecrawl failed, kept TinyFish copy: {c}: {e}", file=sys.stderr)
             if text and looks_html(text):
                 text, err = None, f"{c}: server returned HTML, not markdown"
             if text:
                 break
+        if not text and src.get("html_pages") and not u.endswith(".md"):
+            text, err = page_markdown(u)
+            text = text and drop_before_h1(text)  # breadcrumb links (vs: "All comparisons") precede the H1
+        if os.environ.get("DVS_PROGRESS"):
+            print(f"  [{len(pages) + 1}/{len(seen)}] {'ok ' if text else 'no '} {u}", file=sys.stderr)
         if text:
             pages[key] = (u, clean(text))
-        else:
+            for v in links(text, u) if src.get("follow_links") else []:
+                if wanted(v) and url_key(v) not in seen:
+                    if len(seen) >= cap:
+                        errs.append((None, f"max_pages {cap} reached; {v} and later links not crawled"))
+                        queue = []
+                        break
+                    seen.add(url_key(v))
+                    queue.append(on_site(v))
+        elif u in listed or (err and src.get("html_pages")):  # a discovered dead or HTML-only link is not a crawl error
             errs.append((key, err or f"{u}: 404"))
         time.sleep(DELAY)
     return {"version": f"{src['version_label']} {TODAY}"}, pages, errs
@@ -453,6 +542,8 @@ def sync(dry, only=None, full=False):
         add = sorted(k for k in h if k not in old)
         chg = sorted(k for k in h if k in old and old[k]["sha256"] != h[k])
         rem = sorted(k for k in old if k not in h and k not in failed)
+        if errs and src.get("follow_links"):  # a failed page hides the links it holds: nothing missing counts as removed
+            rem = []
         r = {"added": add, "changed": chg, "removed": rem, "errors": [m for _, m in errs]}
         if len(rem) > max(5, len(old) // 2):  # data-loss guard: index probably broke
             r["errors"].append(f"mass removal blocked: {len(rem)} of {len(old)} pages")
@@ -685,7 +776,7 @@ def close_fence(text):
 def write_page(name, key, p, text):
     text = close_fence(plain(strip_boilerplate(text)))
     m = re.match(r"#\s+(.+)", text)
-    title = re.sub(r"[`*]", "", m.group(1)).strip() if m else f"{name} {key}"
+    title = re.sub(r"[`*]", "", LINK.sub(r"\1", m.group(1))).strip() if m else f"{name} {key}"
     blocks = split_fence(text, re.compile(r"^## "))
     blocks[0] = (blocks[0][0], re.sub(r"\A#\s+[^\n]*\n*", "", blocks[0][1]))  # H1 re-added per file below
     expanded = [x for h, b in blocks[1:] for x in expand(h, b)]
@@ -698,7 +789,8 @@ def write_page(name, key, p, text):
     chunks = [ch for i, ch in enumerate(chunks) if i not in skip]
     outs = []
     for i, ch in enumerate(chunks):
-        heading = re.sub(r"^#+\s*", "", ch[0][0]) if ch[0][0] else f"part {i + 1}"
+        # linked heading (## [Mem0](url)): label only, a link in title/task would be rewritten in the body but not the frontmatter
+        heading = LINK.sub(r"\1", re.sub(r"^#+\s*", "", ch[0][0])) if ch[0][0] else f"part {i + 1}"
         t = title if i == 0 else f"{title}: {heading}"[:120]
         task = f"Use {t}."
         # gnosis drops source_url/verified_against/last_reviewed/task from frontmatter, so mirror them in the body
@@ -719,8 +811,8 @@ LINK = re.compile(r"(?<!!)\[([^\]\n]*)\]\(([^)\s]+)\)")
 
 
 def norm(url):
-    u = urllib.parse.urlparse(url)
-    return u.netloc.lower() + re.sub(r"(/_?index)?(\.mdx?|\.html)?/?$", "", u.path)
+    u = urllib.parse.urlparse(url)  # www.x.dev and x.dev are one site (agent-memory.dev pages link without www)
+    return u.netloc.lower().removeprefix("www.") + re.sub(r"(/_?index)?(\.mdx?|\.html)?/?$", "", u.path)
 
 
 def link_map(st):
