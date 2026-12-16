@@ -1,0 +1,12 @@
+{
+ "name": "bifrost-api",
+ "type": "openapi",
+ "source_url": "https://docs.getbifrost.ai/openapi/openapi-oss.json",
+ "source_version": "bifrost openapi-oss 1.0.0 2026-12-16",
+ "capture": "crawled",
+ "snapshot_date": null,
+ "last_checked": "2026-12-16",
+ "last_changed": "2026-12-16",
+ "pages": 51,
+ "files": 1241
+}

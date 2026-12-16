@@ -4,14 +4,16 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost deployment-guides page."
 relates_to:
 ---
 
 # bifrost / deployment-guides index (part 5)
 
+- [ECS: Deployment Methods (cont. 8)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-ecs-5.md)
+- [ECS: Deployment Methods (cont. 10)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-ecs-6.md)
 - [ECS: Deployment Methods (cont. 12)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-ecs-7.md)
 - [ECS: Deployment Methods (cont. 14)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-ecs-8.md)
 - [ECS: Deployment Methods (cont. 16)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-ecs-9.md)
@@ -36,6 +38,4 @@ relates_to:
 - [Quick Start: Quick Start (continued 2)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-2.md)
 - [Quick Start: Quick Start (continued 5)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-3.md)
 - [Quick Start: Quick Start (continued 7)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-4.md)
-- [Quick Start: Prometheus Metrics](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-5.md)
-- [Quick Start: Metrics Endpoints](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-helm-6.md)
 - [bifrost / deployment-guides index part 6](by-subject/bifrost/deployment-guides/index-6.md)

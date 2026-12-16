@@ -4,38 +4,40 @@ category: enterprise
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost enterprise page."
 relates_to:
 ---
 
 # bifrost / enterprise index (part 5)
 
-- [Prompt Guardrails: Troubleshooting](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-prompt-guardrails-6.md)
-- [Prompt Guardrails](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-prompt-guardrails.md)
-- [Redaction Modes: Bifrost-Managed vs Provider-Managed Rewrites (cont. 1)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-redaction-2.md)
-- [Redaction Modes: Logs only (logs_only)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-redaction-3.md)
-- [Redaction Modes: LLM Tool-Call Arguments](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-redaction-4.md)
-- [Redaction Modes](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-redaction.md)
-- [Secrets Detection: Supported Secret Types](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-secrets-detection-2.md)
-- [Secrets Detection: Supported Secret Types (cont. 2)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-secrets-detection-3.md)
-- [Secrets Detection: Configuration](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-secrets-detection-4.md)
-- [Secrets Detection: False-Positive Allowlist](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-secrets-detection-5.md)
-- [Secrets Detection](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-secrets-detection.md)
-- [Overview](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails.md)
-- [How Identity Sync Works: What happens at sign-in](by-subject/bifrost/enterprise/bifrost-enterprise-how-identity-sync-works-2.md)
-- [How Identity Sync Works: When your IdP changes a role](by-subject/bifrost/enterprise/bifrost-enterprise-how-identity-sync-works-3.md)
-- [How Identity Sync Works: When someone leaves](by-subject/bifrost/enterprise/bifrost-enterprise-how-identity-sync-works-4.md)
-- [How Identity Sync Works: Switching modes](by-subject/bifrost/enterprise/bifrost-enterprise-how-identity-sync-works-5.md)
-- [How Identity Sync Works](by-subject/bifrost/enterprise/bifrost-enterprise-how-identity-sync-works.md)
-- [In-VPC Deployments](by-subject/bifrost/enterprise/bifrost-enterprise-invpc-deployments.md)
-- [Log Exports: Amazon S3](by-subject/bifrost/enterprise/bifrost-enterprise-log-exports-2.md)
-- [Log Exports: Azure Blob Storage](by-subject/bifrost/enterprise/bifrost-enterprise-log-exports-3.md)
-- [Log Exports: Payload format: JSON or Parquet (cont. 1)](by-subject/bifrost/enterprise/bifrost-enterprise-log-exports-4.md)
-- [Log Exports: Choosing what stays in the database vs. what is offloaded](by-subject/bifrost/enterprise/bifrost-enterprise-log-exports-5.md)
-- [Log Exports: What gets deleted](by-subject/bifrost/enterprise/bifrost-enterprise-log-exports-6.md)
-- [Log Exports: Configuration via Helm](by-subject/bifrost/enterprise/bifrost-enterprise-log-exports-7.md)
-- [Log Exports](by-subject/bifrost/enterprise/bifrost-enterprise-log-exports.md)
-- [Migrating to Enterprise v1.4.0: Breaking Change A: New gRPC Cluster Transport Port](by-subject/bifrost/enterprise/bifrost-enterprise-migration-guides-v1-4-0-2.md)
+- [Clustering: How It Works](by-subject/bifrost/enterprise/bifrost-enterprise-clustering-7.md)
+- [Clustering: Consul Authentication and TLS (cont. 1)](by-subject/bifrost/enterprise/bifrost-enterprise-clustering-8.md)
+- [Clustering: Troubleshooting (cont. 1)](by-subject/bifrost/enterprise/bifrost-enterprise-clustering-9.md)
+- [Clustering](by-subject/bifrost/enterprise/bifrost-enterprise-clustering.md)
+- [Data Access Control (DAC): What each scope can see](by-subject/bifrost/enterprise/bifrost-enterprise-data-access-control-2.md)
+- [Data Access Control (DAC): Viewing vs changing data](by-subject/bifrost/enterprise/bifrost-enterprise-data-access-control-3.md)
+- [Data Access Control (DAC): Examples](by-subject/bifrost/enterprise/bifrost-enterprise-data-access-control-4.md)
+- [Data Access Control (DAC)](by-subject/bifrost/enterprise/bifrost-enterprise-data-access-control.md)
+- [Overview: Profile Properties](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-10.md)
+- [Overview: Creating Profiles (cont. 3)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-11.md)
+- [Overview: Creating Profiles (cont. 6)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-12.md)
+- [Overview: Provider Capabilities](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-13.md)
+- [Overview: Attaching Guardrails to API Calls](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-14.md)
+- [Overview: Core Concepts](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-2.md)
+- [Overview: Guardrail Targets](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-3.md)
+- [Overview: MCP Guardrails](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-4.md)
+- [Overview: Monitor Mode](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-5.md)
+- [Overview: Rule Properties (cont. 1)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-6.md)
+- [Overview: Creating Rules (cont. 2)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-7.md)
+- [Overview: Creating Rules (cont. 4)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-8.md)
+- [Overview: Profile Execution Order](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-9.md)
+- [Custom Regex: Allowed Values](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-custom-regex-2.md)
+- [Custom Regex: Configuration (cont. 2)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-custom-regex-3.md)
+- [Custom Regex: Configuration (cont. 5)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-custom-regex-4.md)
+- [Custom Regex](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-custom-regex.md)
+- [Prompt Guardrails: Judge Model Requirements](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-prompt-guardrails-2.md)
+- [Prompt Guardrails: Configuration](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-prompt-guardrails-3.md)
+- [Prompt Guardrails: Configuration (cont. 2)](by-subject/bifrost/enterprise/bifrost-enterprise-guardrails-prompt-guardrails-4.md)
 - [bifrost / enterprise index part 6](by-subject/bifrost/enterprise/index-6.md)

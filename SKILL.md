@@ -92,11 +92,13 @@ docker cp leaves root-owned files and docker exec runs as the container's non-ro
 
 --prune (drops DB documents whose file is not under /docs) and --wipe (empties the whole DB) only with the user's explicit OK. After ingest, get_graph_stats total_docs should match the build report's ingested count, give or take one. Back up hand-written files in C:/projects/vault (for example by-subject/homelab/) before emptying it: they are not in the library.
 
-## Sources (20 entries)
+## Sources (22 entries)
 
 ```
 gnosis-mcp      github_docs  nicholasglazer/gnosis-mcp  all markdown: README, CHANGELOG, CLAUDE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, llms-install, docs/, agents/, skills/ (gnosismcp.com/doc/docs renders the same docs/ files, has no .md endpoint, and its version lags, so the site is not crawled)
-bifrost         llms         docs.getbifrost.ai/llms.txt (+ /_llms/oss.md), api-reference and changelogs excluded
+bifrost         llms         docs.getbifrost.ai/llms.txt (+ /_llms/oss.md), api-reference and changelogs excluded. extra_pages: 16 pages linked inside the docs but absent from llms.txt (found by a follow_links scan 2026-12-16)
+bifrost-changelogs llms      docs.getbifrost.ai/_llms/changelogs.txt: Open Source v2.x stable releases only (include ^/changelogs/v2.X.Y; no prereleases, v1, Enterprise, Edge, CLI, Helm)
+bifrost-api     openapi      docs.getbifrost.ai/openapi/openapi-oss.json (OSS spec, not openapi.json): one page per tag + overview (auth schemes, error schemas)
 archify         github_docs  tt-a1i/archify  README.md, docs/
 headroom        github_docs  headroomlabs-ai/headroom  README.md, docs/ (repo docs/content/docs already holds the docs.headroomlabs.ai pages; site has no .md endpoint, every fetch 404)
 atlassian-mcp   llms         mcp-atlassian.soomiles.com/llms.txt
@@ -183,6 +185,7 @@ Build cleanup in sync.py, outside code fences only: strip_boilerplate() drops in
 
 ```
 llms         sha256 of each cleaned page vs manifest
+openapi      sha256 of each rendered tag page vs manifest
 github_docs  git ls-remote HEAD sha vs manifest. Same sha = skip clone.
 pypi_readme  sha256 of README + package version
 ```
@@ -200,7 +203,7 @@ pypi_readme  sha256 of README + package version
 
 ## Add a source
 
-Agent flow 1, or workflow inputs new_name, new_type, new_target (+ add_to_vaults). By hand: add an entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown), local_snapshot (snapshots/<name>/). Run plan, then all, then build _all and validate.
+Agent flow 1, or workflow inputs new_name, new_type, new_target (+ add_to_vaults). By hand: add an entry to sources.json. Types: llms, github_docs, pypi_readme, sphinx_html (explicit pages list, HTML body to markdown), local_snapshot (snapshots/<name>/), openapi (spec: OpenAPI 3.x JSON URL; one page per tag, H2 per operation, $ref resolved to depth 4, error bodies expanded once on the overview page). Run plan, then all, then build _all and validate.
 
 ## Needs verification
 

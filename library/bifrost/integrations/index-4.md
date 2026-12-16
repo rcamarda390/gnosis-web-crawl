@@ -4,14 +4,23 @@ category: integrations
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost integrations page."
 relates_to:
 ---
 
 # bifrost / integrations index (part 4)
 
+- [Noma Security: Configure Bifrost](by-subject/bifrost/integrations/bifrost-integrations-guardrails-noma-security-3.md)
+- [Noma Security: Supported Content and Limitations](by-subject/bifrost/integrations/bifrost-integrations-guardrails-noma-security-4.md)
+- [Noma Security](by-subject/bifrost/integrations/bifrost-integrations-guardrails-noma-security.md)
+- [Patronus AI: Built-In UI Presets](by-subject/bifrost/integrations/bifrost-integrations-guardrails-patronus-ai-2.md)
+- [Patronus AI: Configuration (cont. 2)](by-subject/bifrost/integrations/bifrost-integrations-guardrails-patronus-ai-3.md)
+- [Patronus AI](by-subject/bifrost/integrations/bifrost-integrations-guardrails-patronus-ai.md)
+- [Microsoft Presidio: Configuration (cont. 1)](by-subject/bifrost/integrations/bifrost-integrations-guardrails-presidio-2.md)
+- [Microsoft Presidio](by-subject/bifrost/integrations/bifrost-integrations-guardrails-presidio.md)
+- [Repello Argus: Configure Bifrost](by-subject/bifrost/integrations/bifrost-integrations-guardrails-repello-argus-2.md)
 - [Repello Argus: Verdicts and Outcomes](by-subject/bifrost/integrations/bifrost-integrations-guardrails-repello-argus-3.md)
 - [Repello Argus](by-subject/bifrost/integrations/bifrost-integrations-guardrails-repello-argus.md)
 - [Singulr AI: Configure Bifrost](by-subject/bifrost/integrations/bifrost-integrations-guardrails-singulr-ai-2.md)
@@ -29,13 +38,4 @@ relates_to:
 - [Files and Batch API: List Batches](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-files-and-batch-4.md)
 - [Files and Batch API: List Batches (cont. 2)](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-files-and-batch-5.md)
 - [Files and Batch API: OpenAI Batch Workflow](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-files-and-batch-6.md)
-- [Files and Batch API: Anthropic Inline Batch Workflow](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-files-and-batch-7.md)
-- [Files and Batch API: Next Steps](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-files-and-batch-8.md)
-- [Files and Batch API](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-files-and-batch.md)
-- [Overview: Provider/Model Usage Examples (cont. 1)](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-overview-2.md)
-- [Overview: Chat Completions (cont. 1)](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-overview-3.md)
-- [Overview: Decisions API](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-overview-4.md)
-- [Overview](by-subject/bifrost/integrations/bifrost-integrations-openai-sdk-overview.md)
-- [Passthrough: Bedrock Passthrough](by-subject/bifrost/integrations/bifrost-integrations-passthrough-2.md)
-- [Passthrough: SageMaker Passthrough](by-subject/bifrost/integrations/bifrost-integrations-passthrough-3.md)
 - [bifrost / integrations index part 5](by-subject/bifrost/integrations/index-5.md)

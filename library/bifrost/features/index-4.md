@@ -4,14 +4,24 @@ category: features
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-12-14
-verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost features page."
 relates_to:
 ---
 
 # bifrost / features index (part 4)
 
+- [Budget and Limits: Configuration Guide (cont. 3)](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits-8.md)
+- [Budget and Limits: Configuration Guide (cont. 5)](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits-9.md)
+- [Budget and Limits](by-subject/bifrost/features/bifrost-features-governance-budget-and-limits.md)
+- [MCP Tool Filtering: Setting MCP Tool Restrictions](by-subject/bifrost/features/bifrost-features-governance-mcp-tools-2.md)
+- [MCP Tool Filtering: Example Scenario](by-subject/bifrost/features/bifrost-features-governance-mcp-tools-3.md)
+- [MCP Tool Filtering](by-subject/bifrost/features/bifrost-features-governance-mcp-tools.md)
+- [Model Limits: Configuration (cont. 1)](by-subject/bifrost/features/bifrost-features-governance-model-limits-2.md)
+- [Model Limits: Configuration (cont. 3)](by-subject/bifrost/features/bifrost-features-governance-model-limits-3.md)
+- [Model Limits: Multi-budget daily + monthly cap](by-subject/bifrost/features/bifrost-features-governance-model-limits-4.md)
+- [Model Limits](by-subject/bifrost/features/bifrost-features-governance-model-limits.md)
 - [Required Headers: Next steps](by-subject/bifrost/features/bifrost-features-governance-required-headers-2.md)
 - [Required Headers](by-subject/bifrost/features/bifrost-features-governance-required-headers.md)
 - [Routing: Weighted Load Balancing](by-subject/bifrost/features/bifrost-features-governance-routing-2.md)
@@ -29,15 +39,4 @@ relates_to:
 - [Virtual Keys: Provider access](by-subject/bifrost/features/bifrost-features-governance-virtual-keys-5.md)
 - [Virtual Keys: Provider access (cont. 2)](by-subject/bifrost/features/bifrost-features-governance-virtual-keys-6.md)
 - [Virtual Keys: Relay access (cont. 2)](by-subject/bifrost/features/bifrost-features-governance-virtual-keys-7.md)
-- [Virtual Keys: Relay access (cont. 4)](by-subject/bifrost/features/bifrost-features-governance-virtual-keys-8.md)
-- [Virtual Keys: Customers](by-subject/bifrost/features/bifrost-features-governance-virtual-keys-9.md)
-- [Virtual Keys](by-subject/bifrost/features/bifrost-features-governance-virtual-keys.md)
-- [Load Balance: Deployment Mapping (Azure & Bedrock)](by-subject/bifrost/features/bifrost-features-keys-management-2.md)
-- [Load Balance: Direct Keys](by-subject/bifrost/features/bifrost-features-keys-management-3.md)
-- [Load Balance](by-subject/bifrost/features/bifrost-features-keys-management.md)
-- [News Feeds: Fetching and limits](by-subject/bifrost/features/bifrost-features-news-feeds-2.md)
-- [News Feeds](by-subject/bifrost/features/bifrost-features-news-feeds.md)
-- [BigQuery: Configuration (cont. 1)](by-subject/bifrost/features/bifrost-features-observability-bigquery-2.md)
-- [BigQuery: Table Schema](by-subject/bifrost/features/bifrost-features-observability-bigquery-3.md)
-- [BigQuery: Table Schema (cont. 2)](by-subject/bifrost/features/bifrost-features-observability-bigquery-4.md)
 - [bifrost / features index part 5](by-subject/bifrost/features/index-5.md)

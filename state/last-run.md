@@ -1,69 +1,82 @@
 # docs sync 2026-12-16
 
-## agentmemory-site
-- added: 115
-  - about
-  - agents
-  - agents/aider
-  - agents/aiderdesk
-  - agents/amazon-q-developer
-  - agents/amp
-  - agents/antigravity
-  - agents/antigravity-cli
-  - agents/astrbot
-  - agents/augment-code
-  - agents/boltai
-  - agents/claude-code
-  - agents/claude-desktop
-  - agents/cline
-  - agents/code-studio
-  - agents/codearts-agent
-  - agents/codebuddy
-  - agents/codex
-  - agents/command-code
-  - agents/continue
-  - agents/copilot-cli
-  - agents/cortex-code
-  - agents/crush
-  - agents/deep-agents-code
-  - agents/devin
-  - agents/dexto
-  - agents/docker-agent
-  - agents/droid
-  - agents/dsh
-  - agents/forgecode
-  - ... +85 more
-- changed: 80
-  - docs
-  - docs/actions
-  - docs/api-reference/data/export
-  - docs/api-reference/data/forget
-  - docs/api-reference/data/import
-  - docs/api-reference/health/health
-  - docs/api-reference/health/livez
-  - docs/api-reference/lessons/save
-  - docs/api-reference/lessons/search
-  - docs/api-reference/memories/get
-  - docs/api-reference/memories/list
-  - docs/api-reference/memories/remember
-  - docs/api-reference/search/context
-  - docs/api-reference/search/search
-  - docs/api-reference/search/smart-search
-  - docs/api-reference/sessions/end
-  - docs/api-reference/sessions/list
-  - docs/api-reference/sessions/observe
-  - docs/api-reference/sessions/start
-  - docs/changelog/overview
-  - docs/cli
-  - docs/configuration
-  - docs/connectors
-  - docs/crystals-and-replay
-  - docs/deployment
-  - docs/doctor
-  - docs/durability
-  - docs/exports
-  - docs/for-agents
-  - docs/governance
-  - ... +50 more
-- pages rebuilt: 195
+## bifrost
+- added: 16
+  - api/procuring-api-keys
+  - architecture
+  - architecture/transports/in-memory-store
+  - enterprise/advanced-governance
+  - enterprise/setting-up-entra
+  - enterprise/setting-up-google-workspace
+  - enterprise/setting-up-keycloak
+  - enterprise/setting-up-okta
+  - enterprise/setting-up-zitadel
+  - features/fallbacks
+  - features/plugins
+  - index
+  - mcp/gateway
+  - plugins/writing-plugin
+  - providers
+  - providers/supported-headers
+- pages rebuilt: 16
+
+## bifrost-changelogs
+- added: 21
+  - changelogs/v2.0.0
+  - changelogs/v2.1.0
+  - changelogs/v2.1.1
+  - changelogs/v2.2.0
+  - changelogs/v2.2.1
+  - changelogs/v2.2.2
+  - changelogs/v2.2.3
+  - changelogs/v2.2.4
+  - changelogs/v2.2.5
+  - changelogs/v2.2.6
+  - changelogs/v2.3.0
+  - changelogs/v2.3.1
+  - changelogs/v2.3.2
+  - changelogs/v2.4.0
+  - changelogs/v2.5.0
+  - changelogs/v2.5.1
+  - changelogs/v2.6.0
+  - changelogs/v2.7.0
+  - changelogs/v2.8.0
+  - changelogs/v2.9.0
+  - changelogs/v2.9.1
+- pages rebuilt: 21
+
+## bifrost-api
+- added: 51
+  - agent-gateway
+  - anthropic-integration
+  - async-jobs
+  - audio
+  - azure-integration
+  - background-jobs
+  - batch
+  - bedrock-integration
+  - cache
+  - chat-completions
+  - cohere-integration
+  - compaction
+  - configuration
+  - containers
+  - count-tokens
+  - cursor-integration
+  - decisions
+  - embeddings
+  - files
+  - genai-integration
+  - governance
+  - health
+  - images
+  - infrastructure
+  - langchain-integration
+  - litellm-integration
+  - logging
+  - mcp
+  - models
+  - news-feeds
+  - ... +21 more
+- pages rebuilt: 51
 

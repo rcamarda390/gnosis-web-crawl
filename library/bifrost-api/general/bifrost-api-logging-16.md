@@ -1,0 +1,50 @@
+---
+title: "Logging: GET /api/logs/filterdata: responses (cont. 5)"
+category: general
+audience: agent
+tags: ["bifrost-api"]
+source_url: https://docs.getbifrost.ai/openapi/openapi-oss.json#logging
+last_reviewed: 2026-12-16
+verified_against: "bifrost openapi-oss 1.0.0 2026-12-16"
+task: "Use Logging: GET /api/logs/filterdata: responses (cont. 5)."
+relates_to:
+  - by-subject/bifrost-api/general/bifrost-api-logging.md
+  - by-subject/bifrost-api/general/bifrost-api-logging-15.md
+  - by-subject/bifrost-api/general/bifrost-api-logging-17.md
+---
+
+# Logging
+
+> Source: https://docs.getbifrost.ai/openapi/openapi-oss.json#logging · Verified against: bifrost openapi-oss 1.0.0 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Logging: GET /api/logs/filterdata: responses (cont. 5).
+
+## GET /api/logs/filterdata: responses (cont. 5)
+
+      - variant 1: string. Bare input form — plain text, env.VAR_NAME, or vault.path/to/secret
+      - variant 2: object. Resolved form, as returned by GET responses
+    - secret_key: one of: string, object. A secret-capable value. Serialized as an object with the resolved value plus reference metadata; on input, a bare string is also accepted — plain text, env.VAR_NAME, or vault.path/to/secret (references resolve at runtime and only the reference is persisted).
+      - variant 1: string. Bare input form — plain text, env.VAR_NAME, or vault.path/to/secret
+      - variant 2: object. Resolved form, as returned by GET responses
+    - session_token: one of: string, object. A secret-capable value. Serialized as an object with the resolved value plus reference metadata; on input, a bare string is also accepted — plain text, env.VAR_NAME, or vault.path/to/secret (references resolve at runtime and only the reference is persisted).
+      - variant 1: string. Bare input form — plain text, env.VAR_NAME, or vault.path/to/secret
+      - variant 2: object. Resolved form, as returned by GET responses
+    - region: one of: string, object. A secret-capable value. Serialized as an object with the resolved value plus reference metadata; on input, a bare string is also accepted — plain text, env.VAR_NAME, or vault.path/to/secret (references resolve at runtime and only the reference is persisted).
+      - variant 1: string. Bare input form — plain text, env.VAR_NAME, or vault.path/to/secret
+      - variant 2: object. Resolved form, as returned by GET responses
+    - arn: one of: string, object. A secret-capable value. Serialized as an object with the resolved value plus reference metadata; on input, a bare string is also accepted — plain text, env.VAR_NAME, or vault.path/to/secret (references resolve at runtime and only the reference is persisted).
+      - variant 1: string. Bare input form — plain text, env.VAR_NAME, or vault.path/to/secret
+
+## GET /api/logs/filterdata: responses (cont. 6)
+
+      - variant 2: object. Resolved form, as returned by GET responses
+    - batch_s3_config: object
+      - buckets: array of object
+  - sagemaker_key_config: object. AWS SageMaker real-time endpoint key configuration. A pre-minted token in Key.value takes precedence and is sent as is; otherwise Bifrost mints the SageMaker bearer token from these AWS credentials (leave access_key and secret_key empty to use the default AWS credential chain). Passthrough signs requests with AWS credentials and rejects keys that set Key.value.
+    - access_key: one of: string, object. A secret-capable value. Serialized as an object with the resolved value plus reference metadata; on input, a bare string is also accepted — plain text, env.VAR_NAME, or vault.path/to/secret (references resolve at runtime and only the reference is persisted).
+      - variant 1: string. Bare input form — plain text, env.VAR_NAME, or vault.path/to/secret
+      - variant 2: object. Resolved form, as returned by GET responses
+    - secret_key: one of: string, object. A secret-capable value. Serialized as an object with the resolved value plus reference metadata; on input, a bare string is also accepted — plain text, env.VAR_NAME, or vault.path/to/secret (references resolve at runtime and only the reference is persisted).
+      - variant 1: string. Bare input form — plain text, env.VAR_NAME, or vault.path/to/secret
+      - variant 2: object. Resolved form, as returned by GET responses
+    - session_token: one of: string, object. A secret-capable value. Serialized as an object with the resolved value plus reference metadata; on input, a bare string is also accepted — plain text, env.VAR_NAME, or vault.path/to/secret (references resolve at runtime and only the reference is persisted).
+      - variant 1: string. Bare input form — plain text, env.VAR_NAME, or vault.path/to/secret
+      - variant 2: object. Resolved form, as returned by GET responses

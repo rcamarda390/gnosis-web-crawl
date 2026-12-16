@@ -4,8 +4,8 @@ category: deployment-guides
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-11-25
-verified_against: "docs.getbifrost.ai snapshot 2026-11-25"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost deployment-guides page."
 relates_to:
 ---
@@ -13,8 +13,10 @@ relates_to:
 # bifrost / deployment-guides index (part 4)
 
 - [Source of Truth & Reconciliation](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-source-of-truth.md)
-- [Storage: vector\_store](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-10.md)
-- [Storage: Config on PostgreSQL #1, Logs on PostgreSQL #2](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-11.md)
+- [Storage: Object Storage for Logs (cont. 4)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-10.md)
+- [Storage: Object Storage for Logs (cont. 6)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-11.md)
+- [Storage: Qdrant](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-12.md)
+- [Storage: Config on PostgreSQL #1, Logs on PostgreSQL #2](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-13.md)
 - [Storage: Disabled (file-only mode)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-2.md)
 - [Storage: ClickHouse](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-3.md)
 - [Storage: ClickHouse (cont. 2)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-config-json-storage-4.md)
@@ -35,6 +37,4 @@ relates_to:
 - [ECS: Deployment Methods (cont. 2)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-ecs-2.md)
 - [ECS: Deployment Methods (cont. 4)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-ecs-3.md)
 - [ECS: Deployment Methods (cont. 6)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-ecs-4.md)
-- [ECS: Deployment Methods (cont. 8)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-ecs-5.md)
-- [ECS: Deployment Methods (cont. 10)](by-subject/bifrost/deployment-guides/bifrost-deployment-guides-ecs-6.md)
 - [bifrost / deployment-guides index part 5](by-subject/bifrost/deployment-guides/index-5.md)

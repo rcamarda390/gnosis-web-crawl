@@ -476,8 +476,271 @@ def fetch_snapshot(src, so):
     return {"version": f"{src['version_label']} {src.get('snapshot_date', TODAY)}"}, pages, []
 
 
+METHODS = ("get", "put", "post", "patch", "delete", "head", "options", "trace")
+API_DEPTH = 4    # nested schema levels rendered as fields; deeper levels show the type name only
+ENUM_MAX = 40    # enum values listed inline before "+N more"
+
+
+class OpenAPI:
+    """OpenAPI 3.x JSON -> markdown pages: one per tag (key = tag slug, untagged -> "other") plus "overview"
+    (info, servers, auth schemes). Per operation: H2 "METHOD path", then H3 parameters, request body, responses.
+    $ref resolved recursively, API_DEPTH cap, cycle guard; a named schema is expanded once per operation."""
+
+    def __init__(self, spec):
+        self.spec, self.errors = spec, set()  # errors: named schemas of 4xx/5xx bodies, expanded on the overview page
+
+    def ref(self, x):
+        """follow $ref chains -> (object, last ref name or None)"""
+        name, hops = None, 0
+        while isinstance(x, dict) and "$ref" in x and hops < 20:
+            name, hops = x["$ref"].rsplit("/", 1)[-1], hops + 1
+            node = self.spec
+            for part in x["$ref"].lstrip("#/").split("/"):
+                node = node.get(part.replace("~1", "/").replace("~0", "~"), {}) if isinstance(node, dict) else {}
+            x = node
+        return (x if isinstance(x, dict) else {}), name
+
+    @staticmethod
+    def one_line(t):
+        return re.sub(r"\s+", " ", str(t or "")).strip()
+
+    @staticmethod
+    def prose(t):
+        """multi-line description as body text: headings inside it become plain lines (one H1, H2 = operation)"""
+        return "\n".join(re.sub(r"^\s{0,3}#{1,6}\s+", "", l) for l in str(t or "").strip().split("\n"))
+
+    def tname(self, s):
+        s, name = self.ref(s)
+        if name:
+            return name
+        for k in ("oneOf", "anyOf"):
+            if s.get(k):
+                return "one of: " + ", ".join(self.tname(v) for v in s[k])
+        if s.get("allOf"):
+            return " and ".join(self.tname(v) for v in s["allOf"])
+        t = s.get("type")
+        t = [x for x in t if x != "null"] + (["null"] if "null" in t else []) if isinstance(t, list) else ([t] if t else [])
+        if "array" in t:
+            t[t.index("array")] = "array of " + self.tname(s.get("items", {}))
+        if not t and ("const" in s or s.get("enum")):  # untyped const/enum: type of the value
+            v = s["const"] if "const" in s else s["enum"][0]
+            t = [{str: "string", bool: "boolean", int: "integer", float: "number"}.get(type(v), "any")]
+        if not t:
+            t = ["object"] if s.get("properties") else ["any"]
+        out = " or ".join(t)
+        if s.get("format"):
+            out += f" ({s['format']})"
+        if isinstance(s.get("additionalProperties"), dict):
+            out += f", map of string to {self.tname(s['additionalProperties'])}"
+        if s.get("nullable"):
+            out += ", nullable"
+        return out
+
+    def facts(self, s):
+        """enum, const, default, deprecated as short text"""
+        s, _ = self.ref(s)
+        out = []
+        if "const" in s:
+            out.append(f"Value: {json.dumps(s['const'])}")
+        if s.get("enum"):
+            vals = [str(v) for v in s["enum"]]
+            more = f" (+{len(vals) - ENUM_MAX} more)" if len(vals) > ENUM_MAX else ""
+            out.append("One of: " + ", ".join(vals[:ENUM_MAX]) + more)
+        if "default" in s:
+            out.append(f"Default: {json.dumps(s['default'])}")
+        if s.get("deprecated"):
+            out.append("Deprecated")
+        return out
+
+    def props(self, s):
+        """(properties, required) of an object schema, allOf parts merged"""
+        s, _ = self.ref(s)
+        props, req = dict(s.get("properties") or {}), set(s.get("required") or [])
+        for part in s.get("allOf") or []:
+            p, r = self.props(part)
+            props.update(p)
+            req |= r
+        return props, req
+
+    def fields(self, s, depth, stack, done, ind=""):
+        """indented field list of an object (or array of objects / oneOf variants)"""
+        s, name = self.ref(s)
+        if depth >= API_DEPTH:
+            return []
+        if name:
+            if name in stack:
+                return [f"{ind}- (recursive: {name})"]
+            if name in done:
+                return [f"{ind}- (fields of {name} listed above)"]
+            done.add(name)
+            stack = stack | {name}
+        if s.get("type") == "array" or "array" in (s.get("type") or []):
+            return self.fields(s.get("items", {}), depth, stack, done, ind)
+        out = []
+        props, req = self.props(s)
+        for k, v in props.items():
+            d = self.one_line(self.ref(v)[0].get("description") or v.get("description"))
+            bits = [self.tname(v)] + (["required"] if k in req else [])
+            out.append(f"{ind}- {k}: {', '.join(bits)}" + (f". {d}" if d else "") +
+                       "".join(f". {f}" for f in self.facts(v)))
+            out += self.fields(v, depth + 1, stack, done, ind + "  ")
+        for k in ("oneOf", "anyOf"):
+            for i, v in enumerate(s.get(k) or []):
+                sub = self.fields(v, depth + 1, stack, done, ind + "  ")
+                vd = self.one_line(self.ref(v)[0].get("description"))
+                if sub or vd:
+                    out.append(f"{ind}- variant {i + 1}: {self.tname(v)}" + (f". {vd}" if vd else ""))
+                    out += sub
+        ap = s.get("additionalProperties")
+        if isinstance(ap, dict) and not props:
+            out += self.fields(ap, depth, stack, done, ind)
+        return out
+
+    @staticmethod
+    def example(media):
+        ex = media.get("example")
+        if ex is None and media.get("examples"):
+            first = next(iter(media["examples"].values()))
+            ex = first.get("value") if isinstance(first, dict) else None
+        if ex is None:
+            return []
+        t = json.dumps(ex, indent=2, ensure_ascii=False)
+        return ["", "Example:", "", "```json", t, "```"] if len(t) <= 1500 else []
+
+    def body(self, content, stack, done):
+        """content map -> lines, content types with the same schema grouped"""
+        groups = {}
+        for ct, media in (content or {}).items():
+            groups.setdefault(json.dumps(media.get("schema", {}), sort_keys=True), []).append((ct, media))
+        out = []
+        for items in groups.values():
+            schema = items[0][1].get("schema", {})
+            out.append(f"Content type: {', '.join(ct for ct, _ in items)}. Schema: {self.tname(schema)}"
+                       + "".join(f". {f}" for f in self.facts(schema)))
+            sd = self.one_line(self.ref(schema)[0].get("description"))
+            if sd:
+                out.append(sd)
+            f = self.fields(schema, 0, stack, done)
+            out += ([""] + f) if f else []
+            out += self.example(items[0][1])
+        return out
+
+    def operation(self, path, method, op, path_params):
+        head = f"{method.upper()} {path}"
+        out = [f"## {head}", ""]
+        if op.get("summary"):
+            out += [self.one_line(op["summary"]), ""]
+        if op.get("description"):
+            out += [self.prose(op["description"]), ""]
+        info = []
+        if op.get("operationId"):
+            info.append(f"Operation ID: {op['operationId']}")
+        sec = op.get("security", self.spec.get("security"))
+        if sec is not None:
+            info.append("Auth: " + (" or ".join(" + ".join(r) or "none" for r in sec) if sec else "none"))
+        if op.get("deprecated"):
+            info.append("Deprecated")
+        if info:
+            out += [". ".join(info) + ".", ""]
+        params = {}
+        for p in path_params + (op.get("parameters") or []):
+            p, _ = self.ref(p)
+            params[(p.get("name"), p.get("in"))] = p
+        if params:
+            out += [f"### {head}: parameters", "", "| Name | In | Required | Type | Description |", "|---|---|---|---|---|"]
+            for p in params.values():
+                d = " ".join([self.one_line(p.get("description"))] + self.facts(p.get("schema", {}))).strip()
+                cell = lambda x: str(x).replace("|", "\\|")
+                out.append(f"| {cell(p.get('name'))} | {p.get('in')} | {'yes' if p.get('required') else 'no'} | "
+                           f"{cell(self.tname(p.get('schema', {})))} | {cell(d)} |")
+            out.append("")
+        done = set()
+        rb, _ = self.ref(op.get("requestBody") or {})
+        if rb:
+            out += [f"### {head}: request body", ""]
+            if rb.get("description"):
+                out += [self.one_line(rb["description"]), ""]
+            out += [f"Required: {'yes' if rb.get('required') else 'no'}.", ""] + self.body(rb.get("content"), frozenset(), done) + [""]
+        if op.get("responses"):
+            out += [f"### {head}: responses", ""]
+            for code in sorted(op["responses"], key=str):
+                r, _ = self.ref(op["responses"][code])
+                line = f"Response {code}: {self.one_line(r.get('description')) or 'no description'}"
+                if r.get("headers"):
+                    line += ". Headers: " + ", ".join(sorted(r["headers"]))
+                if str(code)[0] in "45":  # error bodies: schema name only, fields once on the overview page
+                    names = sorted({self.tname(m.get("schema", {})) for m in (r.get("content") or {}).values()})
+                    for m in (r.get("content") or {}).values():
+                        self.errors.add((m.get("schema") or {}).get("$ref"))
+                    line += f". Schema: {', '.join(names)}" if names else ""
+                    out += [line, ""]
+                    continue
+                out += [line, ""]
+                b = self.body(r.get("content"), frozenset(), done)
+                out += (b + [""]) if b else []
+        return out
+
+    def overview(self):
+        info = self.spec.get("info", {})
+        out = [f"# {info.get('title', 'API')} overview", "", f"OpenAPI {self.spec.get('openapi', '')}, API version {info.get('version', 'Needs verification')}.", ""]
+        if info.get("description"):
+            out += [self.prose(info["description"]), ""]
+        if self.spec.get("servers"):
+            out += ["## Servers", ""] + [f"- {s.get('url')}" + (f": {self.one_line(s.get('description'))}" if s.get("description") else "")
+                                        for s in self.spec["servers"]] + [""]
+        schemes = self.spec.get("components", {}).get("securitySchemes", {})
+        if schemes:
+            out += ["## Authentication schemes", ""]
+            for k, s in schemes.items():
+                where = f"header {s['name']}" if s.get("in") == "header" else (f"{s.get('in')} {s.get('name')}" if s.get("in") else s.get("scheme", ""))
+                out += [f"### {k}", "", f"Type: {s.get('type')}, {where}.", "", self.prose(s.get("description")), ""]
+        errs = sorted((x for x in self.errors if x), key=lambda r: r.rsplit("/", 1)[-1])
+        if errs:
+            out += ["## Error response schemas", "", "4xx and 5xx responses on the tag pages name one of these schemas.", ""]
+            for e in errs:
+                schema = {"$ref": e}
+                d = self.one_line(self.ref(schema)[0].get("description"))
+                out += [f"### {e.rsplit('/', 1)[-1]}", ""] + ([d, ""] if d else []) + self.fields(schema, 0, frozenset(), set()) + [""]
+        if self.spec.get("tags"):
+            out += ["## Tags", ""] + [f"- {t['name']}: {self.one_line(t.get('description'))}" for t in self.spec["tags"]] + [""]
+        return "\n".join(out)
+
+    def pages(self):
+        """{key: markdown}"""
+        tags = {t["name"]: t for t in self.spec.get("tags", [])}
+        by = {}
+        for path in sorted(self.spec.get("paths", {})):
+            item = self.spec["paths"][path]
+            for m in METHODS:  # fixed method order
+                if isinstance(item.get(m), dict):
+                    for t in item[m].get("tags") or ["other"]:  # an operation with 2 tags is listed on both pages
+                        by.setdefault(t, []).append((path, m, item[m], item.get("parameters") or []))
+        out = {}
+        for t, ops in sorted(by.items(), key=lambda x: slugify(x[0])):
+            lines = [f"# {t}", ""]
+            if tags.get(t, {}).get("description"):
+                lines += [self.prose(tags[t]["description"]), ""]
+            lines += [f"Operations: {len(ops)}.", ""]
+            for path, m, op, pp in ops:
+                lines += self.operation(path, m, op, pp)
+            out[slugify(t) or "other"] = "\n".join(lines)
+        out["overview"] = self.overview()  # last: lists the error schemas the tag pages named
+        return out
+
+
+def fetch_openapi(src, so):
+    """OpenAPI 3.x JSON spec -> one page per tag. Version = spec info.version, never in paths."""
+    raw = get(src["spec"])
+    if not raw:
+        raise RuntimeError("spec fetch failed or empty")
+    spec = json.loads(raw)
+    pages = {k: (f"{src['spec']}#{k}", clean(t)) for k, t in OpenAPI(spec).pages().items()}
+    ver = spec.get("info", {}).get("version") or "Needs verification"
+    return {"version": f"{src['version_label']} {ver} {TODAY}"}, pages, []
+
+
 ADAPTERS = {"llms": fetch_llms, "github_docs": fetch_git, "pypi_readme": fetch_pypi, "sphinx_html": fetch_sphinx,
-            "local_snapshot": fetch_snapshot}
+            "local_snapshot": fetch_snapshot, "openapi": fetch_openapi}
 
 
 # ---------- state ----------
@@ -922,7 +1185,7 @@ def write_indexes(st, only=None):
     """Subject and category indexes plus _subject.json. The vault root index is per vault (build_vault.py)."""
     for src in sources(only):
         name, so = src["name"], st["sources"].get(src["name"], {"pages": {}})
-        url = src.get("index") or src.get("repo") or f"https://pypi.org/project/{src.get('package', '')}/"
+        url = src.get("index") or src.get("spec") or src.get("repo") or f"https://pypi.org/project/{src.get('package', '')}/"
         ver = so.get("version", "unknown")
         cats = {}
         for p in so["pages"].values():

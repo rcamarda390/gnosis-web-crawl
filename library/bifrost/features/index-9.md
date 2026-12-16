@@ -4,14 +4,25 @@ category: features
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-12-14
-verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost features page."
 relates_to:
 ---
 
 # bifrost / features index (part 9)
 
+- [Retries & Fallbacks: How failures are classified](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks-2.md)
+- [Retries & Fallbacks: How failures are classified (cont. 2)](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks-3.md)
+- [Retries & Fallbacks: Provider retry hints](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks-4.md)
+- [Retries & Fallbacks: Configuring retries](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks-5.md)
+- [Retries & Fallbacks: Key rotation on per-key failures](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks-6.md)
+- [Retries & Fallbacks: How fallbacks work](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks-7.md)
+- [Retries & Fallbacks: Implementation (cont. 1)](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks-8.md)
+- [Retries & Fallbacks: Auditing retry and fallback decisions](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks-9.md)
+- [Retries & Fallbacks](by-subject/bifrost/features/bifrost-features-retries-and-fallbacks.md)
+- [Routers: Decision model classifier](by-subject/bifrost/features/bifrost-features-routers-10.md)
+- [Routers: Decision model classifier (cont. 2)](by-subject/bifrost/features/bifrost-features-routers-11.md)
 - [Routers: Decision model classifier (cont. 4)](by-subject/bifrost/features/bifrost-features-routers-12.md)
 - [Routers: Decision model classifier (cont. 6)](by-subject/bifrost/features/bifrost-features-routers-13.md)
 - [Routers: Semantic classifier (cont. 1)](by-subject/bifrost/features/bifrost-features-routers-14.md)
@@ -30,17 +41,4 @@ relates_to:
 - [Routers: Requests landing in the wrong tier](by-subject/bifrost/features/bifrost-features-routers-26.md)
 - [Routers: Configuration (cont. 2)](by-subject/bifrost/features/bifrost-features-routers-3.md)
 - [Routers: Configuration (cont. 4)](by-subject/bifrost/features/bifrost-features-routers-4.md)
-- [Routers: Configuration (cont. 6)](by-subject/bifrost/features/bifrost-features-routers-5.md)
-- [Routers: Configuration (cont. 8)](by-subject/bifrost/features/bifrost-features-routers-6.md)
-- [Routers: Routing](by-subject/bifrost/features/bifrost-features-routers-7.md)
-- [Routers: Classifier settings reference (cont. 2)](by-subject/bifrost/features/bifrost-features-routers-8.md)
-- [Routers: Choosing a classifier](by-subject/bifrost/features/bifrost-features-routers-9.md)
-- [Routers](by-subject/bifrost/features/bifrost-features-routers.md)
-- [Semantic Caching: Lifecycle & Cleanup](by-subject/bifrost/features/bifrost-features-semantic-caching-10.md)
-- [Semantic Caching: Troubleshooting (cont. 1)](by-subject/bifrost/features/bifrost-features-semantic-caching-11.md)
-- [Semantic Caching: How it works (cont. 1)](by-subject/bifrost/features/bifrost-features-semantic-caching-2.md)
-- [Semantic Caching: Configuration](by-subject/bifrost/features/bifrost-features-semantic-caching-3.md)
-- [Semantic Caching: Configuration (cont. 2)](by-subject/bifrost/features/bifrost-features-semantic-caching-4.md)
-- [Semantic Caching: Field reference](by-subject/bifrost/features/bifrost-features-semantic-caching-5.md)
-- [Semantic Caching: Direct-only setup](by-subject/bifrost/features/bifrost-features-semantic-caching-6.md)
 - [bifrost / features index part 10](by-subject/bifrost/features/index-10.md)

@@ -4,8 +4,8 @@ category: providers
 audience: agent
 tags: ["bifrost", "index"]
 source_url: https://docs.getbifrost.ai/llms.txt
-last_reviewed: 2026-12-14
-verified_against: "docs.getbifrost.ai snapshot 2026-12-14"
+last_reviewed: 2026-12-16
+verified_against: "docs.getbifrost.ai snapshot 2026-12-16"
 task: "Find the right bifrost providers page."
 relates_to:
 ---
@@ -34,8 +34,8 @@ relates_to:
 - [Session Affinity: A virtual key that load balances](by-subject/bifrost/providers/bifrost-providers-session-affinity-7.md)
 - [Session Affinity: Limits to know](by-subject/bifrost/providers/bifrost-providers-session-affinity-8.md)
 - [Session Affinity](by-subject/bifrost/providers/bifrost-providers-session-affinity.md)
-- [Anthropic: Workload Identity Federation](by-subject/bifrost/providers/bifrost-providers-supported-providers-anthropic-2.md)
-- [Anthropic: Workload Identity Federation (cont. 2)](by-subject/bifrost/providers/bifrost-providers-supported-providers-anthropic-3.md)
-- [Anthropic: Dropped Parameters](by-subject/bifrost/providers/bifrost-providers-supported-providers-anthropic-4.md)
-- [Anthropic: Reasoning / Thinking](by-subject/bifrost/providers/bifrost-providers-supported-providers-anthropic-5.md)
+- [Request Options: Prompt Cache Auto-Inject](by-subject/bifrost/providers/bifrost-providers-supported-headers-10.md)
+- [Request Options: Disable Content Logging (Per-Request) (cont. 1)](by-subject/bifrost/providers/bifrost-providers-supported-headers-11.md)
+- [Request Options: Skip Key Selection (Go SDK Only)](by-subject/bifrost/providers/bifrost-providers-supported-headers-12.md)
+- [Request Options: Extra Headers (x-bf-eh-\*)](by-subject/bifrost/providers/bifrost-providers-supported-headers-13.md)
 - [bifrost / providers index part 5](by-subject/bifrost/providers/index-5.md)
