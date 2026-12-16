@@ -16,4 +16,5 @@ relates_to:
 > Source: https://www.agent-memory.dev/docs/api-reference/search/context.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Build context.
 
 > Build the context block for a session in a project, within an optional token budget.
+
 [Start a session](by-subject/agentmemory-site/docs/agentmemory-site-docs-api-reference-sessions-start.md) returns the same context, because both routes call mem::context. Call this route when you build your own integration and need the context again later in a session.

@@ -18,14 +18,14 @@ relates_to:
 
 ## Boat
 
-\* \*\*Node.js.\*\* Machines run Ubuntu with Node.js 24 as the default. See [Tools](https://docs.boat.dev/machines/tools).
-\* \*\*Network.\*\* Outbound traffic is open by default. Allow only your memory server with boat network set  allow --allow memory.example.com. See [Outbound network policy](https://docs.boat.dev/network-policy/outbound).
-\* \*\*Environment.\*\* Pass the variables with boat new --env KEY=value, or store them on an environment with boat env set-var. See [Secrets](https://docs.boat.dev/environments/secrets).
-\* \*\*Persistence.\*\* A sandbox stops one hour after it is created or resumed, by default. A stop keeps the disk for at least 14 days, and saved snapshots have no scheduled expiry. See [boat docs](https://docs.boat.dev/llms.txt).
+* Node.js. Machines run Ubuntu with Node.js 24 as the default. See [Tools](https://docs.boat.dev/machines/tools).
+* Network. Outbound traffic is open by default. Allow only your memory server with boat network set <id> allow --allow memory.example.com. See [Outbound network policy](https://docs.boat.dev/network-policy/outbound).
+* Environment. Pass the variables with boat new --env KEY=value, or store them on an environment with boat env set-var. See [Secrets](https://docs.boat.dev/environments/secrets).
+* Persistence. A sandbox stops one hour after it is created or resumed, by default. A stop keeps the disk for at least 14 days, and saved snapshots have no scheduled expiry. See [boat docs](https://docs.boat.dev/llms.txt).
 
 ## InstaBox
 
-\* \*\*Node.js.\*\* Node.js 22 is installed in every template except ci. See [Templates](https://instabox.sh/docs/machines/templates).
-\* \*\*Network.\*\* Without a policy, a machine can reach any public address. Restrict it with --allow-domain or --block-outbound. See [Network policy](https://instabox.sh/docs/security/network-policy).
-\* \*\*Environment.\*\* Pass the variables with instabox create --env KEY=value or --env-file. See [Environment](https://instabox.sh/docs/machines/environment).
-\* \*\*Persistence.\*\* A machine pauses after 30 minutes idle and keeps its memory and processes. A machine and its snapshots stay until you delete them. See [Auto-pause](https://instabox.sh/docs/machines/auto-pause) and [Storage](https://instabox.sh/docs/machines/storage).
+* Node.js. Node.js 22 is installed in every template except ci. See [Templates](https://instabox.sh/docs/machines/templates).
+* Network. Without a policy, a machine can reach any public address. Restrict it with --allow-domain or --block-outbound. See [Network policy](https://instabox.sh/docs/security/network-policy).
+* Environment. Pass the variables with instabox create --env KEY=value or --env-file. See [Environment](https://instabox.sh/docs/machines/environment).
+* Persistence. A machine pauses after 30 minutes idle and keeps its memory and processes. A machine and its snapshots stay until you delete them. See [Auto-pause](https://instabox.sh/docs/machines/auto-pause) and [Storage](https://instabox.sh/docs/machines/storage).

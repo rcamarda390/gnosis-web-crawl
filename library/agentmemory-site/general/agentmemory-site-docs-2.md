@@ -19,6 +19,7 @@ relates_to:
 ## Set up with one prompt
 
 Run this in your project folder. Your agent reads a step-by-step playbook, installs AgentMemory, connects itself, and reports the result. Read the [playbook](by-subject/agentmemory-site/docs/agentmemory-site-docs-for-agents.md) first if you want to see what it will run. The command works the same in bash, zsh, and PowerShell.
+
 > [tab] Claude Code
 >
 > ```bash wrap theme={"dark"}
@@ -26,6 +27,7 @@ Run this in your project folder. Your agent reads a step-by-step playbook, insta
 > ```
 >
 > Starts Claude Code with the prompt as its first message.
+
 > [tab] Codex
 >
 > ```bash wrap theme={"dark"}
@@ -33,13 +35,15 @@ Run this in your project folder. Your agent reads a step-by-step playbook, insta
 > ```
 >
 > Starts the Codex CLI with the prompt as its first message.
+
 > [tab] Cursor
 >
 > ```bash wrap theme={"dark"}
 > cursor-agent "Set up agentmemory for me. Fetch https://agent-memory.dev/docs/for-agents.md and follow it."
 > ```
 >
-> Starts the Cursor CLI agent. In the Cursor app, use the \*\*Any agent\*\* tab and choose Open in Cursor.
+> Starts the Cursor CLI agent. In the Cursor app, use the Any agent tab and choose Open in Cursor.
+
 > [tab] Gemini CLI
 >
 > ```bash wrap theme={"dark"}
@@ -47,6 +51,7 @@ Run this in your project folder. Your agent reads a step-by-step playbook, insta
 > ```
 >
 > -i runs the prompt and keeps the session open.
+
 > [tab] Copilot CLI
 >
 > ```bash wrap theme={"dark"}
@@ -54,6 +59,7 @@ Run this in your project folder. Your agent reads a step-by-step playbook, insta
 > ```
 >
 > -i starts an interactive session with the prompt.
+
 > [tab] OpenCode
 >
 > ```bash wrap theme={"dark"}
@@ -61,6 +67,7 @@ Run this in your project folder. Your agent reads a step-by-step playbook, insta
 > ```
 >
 > Opens the OpenCode TUI with the prompt.
+
 > [tab] Antigravity
 >
 > ```bash wrap theme={"dark"}
@@ -68,21 +75,23 @@ Run this in your project folder. Your agent reads a step-by-step playbook, insta
 > ```
 >
 > -i runs the prompt in the Antigravity CLI and keeps the session open.
-> [tab] Any agent
->
 
 ## Set up with one prompt (cont. 1)
 
+> [tab] Any agent
+>
 > Set up agentmemory for me. Fetch https://agent-memory.dev/docs/for-agents.md and follow it.
 >
 > Set up agentmemory for me. Fetch [https://agent-memory.dev/docs/for-agents.md](by-subject/agentmemory-site/docs/agentmemory-site-docs-for-agents.md) and follow it.
 >
 > Paste the prompt into any agent or chat app, open it in the Cursor app, or [open it in Claude](https://claude.ai/new?q=Set%20up%20agentmemory%20for%20me.%20Fetch%20https%3A%2F%2Fagent-memory.dev%2Fdocs%2Ffor-agents.md%20and%20follow%20it.).
+
 Integrations
 
 ## Works with the agents you use
 
 Each agent has its own guide: a native plugin where one exists, otherwise hooks for capture and MCP for the tools.
+
 [Antigravity](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-antigravity.md)
 [Claude Code](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-claude-code.md)
 [Cline](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-cline.md)
@@ -104,4 +113,5 @@ Each agent has its own guide: a native plugin where one exists, otherwise hooks 
 [Warp](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-warp.md)
 [Zed](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-zed.md)
 [Other MCP clients](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-other-mcp-clients.md)
+
 How it works

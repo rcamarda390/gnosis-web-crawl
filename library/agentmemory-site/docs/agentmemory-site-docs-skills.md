@@ -16,10 +16,13 @@ relates_to:
 > Source: https://www.agent-memory.dev/docs/skills.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Skills.
 
 > Every skill bundled with agentmemory, what /recap and /lesson do, and what an extracted skill is.
+
 The agentmemory plugin bundles 18 skills in plugin/skills/. The Claude Code, Codex, and Cursor plugins install all of them. A skill is a set of instructions that the agent loads. It tells the agent which memory tools to call and how to report the result.
+
 There are two kinds:
-\* \*\*Commands (9).\*\* You invoke them by name, for example /recall auth refresh.
-\* \*\*Reference skills (9).\*\* You do not invoke them. The agent loads one when the task matches its description.
+
+* Commands (9). You invoke them by name, for example /recall auth refresh.
+* Reference skills (9). You do not invoke them. The agent loads one when the task matches its description.
 
 ## Commands
 
@@ -51,22 +54,27 @@ There are two kinds:
 
 ## /recap
 
-/recap reports what happened in recent sessions of the current project. It calls memory\_sessions for the project, then memory\_recall for highlights of each session.
+/recap reports what happened in recent sessions of the current project. It calls memory_sessions for the project, then memory_recall for highlights of each session.
+
 | Argument | Window |
 | - | - |
 | (none) | The last 10 sessions |
 | last 5 or 5 | The most recent 5 sessions |
 | today | Sessions from the current local date |
 | this week | The last 7 days |
+
 The output groups sessions by date. Each line shows the short session id, the title or first prompt, the observation count, and the status. The last line gives the totals, for example 3 sessions across 2 days, 41 observations. When the window has no sessions, /recap says so. It does not make up activity.
 
 ## /lesson
 
-/lesson saves a rule for the agent's behavior, not a fact. It calls memory\_lesson\_save.
+/lesson saves a rule for the agent's behavior, not a fact. It calls memory_lesson_save.
+
 1. The agent rewrites your text as one rule: what to do or avoid, and why.
 2. It sets context to the situation where the rule applies.
 3. It sets confidence to 0.7 for a direct correction from you, or 0.5 for a pattern it noticed itself.
 4. It sets project when the rule applies to one repository only.
 5. It shows the saved rule, so you can reject a bad version.
-When you save the same content again, the existing lesson gets stronger instead of a new copy. Lessons that are not used decay over time. Before similar work, the agent calls memory\_lesson\_recall. Results rank by confidence and recency. To remove a lesson saved in error, use memory\_lesson\_delete.
+
+When you save the same content again, the existing lesson gets stronger instead of a new copy. Lessons that are not used decay over time. Before similar work, the agent calls memory_lesson_recall. Results rank by confidence and recency. To remove a lesson saved in error, use memory_lesson_delete.
+
 Lessons do not need an LLM provider.

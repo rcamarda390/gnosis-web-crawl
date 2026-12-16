@@ -19,16 +19,16 @@ relates_to:
 
 ```json ~/.cursor/mcp.json theme={"dark"}
 {
-"mcpServers": {
-"agentmemory": {
-"command": "npx",
-"args": ["-y", "@agentmemory/mcp"],
-"env": {
-"AGENTMEMORY\_URL": "${AGENTMEMORY\_URL:-http://localhost:3111}",
-"AGENTMEMORY\_SECRET": "${AGENTMEMORY\_SECRET:-}",
-"AGENTMEMORY\_TOOLS": "${AGENTMEMORY\_TOOLS:-all}"
-}
-}
-}
+  "mcpServers": {
+    "agentmemory": {
+      "command": "npx",
+      "args": ["-y", "@agentmemory/mcp"],
+      "env": {
+        "AGENTMEMORY_URL": "${AGENTMEMORY_URL:-http://localhost:3111}",
+        "AGENTMEMORY_SECRET": "${AGENTMEMORY_SECRET:-}",
+        "AGENTMEMORY_TOOLS": "${AGENTMEMORY_TOOLS:-all}"
+      }
+    }
+  }
 }
 ```

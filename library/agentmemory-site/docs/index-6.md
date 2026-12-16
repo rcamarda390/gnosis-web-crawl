@@ -12,8 +12,6 @@ relates_to:
 
 # agentmemory-site / docs index (part 6)
 
-- [Models: Local LLMs](by-subject/agentmemory-site/docs/agentmemory-site-docs-models-2.md)
-- [Models](by-subject/agentmemory-site/docs/agentmemory-site-docs-models.md)
 - [Provenance](by-subject/agentmemory-site/docs/agentmemory-site-docs-provenance.md)
 - [Quickstart: Quickstart (continued 2)](by-subject/agentmemory-site/docs/agentmemory-site-docs-quickstart-2.md)
 - [Quickstart](by-subject/agentmemory-site/docs/agentmemory-site-docs-quickstart.md)
@@ -26,6 +24,7 @@ relates_to:
 - [Fully local](by-subject/agentmemory-site/docs/agentmemory-site-docs-recipes-fully-local.md)
 - [Move between machines](by-subject/agentmemory-site/docs/agentmemory-site-docs-recipes-move-between-machines.md)
 - [Recipes](by-subject/agentmemory-site/docs/agentmemory-site-docs-recipes-overview.md)
+- [Remote team server: Options](by-subject/agentmemory-site/docs/agentmemory-site-docs-recipes-remote-team-server-2.md)
 - [Remote team server](by-subject/agentmemory-site/docs/agentmemory-site-docs-recipes-remote-team-server.md)
 - [Resource use: Memory and CPU](by-subject/agentmemory-site/docs/agentmemory-site-docs-resource-use-2.md)
 - [Resource use](by-subject/agentmemory-site/docs/agentmemory-site-docs-resource-use.md)
@@ -40,6 +39,6 @@ relates_to:
 - [Skills](by-subject/agentmemory-site/docs/agentmemory-site-docs-skills.md)
 - [Troubleshooting: Common failures (cont. 1)](by-subject/agentmemory-site/docs/agentmemory-site-docs-troubleshooting-2.md)
 - [Troubleshooting: Common failures (cont. 3)](by-subject/agentmemory-site/docs/agentmemory-site-docs-troubleshooting-3.md)
-- [Troubleshooting: Common failures (cont. 5)](by-subject/agentmemory-site/docs/agentmemory-site-docs-troubleshooting-4.md)
-- [Troubleshooting: Common failures (cont. 7)](by-subject/agentmemory-site/docs/agentmemory-site-docs-troubleshooting-5.md)
+- [Troubleshooting: Common failures (cont. 6)](by-subject/agentmemory-site/docs/agentmemory-site-docs-troubleshooting-4.md)
+- [Troubleshooting: Common failures (cont. 9)](by-subject/agentmemory-site/docs/agentmemory-site-docs-troubleshooting-5.md)
 - [agentmemory-site / docs index part 7](by-subject/agentmemory-site/docs/index-7.md)

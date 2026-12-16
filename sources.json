@@ -364,8 +364,17 @@
       "name": "agentmemory-site",
       "type": "llms",
       "index": "https://www.agent-memory.dev/docs/llms.txt",
-      "exclude": [
-        "\\.txt$"
+      "follow_links": true,
+      "html_pages": true,
+      "max_pages": 400,
+      "extra_pages": [
+        "https://www.agent-memory.dev/",
+        "https://www.agent-memory.dev/research",
+        "https://www.agent-memory.dev/use-cases",
+        "https://www.agent-memory.dev/about",
+        "https://www.agent-memory.dev/changelog",
+        "https://www.agent-memory.dev/security",
+        "https://www.agent-memory.dev/contact"
       ],
       "version_label": "www.agent-memory.dev/docs snapshot"
     }

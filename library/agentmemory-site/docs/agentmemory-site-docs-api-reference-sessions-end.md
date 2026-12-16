@@ -16,4 +16,5 @@ relates_to:
 > Source: https://www.agent-memory.dev/docs/api-reference/sessions/end.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use End a session.
 
 > Mark a session as finished. Send final false from per-turn hooks to wait until the session is idle.
+
 An unknown, malformed, or already completed session returns 200 with ended: false and writes nothing.

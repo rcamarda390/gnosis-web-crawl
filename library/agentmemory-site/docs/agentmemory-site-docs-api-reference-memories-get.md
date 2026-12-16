@@ -16,4 +16,5 @@ relates_to:
 > Source: https://www.agent-memory.dev/docs/api-reference/memories/get.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Get a memory.
 
 > Read one complete memory by its ID.
+
 Search responses can be trimmed to fit a token budget. Use this route to read the full record for an ID returned by a save or a search.

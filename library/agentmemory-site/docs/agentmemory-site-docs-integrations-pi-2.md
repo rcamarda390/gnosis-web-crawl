@@ -18,14 +18,17 @@ relates_to:
 ## Configuration
 
 Set configuration in the environment that starts Pi:
+
 | Variable | Default | Purpose |
 | - | - | - |
-| AGENTMEMORY\_URL | http://localhost:3111 | Server URL |
-| AGENTMEMORY\_SECRET | Local discovery | Explicit credential; loopback URLs otherwise read ~/.agentmemory/.env, then ~/.agentmemory/secret |
-| AGENTMEMORY\_CREDENTIAL\_MODE | Unset | explicit disables local credential lookup |
-| AGENTMEMORY\_PROJECT\_NAME | Repository basename | Override native project scope |
-| AGENTMEMORY\_TOOL\_OBSERVE | Enabled | 0 disables tool-result capture |
-| AGENTMEMORY\_INJECT\_CONTEXT | Off | 1 adds file-related memory after read/write/edit calls |
-| AGENTMEMORY\_PRE\_COMPACT\_BUDGET | 1500 | Context budget after compaction; 0 disables it |
+| AGENTMEMORY_URL | http://localhost:3111 | Server URL |
+| AGENTMEMORY_SECRET | Local discovery | Explicit credential; loopback URLs otherwise read ~/.agentmemory/.env, then ~/.agentmemory/secret |
+| AGENTMEMORY_CREDENTIAL_MODE | Unset | explicit disables local credential lookup |
+| AGENTMEMORY_PROJECT_NAME | Repository basename | Override native project scope |
+| AGENTMEMORY_TOOL_OBSERVE | Enabled | 0 disables tool-result capture |
+| AGENTMEMORY_INJECT_CONTEXT | Off | 1 adds file-related memory after read/write/edit calls |
+| AGENTMEMORY_PRE_COMPACT_BUDGET | 1500 | Context budget after compaction; 0 disables it |
+
 The [capture filters and spool settings](by-subject/agentmemory-site/docs/agentmemory-site-docs-configuration.md) also apply. Bearer credentials require HTTPS for remote endpoints, redirects are refused, and remote URLs never inherit a local daemon credential.
+
 To check offline recovery, stop AgentMemory, perform a harmless file operation in Pi, then inspect /agentmemory-status. Restart the same server and run status again; pending captures should drain. Queue limits or disk failures can still drop captures, so inspect the reported counts.

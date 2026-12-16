@@ -12,7 +12,7 @@ relates_to:
 
 # agentmemory-site / docs index (part 4)
 
-- [Import documents: Things to know](by-subject/agentmemory-site/docs/agentmemory-site-docs-guides-import-documents-2.md)
+- [Import documents: Request fields](by-subject/agentmemory-site/docs/agentmemory-site-docs-guides-import-documents-2.md)
 - [Import documents](by-subject/agentmemory-site/docs/agentmemory-site-docs-guides-import-documents.md)
 - [Keep project context](by-subject/agentmemory-site/docs/agentmemory-site-docs-guides-project-context.md)
 - [Agents in sandboxes: Use the AgentMemory kit](by-subject/agentmemory-site/docs/agentmemory-site-docs-guides-sandboxes-2.md)
@@ -26,9 +26,9 @@ relates_to:
 - [Windows setup: Manual setup: Claude Code](by-subject/agentmemory-site/docs/agentmemory-site-docs-guides-windows-2.md)
 - [Windows setup: Manual setup: Antigravity](by-subject/agentmemory-site/docs/agentmemory-site-docs-guides-windows-3.md)
 - [Windows setup](by-subject/agentmemory-site/docs/agentmemory-site-docs-guides-windows.md)
-- [How it works: Distillation](by-subject/agentmemory-site/docs/agentmemory-site-docs-how-it-works-2.md)
+- [How it works: Recall](by-subject/agentmemory-site/docs/agentmemory-site-docs-how-it-works-2.md)
 - [How it works](by-subject/agentmemory-site/docs/agentmemory-site-docs-how-it-works.md)
-- [Antigravity: Antigravity (continued 2)](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-antigravity-2.md)
+- [Antigravity: Antigravity (continued 3)](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-antigravity-2.md)
 - [Antigravity](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-antigravity.md)
 - [Claude Code: Alternative: connect](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-claude-code-2.md)
 - [Claude Code: Capture model (cont. 1)](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-claude-code-3.md)
@@ -38,5 +38,5 @@ relates_to:
 - [Codex CLI](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-codex.md)
 - [Continue: Troubleshooting](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-continue-2.md)
 - [Continue](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-continue.md)
-- [GitHub Copilot CLI: VS Code: local agent sessions](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-copilot-cli-2.md)
+- [GitHub Copilot CLI: VS Code: local agent sessions (cont. 1)](by-subject/agentmemory-site/docs/agentmemory-site-docs-integrations-copilot-cli-2.md)
 - [agentmemory-site / docs index part 5](by-subject/agentmemory-site/docs/index-5.md)

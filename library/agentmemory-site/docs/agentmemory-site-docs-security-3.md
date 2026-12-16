@@ -18,7 +18,7 @@ relates_to:
 
 ## Supply chain
 
-The automatic engine installer verifies the downloaded archive against a SHA-256 pinned per platform before extracting it, and refuses to install an unpinned version or platform. npm run engine:hashes refreshes those pins. The deploy Dockerfiles check the copied iii binary against the III\_VERSION build argument before the image can build, and the CI workflow that builds and tests releases runs with read-only permissions.
+The automatic engine installer verifies the downloaded archive against a SHA-256 pinned per platform before extracting it, and refuses to install an unpinned version or platform. npm run engine:hashes refreshes those pins. The deploy Dockerfiles check the copied iii binary against the III_VERSION build argument before the image can build, and the CI workflow that builds and tests releases runs with read-only permissions.
 
 ## Other safeguards
 

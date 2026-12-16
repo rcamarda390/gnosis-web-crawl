@@ -12,7 +12,7 @@ relates_to:
 
 # agentmemory-site / docs index (part 7)
 
-- [Troubleshooting: Common failures (cont. 9)](by-subject/agentmemory-site/docs/agentmemory-site-docs-troubleshooting-6.md)
+- [Troubleshooting: Common failures (cont. 11)](by-subject/agentmemory-site/docs/agentmemory-site-docs-troubleshooting-6.md)
 - [Troubleshooting: Metrics](by-subject/agentmemory-site/docs/agentmemory-site-docs-troubleshooting-7.md)
 - [Troubleshooting](by-subject/agentmemory-site/docs/agentmemory-site-docs-troubleshooting.md)
 - [Upgrade agentmemory](by-subject/agentmemory-site/docs/agentmemory-site-docs-upgrade.md)

@@ -1,12 +1,12 @@
 ---
-title: "Configuration: Storage and durability"
+title: "Configuration: Capture"
 category: docs
 audience: agent
 tags: ["agentmemory-site"]
 source_url: https://www.agent-memory.dev/docs/configuration.md
 last_reviewed: 2026-12-16
 verified_against: "www.agent-memory.dev/docs snapshot 2026-12-16"
-task: "Use Configuration: Storage and durability."
+task: "Use Configuration: Capture."
 relates_to:
   - by-subject/agentmemory-site/docs/agentmemory-site-docs-configuration.md
   - by-subject/agentmemory-site/docs/agentmemory-site-docs-configuration-4.md
@@ -15,54 +15,52 @@ relates_to:
 
 # Configuration
 
-> Source: https://www.agent-memory.dev/docs/configuration.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Configuration: Storage and durability.
+> Source: https://www.agent-memory.dev/docs/configuration.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Configuration: Capture.
+
+## Capture
+
+Hooks send each observation to POST /agentmemory/observe with an event id. The server holds it in a capture inbox until it is stored, retries failures with backoff, and keeps completed ids for dedup. When the server is unreachable, hooks keep a local offline spool and send it later; agentmemory capture [--drain] and POST /agentmemory/capture/drain show and flush it. See [How it works](by-subject/agentmemory-site/docs/agentmemory-site-docs-how-it-works.md) for the full flow.
+
+| Variable | Effect |
+| - | - |
+| AGENTMEMORY_CAPTURE_DEDUP_HOURS | How long an accepted event id is remembered, so a replay after a timeout or restart is answered as a duplicate (168) |
+| AGENTMEMORY_CAPTURE_EVENTS_MAX | Max accepted event ids kept for dedup (100000) |
+| AGENTMEMORY_CAPTURE_INBOX_MAX | Max pending entries in the capture inbox before new observations are rejected with a retryable 503 (10000) |
+| AGENTMEMORY_CAPTURE_RETRY_INTERVAL_MS | Base interval between dead-letter retries, with doubling backoff (10000) |
+| AGENTMEMORY_CAPTURE_MAX_ATTEMPTS | Retries before a failed capture becomes a dead letter shown on /agentmemory/status (5) |
+| AGENTMEMORY_CAPTURE_SPOOL=false | Turn off the offline hook spool; on by default |
+| AGENTMEMORY_CAPTURE_SPOOL_DIR | Override the spool folder (default <data dir>/capture-spool/) |
+| AGENTMEMORY_CAPTURE_SPOOL_MAX_BYTES | Max size of one host's spool file (5 MiB) |
+| AGENTMEMORY_CAPTURE_SPOOL_MAX_AGE_HOURS | Drop spooled entries older than this (168) |
+| AGENTMEMORY_CAPTURE_ALLOW | Comma or space list of tool names or globs; when set, only these are captured by hooks |
+| AGENTMEMORY_CAPTURE_DENY | Extra tool names or globs for hooks to skip, added to the built-in memory_*, toolsearch, listmcpresources, fetchmcpresource |
+| AGENTMEMORY_CAPTURE_OUTPUT_MAX | Max characters of tool output kept per observation (8000) |
+| AGENTMEMORY_PRE_COMPACT_BUDGET | Token budget for PreCompact context; 0 disables (1500) |
 
 ## Storage and durability
 
 | Variable | Effect |
 | - | - |
-| AGENTMEMORY\_STATE\_BACKEND | file (default) or redis. Switch using GET /agentmemory/export and POST /agentmemory/import; data is not copied automatically |
-| AGENTMEMORY\_REDIS\_URL | Required when the backend is redis; plain redis:// only, one Redis server per instance |
-| AGENTMEMORY\_STATE\_SAVE\_INTERVAL\_MS | File-backed state save interval in milliseconds (2000; allowed 100 to 3600000). Abrupt shutdown can lose writes not yet flushed |
-| AGENTMEMORY\_INDEX\_SAVE\_INTERVAL\_MS | Minimum time between search index saves; shutdown and deletes still save at once (600000) |
-| AGENTMEMORY\_GRAPH\_COMPACT\_ON\_BOOT=false | Disable the boot compaction check. Legacy scans are deferred even when enabled; use POST /agentmemory/graph/compact explicitly during maintenance |
-| AGENTMEMORY\_VECTOR\_BUCKET\_SIZE | Vectors per fill-and-roll bucket in the on-disk index (500) |
-| AGENTMEMORY\_VECTOR\_BACKFILL=all | Opt into embedding existing records that lack vectors on this start; required again on each start while the backlog remains |
-| AGENTMEMORY\_VECTOR\_BACKFILL\_MAX | Maximum full-backfill records processed per start (500); remaining work stays pending |
+| AGENTMEMORY_STATE_BACKEND | file (default) or redis. Switch using GET /agentmemory/export and POST /agentmemory/import; data is not copied automatically |
+| AGENTMEMORY_REDIS_URL | Required when the backend is redis; plain redis:// only, one Redis server per instance |
+| AGENTMEMORY_STATE_SAVE_INTERVAL_MS | File-backed state save interval in milliseconds (2000; allowed 100 to 3600000). Abrupt shutdown can lose writes not yet flushed |
+| AGENTMEMORY_INDEX_SAVE_INTERVAL_MS | Minimum time between search index saves; shutdown and deletes still save at once (600000) |
+| AGENTMEMORY_GRAPH_COMPACT_ON_BOOT=false | Disable the boot compaction check. Legacy scans are deferred even when enabled; use POST /agentmemory/graph/compact explicitly during maintenance |
+| AGENTMEMORY_VECTOR_BUCKET_SIZE | Vectors per fill-and-roll bucket in the on-disk index (500) |
+| AGENTMEMORY_VECTOR_BACKFILL=all | Opt into embedding existing records that lack vectors on this start; required again on each start while the backlog remains |
+| AGENTMEMORY_VECTOR_BACKFILL_MAX | Maximum full-backfill records processed per start (500); remaining work stays pending |
 
 ## Audit log
 
 | Variable | Effect |
 | - | - |
-| AGENTMEMORY\_AUDIT\_RETENTION\_MONTHS | Drop monthly audit scopes (mem:audit:YYYY-MM) older than N months; 0 keeps all (0) |
-| AGENTMEMORY\_AUDIT\_MIGRATE\_MAX\_BYTES | Max size of a legacy audit scope the one-time migration will move; larger or unreadable scopes are left frozen and reported as legacyFrozen (32 MiB) |
-| AGENTMEMORY\_AUDIT\_INDEX\_PERSIST=true | Record index persistence audit rows for debugging; off by default |
+| AGENTMEMORY_AUDIT_RETENTION_MONTHS | Drop monthly audit scopes (mem:audit:YYYY-MM) older than N months; 0 keeps all (0) |
+| AGENTMEMORY_AUDIT_MIGRATE_MAX_BYTES | Max size of a legacy audit scope the one-time migration will move; larger or unreadable scopes are left frozen and reported as legacyFrozen (32 MiB) |
+| AGENTMEMORY_AUDIT_INDEX_PERSIST=true | Record index persistence audit rows for debugging; off by default |
 
 ## Sessions
 
 | Variable | Effect |
 | - | - |
-| AGENTMEMORY\_SESSION\_SWEEP\_ENABLED | Hourly sweep that marks sessions idle past the stale threshold as abandoned; deletes nothing (default true, set false to disable) |
-| AGENTMEMORY\_SESSION\_SWEEP\_STALE\_HOURS | Hours of inactivity before the sweep marks a session abandoned (24) |
-
-## CLI and runtime knobs
-
-| Variable | Effect |
-| - | - |
-| AGENTMEMORY\_TOOLS | all (full 54-entry registry, default) or core (9 essentials) for daemon-backed MCP. Slot tools are gated separately |
-| AGENTMEMORY\_SLOTS=true | Enable pinned memory slots; off by default. See [Slots](by-subject/agentmemory-site/docs/agentmemory-site-docs-memory-types.md) |
-| AGENTMEMORY\_DEBUG=1 | Trace MCP shim probe and standalone fallback decisions to stderr |
-| AGENTMEMORY\_FORCE\_PROXY=1 | Require the daemon in the stdio shim: skip the liveness probe and disable local fallback |
-| AGENTMEMORY\_PROBE\_TIMEOUT\_MS | MCP shim livez probe timeout (2000) |
-| AGENTMEMORY\_URL | REST base URL honored by status, doctor, and the MCP shim (http://localhost:3111) |
-| AGENTMEMORY\_DATA\_DIR | Relocate the state directory when --data-dir is not passed |
-| AGENTMEMORY\_WORKER\_HEAP\_MIB | Set the Compose worker's Node.js heap limit in MiB. Use a positive integer. This does not cap the full process or engine memory |
-| AGENTMEMORY\_VIEWER\_URL | Override the viewer URL printed by agentmemory status |
-| AGENTMEMORY\_EXPORT\_ROOT | Allowed root for Obsidian vault exports (default ~/.agentmemory) |
-| STANDALONE\_PERSIST\_PATH | Path for the standalone shim's local fallback store (~/.agentmemory/standalone.json); the daemon does not read it |
-| SNAPSHOT\_ENABLED=true | Periodic git snapshots of memory state |
-| SNAPSHOT\_DIR | Snapshot destination (~/.agentmemory/snapshots) |
-| SNAPSHOT\_INTERVAL | Seconds between snapshots (3600) |
-| TEAM\_MODE=shared | Scope memories to (TEAM\_ID, USER\_ID) tuples |
-| TEAM\_ID | Team identifier for shared scoping |
-| USER\_ID | User identifier for shared scoping |
+| AGENTMEMORY_SESSION_SWEEP_ENABLED | Hourly sweep that marks sessions idle past the stale threshold as abandoned; deletes nothing (default true, set false to disable) |
+| AGENTMEMORY_SESSION_SWEEP_STALE_HOURS | Hours of inactivity before the sweep marks a session abandoned (24) |

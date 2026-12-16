@@ -2501,8 +2501,920 @@
    "checked": "2026-12-16",
    "head": "",
    "pages": {
+    "about": {
+     "built": "553cdfc84362365b393eac74a049963da9e0062e19133b6fd665882470162822",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-about.md",
+       "title": "About agentmemory"
+      }
+     ],
+     "sha256": "553cdfc84362365b393eac74a049963da9e0062e19133b6fd665882470162822",
+     "url": "https://www.agent-memory.dev/about",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents": {
+     "built": "86e7ce87a3cea0b7bc7003899e42ec5bbde6814fc96122335fa63999e2be4c36",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-agents.md",
+       "title": "AgentMemory setup guides"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-agents-2.md",
+       "title": "AgentMemory setup guides: AgentMemory setup guides (continued 3)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-agents-3.md",
+       "title": "AgentMemory setup guides: AgentMemory setup guides (continued 5)"
+      }
+     ],
+     "sha256": "86e7ce87a3cea0b7bc7003899e42ec5bbde6814fc96122335fa63999e2be4c36",
+     "url": "https://www.agent-memory.dev/agents.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/aider": {
+     "built": "822bb98631cc89dc57be8470e27a6cd470a90f7c61c8b2f34f4b8b294d9440eb",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-aider.md",
+       "title": "AgentMemory for Aider"
+      }
+     ],
+     "sha256": "822bb98631cc89dc57be8470e27a6cd470a90f7c61c8b2f34f4b8b294d9440eb",
+     "url": "https://www.agent-memory.dev/agents/aider.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/aiderdesk": {
+     "built": "a09c71e7016bafd78d5b9e465125b4c3e8a5c1b4a27385b1616f4d4390820b2c",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-aiderdesk.md",
+       "title": "AgentMemory for AiderDesk"
+      }
+     ],
+     "sha256": "a09c71e7016bafd78d5b9e465125b4c3e8a5c1b4a27385b1616f4d4390820b2c",
+     "url": "https://www.agent-memory.dev/agents/aiderdesk.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/amazon-q-developer": {
+     "built": "4680f38ba5221c26623918729908ca3ef24627958ef39f24d0b32a9eb9f95cb4",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-amazon-q-developer.md",
+       "title": "AgentMemory for Amazon Q Developer"
+      }
+     ],
+     "sha256": "4680f38ba5221c26623918729908ca3ef24627958ef39f24d0b32a9eb9f95cb4",
+     "url": "https://www.agent-memory.dev/agents/amazon-q-developer.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/amp": {
+     "built": "e6113da1746105667d7ce138ac7644ae440939588cc936e543980a4311108951",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-amp.md",
+       "title": "AgentMemory for Amp"
+      }
+     ],
+     "sha256": "e6113da1746105667d7ce138ac7644ae440939588cc936e543980a4311108951",
+     "url": "https://www.agent-memory.dev/agents/amp.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/antigravity": {
+     "built": "1889876d9aa3afd491cec4794221895b5c86ba52d8cacbc19f37f4b662c32a24",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-antigravity.md",
+       "title": "AgentMemory for Antigravity IDE"
+      }
+     ],
+     "sha256": "1889876d9aa3afd491cec4794221895b5c86ba52d8cacbc19f37f4b662c32a24",
+     "url": "https://www.agent-memory.dev/agents/antigravity.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/antigravity-cli": {
+     "built": "3c2283e7d61c484db34e585afcbec93ccbbd2b1c2c076a4e71e4b7101e55c30f",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-antigravity-cli.md",
+       "title": "AgentMemory for Antigravity CLI"
+      }
+     ],
+     "sha256": "3c2283e7d61c484db34e585afcbec93ccbbd2b1c2c076a4e71e4b7101e55c30f",
+     "url": "https://www.agent-memory.dev/agents/antigravity-cli.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/astrbot": {
+     "built": "54295a1155c6754e1a2e923f03b1db943ec926562ae79ff3e5b7284448730c3b",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-astrbot.md",
+       "title": "AgentMemory for AstrBot"
+      }
+     ],
+     "sha256": "54295a1155c6754e1a2e923f03b1db943ec926562ae79ff3e5b7284448730c3b",
+     "url": "https://www.agent-memory.dev/agents/astrbot.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/augment-code": {
+     "built": "6b340eb7e84da6109ed8f9e5316948695f92caebca53226a6ff5dff37be43f1b",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-augment-code.md",
+       "title": "AgentMemory for Augment Code"
+      }
+     ],
+     "sha256": "6b340eb7e84da6109ed8f9e5316948695f92caebca53226a6ff5dff37be43f1b",
+     "url": "https://www.agent-memory.dev/agents/augment-code.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/boltai": {
+     "built": "8065fa35753a595ba2721a4da9f1bf338c2c01fdab66bd4aaed8d94bc8689322",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-boltai.md",
+       "title": "AgentMemory for BoltAI"
+      }
+     ],
+     "sha256": "8065fa35753a595ba2721a4da9f1bf338c2c01fdab66bd4aaed8d94bc8689322",
+     "url": "https://www.agent-memory.dev/agents/boltai.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/claude-code": {
+     "built": "a002f7bc8e05f9bad8cb68b2acfd32bdaed3d0dcc4ed24f47f46905ea9888958",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-claude-code.md",
+       "title": "AgentMemory for Claude Code"
+      }
+     ],
+     "sha256": "a002f7bc8e05f9bad8cb68b2acfd32bdaed3d0dcc4ed24f47f46905ea9888958",
+     "url": "https://www.agent-memory.dev/agents/claude-code",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/claude-desktop": {
+     "built": "760a987b014c5611132735bbde06eb2994d64d8db376f758af52443391fb8497",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-claude-desktop.md",
+       "title": "AgentMemory for Claude Desktop"
+      }
+     ],
+     "sha256": "760a987b014c5611132735bbde06eb2994d64d8db376f758af52443391fb8497",
+     "url": "https://www.agent-memory.dev/agents/claude-desktop.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/cline": {
+     "built": "77c5c1f4a70cc77cf97d65b8e7f6f1192af05a8c2b7b1a4a1e44288c9b4a80c3",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-cline.md",
+       "title": "AgentMemory for Cline"
+      }
+     ],
+     "sha256": "77c5c1f4a70cc77cf97d65b8e7f6f1192af05a8c2b7b1a4a1e44288c9b4a80c3",
+     "url": "https://www.agent-memory.dev/agents/cline.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/code-studio": {
+     "built": "e3a04ec55f2f74bc68673231f5f347b896ff4131838593fb3f26c840742e7558",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-code-studio.md",
+       "title": "AgentMemory for Code Studio"
+      }
+     ],
+     "sha256": "e3a04ec55f2f74bc68673231f5f347b896ff4131838593fb3f26c840742e7558",
+     "url": "https://www.agent-memory.dev/agents/code-studio.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/codearts-agent": {
+     "built": "3ea66836e91e2c5a8b71de324c511a6aaca2ee3c27ddbb905b262efd88aeb47a",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-codearts-agent.md",
+       "title": "AgentMemory for CodeArts Agent"
+      }
+     ],
+     "sha256": "3ea66836e91e2c5a8b71de324c511a6aaca2ee3c27ddbb905b262efd88aeb47a",
+     "url": "https://www.agent-memory.dev/agents/codearts-agent.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/codebuddy": {
+     "built": "d25146a49bacb9fff4a9ac1a1650a0f5ee0198626f016fd6df10a879f934f986",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-codebuddy.md",
+       "title": "AgentMemory for CodeBuddy"
+      }
+     ],
+     "sha256": "d25146a49bacb9fff4a9ac1a1650a0f5ee0198626f016fd6df10a879f934f986",
+     "url": "https://www.agent-memory.dev/agents/codebuddy.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/codex": {
+     "built": "199e815618b274240d9fe543ad3917f9e830efcac73ff6ff3c221c5598e52dd3",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-codex.md",
+       "title": "AgentMemory for Codex CLI"
+      }
+     ],
+     "sha256": "199e815618b274240d9fe543ad3917f9e830efcac73ff6ff3c221c5598e52dd3",
+     "url": "https://www.agent-memory.dev/agents/codex.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/command-code": {
+     "built": "d625351bc33efc35cf756de315112a7531b13fb3843c108681c348230b753f58",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-command-code.md",
+       "title": "AgentMemory for Command Code"
+      }
+     ],
+     "sha256": "d625351bc33efc35cf756de315112a7531b13fb3843c108681c348230b753f58",
+     "url": "https://www.agent-memory.dev/agents/command-code.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/continue": {
+     "built": "ec586123442703159e5e00f5fe4551f563fbf2651b7dd6de0d54f84b69bb5218",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-continue.md",
+       "title": "AgentMemory for Continue"
+      }
+     ],
+     "sha256": "ec586123442703159e5e00f5fe4551f563fbf2651b7dd6de0d54f84b69bb5218",
+     "url": "https://www.agent-memory.dev/agents/continue.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/copilot-cli": {
+     "built": "660e6a9cf13fdd9cd4f2c9d67ddf122bf2f21717fac2071c572dddac93aece5a",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-copilot-cli.md",
+       "title": "AgentMemory for Copilot CLI"
+      }
+     ],
+     "sha256": "660e6a9cf13fdd9cd4f2c9d67ddf122bf2f21717fac2071c572dddac93aece5a",
+     "url": "https://www.agent-memory.dev/agents/copilot-cli.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/cortex-code": {
+     "built": "7724b1c2c8e3558732284a748c8abed45c9cdcc31360304a080133cc91c02f08",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-cortex-code.md",
+       "title": "AgentMemory for Cortex Code"
+      }
+     ],
+     "sha256": "7724b1c2c8e3558732284a748c8abed45c9cdcc31360304a080133cc91c02f08",
+     "url": "https://www.agent-memory.dev/agents/cortex-code.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/crush": {
+     "built": "703cdd3791eb76443e1897087615d7a6eb35dfc0a4a4b5460834d15117562f32",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-crush.md",
+       "title": "AgentMemory for Crush"
+      }
+     ],
+     "sha256": "703cdd3791eb76443e1897087615d7a6eb35dfc0a4a4b5460834d15117562f32",
+     "url": "https://www.agent-memory.dev/agents/crush.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/deep-agents-code": {
+     "built": "c5610907809220f1e12c168f19c8f0d5211243134220715241d55e0f943fbb1f",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-deep-agents-code.md",
+       "title": "AgentMemory for Deep Agents Code"
+      }
+     ],
+     "sha256": "c5610907809220f1e12c168f19c8f0d5211243134220715241d55e0f943fbb1f",
+     "url": "https://www.agent-memory.dev/agents/deep-agents-code.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/devin": {
+     "built": "051dceb9a76df1499d4acd2a1b75401c57420502a0d71f7a466bde11eea404f8",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-devin.md",
+       "title": "AgentMemory for Devin CLI"
+      }
+     ],
+     "sha256": "051dceb9a76df1499d4acd2a1b75401c57420502a0d71f7a466bde11eea404f8",
+     "url": "https://www.agent-memory.dev/agents/devin.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/dexto": {
+     "built": "9064ea2d03937e39e24c6c19c961d42b687363cdd35b3c7c0a0b65a77f82401c",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-dexto.md",
+       "title": "AgentMemory for Dexto"
+      }
+     ],
+     "sha256": "9064ea2d03937e39e24c6c19c961d42b687363cdd35b3c7c0a0b65a77f82401c",
+     "url": "https://www.agent-memory.dev/agents/dexto.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/docker-agent": {
+     "built": "aad824564469137e656eede33d1b8bcb4ff5d4a4012e546b84baa98074658e52",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-docker-agent.md",
+       "title": "AgentMemory for Docker Agent"
+      }
+     ],
+     "sha256": "aad824564469137e656eede33d1b8bcb4ff5d4a4012e546b84baa98074658e52",
+     "url": "https://www.agent-memory.dev/agents/docker-agent.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/droid": {
+     "built": "1752aa5f8b4988ea880fc0500968f645ef3374bd52f0204eeebc5c27142b4cc6",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-droid.md",
+       "title": "AgentMemory for Droid"
+      }
+     ],
+     "sha256": "1752aa5f8b4988ea880fc0500968f645ef3374bd52f0204eeebc5c27142b4cc6",
+     "url": "https://www.agent-memory.dev/agents/droid.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/dsh": {
+     "built": "0feced2d7140880b9c6a36b4a39e8d3e23f3a0a9ce18c64c6fb51590b245ba0c",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-dsh.md",
+       "title": "AgentMemory for DeepSeek Harness"
+      }
+     ],
+     "sha256": "0feced2d7140880b9c6a36b4a39e8d3e23f3a0a9ce18c64c6fb51590b245ba0c",
+     "url": "https://www.agent-memory.dev/agents/dsh.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/forgecode": {
+     "built": "aea4221328b7b7af2e3bf331f739042ba247892fcdfa4bd33cf2b98b3c215083",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-forgecode.md",
+       "title": "AgentMemory for ForgeCode"
+      }
+     ],
+     "sha256": "aea4221328b7b7af2e3bf331f739042ba247892fcdfa4bd33cf2b98b3c215083",
+     "url": "https://www.agent-memory.dev/agents/forgecode.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/goose": {
+     "built": "05a30e8a76d9e9fb6623d5144f8bb71d119494c9af5a3c659c7dbcdeb7148a3d",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-goose.md",
+       "title": "AgentMemory for Goose"
+      }
+     ],
+     "sha256": "05a30e8a76d9e9fb6623d5144f8bb71d119494c9af5a3c659c7dbcdeb7148a3d",
+     "url": "https://www.agent-memory.dev/agents/goose.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/grok-build": {
+     "built": "c00db7fad8e150e0a9ee20bd9046d6db90931aa2642152547e3fe5cc1445e8bd",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-grok-build.md",
+       "title": "AgentMemory for Grok Build"
+      }
+     ],
+     "sha256": "c00db7fad8e150e0a9ee20bd9046d6db90931aa2642152547e3fe5cc1445e8bd",
+     "url": "https://www.agent-memory.dev/agents/grok-build.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/grok-build-tui": {
+     "built": "e915ac4902ef7eeb2aa0373a46f91d01d5d93ec4a3364ad9646a05fc8a30ba00",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-grok-build-tui.md",
+       "title": "AgentMemory for Grok Build TUI"
+      }
+     ],
+     "sha256": "e915ac4902ef7eeb2aa0373a46f91d01d5d93ec4a3364ad9646a05fc8a30ba00",
+     "url": "https://www.agent-memory.dev/agents/grok-build-tui.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/hermes": {
+     "built": "5d1af42d383558540489a772cd1c3fc5044b2b78fb83eae8756d6fb98f23bc73",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-hermes.md",
+       "title": "AgentMemory for Hermes"
+      }
+     ],
+     "sha256": "5d1af42d383558540489a772cd1c3fc5044b2b78fb83eae8756d6fb98f23bc73",
+     "url": "https://www.agent-memory.dev/agents/hermes.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/ibm-bob": {
+     "built": "fb4d3df627cb8c5f5b47f733081ada3b7cbc43c384ae9d5dfc0f411ecca8c183",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-ibm-bob.md",
+       "title": "AgentMemory for IBM Bob"
+      }
+     ],
+     "sha256": "fb4d3df627cb8c5f5b47f733081ada3b7cbc43c384ae9d5dfc0f411ecca8c183",
+     "url": "https://www.agent-memory.dev/agents/ibm-bob.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/jan": {
+     "built": "d1fc83d30d3c1c09a2684038298c0a5f0e9f5d4cd22125fed8c88ef6acb77730",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-jan.md",
+       "title": "AgentMemory for Jan"
+      }
+     ],
+     "sha256": "d1fc83d30d3c1c09a2684038298c0a5f0e9f5d4cd22125fed8c88ef6acb77730",
+     "url": "https://www.agent-memory.dev/agents/jan.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/junie": {
+     "built": "80ce012c42a0c6116483117731d03dd80fc711bca3ff92fdf99af0b3ee527a9f",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-junie.md",
+       "title": "AgentMemory for Junie"
+      }
+     ],
+     "sha256": "80ce012c42a0c6116483117731d03dd80fc711bca3ff92fdf99af0b3ee527a9f",
+     "url": "https://www.agent-memory.dev/agents/junie.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/kilo-code": {
+     "built": "0a49c16fbbcb9cf3cc7cf476a03ae01d50d00c06f1d6cd291ad93f75e11f3157",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-kilo-code.md",
+       "title": "AgentMemory for Kilo Code"
+      }
+     ],
+     "sha256": "0a49c16fbbcb9cf3cc7cf476a03ae01d50d00c06f1d6cd291ad93f75e11f3157",
+     "url": "https://www.agent-memory.dev/agents/kilo-code.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/kimi-code-cli": {
+     "built": "a0b8c42307942b779c79b7f25691e14f53f7ec04ec4eaff91043c364ce8ca6dd",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-kimi-code-cli.md",
+       "title": "AgentMemory for Kimi Code CLI"
+      }
+     ],
+     "sha256": "a0b8c42307942b779c79b7f25691e14f53f7ec04ec4eaff91043c364ce8ca6dd",
+     "url": "https://www.agent-memory.dev/agents/kimi-code-cli.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/kiro": {
+     "built": "c55003ed8f7323d0a5c27dc0bb22602440e58acce9d7f9e1301730f9388383fd",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-kiro.md",
+       "title": "AgentMemory for Kiro"
+      }
+     ],
+     "sha256": "c55003ed8f7323d0a5c27dc0bb22602440e58acce9d7f9e1301730f9388383fd",
+     "url": "https://www.agent-memory.dev/agents/kiro.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/lm-studio": {
+     "built": "805461a477e64732840bc48718c0d2748cb58b031e6ac3d453d665c299dd4379",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-lm-studio.md",
+       "title": "AgentMemory for LM Studio"
+      }
+     ],
+     "sha256": "805461a477e64732840bc48718c0d2748cb58b031e6ac3d453d665c299dd4379",
+     "url": "https://www.agent-memory.dev/agents/lm-studio.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/mistral-vibe": {
+     "built": "2ffee31a04d3a4cc98287b78001dc9655a1aa3a70029d0b70779f06bcc73f0c2",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-mistral-vibe.md",
+       "title": "AgentMemory for Mistral Vibe"
+      }
+     ],
+     "sha256": "2ffee31a04d3a4cc98287b78001dc9655a1aa3a70029d0b70779f06bcc73f0c2",
+     "url": "https://www.agent-memory.dev/agents/mistral-vibe.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/neovate-code": {
+     "built": "94013be143be2b1498991a7ab748a44777927188d13f69224cb5d8092cd68a53",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-neovate-code.md",
+       "title": "AgentMemory for Neovate Code"
+      }
+     ],
+     "sha256": "94013be143be2b1498991a7ab748a44777927188d13f69224cb5d8092cd68a53",
+     "url": "https://www.agent-memory.dev/agents/neovate-code.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/omp": {
+     "built": "d9e07f4b8e0b78a87704c9a161b30f0ac99589bb1f263fd03761d28fbcfc4130",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-omp.md",
+       "title": "AgentMemory for Oh My Pi"
+      }
+     ],
+     "sha256": "d9e07f4b8e0b78a87704c9a161b30f0ac99589bb1f263fd03761d28fbcfc4130",
+     "url": "https://www.agent-memory.dev/agents/omp.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/openclaw": {
+     "built": "d4f2d36c3a8a9d6735de9cb94e153e8ef02d36317080447d2a8a5ca20303177a",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-openclaw.md",
+       "title": "AgentMemory for OpenClaw"
+      }
+     ],
+     "sha256": "d4f2d36c3a8a9d6735de9cb94e153e8ef02d36317080447d2a8a5ca20303177a",
+     "url": "https://www.agent-memory.dev/agents/openclaw.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/opencode": {
+     "built": "aaaca086c421dbc2efd694f7ccbd0f906d2079119c1cdd0869f01376c9d742ec",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-opencode.md",
+       "title": "AgentMemory for OpenCode"
+      }
+     ],
+     "sha256": "aaaca086c421dbc2efd694f7ccbd0f906d2079119c1cdd0869f01376c9d742ec",
+     "url": "https://www.agent-memory.dev/agents/opencode.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/openhands-cli": {
+     "built": "24d59e6a86b51f43cc5bb1394abe259b3baf583e67510f1a99d9d5af59c5f321",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-openhands-cli.md",
+       "title": "AgentMemory for OpenHands CLI"
+      }
+     ],
+     "sha256": "24d59e6a86b51f43cc5bb1394abe259b3baf583e67510f1a99d9d5af59c5f321",
+     "url": "https://www.agent-memory.dev/agents/openhands-cli.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/openhuman": {
+     "built": "d790312774cfed74d9fcbc009f7167c101097ab5160e90887a1bd7e19a8f7418",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-openhuman.md",
+       "title": "AgentMemory for OpenHuman"
+      }
+     ],
+     "sha256": "d790312774cfed74d9fcbc009f7167c101097ab5160e90887a1bd7e19a8f7418",
+     "url": "https://www.agent-memory.dev/agents/openhuman.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/orca": {
+     "built": "7f5c535f39cfea05a6eb19ec07cdff42650e18f551f17c3bf9bb34562965eef0",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-orca.md",
+       "title": "AgentMemory for Orca"
+      }
+     ],
+     "sha256": "7f5c535f39cfea05a6eb19ec07cdff42650e18f551f17c3bf9bb34562965eef0",
+     "url": "https://www.agent-memory.dev/agents/orca.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/pi": {
+     "built": "9c7ffc835a95eee1e61b0afda7c35e1e5750b2f19658184d761799b7d5af6ac3",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-pi.md",
+       "title": "AgentMemory for pi"
+      }
+     ],
+     "sha256": "9c7ffc835a95eee1e61b0afda7c35e1e5750b2f19658184d761799b7d5af6ac3",
+     "url": "https://www.agent-memory.dev/agents/pi.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/pochi": {
+     "built": "03bde048fb79da8b536f67025d1e6c401e83f0c77109efc96dc950e91e9a80e0",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-pochi.md",
+       "title": "AgentMemory for Pochi"
+      }
+     ],
+     "sha256": "03bde048fb79da8b536f67025d1e6c401e83f0c77109efc96dc950e91e9a80e0",
+     "url": "https://www.agent-memory.dev/agents/pochi.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/qoder-cli": {
+     "built": "008a75332ec8af1129a3248dcc879b6022d037485f99d4ce5509e91c3e065741",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-qoder-cli.md",
+       "title": "AgentMemory for Qoder CLI"
+      }
+     ],
+     "sha256": "008a75332ec8af1129a3248dcc879b6022d037485f99d4ce5509e91c3e065741",
+     "url": "https://www.agent-memory.dev/agents/qoder-cli.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/qwen": {
+     "built": "5da845bebf94a7337e209ec1e5fd4ff486f0df22e7302d5c0c9d47a3f70584fa",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-qwen.md",
+       "title": "AgentMemory for Qwen Code"
+      }
+     ],
+     "sha256": "5da845bebf94a7337e209ec1e5fd4ff486f0df22e7302d5c0c9d47a3f70584fa",
+     "url": "https://www.agent-memory.dev/agents/qwen.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/roo-code": {
+     "built": "5e089f418f2767fce4d4e00c7b22972a246a477ecce5fb9b5dea06aec5ce61c7",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-roo-code.md",
+       "title": "AgentMemory for Roo Code"
+      }
+     ],
+     "sha256": "5e089f418f2767fce4d4e00c7b22972a246a477ecce5fb9b5dea06aec5ce61c7",
+     "url": "https://www.agent-memory.dev/agents/roo-code.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/rovo-dev-cli": {
+     "built": "c904d8b9b26e82a72c22de33c856a7916d506d19f35f1926cd5081bafe5a1829",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-rovo-dev-cli.md",
+       "title": "AgentMemory for Rovo Dev CLI"
+      }
+     ],
+     "sha256": "c904d8b9b26e82a72c22de33c856a7916d506d19f35f1926cd5081bafe5a1829",
+     "url": "https://www.agent-memory.dev/agents/rovo-dev-cli.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/tabnine-cli": {
+     "built": "771cf15b378ac33cbf2fda32820ba5021be9f61bd4f5e7eab77cc7c54ce0b886",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-tabnine-cli.md",
+       "title": "AgentMemory for Tabnine CLI"
+      }
+     ],
+     "sha256": "771cf15b378ac33cbf2fda32820ba5021be9f61bd4f5e7eab77cc7c54ce0b886",
+     "url": "https://www.agent-memory.dev/agents/tabnine-cli.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/trae": {
+     "built": "640a4cc074740564704f123a9a0284a71234b7f0494f11a3eba63cdbb1059ada",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-trae.md",
+       "title": "AgentMemory for TRAE"
+      }
+     ],
+     "sha256": "640a4cc074740564704f123a9a0284a71234b7f0494f11a3eba63cdbb1059ada",
+     "url": "https://www.agent-memory.dev/agents/trae.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/vs-code": {
+     "built": "66b6721e1304ca2c6fd8f9b0f6848962419d73210cd5d86cb62657073f59e9aa",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-vs-code.md",
+       "title": "AgentMemory for VS Code"
+      }
+     ],
+     "sha256": "66b6721e1304ca2c6fd8f9b0f6848962419d73210cd5d86cb62657073f59e9aa",
+     "url": "https://www.agent-memory.dev/agents/vs-code.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/warp": {
+     "built": "368658a625fa1d24840c88230f4dc395a66a7ff4f23be829cf4b4c4facd0293c",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-warp.md",
+       "title": "AgentMemory for Warp"
+      }
+     ],
+     "sha256": "368658a625fa1d24840c88230f4dc395a66a7ff4f23be829cf4b4c4facd0293c",
+     "url": "https://www.agent-memory.dev/agents/warp.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/xum": {
+     "built": "31276dec169da6d97df053ddc1978bc7ca6397266d477499c043df3ee9abdba0",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-xum.md",
+       "title": "AgentMemory for Xum"
+      }
+     ],
+     "sha256": "31276dec169da6d97df053ddc1978bc7ca6397266d477499c043df3ee9abdba0",
+     "url": "https://www.agent-memory.dev/agents/xum.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/zed": {
+     "built": "c1014cbad581279dac14f8fa52610e5a6dee8f43eb10741977905847a79ba757",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-zed.md",
+       "title": "AgentMemory for Zed"
+      }
+     ],
+     "sha256": "c1014cbad581279dac14f8fa52610e5a6dee8f43eb10741977905847a79ba757",
+     "url": "https://www.agent-memory.dev/agents/zed.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "agents/zencoder": {
+     "built": "1536368510da5a5013afe75c002981a43069ea72a9e988a02c7d9882df9f7dce",
+     "outputs": [
+      {
+       "path": "agentmemory-site/agents/agentmemory-site-agents-zencoder.md",
+       "title": "AgentMemory for Zencoder"
+      }
+     ],
+     "sha256": "1536368510da5a5013afe75c002981a43069ea72a9e988a02c7d9882df9f7dce",
+     "url": "https://www.agent-memory.dev/agents/zencoder.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "benchmarks": {
+     "built": "9e55193c6b53ae9cde877eec65d2270ae7b2ac7538958834a2b92efd512c6f4e",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-benchmarks.md",
+       "title": "Agent memory benchmarks"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-benchmarks-2.md",
+       "title": "Agent memory benchmarks: Exact answers"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-benchmarks-3.md",
+       "title": "Agent memory benchmarks: Inside a search"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-benchmarks-4.md",
+       "title": "Agent memory benchmarks: Methods and earlier runs (cont. 2)"
+      }
+     ],
+     "sha256": "9e55193c6b53ae9cde877eec65d2270ae7b2ac7538958834a2b92efd512c6f4e",
+     "url": "https://www.agent-memory.dev/benchmarks",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "changelog": {
+     "built": "1970f377af8d1269657a004ac583a8f92fdcc9a61b3dd70ea3505583e7a8680e",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog.md",
+       "title": "Changelog"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-2.md",
+       "title": "Changelog: Upgrade notes"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-3.md",
+       "title": "Changelog: Upgrade notes"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-4.md",
+       "title": "Changelog: Upgrade notes (cont. 2)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-5.md",
+       "title": "Changelog: Fixed"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-6.md",
+       "title": "Changelog: Fixed (cont. 2)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-7.md",
+       "title": "Changelog: Upgrade notes"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-8.md",
+       "title": "Changelog: Fixed"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-9.md",
+       "title": "Changelog: Fixed (cont. 2)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-10.md",
+       "title": "Changelog: Infrastructure"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-11.md",
+       "title": "Changelog: Fixed"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-12.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-13.md",
+       "title": "Changelog: Fixed (cont. 1)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-14.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-15.md",
+       "title": "Changelog: Fixed (cont. 1)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-16.md",
+       "title": "Changelog: Breaking changes"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-17.md",
+       "title": "Changelog: What happens on the first start"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-18.md",
+       "title": "Changelog: Added (cont. 1)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-19.md",
+       "title": "Changelog: Added (cont. 3)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-20.md",
+       "title": "Changelog: Security"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-21.md",
+       "title": "Changelog: Docs and internal"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-22.md",
+       "title": "Changelog: Added"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-23.md",
+       "title": "Changelog: Added (cont. 3)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-24.md",
+       "title": "Changelog: Added (cont. 5)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-25.md",
+       "title": "Changelog: Fixed (cont. 2)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-26.md",
+       "title": "Changelog: Fixed (cont. 4)"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-27.md",
+       "title": "Changelog: Fixed"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-28.md",
+       "title": "Changelog: Docs"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-changelog-29.md",
+       "title": "Changelog: v0.9.26"
+      }
+     ],
+     "sha256": "1970f377af8d1269657a004ac583a8f92fdcc9a61b3dd70ea3505583e7a8680e",
+     "url": "https://www.agent-memory.dev/changelog",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "contact": {
+     "built": "2027dc81afc97e5f58961849c5cba45709da696a914d9651ff908012ec4c4510",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-contact.md",
+       "title": "Contact"
+      }
+     ],
+     "sha256": "2027dc81afc97e5f58961849c5cba45709da696a914d9651ff908012ec4c4510",
+     "url": "https://www.agent-memory.dev/contact",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
     "docs": {
-     "built": "d45fdd7734b8158eba94f7c5286fc063adc393c4fd6194d0d64154ba0944b9c5",
+     "built": "29c8085589881e30df49fed99227ae526dfe32c6304e5dc17976cf760432596b",
      "outputs": [
       {
        "path": "agentmemory-site/general/agentmemory-site-docs.md",
@@ -2517,24 +3429,24 @@
        "title": "AgentMemory: Capture, store, recall"
       }
      ],
-     "sha256": "d45fdd7734b8158eba94f7c5286fc063adc393c4fd6194d0d64154ba0944b9c5",
+     "sha256": "29c8085589881e30df49fed99227ae526dfe32c6304e5dc17976cf760432596b",
      "url": "https://www.agent-memory.dev/docs/index.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/actions": {
-     "built": "2ee08ee149024533c0d92a9ecd39ff31cb01fa63a7f410631357dd4f69c50876",
+     "built": "3aa462f136abbfb808070e456017397a2bbd2dd67f78a83f0b9fdabeb6536898",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-actions.md",
        "title": "Actions"
       }
      ],
-     "sha256": "2ee08ee149024533c0d92a9ecd39ff31cb01fa63a7f410631357dd4f69c50876",
+     "sha256": "3aa462f136abbfb808070e456017397a2bbd2dd67f78a83f0b9fdabeb6536898",
      "url": "https://www.agent-memory.dev/docs/actions.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/data/export": {
-     "built": "0ae64de445149ed1dba79732e6c0925b00179d4d34673b464969b9e249904226",
+     "built": "7136e165d2f5d584543e32d0e1207bd197020e04ebce21b58bd0ef0cd617815e",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-data-export.md",
@@ -2545,12 +3457,12 @@
        "title": "Export data: OpenAPI"
       }
      ],
-     "sha256": "0ae64de445149ed1dba79732e6c0925b00179d4d34673b464969b9e249904226",
+     "sha256": "7136e165d2f5d584543e32d0e1207bd197020e04ebce21b58bd0ef0cd617815e",
      "url": "https://www.agent-memory.dev/docs/api-reference/data/export.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/data/forget": {
-     "built": "2793c4dd9c21616827fa52570edc2476dd8adb9db73305e9ab1408eb02bb6f11",
+     "built": "cdbc00ca832af0eeb0b037f34da49b00fedf38f6267468e5a77a9cd8c1ab4ca5",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-data-forget.md",
@@ -2561,12 +3473,12 @@
        "title": "Delete memories or observations: OpenAPI"
       }
      ],
-     "sha256": "2793c4dd9c21616827fa52570edc2476dd8adb9db73305e9ab1408eb02bb6f11",
+     "sha256": "cdbc00ca832af0eeb0b037f34da49b00fedf38f6267468e5a77a9cd8c1ab4ca5",
      "url": "https://www.agent-memory.dev/docs/api-reference/data/forget.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/data/import": {
-     "built": "da2feae02f1605532ed79289fca2ad473acc3127fa7c49cdaff31b52a6527925",
+     "built": "8c6ec516599373abe1d457db04ea4cd4dab1dac270b0fd425f445643738b574f",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-data-import.md",
@@ -2577,12 +3489,12 @@
        "title": "Import data: OpenAPI"
       }
      ],
-     "sha256": "da2feae02f1605532ed79289fca2ad473acc3127fa7c49cdaff31b52a6527925",
+     "sha256": "8c6ec516599373abe1d457db04ea4cd4dab1dac270b0fd425f445643738b574f",
      "url": "https://www.agent-memory.dev/docs/api-reference/data/import.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/health/health": {
-     "built": "d97034fb32d5ca3fa98f4781568b844a2cb0f77f988c8a38571259fcb38a3deb",
+     "built": "248cffcc8f0f31d538220f0fd1152d7b08dcf1cac81125094de783662fb8a009",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-health-health.md",
@@ -2593,12 +3505,12 @@
        "title": "Get health: OpenAPI"
       }
      ],
-     "sha256": "d97034fb32d5ca3fa98f4781568b844a2cb0f77f988c8a38571259fcb38a3deb",
+     "sha256": "248cffcc8f0f31d538220f0fd1152d7b08dcf1cac81125094de783662fb8a009",
      "url": "https://www.agent-memory.dev/docs/api-reference/health/health.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/health/livez": {
-     "built": "8d6898702b5d31c79c571b475a8b5a25b532bbe24ba1da5d4694ab7bd0b53424",
+     "built": "9c93477c7de249d0d9fc8ca40c597991b39f63eacb6ad690962b1b01c5ba5e80",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-health-livez.md",
@@ -2609,12 +3521,12 @@
        "title": "Check liveness: OpenAPI"
       }
      ],
-     "sha256": "8d6898702b5d31c79c571b475a8b5a25b532bbe24ba1da5d4694ab7bd0b53424",
+     "sha256": "9c93477c7de249d0d9fc8ca40c597991b39f63eacb6ad690962b1b01c5ba5e80",
      "url": "https://www.agent-memory.dev/docs/api-reference/health/livez.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/lessons/save": {
-     "built": "f2be58760ec6c34a51144f9dea526a9c0f4edb8096dd1a37314c2646d2bc7540",
+     "built": "7daa1cd7960a7ed6fcec0e54e7ad67c70926cdaf0175b3a538bab7bce1642b77",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-lessons-save.md",
@@ -2625,12 +3537,12 @@
        "title": "Save a lesson: OpenAPI"
       }
      ],
-     "sha256": "f2be58760ec6c34a51144f9dea526a9c0f4edb8096dd1a37314c2646d2bc7540",
+     "sha256": "7daa1cd7960a7ed6fcec0e54e7ad67c70926cdaf0175b3a538bab7bce1642b77",
      "url": "https://www.agent-memory.dev/docs/api-reference/lessons/save.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/lessons/search": {
-     "built": "b8e8aa6b8f4dc880f2673e6f52b9085ada2500632be94cf308792967ea79e562",
+     "built": "0752835d43b9432486530b6111613d463232c3dc2d5f65a04a4459db44d752f1",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-lessons-search.md",
@@ -2641,12 +3553,12 @@
        "title": "Search lessons: OpenAPI"
       }
      ],
-     "sha256": "b8e8aa6b8f4dc880f2673e6f52b9085ada2500632be94cf308792967ea79e562",
+     "sha256": "0752835d43b9432486530b6111613d463232c3dc2d5f65a04a4459db44d752f1",
      "url": "https://www.agent-memory.dev/docs/api-reference/lessons/search.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/memories/get": {
-     "built": "94eaaa1feea3a226a27f7aeb301607617704d2a2ee952d06b5a9f72e8693f8fb",
+     "built": "9a3c463242b2d9bdc251803a7591400a8003b873dbac572d256cc47817545b8b",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-memories-get.md",
@@ -2657,12 +3569,12 @@
        "title": "Get a memory: OpenAPI"
       }
      ],
-     "sha256": "94eaaa1feea3a226a27f7aeb301607617704d2a2ee952d06b5a9f72e8693f8fb",
+     "sha256": "9a3c463242b2d9bdc251803a7591400a8003b873dbac572d256cc47817545b8b",
      "url": "https://www.agent-memory.dev/docs/api-reference/memories/get.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/memories/list": {
-     "built": "37ae25402de213865509b73d95d0bd01667dcd7c0609aefa4952784c4131afc2",
+     "built": "eb7dc23972ac78cf27ae07284c7f79ab6510fc20e120d787c777d02004bdb329",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-memories-list.md",
@@ -2673,12 +3585,12 @@
        "title": "List memories: OpenAPI"
       }
      ],
-     "sha256": "37ae25402de213865509b73d95d0bd01667dcd7c0609aefa4952784c4131afc2",
+     "sha256": "eb7dc23972ac78cf27ae07284c7f79ab6510fc20e120d787c777d02004bdb329",
      "url": "https://www.agent-memory.dev/docs/api-reference/memories/list.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/memories/remember": {
-     "built": "ac70890a8cc7d804140dbd9099459051dd685ace5dc9e2dff9692c650fa67a5b",
+     "built": "aa8f5fc76763fe084e1c76ac0ecea56f9b90969093c4ba5fd61defaa01de09e1",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-memories-remember.md",
@@ -2689,12 +3601,12 @@
        "title": "Save a memory: OpenAPI"
       }
      ],
-     "sha256": "ac70890a8cc7d804140dbd9099459051dd685ace5dc9e2dff9692c650fa67a5b",
+     "sha256": "aa8f5fc76763fe084e1c76ac0ecea56f9b90969093c4ba5fd61defaa01de09e1",
      "url": "https://www.agent-memory.dev/docs/api-reference/memories/remember.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/search/context": {
-     "built": "787e86d4b9bae0d9274426782f64e8fdf219b6881373e4af9bbf24541c283636",
+     "built": "595a6e1f1dab74461d7048d9c15a29f55b4748ab776f014608c4f8f714266117",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-search-context.md",
@@ -2705,12 +3617,12 @@
        "title": "Build context: OpenAPI"
       }
      ],
-     "sha256": "787e86d4b9bae0d9274426782f64e8fdf219b6881373e4af9bbf24541c283636",
+     "sha256": "595a6e1f1dab74461d7048d9c15a29f55b4748ab776f014608c4f8f714266117",
      "url": "https://www.agent-memory.dev/docs/api-reference/search/context.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/search/search": {
-     "built": "80059529a882ee096b580e68bd91484daf1521d748eeb958631be2e1d3eecf48",
+     "built": "877c422010afb42b2e5ef29fbf626b23b995a02cb989d370eefdc80bb3a2c1ca",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-search-search.md",
@@ -2721,12 +3633,12 @@
        "title": "Search memory: OpenAPI"
       }
      ],
-     "sha256": "80059529a882ee096b580e68bd91484daf1521d748eeb958631be2e1d3eecf48",
+     "sha256": "877c422010afb42b2e5ef29fbf626b23b995a02cb989d370eefdc80bb3a2c1ca",
      "url": "https://www.agent-memory.dev/docs/api-reference/search/search.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/search/smart-search": {
-     "built": "0c46a2f727b69e2419bab8711ff495d129c38daea1aa7f50e54cafc010983df9",
+     "built": "99825c7486e1befee00c52e39ebfc0899b47db4f6b7c5d672a2a688b0104038b",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-search-smart-search.md",
@@ -2737,12 +3649,12 @@
        "title": "Smart search: OpenAPI"
       }
      ],
-     "sha256": "0c46a2f727b69e2419bab8711ff495d129c38daea1aa7f50e54cafc010983df9",
+     "sha256": "99825c7486e1befee00c52e39ebfc0899b47db4f6b7c5d672a2a688b0104038b",
      "url": "https://www.agent-memory.dev/docs/api-reference/search/smart-search.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/sessions/end": {
-     "built": "73305e340e42606fef6e14f3f461f00864e3e37e830e31187f42c0ec04b63c4a",
+     "built": "01e0ac10a6bc79aadf66b2bdcc9f1ba5ccf32c8ae63466c6261fb4a2f775d5c8",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-sessions-end.md",
@@ -2753,12 +3665,12 @@
        "title": "End a session: OpenAPI"
       }
      ],
-     "sha256": "73305e340e42606fef6e14f3f461f00864e3e37e830e31187f42c0ec04b63c4a",
+     "sha256": "01e0ac10a6bc79aadf66b2bdcc9f1ba5ccf32c8ae63466c6261fb4a2f775d5c8",
      "url": "https://www.agent-memory.dev/docs/api-reference/sessions/end.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/sessions/list": {
-     "built": "72688392a1c3defc7c3e9dba79b32f1236a375f76120a31d6a56b196954963a8",
+     "built": "c3144873ee10e11075f7abea02aec1985cf2d25d29b21644242e8b131f8a5201",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-sessions-list.md",
@@ -2769,12 +3681,12 @@
        "title": "List sessions: OpenAPI"
       }
      ],
-     "sha256": "72688392a1c3defc7c3e9dba79b32f1236a375f76120a31d6a56b196954963a8",
+     "sha256": "c3144873ee10e11075f7abea02aec1985cf2d25d29b21644242e8b131f8a5201",
      "url": "https://www.agent-memory.dev/docs/api-reference/sessions/list.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/sessions/observe": {
-     "built": "80f0840d887fd680c1df1f551e4a069a51683a97cbd1d050bb03b7d1659480a9",
+     "built": "cfcef4372387529934dd1b59b3faef78e982dbb8d86aefedd4c93811b98ec39f",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-sessions-observe.md",
@@ -2785,12 +3697,12 @@
        "title": "Record an observation: OpenAPI"
       }
      ],
-     "sha256": "80f0840d887fd680c1df1f551e4a069a51683a97cbd1d050bb03b7d1659480a9",
+     "sha256": "cfcef4372387529934dd1b59b3faef78e982dbb8d86aefedd4c93811b98ec39f",
      "url": "https://www.agent-memory.dev/docs/api-reference/sessions/observe.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/api-reference/sessions/start": {
-     "built": "0730ff503609daa1a9d4ae9b0267a407570b77fc3be35bb38e63411719c64499",
+     "built": "53de175d9b0de0e5b1cb737454952a49348e489c56b4c4bd1832ac3f08b69c01",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-api-reference-sessions-start.md",
@@ -2801,12 +3713,12 @@
        "title": "Start a session: OpenAPI"
       }
      ],
-     "sha256": "0730ff503609daa1a9d4ae9b0267a407570b77fc3be35bb38e63411719c64499",
+     "sha256": "53de175d9b0de0e5b1cb737454952a49348e489c56b4c4bd1832ac3f08b69c01",
      "url": "https://www.agent-memory.dev/docs/api-reference/sessions/start.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/changelog/overview": {
-     "built": "60d244028b6c538ad5c4d743206ed44bdc24f2daceee9653c34408946a9a4b06",
+     "built": "9737d2ce50138aa65047fb4ea7bcf7b650abaa1c231e1c3207724c43cb3b72dd",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-changelog-overview.md",
@@ -2814,11 +3726,11 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-changelog-overview-2.md",
-       "title": "agentmemory changelog and release notes: agentmemory changelog and release notes (continued 2)"
+       "title": "agentmemory changelog and release notes: agentmemory changelog and release notes (continued 3)"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-changelog-overview-3.md",
-       "title": "agentmemory changelog and release notes: New features"
+       "title": "agentmemory changelog and release notes: Bug fixes"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-changelog-overview-4.md",
@@ -2830,15 +3742,15 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-changelog-overview-6.md",
-       "title": "agentmemory changelog and release notes: Bug fixes"
+       "title": "agentmemory changelog and release notes: Upgrade notes"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-changelog-overview-7.md",
-       "title": "agentmemory changelog and release notes: New features"
+       "title": "agentmemory changelog and release notes: Bug fixes"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-changelog-overview-8.md",
-       "title": "agentmemory changelog and release notes: Packages"
+       "title": "agentmemory changelog and release notes: Known issues"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-changelog-overview-9.md",
@@ -2870,19 +3782,15 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-changelog-overview-16.md",
-       "title": "agentmemory changelog and release notes: Upgrade notes"
-      },
-      {
-       "path": "agentmemory-site/docs/agentmemory-site-docs-changelog-overview-17.md",
-       "title": "agentmemory changelog and release notes: New features"
+       "title": "agentmemory changelog and release notes: Security"
       }
      ],
-     "sha256": "60d244028b6c538ad5c4d743206ed44bdc24f2daceee9653c34408946a9a4b06",
+     "sha256": "9737d2ce50138aa65047fb4ea7bcf7b650abaa1c231e1c3207724c43cb3b72dd",
      "url": "https://www.agent-memory.dev/docs/changelog/overview.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/cli": {
-     "built": "4a08da69613cb085ed0c71afde474159035fda2aa3aae480777c03870b47612b",
+     "built": "a5afbbedde85f2915a482107ed3ab75cd72f009a6d7c2c35940adb418ac533c5",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-cli.md",
@@ -2893,12 +3801,12 @@
        "title": "CLI: Environment"
       }
      ],
-     "sha256": "4a08da69613cb085ed0c71afde474159035fda2aa3aae480777c03870b47612b",
+     "sha256": "a5afbbedde85f2915a482107ed3ab75cd72f009a6d7c2c35940adb418ac533c5",
      "url": "https://www.agent-memory.dev/docs/cli.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/configuration": {
-     "built": "2227badadd9d3bc37b227c010f4445dcc83307ec1ed963814772584a25c5778a",
+     "built": "df1fbbf4619335dd66411a400bdeceb650aabfa337ec14661edfb47a02a6d1a2",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-configuration.md",
@@ -2910,27 +3818,31 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-configuration-3.md",
-       "title": "Configuration: Auth"
+       "title": "Configuration: Embedding provider"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-configuration-4.md",
-       "title": "Configuration: Behavior flags"
+       "title": "Configuration: Search tuning"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-configuration-5.md",
-       "title": "Configuration: Storage and durability"
+       "title": "Configuration: Capture"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-configuration-6.md",
-       "title": "Configuration: Ports and engine"
+       "title": "Configuration: CLI and runtime knobs"
+      },
+      {
+       "path": "agentmemory-site/docs/agentmemory-site-docs-configuration-7.md",
+       "title": "Configuration: Bridges"
       }
      ],
-     "sha256": "2227badadd9d3bc37b227c010f4445dcc83307ec1ed963814772584a25c5778a",
+     "sha256": "df1fbbf4619335dd66411a400bdeceb650aabfa337ec14661edfb47a02a6d1a2",
      "url": "https://www.agent-memory.dev/docs/configuration.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/connectors": {
-     "built": "b782826bb7145d9bfe72110a1006b1f9fb4c6c6e9b16a215b44eab47f6e70955",
+     "built": "90bff468743077a25929c3f3e7d98e77ab3d8af4379042338316294e0704b255",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-connectors.md",
@@ -2942,31 +3854,31 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-connectors-3.md",
-       "title": "Connectors: Available adapters"
+       "title": "Connectors: Available adapters (cont. 1)"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-connectors-4.md",
-       "title": "Connectors: Available adapters (cont. 2)"
+       "title": "Connectors: Available adapters (cont. 3)"
       }
      ],
-     "sha256": "b782826bb7145d9bfe72110a1006b1f9fb4c6c6e9b16a215b44eab47f6e70955",
+     "sha256": "90bff468743077a25929c3f3e7d98e77ab3d8af4379042338316294e0704b255",
      "url": "https://www.agent-memory.dev/docs/connectors.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/crystals-and-replay": {
-     "built": "6887752dc492fcaedcd849f7c9c8c1b8994deb3c714cfdd985497e358880a023",
+     "built": "fa469e9a506d581a2de679db2c5b2bf1d4b1f73e0b04de9dba9ade8a05003738",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-crystals-and-replay.md",
        "title": "Crystals and replay"
       }
      ],
-     "sha256": "6887752dc492fcaedcd849f7c9c8c1b8994deb3c714cfdd985497e358880a023",
+     "sha256": "fa469e9a506d581a2de679db2c5b2bf1d4b1f73e0b04de9dba9ade8a05003738",
      "url": "https://www.agent-memory.dev/docs/crystals-and-replay.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/deployment": {
-     "built": "bf154d8191cca2d4970db765a1c7dc3eca89d9474d8d921344a95c51f682628b",
+     "built": "3de1fa386b6763e298773ed7c7f1b0f4749fa53ad19c1197b4e0a5b8de1bfc1d",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-deployment.md",
@@ -2974,7 +3886,7 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-deployment-2.md",
-       "title": "Deployment: Background service (cont. 1)"
+       "title": "Deployment: Background service (cont. 2)"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-deployment-3.md",
@@ -2989,12 +3901,12 @@
        "title": "Deployment: Clean uninstall"
       }
      ],
-     "sha256": "bf154d8191cca2d4970db765a1c7dc3eca89d9474d8d921344a95c51f682628b",
+     "sha256": "3de1fa386b6763e298773ed7c7f1b0f4749fa53ad19c1197b4e0a5b8de1bfc1d",
      "url": "https://www.agent-memory.dev/docs/deployment.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/doctor": {
-     "built": "151cb2adcbd92f2829b42fbdb2eb184d126a6fc1693a46b6626671f196f3f3de",
+     "built": "43202af04cae310e30484fc103728970d525dd9f7c5c63427e33790d875469fe",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-doctor.md",
@@ -3005,12 +3917,12 @@
        "title": "Doctor checks: engine-version-mismatch"
       }
      ],
-     "sha256": "151cb2adcbd92f2829b42fbdb2eb184d126a6fc1693a46b6626671f196f3f3de",
+     "sha256": "43202af04cae310e30484fc103728970d525dd9f7c5c63427e33790d875469fe",
      "url": "https://www.agent-memory.dev/docs/doctor.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/durability": {
-     "built": "0b78c1f7fe7f83059cb121d03c293a9639909cb6a6dcaf35d11ebde1135996f3",
+     "built": "73a5192305070a64df4a5f440987c31ced4888a3a73b30896f93ce2d5ccc5103",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-durability.md",
@@ -3025,12 +3937,12 @@
        "title": "Durability: Health report"
       }
      ],
-     "sha256": "0b78c1f7fe7f83059cb121d03c293a9639909cb6a6dcaf35d11ebde1135996f3",
+     "sha256": "73a5192305070a64df4a5f440987c31ced4888a3a73b30896f93ce2d5ccc5103",
      "url": "https://www.agent-memory.dev/docs/durability.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/exports": {
-     "built": "aa34672c70c1a049316a4f4e888b836073333799bbb7d5258b832459a61d2483",
+     "built": "5cd4f3320b4cc77d9bb2f0de78d37c633e852d96d8b442cc2f70d19bbf03008a",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-exports.md",
@@ -3041,12 +3953,12 @@
        "title": "Exports: Obsidian vault"
       }
      ],
-     "sha256": "aa34672c70c1a049316a4f4e888b836073333799bbb7d5258b832459a61d2483",
+     "sha256": "5cd4f3320b4cc77d9bb2f0de78d37c633e852d96d8b442cc2f70d19bbf03008a",
      "url": "https://www.agent-memory.dev/docs/exports.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/for-agents": {
-     "built": "a65a72ded1566d25f55f22553f1131cd9788088a00d50ad42a3e862e28b5f26e",
+     "built": "2c10aef9a31bce1ec9f6d73d7a2fd2cc16060d07fa74a138eec1f7deb0eb521b",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-for-agents.md",
@@ -3057,36 +3969,36 @@
        "title": "For AI agents: 4. Connect yourself"
       }
      ],
-     "sha256": "a65a72ded1566d25f55f22553f1131cd9788088a00d50ad42a3e862e28b5f26e",
+     "sha256": "2c10aef9a31bce1ec9f6d73d7a2fd2cc16060d07fa74a138eec1f7deb0eb521b",
      "url": "https://www.agent-memory.dev/docs/for-agents.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/governance": {
-     "built": "61987b2e26350f5de6d5be27b1deb5214bdd249d9178189a8434c52bbb707c8e",
+     "built": "9db363c98f0c2ddc4b7e686c6c92b028fdd4a4d53c97a4df874dde90475e8187",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-governance.md",
        "title": "Governance"
       }
      ],
-     "sha256": "61987b2e26350f5de6d5be27b1deb5214bdd249d9178189a8434c52bbb707c8e",
+     "sha256": "9db363c98f0c2ddc4b7e686c6c92b028fdd4a4d53c97a4df874dde90475e8187",
      "url": "https://www.agent-memory.dev/docs/governance.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/guides/capture-modes": {
-     "built": "129f920cef976f0b86a2663b2dd6d2deaf93a1a9484399a7cc31a5b4b67f3328",
+     "built": "2fe97617e86ea6e18f7a894d6b39f58734b29498e605e6bab4b7897aa2288714",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-guides-capture-modes.md",
        "title": "MCP only or hooks"
       }
      ],
-     "sha256": "129f920cef976f0b86a2663b2dd6d2deaf93a1a9484399a7cc31a5b4b67f3328",
+     "sha256": "2fe97617e86ea6e18f7a894d6b39f58734b29498e605e6bab4b7897aa2288714",
      "url": "https://www.agent-memory.dev/docs/guides/capture-modes.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/guides/import-documents": {
-     "built": "0ca11534f3a5ebe982294d330912af09a804ddd5a201a9b267fe907a10730a2f",
+     "built": "3deebe979847dffc0307ad2adeb0c62447b457559486f7476c6d66b9488cc0ef",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-guides-import-documents.md",
@@ -3094,27 +4006,27 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-guides-import-documents-2.md",
-       "title": "Import documents: Things to know"
+       "title": "Import documents: Request fields"
       }
      ],
-     "sha256": "0ca11534f3a5ebe982294d330912af09a804ddd5a201a9b267fe907a10730a2f",
+     "sha256": "3deebe979847dffc0307ad2adeb0c62447b457559486f7476c6d66b9488cc0ef",
      "url": "https://www.agent-memory.dev/docs/guides/import-documents.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/guides/project-context": {
-     "built": "420e37e8badbd88be88125a228729c89509679c95107e207c669bfc12177164d",
+     "built": "1ffb865a1b459b87b4e8489733a09f833112ac0da974bb9c9c81b96d30431f7e",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-guides-project-context.md",
        "title": "Keep project context"
       }
      ],
-     "sha256": "420e37e8badbd88be88125a228729c89509679c95107e207c669bfc12177164d",
+     "sha256": "1ffb865a1b459b87b4e8489733a09f833112ac0da974bb9c9c81b96d30431f7e",
      "url": "https://www.agent-memory.dev/docs/guides/project-context.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/guides/sandboxes": {
-     "built": "05f8637bb75718260662e3c0e6bf1bc567a541a611262a1fabfacf6cddd7a3b1",
+     "built": "f3c8523f52c513d7ebe40f92ff2f5bfb9c534292305c1114e2550ffc3a82aab1",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-guides-sandboxes.md",
@@ -3133,12 +4045,12 @@
        "title": "Agents in sandboxes: Boat"
       }
      ],
-     "sha256": "05f8637bb75718260662e3c0e6bf1bc567a541a611262a1fabfacf6cddd7a3b1",
+     "sha256": "f3c8523f52c513d7ebe40f92ff2f5bfb9c534292305c1114e2550ffc3a82aab1",
      "url": "https://www.agent-memory.dev/docs/guides/sandboxes.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/guides/save-and-recall": {
-     "built": "c61f6c66d9358d5f94e00b0f7d3239532344dbad3b672894c6450644084de311",
+     "built": "4652c211b1a2198f98ff388e2e47517c8fe74bf89ed473ae6a85dbf0ae9ec6ce",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-guides-save-and-recall.md",
@@ -3149,12 +4061,12 @@
        "title": "Save and recall with the API: Save and find a decision (cont. 1)"
       }
      ],
-     "sha256": "c61f6c66d9358d5f94e00b0f7d3239532344dbad3b672894c6450644084de311",
+     "sha256": "4652c211b1a2198f98ff388e2e47517c8fe74bf89ed473ae6a85dbf0ae9ec6ce",
      "url": "https://www.agent-memory.dev/docs/guides/save-and-recall.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/guides/update-memories": {
-     "built": "7de75ede4661c98dda8dc9ab030f4a2cbed5cf29630b7ba039bf67ae78d072b5",
+     "built": "bf38c9854da27d93f33ffb594287f9d7eec50509a040b88bc2e1ef4347b33a84",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-guides-update-memories.md",
@@ -3165,12 +4077,12 @@
        "title": "Update and delete memories: Delete by filter, or delete everything"
       }
      ],
-     "sha256": "7de75ede4661c98dda8dc9ab030f4a2cbed5cf29630b7ba039bf67ae78d072b5",
+     "sha256": "bf38c9854da27d93f33ffb594287f9d7eec50509a040b88bc2e1ef4347b33a84",
      "url": "https://www.agent-memory.dev/docs/guides/update-memories.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/guides/windows": {
-     "built": "cd4db3b1dff063ccf85c7e9996ea52e6414cdefabe3c54b68645f3eea7454a8a",
+     "built": "c5197cc64a392a8a9081f0c143d33ea092cabf4670651377ba1af8adae31ec39",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-guides-windows.md",
@@ -3185,12 +4097,12 @@
        "title": "Windows setup: Manual setup: Antigravity"
       }
      ],
-     "sha256": "cd4db3b1dff063ccf85c7e9996ea52e6414cdefabe3c54b68645f3eea7454a8a",
+     "sha256": "c5197cc64a392a8a9081f0c143d33ea092cabf4670651377ba1af8adae31ec39",
      "url": "https://www.agent-memory.dev/docs/guides/windows.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/how-it-works": {
-     "built": "6fcf07cfdbd762b168f3c3fef1d8e18db89e94057ee4dc12c6b31998a4a55412",
+     "built": "59f8cce697e0ac0f1c4fb1077834c7997b660a1950d868a7b695c4ed6093cefa",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-how-it-works.md",
@@ -3198,15 +4110,15 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-how-it-works-2.md",
-       "title": "How it works: Distillation"
+       "title": "How it works: Recall"
       }
      ],
-     "sha256": "6fcf07cfdbd762b168f3c3fef1d8e18db89e94057ee4dc12c6b31998a4a55412",
+     "sha256": "59f8cce697e0ac0f1c4fb1077834c7997b660a1950d868a7b695c4ed6093cefa",
      "url": "https://www.agent-memory.dev/docs/how-it-works.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/antigravity": {
-     "built": "9385b41e3ff45fe165682c51c3c98780f49455ae6a0db3c4e940cba00bcc197f",
+     "built": "4aaaaa0245629691ed164de28f10b4d7e27ef2c41c2b52bb648105ee51b3143c",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-antigravity.md",
@@ -3214,15 +4126,15 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-antigravity-2.md",
-       "title": "Antigravity: Antigravity (continued 2)"
+       "title": "Antigravity: Antigravity (continued 3)"
       }
      ],
-     "sha256": "9385b41e3ff45fe165682c51c3c98780f49455ae6a0db3c4e940cba00bcc197f",
+     "sha256": "4aaaaa0245629691ed164de28f10b4d7e27ef2c41c2b52bb648105ee51b3143c",
      "url": "https://www.agent-memory.dev/docs/integrations/antigravity.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/claude-code": {
-     "built": "4b5a790a230b19e3954eb7005b2632640a4591d027b63bcce55390449dc6a839",
+     "built": "b0ecae909bf29e2fe9e664ffe05d939f691d478d8c507812933308265b5349af",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-claude-code.md",
@@ -3237,24 +4149,24 @@
        "title": "Claude Code: Capture model (cont. 1)"
       }
      ],
-     "sha256": "4b5a790a230b19e3954eb7005b2632640a4591d027b63bcce55390449dc6a839",
+     "sha256": "b0ecae909bf29e2fe9e664ffe05d939f691d478d8c507812933308265b5349af",
      "url": "https://www.agent-memory.dev/docs/integrations/claude-code.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/cline": {
-     "built": "fda3ab487f2fc372dbca8d9f1ad94d68f087d08e923cd25b452893a6f633bfca",
+     "built": "8b155a1b03331b82629e29ba18a55ec41e51afbca85f652ca8fe5d6e0c7cb91b",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-cline.md",
        "title": "Cline"
       }
      ],
-     "sha256": "fda3ab487f2fc372dbca8d9f1ad94d68f087d08e923cd25b452893a6f633bfca",
+     "sha256": "8b155a1b03331b82629e29ba18a55ec41e51afbca85f652ca8fe5d6e0c7cb91b",
      "url": "https://www.agent-memory.dev/docs/integrations/cline.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/codex": {
-     "built": "d71671d97a646ed71da795ccc43d989af38f5e2dd91b27601a420441d2c8993f",
+     "built": "82e851fbe5bbd8a8a341a584b52d9e9a2541953412e3b412e53dbd55f701621c",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-codex.md",
@@ -3265,12 +4177,12 @@
        "title": "Codex CLI: Codex hook trust and compatibility"
       }
      ],
-     "sha256": "d71671d97a646ed71da795ccc43d989af38f5e2dd91b27601a420441d2c8993f",
+     "sha256": "82e851fbe5bbd8a8a341a584b52d9e9a2541953412e3b412e53dbd55f701621c",
      "url": "https://www.agent-memory.dev/docs/integrations/codex.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/continue": {
-     "built": "6342e095bf7279bc8d7dfe5187eec1c2270c60f7f9d26c6b26563659d346f6ac",
+     "built": "0d8c9a719620840b8966b85ed47ad95a2bfe4eb1d6fa08780007b73816125c68",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-continue.md",
@@ -3281,12 +4193,12 @@
        "title": "Continue: Troubleshooting"
       }
      ],
-     "sha256": "6342e095bf7279bc8d7dfe5187eec1c2270c60f7f9d26c6b26563659d346f6ac",
+     "sha256": "0d8c9a719620840b8966b85ed47ad95a2bfe4eb1d6fa08780007b73816125c68",
      "url": "https://www.agent-memory.dev/docs/integrations/continue.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/copilot-cli": {
-     "built": "2bdd175cbc73d2381798a3b21f277ea21aeb137c97c6e499cce1c6a175ab677f",
+     "built": "659209c3b0a99320133183e8736113edba9831abb4b1a052ad9a4ede7b7f73cb",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-copilot-cli.md",
@@ -3294,15 +4206,15 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-copilot-cli-2.md",
-       "title": "GitHub Copilot CLI: VS Code: local agent sessions"
+       "title": "GitHub Copilot CLI: VS Code: local agent sessions (cont. 1)"
       }
      ],
-     "sha256": "2bdd175cbc73d2381798a3b21f277ea21aeb137c97c6e499cce1c6a175ab677f",
+     "sha256": "659209c3b0a99320133183e8736113edba9831abb4b1a052ad9a4ede7b7f73cb",
      "url": "https://www.agent-memory.dev/docs/integrations/copilot-cli.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/cursor": {
-     "built": "ce0f5e928adff82b70dc91853be1509bd22dd30ff429b6e3ba9019c99c675c05",
+     "built": "f550576608ee91d8e71051e9694f5c08674c54cb0a1c6a4e13f7e65799edd6f9",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-cursor.md",
@@ -3313,60 +4225,60 @@
        "title": "Cursor: What connect writes"
       }
      ],
-     "sha256": "ce0f5e928adff82b70dc91853be1509bd22dd30ff429b6e3ba9019c99c675c05",
+     "sha256": "f550576608ee91d8e71051e9694f5c08674c54cb0a1c6a4e13f7e65799edd6f9",
      "url": "https://www.agent-memory.dev/docs/integrations/cursor.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/devin": {
-     "built": "a467fd108d11bf9aa931b84f777dc3e1e813873bd541d4b22352986ae133aff8",
+     "built": "9a37e48e82629bc2d786da94a5277519222e0d781b115af492e06e0208a0980d",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-devin.md",
        "title": "Devin"
       }
      ],
-     "sha256": "a467fd108d11bf9aa931b84f777dc3e1e813873bd541d4b22352986ae133aff8",
+     "sha256": "9a37e48e82629bc2d786da94a5277519222e0d781b115af492e06e0208a0980d",
      "url": "https://www.agent-memory.dev/docs/integrations/devin.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/droid": {
-     "built": "50eed944893902e2b8886a2a309613945f592c57b233182066bc58ad4465fbbc",
+     "built": "53c4155825556c28eb5f040980ee8dce2533f557bc51f09c8b4e70dc0c4a602f",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-droid.md",
        "title": "Droid"
       }
      ],
-     "sha256": "50eed944893902e2b8886a2a309613945f592c57b233182066bc58ad4465fbbc",
+     "sha256": "53c4155825556c28eb5f040980ee8dce2533f557bc51f09c8b4e70dc0c4a602f",
      "url": "https://www.agent-memory.dev/docs/integrations/droid.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/gemini-cli": {
-     "built": "6df8c69e92cb7e630ed5600aa410fcae1ec8e6d09bda511fed179f11787357b6",
+     "built": "8db6c56ffbf2e84000779d4ab7f9313cdeb7b736db45d86474adae4bc076ea36",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-gemini-cli.md",
        "title": "Gemini CLI"
       }
      ],
-     "sha256": "6df8c69e92cb7e630ed5600aa410fcae1ec8e6d09bda511fed179f11787357b6",
+     "sha256": "8db6c56ffbf2e84000779d4ab7f9313cdeb7b736db45d86474adae4bc076ea36",
      "url": "https://www.agent-memory.dev/docs/integrations/gemini-cli.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/grok-build": {
-     "built": "f45d926671a38dcce8bdcfb5ff89bfd09074a7beda157ef46338c7fcae79cc2e",
+     "built": "b175884a40eca2839fc17049bf520fdf2fcf8c59a0726a55f194e6f643792c34",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-grok-build.md",
        "title": "Grok Build TUI"
       }
      ],
-     "sha256": "f45d926671a38dcce8bdcfb5ff89bfd09074a7beda157ef46338c7fcae79cc2e",
+     "sha256": "b175884a40eca2839fc17049bf520fdf2fcf8c59a0726a55f194e6f643792c34",
      "url": "https://www.agent-memory.dev/docs/integrations/grok-build.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/hermes": {
-     "built": "af42969954af94d29dca111045e63e81ceee6b1945172242497e5952b7b547c9",
+     "built": "3ebf116dd8f4c3b444366ae659479dc0b8eea8d95bf6457c472868f8ee42decb",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-hermes.md",
@@ -3374,51 +4286,51 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-hermes-2.md",
-       "title": "Hermes Agent: Lifecycle and limits"
+       "title": "Hermes Agent: Optional MCP tools and skills"
       }
      ],
-     "sha256": "af42969954af94d29dca111045e63e81ceee6b1945172242497e5952b7b547c9",
+     "sha256": "3ebf116dd8f4c3b444366ae659479dc0b8eea8d95bf6457c472868f8ee42decb",
      "url": "https://www.agent-memory.dev/docs/integrations/hermes.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/kimi-code": {
-     "built": "9bdc7759a9c84303bb63eeffd8c8b05ecd7d9bfe52f5476dd58d6a6c543d2a2a",
+     "built": "fe62f3ccb39c3efd84a7e382cec66952425165d2e14999fd2036c1321e5160ff",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-kimi-code.md",
        "title": "Kimi Code CLI"
       }
      ],
-     "sha256": "9bdc7759a9c84303bb63eeffd8c8b05ecd7d9bfe52f5476dd58d6a6c543d2a2a",
+     "sha256": "fe62f3ccb39c3efd84a7e382cec66952425165d2e14999fd2036c1321e5160ff",
      "url": "https://www.agent-memory.dev/docs/integrations/kimi-code.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/kiro": {
-     "built": "5db2fb5ca8a72d65a6517e0732cfa90357b66260cb0c868e6ea651a23d0dd03e",
+     "built": "83901618b0a55b25b6b3c8a45e93d203de1a5cacccdc9f4a7ce256f54c93b277",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-kiro.md",
        "title": "Kiro"
       }
      ],
-     "sha256": "5db2fb5ca8a72d65a6517e0732cfa90357b66260cb0c868e6ea651a23d0dd03e",
+     "sha256": "83901618b0a55b25b6b3c8a45e93d203de1a5cacccdc9f4a7ce256f54c93b277",
      "url": "https://www.agent-memory.dev/docs/integrations/kiro.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/omp": {
-     "built": "89110d0cf0db6ceeb88e4515470e02ec851903e9d2a1f64a4effc4f2923b60d4",
+     "built": "3924720637e110e7c91e046d477714e271d4f8d4043c2b1c12d067ded2ee3459",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-omp.md",
        "title": "Oh My Pi"
       }
      ],
-     "sha256": "89110d0cf0db6ceeb88e4515470e02ec851903e9d2a1f64a4effc4f2923b60d4",
+     "sha256": "3924720637e110e7c91e046d477714e271d4f8d4043c2b1c12d067ded2ee3459",
      "url": "https://www.agent-memory.dev/docs/integrations/omp.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/openclaw": {
-     "built": "e1141a56d30b9c645951cce2915cfcfc3de1e74bb092f553bca499710209bf3f",
+     "built": "ceaa48a2e7b018b1bce37d6aa9b4cb25ceb11057f1ebb4179e27e2717f1b1801",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-openclaw.md",
@@ -3429,12 +4341,12 @@
        "title": "OpenClaw: Optional full MCP tools"
       }
      ],
-     "sha256": "e1141a56d30b9c645951cce2915cfcfc3de1e74bb092f553bca499710209bf3f",
+     "sha256": "ceaa48a2e7b018b1bce37d6aa9b4cb25ceb11057f1ebb4179e27e2717f1b1801",
      "url": "https://www.agent-memory.dev/docs/integrations/openclaw.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/opencode": {
-     "built": "4bc612f3de4738cae83681bc57f882bb56fab88cdab11d0bd79b250404133737",
+     "built": "5a0da9c6d0f11cc6c20c4ab05c606f28fa526237bd6610067b16bb747d2f56df",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-opencode.md",
@@ -3449,12 +4361,12 @@
        "title": "OpenCode: Troubleshooting"
       }
      ],
-     "sha256": "4bc612f3de4738cae83681bc57f882bb56fab88cdab11d0bd79b250404133737",
+     "sha256": "5a0da9c6d0f11cc6c20c4ab05c606f28fa526237bd6610067b16bb747d2f56df",
      "url": "https://www.agent-memory.dev/docs/integrations/opencode.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/other-mcp-clients": {
-     "built": "0c7b5925c6b639aa067cbffbfe30057a34d9d63f4c7321cb22ed1be12a946237",
+     "built": "0722eda4ed7c82bd5a8716fd9bf03e995f991cb2963f94141c864edcba84ddc1",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-other-mcp-clients.md",
@@ -3469,12 +4381,12 @@
        "title": "Other MCP clients: Connect by URL"
       }
      ],
-     "sha256": "0c7b5925c6b639aa067cbffbfe30057a34d9d63f4c7321cb22ed1be12a946237",
+     "sha256": "0722eda4ed7c82bd5a8716fd9bf03e995f991cb2963f94141c864edcba84ddc1",
      "url": "https://www.agent-memory.dev/docs/integrations/other-mcp-clients.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/pi": {
-     "built": "f8c95a96df961f3a9f0efeee4534b23a3776e38f6e4dc1574c99fb7dbaaf3a29",
+     "built": "e060f83ac5d3754d6bb792e9cc812593c779858be735cb1a23a1426588d81af6",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-pi.md",
@@ -3485,48 +4397,48 @@
        "title": "Pi: Configuration"
       }
      ],
-     "sha256": "f8c95a96df961f3a9f0efeee4534b23a3776e38f6e4dc1574c99fb7dbaaf3a29",
+     "sha256": "e060f83ac5d3754d6bb792e9cc812593c779858be735cb1a23a1426588d81af6",
      "url": "https://www.agent-memory.dev/docs/integrations/pi.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/qwen": {
-     "built": "fb4447090708ffdb46d755a6a3a58f8bf5b1b2a39f5b7f36437ead7322ef12d5",
+     "built": "f11b6f6cce0a6e8ddd04a4470b0d89e28726d89642d4f240b84949b8cecf148b",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-qwen.md",
        "title": "Qwen Code"
       }
      ],
-     "sha256": "fb4447090708ffdb46d755a6a3a58f8bf5b1b2a39f5b7f36437ead7322ef12d5",
+     "sha256": "f11b6f6cce0a6e8ddd04a4470b0d89e28726d89642d4f240b84949b8cecf148b",
      "url": "https://www.agent-memory.dev/docs/integrations/qwen.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/warp": {
-     "built": "5114bd1ee5ee608520d44d675f21c8d62bb899019784a7d49d6ff2c8bc62d5e9",
+     "built": "fa39d7fa6b51c1ef619ff9f89e77d2ee8a50e4a67046a3ddb67a0f2db4309d57",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-warp.md",
        "title": "Warp"
       }
      ],
-     "sha256": "5114bd1ee5ee608520d44d675f21c8d62bb899019784a7d49d6ff2c8bc62d5e9",
+     "sha256": "fa39d7fa6b51c1ef619ff9f89e77d2ee8a50e4a67046a3ddb67a0f2db4309d57",
      "url": "https://www.agent-memory.dev/docs/integrations/warp.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/integrations/zed": {
-     "built": "1c7508ec49a1e1f25a2164fff51a35d17da09a1651545f1f5c6592b73bddae31",
+     "built": "949eead2a0ee9eb1e9f810d5cb7e172a599e9cb348ede4466c84ff857d6a199b",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-integrations-zed.md",
        "title": "Zed"
       }
      ],
-     "sha256": "1c7508ec49a1e1f25a2164fff51a35d17da09a1651545f1f5c6592b73bddae31",
+     "sha256": "949eead2a0ee9eb1e9f810d5cb7e172a599e9cb348ede4466c84ff857d6a199b",
      "url": "https://www.agent-memory.dev/docs/integrations/zed.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/mcp-tools": {
-     "built": "2f6419975b902c049cbc0aba3c69dc33cf098cb3ab9621cc33724f39e8e7730a",
+     "built": "065de8f26aab579561f937b93ddd9aad3cb929584cf6bf121b3c705147b076a3",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-mcp-tools.md",
@@ -3541,28 +4453,24 @@
        "title": "MCP tools: Team and mesh"
       }
      ],
-     "sha256": "2f6419975b902c049cbc0aba3c69dc33cf098cb3ab9621cc33724f39e8e7730a",
+     "sha256": "065de8f26aab579561f937b93ddd9aad3cb929584cf6bf121b3c705147b076a3",
      "url": "https://www.agent-memory.dev/docs/mcp-tools.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/memory-types": {
-     "built": "841d1338c7a453d45a74b0201cbb1707190292d1f77afd3f4a1d0f82c6ade0d4",
+     "built": "83aab0cc822b796dcbaf2382c52ca455076d32f4a6c3ac75b40eca3febe37250",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-memory-types.md",
        "title": "Memory types"
-      },
-      {
-       "path": "agentmemory-site/docs/agentmemory-site-docs-memory-types-2.md",
-       "title": "Memory types: Slots"
       }
      ],
-     "sha256": "841d1338c7a453d45a74b0201cbb1707190292d1f77afd3f4a1d0f82c6ade0d4",
+     "sha256": "83aab0cc822b796dcbaf2382c52ca455076d32f4a6c3ac75b40eca3febe37250",
      "url": "https://www.agent-memory.dev/docs/memory-types.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/models": {
-     "built": "7e21e31c0ee5b6a29db30606b30c69b69742e079eefb79609cd1b1e502122faf",
+     "built": "b2adae874f92768481c7c48a61518984d3abdff5c7778a8220b9f947edf5fbc7",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-models.md",
@@ -3573,24 +4481,24 @@
        "title": "Models: Local LLMs"
       }
      ],
-     "sha256": "7e21e31c0ee5b6a29db30606b30c69b69742e079eefb79609cd1b1e502122faf",
+     "sha256": "b2adae874f92768481c7c48a61518984d3abdff5c7778a8220b9f947edf5fbc7",
      "url": "https://www.agent-memory.dev/docs/models.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/provenance": {
-     "built": "661fb58da3083887389ff7d5e06b8909941bf00467ce0026732b80cea881e3a2",
+     "built": "7016130b58b9d0ff0561474dde6e470c7d7ecbc07dbaecc03d23005a253c773a",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-provenance.md",
        "title": "Provenance"
       }
      ],
-     "sha256": "661fb58da3083887389ff7d5e06b8909941bf00467ce0026732b80cea881e3a2",
+     "sha256": "7016130b58b9d0ff0561474dde6e470c7d7ecbc07dbaecc03d23005a253c773a",
      "url": "https://www.agent-memory.dev/docs/provenance.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/quickstart": {
-     "built": "79b3ea9584651a08de672c643f0dee6fa08017897084adc0226255e89a863073",
+     "built": "fd077923e7826b48b26c384b107d090a16234c471f4ced69ad33a6ff2c4fb9e6",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-quickstart.md",
@@ -3601,12 +4509,12 @@
        "title": "Quickstart: Quickstart (continued 2)"
       }
      ],
-     "sha256": "79b3ea9584651a08de672c643f0dee6fa08017897084adc0226255e89a863073",
+     "sha256": "fd077923e7826b48b26c384b107d090a16234c471f4ced69ad33a6ff2c4fb9e6",
      "url": "https://www.agent-memory.dev/docs/quickstart.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/recall": {
-     "built": "e2a5980bfb33a1959f05783c0a8ba41b459691eeed425498eb6dced6d6949c7b",
+     "built": "14f0685d8ddad3279af4086a6e04eefe5e11fda940ebcd558a68f8c3fe82a0be",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-recall.md",
@@ -3617,12 +4525,12 @@
        "title": "Recall: Projects, branches, and worktrees"
       }
      ],
-     "sha256": "e2a5980bfb33a1959f05783c0a8ba41b459691eeed425498eb6dced6d6949c7b",
+     "sha256": "14f0685d8ddad3279af4086a6e04eefe5e11fda940ebcd558a68f8c3fe82a0be",
      "url": "https://www.agent-memory.dev/docs/recall.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/recipes/deploy": {
-     "built": "c1469647b2e4dea24666d23a7c6aae1bafb63da2c5fb1757473fb4e9cecd8d89",
+     "built": "be609fda6a090a73b2d64e571a3fb0caef83cfbf48b9f5b3d41aa48c66181c71",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-recipes-deploy.md",
@@ -3633,24 +4541,24 @@
        "title": "Self-host and deploy: Fly.io"
       }
      ],
-     "sha256": "c1469647b2e4dea24666d23a7c6aae1bafb63da2c5fb1757473fb4e9cecd8d89",
+     "sha256": "be609fda6a090a73b2d64e571a3fb0caef83cfbf48b9f5b3d41aa48c66181c71",
      "url": "https://www.agent-memory.dev/docs/recipes/deploy.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/recipes/docker": {
-     "built": "d6a73d78a483723dcc0ff0c37432284a4e70d59be7006806fef95296d389678d",
+     "built": "b7ed58d48e8be97483827de4d6e3c75b69ffdd540a8b30f3d39507d988f72897",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-recipes-docker.md",
        "title": "Docker"
       }
      ],
-     "sha256": "d6a73d78a483723dcc0ff0c37432284a4e70d59be7006806fef95296d389678d",
+     "sha256": "b7ed58d48e8be97483827de4d6e3c75b69ffdd540a8b30f3d39507d988f72897",
      "url": "https://www.agent-memory.dev/docs/recipes/docker.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/recipes/fully-local": {
-     "built": "f6b429753ca7e5a87a7fcf21232104e587f3592580cb8fe984faca8ff4a9befc",
+     "built": "8fb8a6ccc0a1c383368cc776d857881e266157cb028d5d602c18c8969e2217ca",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-recipes-fully-local.md",
@@ -3661,48 +4569,52 @@
        "title": "Fully local: Machines without internet access"
       }
      ],
-     "sha256": "f6b429753ca7e5a87a7fcf21232104e587f3592580cb8fe984faca8ff4a9befc",
+     "sha256": "8fb8a6ccc0a1c383368cc776d857881e266157cb028d5d602c18c8969e2217ca",
      "url": "https://www.agent-memory.dev/docs/recipes/fully-local.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/recipes/move-between-machines": {
-     "built": "8720b1a99779314dd5a9089a64043c8f805f346e4d8a4ae74cae21fb4c22d60f",
+     "built": "8b15efcfd639b86b2b920899fb2efd7f5724d3bf01cb5dc104d8cd9f8dcc65bb",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-recipes-move-between-machines.md",
        "title": "Move between machines"
       }
      ],
-     "sha256": "8720b1a99779314dd5a9089a64043c8f805f346e4d8a4ae74cae21fb4c22d60f",
+     "sha256": "8b15efcfd639b86b2b920899fb2efd7f5724d3bf01cb5dc104d8cd9f8dcc65bb",
      "url": "https://www.agent-memory.dev/docs/recipes/move-between-machines.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/recipes/overview": {
-     "built": "df816ffa6a9e1b004407cd2db301f012178cdd40c8613f5091b2a48c64a39d67",
+     "built": "0257dd15e770dcd76f66179bc8e186d53b4f0f7b77090eb773f30cc4fa88fb29",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-recipes-overview.md",
        "title": "Recipes"
       }
      ],
-     "sha256": "df816ffa6a9e1b004407cd2db301f012178cdd40c8613f5091b2a48c64a39d67",
+     "sha256": "0257dd15e770dcd76f66179bc8e186d53b4f0f7b77090eb773f30cc4fa88fb29",
      "url": "https://www.agent-memory.dev/docs/recipes/overview.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/recipes/remote-team-server": {
-     "built": "21881d9b729457c9ff2865e30c4d99b39ecd5db4f7883be4184705b32dd81011",
+     "built": "083b8a51f89b59c03e74de71f82005b561023c393c10ddef6b6488fe55db6f38",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-recipes-remote-team-server.md",
        "title": "Remote team server"
+      },
+      {
+       "path": "agentmemory-site/docs/agentmemory-site-docs-recipes-remote-team-server-2.md",
+       "title": "Remote team server: Options"
       }
      ],
-     "sha256": "21881d9b729457c9ff2865e30c4d99b39ecd5db4f7883be4184705b32dd81011",
+     "sha256": "083b8a51f89b59c03e74de71f82005b561023c393c10ddef6b6488fe55db6f38",
      "url": "https://www.agent-memory.dev/docs/recipes/remote-team-server.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/resource-use": {
-     "built": "4acc422b2a42356a7b85b3b7cc62f968bef455cceae9d709df754099d324221d",
+     "built": "b01a897244499c4611a371e282e0bca26541e16f2a91f256f8947955bc63edfc",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-resource-use.md",
@@ -3713,12 +4625,12 @@
        "title": "Resource use: Memory and CPU"
       }
      ],
-     "sha256": "4acc422b2a42356a7b85b3b7cc62f968bef455cceae9d709df754099d324221d",
+     "sha256": "b01a897244499c4611a371e282e0bca26541e16f2a91f256f8947955bc63edfc",
      "url": "https://www.agent-memory.dev/docs/resource-use.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/rest-api": {
-     "built": "7eef05cd4ff32cdd86e5d9061cff24b633fbe6c1b2690fb7ed7d45c2cd7b297a",
+     "built": "3e79cda569bad69ea7e83c51704a2dd7057e6fe2dfdc06edfdaa4fa398dbdb8b",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-rest-api.md",
@@ -3733,12 +4645,12 @@
        "title": "REST API: Changed response shapes"
       }
      ],
-     "sha256": "7eef05cd4ff32cdd86e5d9061cff24b633fbe6c1b2690fb7ed7d45c2cd7b297a",
+     "sha256": "3e79cda569bad69ea7e83c51704a2dd7057e6fe2dfdc06edfdaa4fa398dbdb8b",
      "url": "https://www.agent-memory.dev/docs/rest-api.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/security": {
-     "built": "e6855e0b335de6d456a8b64add6300221d4ea081d3c172084aad1fc85341cc50",
+     "built": "2c5b5cc226d59b688b414b225f1f012a3dcdf035ad2ac84325d900ffc1ba20c8",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-security.md",
@@ -3753,24 +4665,24 @@
        "title": "Security: Supply chain"
       }
      ],
-     "sha256": "e6855e0b335de6d456a8b64add6300221d4ea081d3c172084aad1fc85341cc50",
+     "sha256": "2c5b5cc226d59b688b414b225f1f012a3dcdf035ad2ac84325d900ffc1ba20c8",
      "url": "https://www.agent-memory.dev/docs/security.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/sharing": {
-     "built": "624896bda71195b803c6c14b8b447cd95c6d96fd35eb0650c55d4cadc94410a6",
+     "built": "ea6135e941e3c1880491adb670c183d20bd0db9a93e26c5f175364f073a46677",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-sharing.md",
        "title": "Sharing"
       }
      ],
-     "sha256": "624896bda71195b803c6c14b8b447cd95c6d96fd35eb0650c55d4cadc94410a6",
+     "sha256": "ea6135e941e3c1880491adb670c183d20bd0db9a93e26c5f175364f073a46677",
      "url": "https://www.agent-memory.dev/docs/sharing.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/skills": {
-     "built": "8c27df4e9e885d93390d726f959192d934f07eb2a3de8adc6949be4400979b04",
+     "built": "c53f29ec35aa55431e51251c130cc9dd612cea4e6f4aa57ad4046781f529ee94",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-skills.md",
@@ -3781,12 +4693,12 @@
        "title": "Skills: \"Extracted a skill\" in the live feed"
       }
      ],
-     "sha256": "8c27df4e9e885d93390d726f959192d934f07eb2a3de8adc6949be4400979b04",
+     "sha256": "c53f29ec35aa55431e51251c130cc9dd612cea4e6f4aa57ad4046781f529ee94",
      "url": "https://www.agent-memory.dev/docs/skills.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/troubleshooting": {
-     "built": "caaeaeb1a30253b750fc2e10b21d56ea8c1d76b1e74b568f55904600155d468d",
+     "built": "ac1624707cea159c1437fc93062ef2d0cba1a6d3b6b94cdcf1bb2b808f75d9f0",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-troubleshooting.md",
@@ -3802,47 +4714,751 @@
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-troubleshooting-4.md",
-       "title": "Troubleshooting: Common failures (cont. 5)"
+       "title": "Troubleshooting: Common failures (cont. 6)"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-troubleshooting-5.md",
-       "title": "Troubleshooting: Common failures (cont. 7)"
+       "title": "Troubleshooting: Common failures (cont. 9)"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-troubleshooting-6.md",
-       "title": "Troubleshooting: Common failures (cont. 9)"
+       "title": "Troubleshooting: Common failures (cont. 11)"
       },
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-troubleshooting-7.md",
        "title": "Troubleshooting: Metrics"
       }
      ],
-     "sha256": "caaeaeb1a30253b750fc2e10b21d56ea8c1d76b1e74b568f55904600155d468d",
+     "sha256": "ac1624707cea159c1437fc93062ef2d0cba1a6d3b6b94cdcf1bb2b808f75d9f0",
      "url": "https://www.agent-memory.dev/docs/troubleshooting.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/upgrade": {
-     "built": "69da755a46f395b9f4ea3df1a748af182530c2af837724b3707b289829539bca",
+     "built": "4dfb255c1a80764ec8c0bdb59ed6d9c2434e3a6a9c4a7eb226ab44ed3b0bd88e",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-upgrade.md",
        "title": "Upgrade agentmemory"
       }
      ],
-     "sha256": "69da755a46f395b9f4ea3df1a748af182530c2af837724b3707b289829539bca",
+     "sha256": "4dfb255c1a80764ec8c0bdb59ed6d9c2434e3a6a9c4a7eb226ab44ed3b0bd88e",
      "url": "https://www.agent-memory.dev/docs/upgrade.md",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     },
     "docs/viewer": {
-     "built": "a379e04e66142b56b120115ca6cf6e58fef8b781699bc7c5acfa7106099162f6",
+     "built": "7fc01dff5751da8266a74db0bc9d3ec17d17afd3f0ac10950feb6694830195d8",
      "outputs": [
       {
        "path": "agentmemory-site/docs/agentmemory-site-docs-viewer.md",
        "title": "Viewer"
       }
      ],
-     "sha256": "a379e04e66142b56b120115ca6cf6e58fef8b781699bc7c5acfa7106099162f6",
+     "sha256": "7fc01dff5751da8266a74db0bc9d3ec17d17afd3f0ac10950feb6694830195d8",
      "url": "https://www.agent-memory.dev/docs/viewer.md",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "how-it-works": {
+     "built": "091ab5f33095d3b58ee02d2f0efc3378e5629f1a7145cd6e557222c0b9eed777",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-how-it-works.md",
+       "title": "Inside AgentMemory"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-how-it-works-2.md",
+       "title": "Inside AgentMemory: Reading large memory stores"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-how-it-works-3.md",
+       "title": "Inside AgentMemory: Connect your first agent"
+      }
+     ],
+     "sha256": "091ab5f33095d3b58ee02d2f0efc3378e5629f1a7145cd6e557222c0b9eed777",
+     "url": "https://www.agent-memory.dev/how-it-works",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "index": {
+     "built": "395309ef2ea8a60f68fe8ff5554a685d2f428c8640917865352d08a40fb8690b",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-index.md",
+       "title": "persistent memory   across your agents."
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-index-2.md",
+       "title": "persistent memory   across your agents.: A trail of observations"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-index-3.md",
+       "title": "persistent memory   across your agents.: Connect your first agent"
+      }
+     ],
+     "sha256": "395309ef2ea8a60f68fe8ff5554a685d2f428c8640917865352d08a40fb8690b",
+     "url": "https://www.agent-memory.dev/",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "privacy": {
+     "built": "87be686463b883fb28a1e063ef6aea96675c9ddb5ec640be91040ba0f5eab1a5",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-privacy.md",
+       "title": "Privacy"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-privacy-2.md",
+       "title": "Privacy: What can leave your machine"
+      }
+     ],
+     "sha256": "87be686463b883fb28a1e063ef6aea96675c9ddb5ec640be91040ba0f5eab1a5",
+     "url": "https://www.agent-memory.dev/privacy",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "research": {
+     "built": "de1b8acc7e9a524cc3be25c08af074e2af3fd1a3991e2c6c93c426bd6bc6d501",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-research.md",
+       "title": "Research"
+      }
+     ],
+     "sha256": "de1b8acc7e9a524cc3be25c08af074e2af3fd1a3991e2c6c93c426bd6bc6d501",
+     "url": "https://www.agent-memory.dev/research",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "research/author/rohit-ghumare": {
+     "built": "536ce87c6942dee847ea5a15936cca40d098be4b8595e091dd9f3ef2b04e7697",
+     "outputs": [
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-author-rohit-ghumare.md",
+       "title": "Rohit Ghumare"
+      }
+     ],
+     "sha256": "536ce87c6942dee847ea5a15936cca40d098be4b8595e091dd9f3ef2b04e7697",
+     "url": "https://www.agent-memory.dev/research/author/rohit-ghumare",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "research/beat-grep-first": {
+     "built": "0df7a6d71825d528dc8100c8182d49cb5c472be7ded479631efcc750b7b9b07a",
+     "outputs": [
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-beat-grep-first.md",
+       "title": "Beat grep first"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-beat-grep-first-2.md",
+       "title": "Beat grep first: Where agentmemory wins"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-beat-grep-first-3.md",
+       "title": "Beat grep first: Retrieval is no longer the bottleneck"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-beat-grep-first-4.md",
+       "title": "Beat grep first: How we measured"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-beat-grep-first-5.md",
+       "title": "Beat grep first: Cite this article"
+      }
+     ],
+     "sha256": "0df7a6d71825d528dc8100c8182d49cb5c472be7ded479631efcc750b7b9b07a",
+     "url": "https://www.agent-memory.dev/research/beat-grep-first",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "research/category/benchmarks": {
+     "built": "766466c27dd4d8b2702ac2ba9ecc876b1326c6991c63032ce0f44e685f640407",
+     "outputs": [
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-category-benchmarks.md",
+       "title": "Benchmarks"
+      }
+     ],
+     "sha256": "766466c27dd4d8b2702ac2ba9ecc876b1326c6991c63032ce0f44e685f640407",
+     "url": "https://www.agent-memory.dev/research/category/benchmarks",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "research/category/engineering": {
+     "built": "44a608233a69b8c3e8951c5a564ab0ccbc7fcbc5a5fe4e124e8815982d273adb",
+     "outputs": [
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-category-engineering.md",
+       "title": "Engineering"
+      }
+     ],
+     "sha256": "44a608233a69b8c3e8951c5a564ab0ccbc7fcbc5a5fe4e124e8815982d273adb",
+     "url": "https://www.agent-memory.dev/research/category/engineering",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "research/category/research": {
+     "built": "61894010c43a20a44f900714fc0c8abf83d3655fdfa9efb8f23a37b19308b726",
+     "outputs": [
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-category-research.md",
+       "title": "Research"
+      }
+     ],
+     "sha256": "61894010c43a20a44f900714fc0c8abf83d3655fdfa9efb8f23a37b19308b726",
+     "url": "https://www.agent-memory.dev/research/category/research",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "research/llm-wiki-v2": {
+     "built": "375d3f1e229915997fe7acc74c85e47c67cb8957ca15dfb6c1419cc71aa6df05",
+     "outputs": [
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-llm-wiki-v2.md",
+       "title": "LLM Wiki v2"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-llm-wiki-v2-2.md",
+       "title": "LLM Wiki v2: How agentmemory implements it"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-llm-wiki-v2-3.md",
+       "title": "LLM Wiki v2: Decay and reinforcement"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-llm-wiki-v2-4.md",
+       "title": "LLM Wiki v2: Papers that build on it"
+      }
+     ],
+     "sha256": "375d3f1e229915997fe7acc74c85e47c67cb8957ca15dfb6c1419cc71aa6df05",
+     "url": "https://www.agent-memory.dev/research/llm-wiki-v2",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "research/locomo-retrieval": {
+     "built": "1e45c43c124b002962d9e9b455858bec413b6620e7b033219264d157772e5d94",
+     "outputs": [
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-locomo-retrieval.md",
+       "title": "Where AgentMemory ranked first on LoCoMo"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-locomo-retrieval-2.md",
+       "title": "Where AgentMemory ranked first on LoCoMo: Which questions made the difference"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-locomo-retrieval-3.md",
+       "title": "Where AgentMemory ranked first on LoCoMo: What we measured"
+      }
+     ],
+     "sha256": "1e45c43c124b002962d9e9b455858bec413b6620e7b033219264d157772e5d94",
+     "url": "https://www.agent-memory.dev/research/locomo-retrieval",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "research/multi-hop-evidence": {
+     "built": "a5b02951f770826ef34bd61d704ebdd7b0a8391a846ea58d360da33213674ab6",
+     "outputs": [
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-multi-hop-evidence.md",
+       "title": "What fits in 200 tokens of evidence?"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-multi-hop-evidence-2.md",
+       "title": "What fits in 200 tokens of evidence?: What a smaller model costs"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-multi-hop-evidence-3.md",
+       "title": "What fits in 200 tokens of evidence?: Two tokens at the start of a reply"
+      },
+      {
+       "path": "agentmemory-site/research/agentmemory-site-research-multi-hop-evidence-4.md",
+       "title": "What fits in 200 tokens of evidence?: Cite this article"
+      }
+     ],
+     "sha256": "a5b02951f770826ef34bd61d704ebdd7b0a8391a846ea58d360da33213674ab6",
+     "url": "https://www.agent-memory.dev/research/multi-hop-evidence",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "security": {
+     "built": "6eafaa447662f4b009108edabeabadf58d530cc893cd44c7745ac7dbf0c26812",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-security.md",
+       "title": "The security model, in plain language"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-security-2.md",
+       "title": "The security model, in plain language: Supply chain"
+      }
+     ],
+     "sha256": "6eafaa447662f4b009108edabeabadf58d530cc893cd44c7745ac7dbf0c26812",
+     "url": "https://www.agent-memory.dev/security",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "use-cases": {
+     "built": "48ed2d6bb2642ef3f2e38d5b3473b07f9190a609eefe2e1e5248f730a3c50699",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-use-cases.md",
+       "title": "Memory at work"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-use-cases-2.md",
+       "title": "Memory at work: Said by people who use it."
+      }
+     ],
+     "sha256": "48ed2d6bb2642ef3f2e38d5b3473b07f9190a609eefe2e1e5248f730a3c50699",
+     "url": "https://www.agent-memory.dev/use-cases",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs": {
+     "built": "51a89e18a198f81546bb825b100b9c83827e2143fe385889a9ce2b93e0b4101a",
+     "outputs": [
+      {
+       "path": "agentmemory-site/general/agentmemory-site-vs.md",
+       "title": "Compare memory tools"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-vs-2.md",
+       "title": "Compare memory tools: Single-turn cases passed"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-vs-3.md",
+       "title": "Compare memory tools: ByteRover compared with agentmemory"
+      },
+      {
+       "path": "agentmemory-site/general/agentmemory-site-vs-4.md",
+       "title": "Compare memory tools: Mem0Local + external compared with agentmemory"
+      }
+     ],
+     "sha256": "51a89e18a198f81546bb825b100b9c83827e2143fe385889a9ce2b93e0b4101a",
+     "url": "https://www.agent-memory.dev/vs",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/a-mem": {
+     "built": "f79f86a23748608587f2cc7392857906addd82ba33902aa67d3c1c770db690a6",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-a-mem.md",
+       "title": "agentmemory vsA-MEM"
+      }
+     ],
+     "sha256": "f79f86a23748608587f2cc7392857906addd82ba33902aa67d3c1c770db690a6",
+     "url": "https://www.agent-memory.dev/vs/a-mem",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/agentcore": {
+     "built": "5fc376563c8eb565a4e5025d5eae65c1e19aff45ef6463c48c6121ae0a45c677",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-agentcore.md",
+       "title": "agentmemory vsAWS AgentCore Memory"
+      }
+     ],
+     "sha256": "5fc376563c8eb565a4e5025d5eae65c1e19aff45ef6463c48c6121ae0a45c677",
+     "url": "https://www.agent-memory.dev/vs/agentcore",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/atomicmemory": {
+     "built": "baae9fc87d3ffbbf30096bc39f37c5fe094372b8cd526255bb0cb7a6fc095525",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-atomicmemory.md",
+       "title": "agentmemory vsAtomicMemory"
+      }
+     ],
+     "sha256": "baae9fc87d3ffbbf30096bc39f37c5fe094372b8cd526255bb0cb7a6fc095525",
+     "url": "https://www.agent-memory.dev/vs/atomicmemory",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/backboard": {
+     "built": "341a6dc9a2c60d553c016def18774689a258d9a108489016051325c0da27b96d",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-backboard.md",
+       "title": "agentmemory vsBackboard.io"
+      }
+     ],
+     "sha256": "341a6dc9a2c60d553c016def18774689a258d9a108489016051325c0da27b96d",
+     "url": "https://www.agent-memory.dev/vs/backboard",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/basic-memory": {
+     "built": "4ee212e31340a5c6347834ea7479701630b1f103967e13b7d618ed559c494e59",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-basic-memory.md",
+       "title": "agentmemory vsBasic Memory"
+      }
+     ],
+     "sha256": "4ee212e31340a5c6347834ea7479701630b1f103967e13b7d618ed559c494e59",
+     "url": "https://www.agent-memory.dev/vs/basic-memory",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/beads": {
+     "built": "ca93267bbfb416d7f12bcb4c59d931bf3e5ee7f7af92562a7f8ec249c0449219",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-beads.md",
+       "title": "agentmemory vsBeads"
+      }
+     ],
+     "sha256": "ca93267bbfb416d7f12bcb4c59d931bf3e5ee7f7af92562a7f8ec249c0449219",
+     "url": "https://www.agent-memory.dev/vs/beads",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/byterover": {
+     "built": "d0f576201a4921f3e7d35aebaae5b67ee585c53daa0fa2907fb146457ba203d6",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-byterover.md",
+       "title": "agentmemory vsByteRover"
+      }
+     ],
+     "sha256": "d0f576201a4921f3e7d35aebaae5b67ee585c53daa0fa2907fb146457ba203d6",
+     "url": "https://www.agent-memory.dev/vs/byterover",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/claude-mem": {
+     "built": "ff016bb0b2e5d4301eff06164ada762e12aa89b189fe8599e7ed40f55fa591fe",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-claude-mem.md",
+       "title": "agentmemory vsclaude-mem"
+      }
+     ],
+     "sha256": "ff016bb0b2e5d4301eff06164ada762e12aa89b189fe8599e7ed40f55fa591fe",
+     "url": "https://www.agent-memory.dev/vs/claude-mem",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/cognee": {
+     "built": "d440638b7378f08a5dc7b8e10c89f51011dd628dc16a79f70ea07325ca5c2345",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-cognee.md",
+       "title": "agentmemory vsCognee"
+      }
+     ],
+     "sha256": "d440638b7378f08a5dc7b8e10c89f51011dd628dc16a79f70ea07325ca5c2345",
+     "url": "https://www.agent-memory.dev/vs/cognee",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/engram": {
+     "built": "320e47c084618263b70108a1f6c9064c579eb8c351bcef90e36c345452c55bc2",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-engram.md",
+       "title": "agentmemory vsEngram"
+      }
+     ],
+     "sha256": "320e47c084618263b70108a1f6c9064c579eb8c351bcef90e36c345452c55bc2",
+     "url": "https://www.agent-memory.dev/vs/engram",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/everos": {
+     "built": "95ba4d1d779ddd102c87157128753f07f9639a6ee85d1a0b03916b8a45795ec7",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-everos.md",
+       "title": "agentmemory vsEverOS"
+      }
+     ],
+     "sha256": "95ba4d1d779ddd102c87157128753f07f9639a6ee85d1a0b03916b8a45795ec7",
+     "url": "https://www.agent-memory.dev/vs/everos",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/foundry-memory": {
+     "built": "27232e532ae96de55b7ef634b64c5266332613584a43afe283c065e3a3e064a4",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-foundry-memory.md",
+       "title": "agentmemory vsMicrosoft Foundry Memory"
+      }
+     ],
+     "sha256": "27232e532ae96de55b7ef634b64c5266332613584a43afe283c065e3a3e064a4",
+     "url": "https://www.agent-memory.dev/vs/foundry-memory",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/gbrain": {
+     "built": "a557a79369fecf1291209939d5ccd0bdac7a4bf78fa25c1370449846dc5b6d51",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-gbrain.md",
+       "title": "agentmemory vsGBrain"
+      }
+     ],
+     "sha256": "a557a79369fecf1291209939d5ccd0bdac7a4bf78fa25c1370449846dc5b6d51",
+     "url": "https://www.agent-memory.dev/vs/gbrain",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/gemini-memory-bank": {
+     "built": "f2801a581e7b8862143f34b999ff2104b3082d86a422e08049043f43a5ebad76",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-gemini-memory-bank.md",
+       "title": "agentmemory vsGemini Memory Bank"
+      }
+     ],
+     "sha256": "f2801a581e7b8862143f34b999ff2104b3082d86a422e08049043f43a5ebad76",
+     "url": "https://www.agent-memory.dev/vs/gemini-memory-bank",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/graphiti": {
+     "built": "0ed446463e47727609fb5899d2be65fe96d0f50e20b4f5e73ea75093c95375f1",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-graphiti.md",
+       "title": "agentmemory vsGraphiti"
+      }
+     ],
+     "sha256": "0ed446463e47727609fb5899d2be65fe96d0f50e20b4f5e73ea75093c95375f1",
+     "url": "https://www.agent-memory.dev/vs/graphiti",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/hindsight": {
+     "built": "870093fa0a26326c4a070170ad8133a860d3d108c78543efaf4af474558fd545",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-hindsight.md",
+       "title": "agentmemory vsHindsight"
+      },
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-hindsight-2.md",
+       "title": "agentmemory vsHindsight: Single-turn cases passed"
+      }
+     ],
+     "sha256": "870093fa0a26326c4a070170ad8133a860d3d108c78543efaf4af474558fd545",
+     "url": "https://www.agent-memory.dev/vs/hindsight",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/honcho": {
+     "built": "a20f271b77021fffa19d530383bdd4475de3fdf37e7ffa61a205181c88467afd",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-honcho.md",
+       "title": "agentmemory vsHoncho"
+      }
+     ],
+     "sha256": "a20f271b77021fffa19d530383bdd4475de3fdf37e7ffa61a205181c88467afd",
+     "url": "https://www.agent-memory.dev/vs/honcho",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/insightmem": {
+     "built": "2fe972e9bf0c78df37641e17c15f64747d97de8b4c0f6d5ca2dee2c3998dc675",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-insightmem.md",
+       "title": "agentmemory vsInsightMem"
+      }
+     ],
+     "sha256": "2fe972e9bf0c78df37641e17c15f64747d97de8b4c0f6d5ca2dee2c3998dc675",
+     "url": "https://www.agent-memory.dev/vs/insightmem",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/langgraph": {
+     "built": "551b70ca2ad6dbc16c691f57e9d15a38355e1bfa1e736cd61a515c936e6a3e8e",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-langgraph.md",
+       "title": "agentmemory vsLangGraph Store"
+      },
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-langgraph-2.md",
+       "title": "agentmemory vsLangGraph Store: Local configurations (cont. 1)"
+      }
+     ],
+     "sha256": "551b70ca2ad6dbc16c691f57e9d15a38355e1bfa1e736cd61a515c936e6a3e8e",
+     "url": "https://www.agent-memory.dev/vs/langgraph",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/letta": {
+     "built": "221abf33c26b9ee3af02ea4f29f1fbc86573e914a1fdd2e11da56c0c9c58a003",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-letta.md",
+       "title": "agentmemory vsLetta"
+      }
+     ],
+     "sha256": "221abf33c26b9ee3af02ea4f29f1fbc86573e914a1fdd2e11da56c0c9c58a003",
+     "url": "https://www.agent-memory.dev/vs/letta",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/longmemory": {
+     "built": "cae988f91638a8548ac173be49c2258c282dc5a279160dc67c66401e3d8c3d49",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-longmemory.md",
+       "title": "agentmemory vsLongMemory"
+      }
+     ],
+     "sha256": "cae988f91638a8548ac173be49c2258c282dc5a279160dc67c66401e3d8c3d49",
+     "url": "https://www.agent-memory.dev/vs/longmemory",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/mastra": {
+     "built": "2be28c11a12f1693d6efc3c281c6969551a3a7c58d513a0dd9f385b7fe51bfdb",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-mastra.md",
+       "title": "agentmemory vsMastra Memory"
+      }
+     ],
+     "sha256": "2be28c11a12f1693d6efc3c281c6969551a3a7c58d513a0dd9f385b7fe51bfdb",
+     "url": "https://www.agent-memory.dev/vs/mastra",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/mem0": {
+     "built": "e2c7f869b119f9c994c2fb16ac22504f055cbc021530f8636196ac53e124108e",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-mem0.md",
+       "title": "agentmemory vsMem0"
+      },
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-mem0-2.md",
+       "title": "agentmemory vsMem0: Single-turn cases passed"
+      }
+     ],
+     "sha256": "e2c7f869b119f9c994c2fb16ac22504f055cbc021530f8636196ac53e124108e",
+     "url": "https://www.agent-memory.dev/vs/mem0",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/memmachine": {
+     "built": "453cedc615c511016823d2c5dd7e6985e923514007437f2026fb50a1e2c9e780",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-memmachine.md",
+       "title": "agentmemory vsMemMachine"
+      }
+     ],
+     "sha256": "453cedc615c511016823d2c5dd7e6985e923514007437f2026fb50a1e2c9e780",
+     "url": "https://www.agent-memory.dev/vs/memmachine",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/memobase": {
+     "built": "a1d92fba1a3b8cf0cabdff4a7ffd35e9a572ccb521da6c52f25d7cafdb807ef9",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-memobase.md",
+       "title": "agentmemory vsMemobase"
+      }
+     ],
+     "sha256": "a1d92fba1a3b8cf0cabdff4a7ffd35e9a572ccb521da6c52f25d7cafdb807ef9",
+     "url": "https://www.agent-memory.dev/vs/memobase",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/memori": {
+     "built": "d558db29617ffd7e8ae0345305fc2badf1f9e011ca75d515d93200de0484e290",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-memori.md",
+       "title": "agentmemory vsMemori"
+      }
+     ],
+     "sha256": "d558db29617ffd7e8ae0345305fc2badf1f9e011ca75d515d93200de0484e290",
+     "url": "https://www.agent-memory.dev/vs/memori",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/memos": {
+     "built": "618dcfd7529d7f515957fd6e4bef7fddac297ac9726fd4bc30d9bdc7c3f9f5b5",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-memos.md",
+       "title": "agentmemory vsMemOS"
+      }
+     ],
+     "sha256": "618dcfd7529d7f515957fd6e4bef7fddac297ac9726fd4bc30d9bdc7c3f9f5b5",
+     "url": "https://www.agent-memory.dev/vs/memos",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/memu": {
+     "built": "15e44c9477c87785aff059da760e8e5205741db5084b4f1e23165516bfe1c3d0",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-memu.md",
+       "title": "agentmemory vsmemU"
+      }
+     ],
+     "sha256": "15e44c9477c87785aff059da760e8e5205741db5084b4f1e23165516bfe1c3d0",
+     "url": "https://www.agent-memory.dev/vs/memu",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/openai-agents-sdk": {
+     "built": "be339fafbf4b56ad9841d047352e410b0e9a8095e1cc2347770c1ebbe6ce6c37",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-openai-agents-sdk.md",
+       "title": "agentmemory vsOpenAI Agents SDK"
+      }
+     ],
+     "sha256": "be339fafbf4b56ad9841d047352e410b0e9a8095e1cc2347770c1ebbe6ce6c37",
+     "url": "https://www.agent-memory.dev/vs/openai-agents-sdk",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/pieces": {
+     "built": "9af8faa546c4702d070a598c72735246f33817426313769bec597d3d5f6bdfd4",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-pieces.md",
+       "title": "agentmemory vsPieces"
+      }
+     ],
+     "sha256": "9af8faa546c4702d070a598c72735246f33817426313769bec597d3d5f6bdfd4",
+     "url": "https://www.agent-memory.dev/vs/pieces",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/redis-agent-memory": {
+     "built": "2430e621cb26fd6dd797de9db75e5a2fde77bb026422ea3c439a9fec427689ea",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-redis-agent-memory.md",
+       "title": "agentmemory vsRedis Agent Memory"
+      }
+     ],
+     "sha256": "2430e621cb26fd6dd797de9db75e5a2fde77bb026422ea3c439a9fec427689ea",
+     "url": "https://www.agent-memory.dev/vs/redis-agent-memory",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/supermemory": {
+     "built": "7bb704289e0bef744f6e0c81ab0ee405050ecaef93a843e6f0ee1751a4a42f05",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-supermemory.md",
+       "title": "agentmemory vsSupermemory"
+      },
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-supermemory-2.md",
+       "title": "agentmemory vsSupermemory: Single-turn cases passed"
+      }
+     ],
+     "sha256": "7bb704289e0bef744f6e0c81ab0ee405050ecaef93a843e6f0ee1751a4a42f05",
+     "url": "https://www.agent-memory.dev/vs/supermemory",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/tenure": {
+     "built": "45f0accec020655c4473d0beedb4dac5224b4a695a76e80bd33ba4b6033b19f3",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-tenure.md",
+       "title": "agentmemory vsTenure"
+      }
+     ],
+     "sha256": "45f0accec020655c4473d0beedb4dac5224b4a695a76e80bd33ba4b6033b19f3",
+     "url": "https://www.agent-memory.dev/vs/tenure",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/yourmemory": {
+     "built": "e0042357f1d7cfb08fb484a1fbe16ef2be1bb7e3bda3969744410ceb0b47f4a4",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-yourmemory.md",
+       "title": "agentmemory vsYourMemory"
+      }
+     ],
+     "sha256": "e0042357f1d7cfb08fb484a1fbe16ef2be1bb7e3bda3969744410ceb0b47f4a4",
+     "url": "https://www.agent-memory.dev/vs/yourmemory",
+     "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
+    },
+    "vs/zep": {
+     "built": "06e842f59fc05f877e93b6b19b0fcd0c6626cb8a1e3c8b350374315c68e433fb",
+     "outputs": [
+      {
+       "path": "agentmemory-site/vs/agentmemory-site-vs-zep.md",
+       "title": "agentmemory vsZep"
+      }
+     ],
+     "sha256": "06e842f59fc05f877e93b6b19b0fcd0c6626cb8a1e3c8b350374315c68e433fb",
+     "url": "https://www.agent-memory.dev/vs/zep",
      "version": "www.agent-memory.dev/docs snapshot 2026-12-16"
     }
    },

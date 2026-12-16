@@ -16,4 +16,5 @@ relates_to:
 > Source: https://www.agent-memory.dev/docs/api-reference/health/health.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Get health.
 
 > Authenticated health status with function metrics. Returns 503 when the status is critical.
+
 Unlike [Check liveness](by-subject/agentmemory-site/docs/agentmemory-site-docs-api-reference-health-livez.md), this route needs the bearer secret. See [Doctor checks](by-subject/agentmemory-site/docs/agentmemory-site-docs-doctor.md) for the same information with suggested fixes.

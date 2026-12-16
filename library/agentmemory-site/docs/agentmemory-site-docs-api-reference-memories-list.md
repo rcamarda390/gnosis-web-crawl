@@ -16,4 +16,5 @@ relates_to:
 > Source: https://www.agent-memory.dev/docs/api-reference/memories/list.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use List memories.
 
 > List saved memories, newest first, with cursor pagination and optional filters.
+
 The response includes nextCursor for the next page, plus search and facets when you ask for them.

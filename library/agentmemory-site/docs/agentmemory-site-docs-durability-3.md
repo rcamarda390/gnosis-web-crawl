@@ -19,6 +19,7 @@ relates_to:
 ## Health report
 
 GET /agentmemory/status is one report of what is wrong and how to fix it, with the same bearer auth described in [security](by-subject/agentmemory-site/docs/agentmemory-site-docs-security.md).
+
 | Field | Reports |
 | - | - |
 | service | Version, configured engine pin (enginePinnedVersion), uptime, state backend, state store check, ports |
@@ -29,7 +30,9 @@ GET /agentmemory/status is one report of what is wrong and how to fix it, with t
 | graphCompaction | Compaction state: deferred (default), off, pending, running, done, or failed |
 | capture | Inbox counts, dead letters, and spool summaries |
 | problems | Every warning or error, each with a fix |
+
 The viewer's Health tab renders the same report. GET /agentmemory/consolidation/status backs the viewer's "Memory layers" panel: summary, recurring pattern, semantic fact, procedure, and relation counts, plus the last consolidation run and its schedule.
+
 ```bash theme={"dark"}
 curl -H "Authorization: Bearer $(cat ~/.agentmemory/secret)" http://localhost:3111/agentmemory/status
 ```

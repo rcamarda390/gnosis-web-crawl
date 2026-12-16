@@ -12,5 +12,8 @@ relates_to:
 
 # agentmemory-site index
 
+- [agents](by-subject/agentmemory-site/agents/index.md): 60 files
 - [docs](by-subject/agentmemory-site/docs/index.md): 173 files
-- [general](by-subject/agentmemory-site/general/index.md): 3 files
+- [general](by-subject/agentmemory-site/general/index.md): 58 files
+- [research](by-subject/agentmemory-site/research/index.md): 20 files
+- [vs](by-subject/agentmemory-site/vs/index.md): 39 files

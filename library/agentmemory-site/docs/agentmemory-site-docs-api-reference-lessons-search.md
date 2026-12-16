@@ -16,4 +16,5 @@ relates_to:
 > Source: https://www.agent-memory.dev/docs/api-reference/lessons/search.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use Search lessons.
 
 > Search lessons by query, ranked by relevance, confidence, and recency.
-This is the REST form of the memory\_lesson\_recall MCP tool. Use minConfidence to skip weak lessons.
+
+This is the REST form of the memory_lesson_recall MCP tool. Use minConfidence to skip weak lessons.

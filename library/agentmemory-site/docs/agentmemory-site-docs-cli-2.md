@@ -19,8 +19,9 @@ relates_to:
 
 | Variable | Effect |
 | - | - |
-| AGENTMEMORY\_URL | Full REST base URL, honored by status, doctor, hooks, and the MCP shim. With AGENTMEMORY\_SECRET set on a non-loopback http:// URL, CLI commands exit 1 before sending any request |
-| AGENTMEMORY\_DATA\_DIR | State directory fallback when --data-dir is not set |
-| AGENTMEMORY\_III\_VERSION | Override the engine pin for a compatible self-managed engine (default 0.25.1); automatic installation, including on Windows, requires a known checksum |
-| AGENTMEMORY\_FOLLOWUP\_WINDOW\_SECONDS | Window for the smart-search follow-up diagnostic (default 30) |
+| AGENTMEMORY_URL | Full REST base URL, honored by status, doctor, hooks, and the MCP shim. With AGENTMEMORY_SECRET set on a non-loopback http:// URL, CLI commands exit 1 before sending any request |
+| AGENTMEMORY_DATA_DIR | State directory fallback when --data-dir is not set |
+| AGENTMEMORY_III_VERSION | Override the engine pin for a compatible self-managed engine (default 0.25.1); automatic installation, including on Windows, requires a known checksum |
+| AGENTMEMORY_FOLLOWUP_WINDOW_SECONDS | Window for the smart-search follow-up diagnostic (default 30) |
+
 The full daemon flag set lives in [Configuration](by-subject/agentmemory-site/docs/agentmemory-site-docs-configuration.md). Before replacing an older installation, stop it with its installed CLI and follow the [iii 0.25 upgrade guide](https://github.com/rohitg00/agentmemory/blob/main/docs/upgrades/iii-0.25.md).

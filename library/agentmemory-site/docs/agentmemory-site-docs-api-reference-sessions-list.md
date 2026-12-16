@@ -16,4 +16,5 @@ relates_to:
 > Source: https://www.agent-memory.dev/docs/api-reference/sessions/list.md · Verified against: www.agent-memory.dev/docs snapshot 2026-12-16 · Last reviewed: 2026-12-16 · Task: Use List sessions.
 
 > List captured sessions with filters for project, agent, status, and time range.
+
 The viewer at localhost:3113 shows the same sessions. See [Viewer](by-subject/agentmemory-site/docs/agentmemory-site-docs-viewer.md).
